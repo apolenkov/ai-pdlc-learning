@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
+import vm from 'node:vm';
 
 import { mediaUrl } from './media-release.ts';
 
@@ -157,4 +158,146 @@ await test('landing-route: в тексте, субтитрах и сценах �
   ];
   for (const file of files)
     assert.doesNotMatch(read(file), /custom\s?dev|команд[аеуыой]+\s+развития|аудит/iu, file);
+});
+
+// W.call (film/kit/pagewin.js) гасит выноску за 0,3 с после `until`, значит выноска видна до until + 0,3.
+// Для любых двух соседних по `at` выносок сцены нужно prev.until + 0,3 <= next.at.
+const FADE = 0.3;
+const norm = (s: string): string => s.toLowerCase().replace(/ё/g, 'е');
+
+interface RecordedCall {
+  text: string;
+  at: number | undefined;
+  until: number | undefined;
+}
+
+const strArray = (record: Record<string, unknown>, key: string, what: string): string[] => {
+  const value = record[key];
+  assert.ok(
+    Array.isArray(value) && value.every((x) => typeof x === 'string'),
+    `${what}: ${key} — массив строк`,
+  );
+  return value.filter((x): x is string => typeof x === 'string');
+};
+const numArray = (record: Record<string, unknown>, key: string, what: string): number[] => {
+  const value = record[key];
+  assert.ok(
+    Array.isArray(value) && value.every((x) => typeof x === 'number'),
+    `${what}: ${key} — массив чисел`,
+  );
+  return value.filter((x): x is number => typeof x === 'number');
+};
+
+// t(phrase, n) повторяет Kit.timeOf (film/kit/kit.js, строки 60-75).
+const voiceClock = (
+  id: string,
+  what: string,
+): ((phrase: string, occurrence?: number) => number) => {
+  const align = readJson(`film/assets/vo/scene-${id}.alignment.json`);
+  const voice = strArray(align, 'characters', what).join('');
+  const starts = numArray(align, 'character_start_times_seconds', what);
+  return (phrase: string, occurrence = 1): number => {
+    let from = 0;
+    let idx = -1;
+    for (let i = 0; i < occurrence; i++) {
+      idx = voice.indexOf(phrase, from);
+      if (idx < 0) idx = norm(voice).indexOf(norm(phrase), from);
+      assert.ok(
+        idx >= 0,
+        `${what}: фраза «${phrase}» (вхождение ${String(i + 1)}) не найдена в тексте озвучки`,
+      );
+      from = idx + 1;
+    }
+    const at = starts[idx];
+    assert.equal(typeof at, 'number', `${what}: нет времени символа для фразы «${phrase}»`);
+    return Number(at);
+  };
+};
+
+// Прогон кода сцены с заглушками: W.call пишет выноски, остальное ничего не делает.
+const recordCalls = (
+  id: string,
+  t: (phrase: string, occurrence?: number) => number,
+  dur: number,
+  rects: Record<string, unknown>,
+): RecordedCall[] => {
+  const calls: RecordedCall[] = [];
+  const tlStub: Record<string, (...args: unknown[]) => unknown> = {
+    to: () => tlStub,
+    fromTo: () => tlStub,
+    set: () => tlStub,
+  };
+  const W = new Proxy(
+    {},
+    {
+      get: (_target: object, prop: string | symbol): unknown =>
+        prop === 'call'
+          ? (text: string, o: { at?: number; until?: number }): unknown => {
+              calls.push({ text, at: o.at, until: o.until });
+              return {};
+            }
+          : (): unknown => ({}),
+    },
+  );
+  const People = {
+    poster: (): { querySelector: () => { setAttribute: () => undefined } } => ({
+      querySelector: () => ({ setAttribute: () => undefined }),
+    }),
+  };
+  const PageWin = { R: rects, grow: (r: unknown): unknown => r, begin: (): unknown => W };
+  vm.runInNewContext(read(`film/work/scenes/${id}.js`), {
+    t,
+    DUR: dur,
+    L: {},
+    S: {},
+    tl: tlStub,
+    People,
+    PageWin,
+    W,
+  });
+  return calls;
+};
+
+await test('landing-route: выноски сцены не видны одновременно', () => {
+  const rects = readJson('film/assets/page/rects.json')['rects'];
+  assert.ok(isRecord(rects), 'rects.json: ожидался объект rects');
+  const durationsByN = new Map(
+    parseList(read('film/scenes.json')).map((s) => [num(s, 'n'), num(s, 'duration')] as const),
+  );
+
+  for (const n of [1, 2, 3, 4, 5]) {
+    const id = String(n).padStart(2, '0');
+    const what = `сцена ${id}`;
+    const dur = durationsByN.get(n);
+    assert.equal(typeof dur, 'number', `${what}: нет duration в scenes.json`);
+    const calls = recordCalls(id, voiceClock(id, what), Number(dur), rects);
+
+    // Заглушка не прошла пустой: в сцене есть выноски.
+    assert.ok(
+      calls.length >= 3,
+      `${what}: ожидалось не меньше 3 выносок, записано ${String(calls.length)}`,
+    );
+
+    // Соседние по at выноски не видны одновременно.
+    const placed: { text: string; at: number; until: number | undefined }[] = [];
+    for (const c of calls) {
+      assert.equal(typeof c.at, 'number', `${what}: выноска «${c.text}» без at`);
+      placed.push({ text: c.text, at: Number(c.at), until: c.until });
+    }
+    placed.sort((a, b) => a.at - b.at);
+    for (let i = 0; i + 1 < placed.length; i++) {
+      const prev = placed[i];
+      const next = placed[i + 1];
+      assert.ok(prev && next);
+      assert.equal(
+        typeof prev.until,
+        'number',
+        `${what}: «${prev.text}» без until — такая выноска может быть только последней`,
+      );
+      assert.ok(
+        Number(prev.until) + FADE <= next.at + 1e-6,
+        `сцена ${id}: «${prev.text}» гаснет до ${String(Number(prev.until))} с, «${next.text}» появляется в ${String(next.at)} с`,
+      );
+    }
+  }
 });

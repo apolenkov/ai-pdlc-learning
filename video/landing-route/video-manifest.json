@@ -1,15 +1,15 @@
 {
   "file": "landing-route.mp4",
-  "sha256": "6e3b833ea59970f76503b05a09ba15754e405ec5c6612ae481b78a3aa05d5932",
-  "size": 2641325,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/6e3b833ea599-landing-route.mp4",
-  "version": "6e3b833ea599",
+  "sha256": "66a4c034c19971b9f518c3f6d87149d875ca4bb4f6b5f862e4850c9a989888a4",
+  "size": 2599599,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/66a4c034c199-landing-route.mp4",
+  "version": "66a4c034c199",
   "audio": "voice-only",
   "master": {
     "file": "landing-route-1080p.mp4",
-    "sha256": "3255e6a2c1c0116fffa066f4d8e9a6c8b223a6ad29555bb407d1e96846cca29d",
-    "size": 12125742,
-    "version": "3255e6a2c1c0",
+    "sha256": "70af197154cbdd19207f793eb51ab698b89819b8d92fc3bda53ef3075a8ea869",
+    "size": 11971917,
+    "version": "70af197154cb",
     "note": "мастер 1080p в релиз не выкладывается; веб-версию собирает из него tools/assemble.sh"
   },
   "poster": {
@@ -41,5 +41,5 @@
   "duration": 70.6,
   "captions": 17,
   "chapters": 5,
-  "note": "v1 23.11.2026 (TASK-944, по запросу TASK-923): ролик шапки публичной главной (figure.hero-media). Главы по порядку страницы: Главная, Карта PDLC, Намерение и план, Анализ, Справка. Кадр снят с опубликованной главной (public main 16d112d) инструментом tools/shoot-page.ts. Голос Allan, eleven_v4, 847 знаков; тайминги слов из синтеза ElevenLabs (with-timestamps). −16,2 LUFS, true peak −5,2 dBTP, 2118 кадров, 1280×720, CRF 30."
+  "note": "v2 30.11.2026 (TASK-1068): кадр главной переснят после ai-pdlc-learning#3 (public main 08a31ac3, 1664×2307), камеры сцен сдвинуты по разделам; голос, субтитры, главы и постер — v1. v1 23.11.2026 (TASK-944, по запросу TASK-923): ролик шапки публичной главной (figure.hero-media). Главы по порядку страницы: Главная, Карта PDLC, Намерение и план, Анализ, Справка. Кадр снят с опубликованной главной (public main 16d112d) инструментом tools/shoot-page.ts. Голос Allan, eleven_v4, 847 знаков; тайминги слов из синтеза ElevenLabs (with-timestamps). −16,2 LUFS, true peak −5,2 dBTP, 2118 кадров, 1280×720, CRF 30."
 }
