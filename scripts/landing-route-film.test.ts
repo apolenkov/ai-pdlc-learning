@@ -304,15 +304,14 @@ await test('landing-route: выноски сцены не видны однов�
   }
 });
 
+// Граница: защита от случайной правки; псевдоним tl (t = tl; t.to(…)) и мёртвый код не ловятся.
 await test('landing-route: длительность исчезновения читается только из действующего кода W.call', () => {
-  const src = read('film/kit/pagewin.js');
+  // Случаи — на синтетическом W.call, не на тексте pagewin.js: правка длительности или ease в
+  // pagewin.js этот тест не роняет. Настоящий файл проверяет тест перекрытий выше.
+  const wCall = (fade: string): string =>
+    `const W = {};\nW.call = (text, o2) => {\n  const e = el(text);\n  tl.fromTo(e, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, o2.at);\n  ${fade}\n  return e;\n};\n`;
   const FADE =
     'if (o2.until != null) tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until);';
-  assert.equal(
-    src.split(FADE).length - 1,
-    1,
-    'pagewin.js: строка исчезновения выноски встречается ровно один раз',
-  );
   const cases: readonly (readonly [what: string, line: string, want: number | RegExp])[] = [
     ['без изменений', FADE, 0.3],
     ['duration: 0.4', FADE.replace('duration: 0.3', 'duration: 0.4'), 0.4],
@@ -370,11 +369,34 @@ await test('landing-route: длительность исчезновения ч�
       'if (o2.until != null) { tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until); tl["to"](e, { autoAlpha: 0, duration: 0.4 }, o2.until); }',
       /больше одного tl.to/u,
     ],
+    [
+      'false && в then-ветке',
+      'if (o2.until != null) false && tl.to(e, { autoAlpha: 0, duration: 0.3 }, o2.until);',
+      /не найдено/u,
+    ],
+    [
+      'if (false) внутри then-ветки',
+      'if (o2.until != null) { if (false) tl.to(e, { autoAlpha: 0, duration: 0.3 }, o2.until); }',
+      /не найдено/u,
+    ],
+    ['if (false) вокруг строки', `if (false) { ${FADE} }`, /не найдено/u],
+    ['внутри вложенной функции', `const later = () => { ${FADE} };`, /не найдено/u],
+    [
+      'else-ветка',
+      'if (o2.until != null) {} else tl.to(e, { autoAlpha: 0, duration: 0.3 }, o2.until);',
+      /не найдено/u,
+    ],
+    [
+      'второй (tl).to',
+      'if (o2.until != null) { tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until); (tl).to(e, { autoAlpha: 0, duration: 0.8 }, o2.until); }',
+      /больше одного tl.to/u,
+    ],
+    ['delay', FADE.replace('duration: 0.3', 'duration: 0.3, delay: 1'), /лишние свойства: delay/u],
+    ['короче: duration 0.25', FADE.replace('duration: 0.3', 'duration: 0.25'), 0.25],
+    ['без ease', 'if (o2.until != null) tl.to(e, { autoAlpha: 0, duration: 0.3 }, o2.until);', 0.3],
   ];
   for (const [what, line, want] of cases) {
-    const patched = src.replace(FADE, line);
-    assert.ok(patched.includes(line), `${what}: замена не сработала`);
-    if (typeof want === 'number') assert.equal(fadeDurationOf(patched), want, what);
-    else assert.throws(() => fadeDurationOf(patched), want, what);
+    if (typeof want === 'number') assert.equal(fadeDurationOf(wCall(line)), want, what);
+    else assert.throws(() => fadeDurationOf(wCall(line)), want, what);
   }
 });

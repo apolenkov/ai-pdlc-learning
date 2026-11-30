@@ -13,23 +13,24 @@ const walkNodes = (node: ts.Node, visit: (node: ts.Node) => void): void => {
   ts.forEachChild(node, (child) => walkNodes(child, visit));
 };
 
-// Ближайший предок-`if` над узлом, не выходя за пределы тела W.call.
-const nearestIf = (node: ts.Node, stop: ts.Node): ts.IfStatement | undefined => {
-  for (let n: ts.Node | undefined = node.parent; n !== undefined && n !== stop; n = n.parent) {
-    if (ts.isIfStatement(n)) return n;
-  }
-  return undefined;
+// Вызов стоит отдельным оператором в then-ветке if (o2.until != null): сам then или оператор его
+// блока, а сам if — оператор верхнего уровня тела W.call. Так `false && tl.to(…)`, вложенный
+// `if (false)`, else-ветка и обёртка `if (false) { … }` или функцией не засчитываются.
+const guarded = (call: ts.CallExpression, body: ts.Node): boolean => {
+  const stmt = call.parent;
+  if (!ts.isExpressionStatement(stmt)) return false;
+  const then = ts.isBlock(stmt.parent) ? stmt.parent : stmt;
+  const guard = then.parent;
+  return (
+    ts.isIfStatement(guard) &&
+    guard.parent === body &&
+    guard.thenStatement === then &&
+    spaced(guard.expression.getText()) === 'o2.until!=null'
+  );
 };
 
-const isAncestor = (ancestor: ts.Node, node: ts.Node): boolean => {
-  for (let n: ts.Node | undefined = node.parent; n !== undefined; n = n.parent) {
-    if (n === ancestor) return true;
-  }
-  return false;
-};
-
-// Действующее исчезновение: tl.to(e, { … }, o2.until) в then-ветке if (o2.until != null),
-// прямо или внутри блока. Возвращаем объектный литерал параметров, иначе undefined.
+// Действующее исчезновение: tl.to(e, { … }, o2.until) отдельным оператором then-ветки
+// if (o2.until != null). Возвращаем объектный литерал параметров, иначе undefined.
 const fadeLitOf = (
   call: ts.CallExpression,
   body: ts.Node,
@@ -46,12 +47,7 @@ const fadeLitOf = (
     !ts.isObjectLiteralExpression(vars)
   )
     return undefined;
-  const guard = nearestIf(call, body);
-  return guard !== undefined &&
-    spaced(guard.expression.getText()) === 'o2.until!=null' &&
-    isAncestor(guard.thenStatement, call)
-    ? vars
-    : undefined;
+  return guarded(call, body) ? vars : undefined;
 };
 
 // Тело функции из единственного в файле присваивания W.call = … .
@@ -77,6 +73,8 @@ const wCallBody = (root: ts.Node): ts.Node => {
 };
 
 const NO_FADE = 'pagewin.js: в W.call не найдено исчезновение выноски по until';
+// Свойства, которые не сдвигают и не растягивают исчезновение; delay, repeat и прочие — нет.
+const FADE_KEYS = new Set(['autoAlpha', 'duration', 'ease']);
 
 // Числовой литерал duration в параметрах исчезновения; лазеек не оставляем.
 const durationLiteralOf = (vars: ts.ObjectLiteralExpression): ts.NumericLiteral => {
@@ -91,6 +89,14 @@ const durationLiteralOf = (vars: ts.ObjectLiteralExpression): ts.NumericLiteral 
         ts.isIdentifier(p.name),
     ),
     'pagewin.js: в параметрах исчезновения W.call не только свойства вида имя: значение',
+  );
+  const extra = vars.properties
+    .map((p) => (p.name !== undefined && ts.isIdentifier(p.name) ? p.name.text : '?'))
+    .filter((name) => !FADE_KEYS.has(name));
+  assert.equal(
+    extra.length,
+    0,
+    `pagewin.js: в параметрах исчезновения W.call лишние свойства: ${extra.join(', ')}`,
   );
   const durations = vars.properties.filter(
     (p): p is ts.PropertyAssignment | ts.ShorthandPropertyAssignment =>
@@ -119,16 +125,18 @@ const durationLiteralOf = (vars: ts.ObjectLiteralExpression): ts.NumericLiteral 
   return literal;
 };
 
-// Обращение к tl.to в любом написании: tl.to, tl?.to, tl['to'], с пробелами и переносами.
+// tl, в том числе в скобках: (tl), ((tl)).
+const isTl = (node: ts.Expression): boolean =>
+  ts.isParenthesizedExpression(node)
+    ? isTl(node.expression)
+    : ts.isIdentifier(node) && node.text === 'tl';
+
+// Обращение к tl.to в любом написании: tl.to, (tl).to, tl?.to, tl['to'], с пробелами и переносами.
 const isTlTo = (node: ts.Node): boolean => {
-  if (ts.isPropertyAccessExpression(node))
-    return (
-      ts.isIdentifier(node.expression) && node.expression.text === 'tl' && node.name.text === 'to'
-    );
+  if (ts.isPropertyAccessExpression(node)) return isTl(node.expression) && node.name.text === 'to';
   if (ts.isElementAccessExpression(node))
     return (
-      ts.isIdentifier(node.expression) &&
-      node.expression.text === 'tl' &&
+      isTl(node.expression) &&
       ts.isStringLiteralLike(node.argumentExpression) &&
       node.argumentExpression.text === 'to'
     );
@@ -136,7 +144,8 @@ const isTlTo = (node: ts.Node): boolean => {
 };
 
 // Длительность исчезновения из действующего кода W.call: единственное обращение к tl.to в теле,
-// затем-ветка if (o2.until != null) и числовой литерал duration в параметрах.
+// отдельный оператор then-ветки if (o2.until != null), в параметрах только autoAlpha, duration,
+// ease и числовой литерал duration.
 export const fadeDurationOf = (source: string): number => {
   const src = ts.createSourceFile(
     'pagewin.js',
