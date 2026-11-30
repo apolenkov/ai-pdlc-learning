@@ -7,4 +7,4 @@
 - [x] Обновить `video-manifest.json` и `MEDIA.sha256` через `tools/pin-media.mjs`.
 - [x] Удалить черновик `update-landing-route-analysis-scene` и каталог `video/landing-route/recovery/task-956`.
 - [x] Развести выноски каждой сцены по времени: следующая появляется после того, как погасла предыдущая; тест в `scripts/landing-route-film.test.ts`.
-- [ ] После решения владельца выложить mp4 в релиз `media-v1`.
+- [x] После решения владельца выложить mp4 в релиз `media-v1`.

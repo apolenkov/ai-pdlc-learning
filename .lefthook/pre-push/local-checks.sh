@@ -35,5 +35,7 @@ npm run build:site
 # The site just built (PAGES_OUTPUT_DIR or dist/site), players included: no outside request, marker or internal name.
 node --experimental-strip-types scripts/check-published-site.ts "${PAGES_OUTPUT_DIR:-dist/site}"
 gitleaks dir --no-banner --redact "${PAGES_OUTPUT_DIR:-dist}"
-# Exactly the pushed commits: from the remote sha, or the whole history on the first push (empty remote).
-printf '%s\n' "$hook_input" | node --experimental-strip-types scripts/pre-push-commitlint.ts
+# Exactly the pushed commits: from the remote sha; on a new branch, the commits the destination
+# server (git ls-remote, asked only then) does not have; on an empty server or without arguments,
+# the whole history.
+printf '%s\n' "$hook_input" | node --experimental-strip-types scripts/pre-push-commitlint.ts "$1" "$2"
