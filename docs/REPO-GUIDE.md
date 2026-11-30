@@ -8,8 +8,12 @@
 - Карта курса на `guides/intent.html` тоже не в странице: между пустыми маркерами `<!-- course-map:start/end -->`
   сборка вставляет генерируемую часть `guides/intent/course-map.html` (пишет `scripts/course-map.ts --write`),
   чтобы страница оставалась ниже лимита agent-size-guard. Правьте страницу, часть не трогайте.
+- Тексты шагов учебников лежат в `guides/content/*.ts`: один модуль на шаг, модуль этапа собирает шаги.
+  Модуль не больше 20 000 байт (лимит agent-size-guard, тест `scripts/guide-content-size.test.ts`):
+  выросший шаг выносите в новый модуль, крупный рисунок или длинное поле шага — в свой файл.
 - Стили guides правятся в частях `guides/learning-enhancements/*.css`: `learning-enhancements.css` собирается
-  из них и в дереве исходников его нет; новый файл-часть добавляйте в `scripts/learning-enhancements-css.ts`.
+  из них и в дереве исходников его нет; новый файл-часть добавляйте в `scripts/learning-enhancements-css.ts`
+  и в `guideOrder` теста `scripts/stylesheet-part-order.test.ts`.
 - Общая навигация задаётся в `scripts/site-navigation-contract.ts`. После изменения запустите
   `node --experimental-strip-types scripts/update-site-navigation.ts`.
 - Маршруты сайта перечислены в `scripts/pages-route-manifest.ts`, ресурсы гайдов — в `scripts/guide-content.ts`.

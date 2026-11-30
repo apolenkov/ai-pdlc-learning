@@ -1,3 +1,4 @@
+import { LEARNING_ENHANCEMENT_PARTS } from './learning-enhancements-css.ts';
 import { examplePagePath } from './example-pages.ts';
 import {
   EXAMPLE_MARKDOWN,
@@ -27,6 +28,15 @@ const runtimeAssets = [
   'help-reference.css',
   'landing.css',
   'landing.js',
+  'analytics-deck-base.css',
+  'analytics-deck-stages.css',
+  'analytics-deck-layout.css',
+  'analytics-deck-process.css',
+  'analytics-deck-responsive.css',
+  'analytics-deck-viewport.css',
+  'analytics-process-sdd.css',
+  ...LEARNING_ENHANCEMENT_PARTS.map((part) => `guides/learning-enhancements/${part}`),
+  'site-nav-frame.css',
   'site-nav.css',
 ] as const;
 

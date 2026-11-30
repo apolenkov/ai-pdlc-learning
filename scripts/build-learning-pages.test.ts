@@ -212,7 +212,18 @@ await Promise.all([
 
   test('slide 7 keeps numbered cards without arrows across their borders (#37)', async () => {
     const deck = await readFile(join(outputDir, 'analytics-process-sdd.html'), 'utf8');
-    assert.match(deck, /#slide-7 \.rollout-card:not\(:last-child\)::after \{ content: none; \}/u);
+    const head = deck.slice(0, deck.indexOf('</head>'));
+    assert.doesNotMatch(head, /<style\b/u, 'the deck keeps its styles out of the HTML');
+    const lastPart = head.indexOf('href="analytics-deck-viewport.css"');
+    assert.ok(
+      lastPart >= 0 && head.indexOf('href="analytics-process-sdd.css"') > lastPart,
+      'the slide-7 override follows the deck parts in the cascade',
+    );
+    const override = await readFile(join(outputDir, 'analytics-process-sdd.css'), 'utf8');
+    assert.match(
+      override,
+      /#slide-7 \.rollout-card:not\(:last-child\)::after \{ content: none; \}/u,
+    );
     const slide = deck.split('id="slide-7"')[1]!;
     assert.deepEqual(
       [...slide.matchAll(/class="rollout-card"><span class="roadmap-time">(\d+)/gu)].map(

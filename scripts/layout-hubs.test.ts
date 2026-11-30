@@ -1,3 +1,4 @@
+import { readAnalyticsDeck } from './analytics-deck-source.ts';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -118,8 +119,8 @@ await test('the intent course page names its own course in the crumb line (#13)'
   );
 });
 
-await test('SDD deck: subtitle, links, matrix columns, level cards and callouts (#29–#36)', async () => {
-  const html = await read('analytics-process-sdd.html');
+await test('SDD deck: subtitle, links, matrix columns, level cards and callouts (#29–#36)', () => {
+  const html = readAnalyticsDeck();
   assert.match(html, /\.slide-title \+ \.lead \{ margin-top: var\(--space-4\); \}/u, '#29');
   assert.match(
     html,

@@ -31,7 +31,7 @@ import {
   PUBLIC_GUIDE_BINARY_ASSETS,
   PUBLIC_GUIDE_DOCUMENT_ASSETS,
 } from './guide-content.ts';
-import { readLandingCss, readLearningEnhancementsCss } from './learning-enhancements-css.ts';
+import { readLandingCss, LEARNING_ENHANCEMENT_PARTS } from './learning-enhancements-css.ts';
 import { renderStageMaturityPages } from './stage-maturity-pages.ts';
 import { pageRedirects, retiredHome, retiredPageRedirects } from './pages-route-manifest.ts';
 import {
@@ -71,6 +71,14 @@ export const PUBLIC_GUIDE_ASSETS = [
 ] as const;
 
 const SHARED_FILES = [
+  'analytics-deck-base.css',
+  'analytics-deck-stages.css',
+  'analytics-deck-layout.css',
+  'analytics-deck-process.css',
+  'analytics-deck-responsive.css',
+  'analytics-deck-viewport.css',
+  'analytics-process-sdd.css',
+  'site-nav-frame.css',
   'site-nav.css',
   'atmosphere.css',
   'atmosphere-contours.svg',
@@ -306,10 +314,12 @@ export const planLearningSite = async (): Promise<SiteEntry[]> => {
     ['examples/credit-calculator.html', 'examples/credit-calculator.html', '../'],
   ] as const) {
     let html = await read(source(from));
-    if (from === 'analytics-process-sdd.html') {
-      const css = await read(source('analytics-process-sdd.css'));
-      html = html.replace('</head>', () => `<style>\n${css}</style>\n</head>`);
-    }
+    // The slide-7 override (#37) stays last in the cascade, after the deck's own parts.
+    if (from === 'analytics-process-sdd.html')
+      html = html.replace(
+        '</head>',
+        () => '<link rel="stylesheet" href="analytics-process-sdd.css">\n</head>',
+      );
     write(to, placeHtml(html, home));
   }
   for (const page of renderStageMaturityPages()) write(page.path, placeHtml(page.content, './'));
@@ -318,11 +328,17 @@ export const planLearningSite = async (): Promise<SiteEntry[]> => {
     stripTypeScriptTypes(await read(source('examples/credit-calculator.ts')), { mode: 'strip' }),
   );
 
+  for (const part of LEARNING_ENHANCEMENT_PARTS) {
+    const relative = `learning-enhancements/${part}`;
+    await copy(resolve(ROOT, GUIDES, relative), `guides/${relative}`);
+  }
+
   for (const name of PUBLIC_GUIDE_ASSETS) {
-    // The stylesheet is published as one file: the build joins its source parts without separators.
     let content =
       name === 'learning-enhancements.css'
-        ? await readLearningEnhancementsCss()
+        ? LEARNING_ENHANCEMENT_PARTS.map(
+            (part) => `@import url("./learning-enhancements/${part}");`,
+          ).join('\n')
         : await read(resolve(ROOT, GUIDES, name));
     if (name === 'index.html') content = renderComparisonTable(content);
     // The generated intent map lives in its own part, so the hand-written page stays below the
