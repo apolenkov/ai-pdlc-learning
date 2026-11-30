@@ -304,98 +304,118 @@ await test('landing-route: выноски сцены не видны однов�
   }
 });
 
-// Граница: защита от случайной правки; псевдоним tl (t = tl; t.to(…)) и мёртвый код не ловятся.
+// Граница: защита от случайной правки; мёртвый код и вызов по вычисляемому имени (tl[k]) не ловятся.
+// Случаи — на синтетическом W.call, не на тексте pagewin.js: правка длительности или ease в
+// pagewin.js этот тест не роняет. Настоящий файл проверяет тест перекрытий выше.
+const wCall = (fade: string): string =>
+  `const W = {};\nW.call = (text, o2) => {\n  const e = el(text);\n  tl.fromTo(e, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, o2.at);\n  ${fade}\n  return e;\n};\n`;
+const FADE =
+  'if (o2.until != null) tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until);';
+const FADE_CASES: readonly (readonly [what: string, line: string, want: number | RegExp])[] = [
+  ['без изменений', FADE, 0.3],
+  ['duration: 0.4', FADE.replace('duration: 0.3', 'duration: 0.4'), 0.4],
+  [
+    'два duration',
+    FADE.replace('duration: 0.3', 'duration: 0.3, duration: 0.4'),
+    /не одно свойство duration/u,
+  ],
+  ['spread', FADE.replace('duration: 0.3', 'duration: 0.3, ...{ duration: 0.4 }'), /spread/u],
+  ['не литерал', FADE.replace('duration: 0.3', 'duration: 0.3 + 0.2'), /не числовой литерал/u],
+  ['строчный комментарий', `// ${FADE}`, /не найдено/u],
+  ['блочный комментарий', `/* ${FADE} */`, /не найдено/u],
+  [
+    'закомментированный дубль над строкой',
+    `// if (o2.until != null) tl.to(e, { autoAlpha: 0, duration: 0.1 }, o2.until);\n${FADE}`,
+    0.3,
+  ],
+  [
+    'блок с двумя tl.to',
+    'if (o2.until != null) { tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until); tl.to(e, { autoAlpha: 0, duration: 0.4 }, o2.until); }',
+    /больше одного вызова \.to/u,
+  ],
+  [
+    'блок с одним tl.to',
+    'if (o2.until != null) { tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until); }',
+    0.3,
+  ],
+  [
+    'без условия',
+    'tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until);',
+    /не найдено/u,
+  ],
+  [
+    'строковый ключ duration',
+    FADE.replace('duration: 0.3', 'duration: 0.3, "duration": 0.4'),
+    /не только свойства вида имя: значение/u,
+  ],
+  [
+    'вычисляемый ключ duration',
+    FADE.replace('duration: 0.3', 'duration: 0.3, ["duration"]: 0.4'),
+    /не только свойства вида имя: значение/u,
+  ],
+  [
+    'геттер duration',
+    FADE.replace('duration: 0.3', 'duration: 0.3, get duration() { return 0.4; }'),
+    /не только свойства вида имя: значение/u,
+  ],
+  [
+    'второй tl.to с переносом строки',
+    'if (o2.until != null) { tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until); tl\n      .to(e, { autoAlpha: 0, duration: 0.4 }, o2.until); }',
+    /больше одного вызова \.to/u,
+  ],
+  [
+    "второй tl['to']",
+    'if (o2.until != null) { tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until); tl["to"](e, { autoAlpha: 0, duration: 0.4 }, o2.until); }',
+    /больше одного вызова \.to/u,
+  ],
+  [
+    'false && в then-ветке',
+    'if (o2.until != null) false && tl.to(e, { autoAlpha: 0, duration: 0.3 }, o2.until);',
+    /не найдено/u,
+  ],
+  [
+    'if (false) внутри then-ветки',
+    'if (o2.until != null) { if (false) tl.to(e, { autoAlpha: 0, duration: 0.3 }, o2.until); }',
+    /не найдено/u,
+  ],
+  ['if (false) вокруг строки', `if (false) { ${FADE} }`, /не найдено/u],
+  ['внутри вложенной функции', `const later = () => { ${FADE} };`, /не найдено/u],
+  [
+    'else-ветка',
+    'if (o2.until != null) {} else tl.to(e, { autoAlpha: 0, duration: 0.3 }, o2.until);',
+    /не найдено/u,
+  ],
+  [
+    'второй (tl).to',
+    'if (o2.until != null) { tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until); (tl).to(e, { autoAlpha: 0, duration: 0.8 }, o2.until); }',
+    /больше одного вызова \.to/u,
+  ],
+  [
+    'цепочка tl.fromTo(…).to(…) перед строкой',
+    `tl.fromTo(e, {}, {}, o2.at).to(e, { autoAlpha: 0, duration: 0.8 }, o2.until);\n  ${FADE}`,
+    /больше одного вызова \.to/u,
+  ],
+  [
+    'псевдоним t = tl перед строкой',
+    `const t = tl;\n  t.to(e, { autoAlpha: 0, duration: 0.8 }, o2.until);\n  ${FADE}`,
+    /больше одного вызова \.to/u,
+  ],
+  [
+    'tl.to.call перед строкой',
+    `tl.to.call(tl, e, { autoAlpha: 0, duration: 0.8 }, o2.until);\n  ${FADE}`,
+    /больше одного вызова \.to/u,
+  ],
+  [
+    'только псевдоним',
+    'const t = tl;\n  if (o2.until != null) t.to(e, { autoAlpha: 0, duration: 0.3 }, o2.until);',
+    /не найдено/u,
+  ],
+  ['delay', FADE.replace('duration: 0.3', 'duration: 0.3, delay: 1'), /лишние свойства: delay/u],
+  ['короче: duration 0.25', FADE.replace('duration: 0.3', 'duration: 0.25'), 0.25],
+  ['без ease', 'if (o2.until != null) tl.to(e, { autoAlpha: 0, duration: 0.3 }, o2.until);', 0.3],
+];
 await test('landing-route: длительность исчезновения читается только из действующего кода W.call', () => {
-  // Случаи — на синтетическом W.call, не на тексте pagewin.js: правка длительности или ease в
-  // pagewin.js этот тест не роняет. Настоящий файл проверяет тест перекрытий выше.
-  const wCall = (fade: string): string =>
-    `const W = {};\nW.call = (text, o2) => {\n  const e = el(text);\n  tl.fromTo(e, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, o2.at);\n  ${fade}\n  return e;\n};\n`;
-  const FADE =
-    'if (o2.until != null) tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until);';
-  const cases: readonly (readonly [what: string, line: string, want: number | RegExp])[] = [
-    ['без изменений', FADE, 0.3],
-    ['duration: 0.4', FADE.replace('duration: 0.3', 'duration: 0.4'), 0.4],
-    [
-      'два duration',
-      FADE.replace('duration: 0.3', 'duration: 0.3, duration: 0.4'),
-      /не одно свойство duration/u,
-    ],
-    ['spread', FADE.replace('duration: 0.3', 'duration: 0.3, ...{ duration: 0.4 }'), /spread/u],
-    ['не литерал', FADE.replace('duration: 0.3', 'duration: 0.3 + 0.2'), /не числовой литерал/u],
-    ['строчный комментарий', `// ${FADE}`, /не найдено/u],
-    ['блочный комментарий', `/* ${FADE} */`, /не найдено/u],
-    [
-      'закомментированный дубль над строкой',
-      `// if (o2.until != null) tl.to(e, { autoAlpha: 0, duration: 0.1 }, o2.until);\n${FADE}`,
-      0.3,
-    ],
-    [
-      'блок с двумя tl.to',
-      'if (o2.until != null) { tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until); tl.to(e, { autoAlpha: 0, duration: 0.4 }, o2.until); }',
-      /больше одного tl.to/u,
-    ],
-    [
-      'блок с одним tl.to',
-      'if (o2.until != null) { tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until); }',
-      0.3,
-    ],
-    [
-      'без условия',
-      'tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until);',
-      /не найдено/u,
-    ],
-    [
-      'строковый ключ duration',
-      FADE.replace('duration: 0.3', 'duration: 0.3, "duration": 0.4'),
-      /не только свойства вида имя: значение/u,
-    ],
-    [
-      'вычисляемый ключ duration',
-      FADE.replace('duration: 0.3', 'duration: 0.3, ["duration"]: 0.4'),
-      /не только свойства вида имя: значение/u,
-    ],
-    [
-      'геттер duration',
-      FADE.replace('duration: 0.3', 'duration: 0.3, get duration() { return 0.4; }'),
-      /не только свойства вида имя: значение/u,
-    ],
-    [
-      'второй tl.to с переносом строки',
-      'if (o2.until != null) { tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until); tl\n      .to(e, { autoAlpha: 0, duration: 0.4 }, o2.until); }',
-      /больше одного tl.to/u,
-    ],
-    [
-      "второй tl['to']",
-      'if (o2.until != null) { tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until); tl["to"](e, { autoAlpha: 0, duration: 0.4 }, o2.until); }',
-      /больше одного tl.to/u,
-    ],
-    [
-      'false && в then-ветке',
-      'if (o2.until != null) false && tl.to(e, { autoAlpha: 0, duration: 0.3 }, o2.until);',
-      /не найдено/u,
-    ],
-    [
-      'if (false) внутри then-ветки',
-      'if (o2.until != null) { if (false) tl.to(e, { autoAlpha: 0, duration: 0.3 }, o2.until); }',
-      /не найдено/u,
-    ],
-    ['if (false) вокруг строки', `if (false) { ${FADE} }`, /не найдено/u],
-    ['внутри вложенной функции', `const later = () => { ${FADE} };`, /не найдено/u],
-    [
-      'else-ветка',
-      'if (o2.until != null) {} else tl.to(e, { autoAlpha: 0, duration: 0.3 }, o2.until);',
-      /не найдено/u,
-    ],
-    [
-      'второй (tl).to',
-      'if (o2.until != null) { tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until); (tl).to(e, { autoAlpha: 0, duration: 0.8 }, o2.until); }',
-      /больше одного tl.to/u,
-    ],
-    ['delay', FADE.replace('duration: 0.3', 'duration: 0.3, delay: 1'), /лишние свойства: delay/u],
-    ['короче: duration 0.25', FADE.replace('duration: 0.3', 'duration: 0.25'), 0.25],
-    ['без ease', 'if (o2.until != null) tl.to(e, { autoAlpha: 0, duration: 0.3 }, o2.until);', 0.3],
-  ];
-  for (const [what, line, want] of cases) {
+  for (const [what, line, want] of FADE_CASES) {
     if (typeof want === 'number') assert.equal(fadeDurationOf(wCall(line)), want, what);
     else assert.throws(() => fadeDurationOf(wCall(line)), want, what);
   }

@@ -131,6 +131,18 @@ const isTl = (node: ts.Expression): boolean =>
     ? isTl(node.expression)
     : ts.isIdentifier(node) && node.text === 'tl';
 
+// Обращение к члену to: x.to, x?.to, x['to'], с пробелами и переносами.
+const isToMember = (
+  node: ts.Node,
+): node is ts.PropertyAccessExpression | ts.ElementAccessExpression =>
+  (ts.isPropertyAccessExpression(node) && node.name.text === 'to') ||
+  (ts.isElementAccessExpression(node) &&
+    ts.isStringLiteralLike(node.argumentExpression) &&
+    node.argumentExpression.text === 'to');
+
+const unparen = (node: ts.Expression): ts.Expression =>
+  ts.isParenthesizedExpression(node) ? unparen(node.expression) : node;
+
 // Обращение к tl.to в любом написании: tl.to, (tl).to, tl?.to, tl['to'], с пробелами и переносами.
 const isTlTo = (node: ts.Node): boolean => {
   if (ts.isPropertyAccessExpression(node)) return isTl(node.expression) && node.name.text === 'to';
@@ -155,15 +167,29 @@ export const fadeDurationOf = (source: string): number => {
     ts.ScriptKind.JS,
   );
   const body = wCallBody(src);
-  const refs: ts.Node[] = [];
+  // Считаем каждое обращение к tl.to и каждый вызов .to с любым получателем: цепочка
+  // tl.fromTo(…).to(…), псевдоним t.to(…) и tl.to.call(…) — тоже второе исчезновение.
+  const found = new Set<ts.Node>();
   walkNodes(body, (node) => {
-    if (isTlTo(node)) refs.push(node);
+    if (isTlTo(node)) found.add(node);
+    if (ts.isCallExpression(node)) {
+      const callee = unparen(node.expression);
+      if (isToMember(callee)) found.add(callee);
+    }
   });
+  const refs = [...found];
   assert.ok(refs.length > 0, NO_FADE);
-  assert.equal(refs.length, 1, 'pagewin.js: в W.call больше одного tl.to');
+  assert.equal(refs.length, 1, 'pagewin.js: в W.call больше одного вызова .to');
   const ref = refs[0];
   const call = ref?.parent;
-  assert.ok(call !== undefined && ts.isCallExpression(call) && call.expression === ref, NO_FADE);
+  assert.ok(
+    ref !== undefined &&
+      isTlTo(ref) &&
+      call !== undefined &&
+      ts.isCallExpression(call) &&
+      call.expression === ref,
+    NO_FADE,
+  );
   const vars = fadeLitOf(call, body);
   assert.ok(vars !== undefined, NO_FADE);
   return Number(durationLiteralOf(vars).text);
