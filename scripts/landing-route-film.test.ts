@@ -5,6 +5,8 @@ import { resolve } from 'node:path';
 import { test } from 'node:test';
 import vm from 'node:vm';
 
+import ts from 'typescript';
+
 import { mediaUrl } from './media-release.ts';
 
 const dir = resolve(import.meta.dirname, '../video/landing-route');
@@ -162,16 +164,84 @@ await test('landing-route: в тексте, субтитрах и сценах �
 
 // Длительность исчезновения выноски берём из W.call (film/kit/pagewin.js): выноска видна до until + эта длительность.
 // Для любых двух соседних по `at` выносок сцены нужно prev.until + эта длительность <= next.at.
-const FADE_RE =
-  /if \(o2\.until != null\) tl\.to\(e, \{[^}]*duration: ([\d.]+)[^}]*\}, o2\.until\)/u;
+const spaced = (text: string): string => text.replace(/\s+/gu, '');
+const walkNodes = (node: ts.Node, visit: (node: ts.Node) => void): void => {
+  visit(node);
+  ts.forEachChild(node, (child) => walkNodes(child, visit));
+};
+
+// then-ветка исчезновения: tl.to(e, { … }, o2.until). Возвращаем объектный литерал параметров.
+const fadeCall = (stmt: ts.Node): ts.ObjectLiteralExpression | undefined => {
+  if (!ts.isExpressionStatement(stmt) || !ts.isCallExpression(stmt.expression)) return undefined;
+  const call = stmt.expression;
+  if (call.expression.getText() !== 'tl.to' || call.arguments.length !== 3) return undefined;
+  const target = call.arguments[0];
+  const at = call.arguments[2];
+  if (target === undefined || target.getText() !== 'e') return undefined;
+  if (at === undefined || at.getText() !== 'o2.until') return undefined;
+  const vars = call.arguments[1];
+  return vars !== undefined && ts.isObjectLiteralExpression(vars) ? vars : undefined;
+};
+
+// Исчезновение выноски: if (o2.until != null) tl.to(e, { … }, o2.until).
+const fadeIf = (node: ts.Node): ts.ObjectLiteralExpression | undefined =>
+  ts.isIfStatement(node) && spaced(node.expression.getText()) === 'o2.until!=null'
+    ? fadeCall(node.thenStatement)
+    : undefined;
+
+const durationOf = (vars: ts.ObjectLiteralExpression): ts.NumericLiteral | undefined => {
+  const prop = vars.properties.find(
+    (p): p is ts.PropertyAssignment =>
+      ts.isPropertyAssignment(p) && p.name.getText() === 'duration',
+  );
+  return prop !== undefined && ts.isNumericLiteral(prop.initializer) ? prop.initializer : undefined;
+};
+
+// Тело функции из единственного в файле присваивания W.call = … .
+const wCallBody = (root: ts.Node): ts.Node => {
+  const assigns: ts.BinaryExpression[] = [];
+  walkNodes(root, (node) => {
+    if (
+      ts.isBinaryExpression(node) &&
+      node.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
+      ts.isPropertyAccessExpression(node.left) &&
+      node.left.getText() === 'W.call'
+    )
+      assigns.push(node);
+  });
+  assert.equal(assigns.length, 1, 'pagewin.js: ожидалось ровно одно присваивание W.call');
+  const right = assigns[0]?.right;
+  const body =
+    right !== undefined && (ts.isArrowFunction(right) || ts.isFunctionExpression(right))
+      ? right.body
+      : undefined;
+  assert.ok(body !== undefined, 'pagewin.js: W.call присваивается не функция');
+  return body;
+};
+
 const fadeDuration = (): number => {
-  const src = read('film/kit/pagewin.js');
-  const from = src.indexOf('W.call =');
-  const found = FADE_RE.exec(from < 0 ? '' : src.slice(from));
-  assert.ok(found, 'pagewin.js: в W.call не найдено исчезновение выноски по until');
-  const fade = Number(found[1]);
-  assert.ok(Number.isFinite(fade), 'pagewin.js: в W.call не найдено исчезновение выноски по until');
-  return fade;
+  const src = ts.createSourceFile(
+    'pagewin.js',
+    read('film/kit/pagewin.js'),
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.JS,
+  );
+  const fades: ts.ObjectLiteralExpression[] = [];
+  walkNodes(wCallBody(src), (node) => {
+    const vars = fadeIf(node);
+    if (vars !== undefined) fades.push(vars);
+  });
+  assert.ok(fades.length > 0, 'pagewin.js: в W.call не найдено исчезновение выноски по until');
+  assert.equal(fades.length, 1, 'pagewin.js: в W.call больше одного исчезновения выноски по until');
+  const [vars] = fades;
+  assert.ok(vars !== undefined, 'pagewin.js: в W.call не найдено исчезновение выноски по until');
+  const duration = durationOf(vars);
+  assert.ok(
+    duration !== undefined,
+    'pagewin.js: duration исчезновения в W.call — не числовой литерал',
+  );
+  return Number(duration.text);
 };
 const norm = (s: string): string => s.toLowerCase().replace(/ё/g, 'е');
 
