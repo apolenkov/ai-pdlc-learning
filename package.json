@@ -28,7 +28,7 @@
     "video:fetch-sources": "node --experimental-strip-types scripts/fetch-guide-video.ts --sources",
     "lint": "node --experimental-strip-types node_modules/eslint/bin/eslint.js --flag unstable_native_nodejs_ts_config --max-warnings 0 scripts video/_shared/tools/voice-only.ts video/_shared/tools/voice-only-plan.ts video/_shared/tools/voice-only-p6.ts standards/sdlc-analysis-standard/checks \"docs/pages/sdlc-development/**/*.ts\" \"*.config.ts\"",
     "format": "prettier --write \"{scripts,standards/sdlc-analysis-standard/checks}/**/*.{ts,js,mjs,cjs}\" video/_shared/tools/voice-only.ts video/_shared/tools/voice-only-plan.ts video/_shared/tools/voice-only-p6.ts \"docs/pages/sdlc-development/**/*.ts\" \"*.config.ts\"",
-    "spec:check": "npx --yes @fission-ai/openspec@1.14.1 validate --all --strict",
+    "spec:check": "npx --yes @fission-ai/openspec@2.2.0 validate --all --strict",
     "boundaries": "depcruise --config .dependency-cruiser.mjs scripts docs/pages standards",
     "audit:high": "npm audit --audit-level=high",
     "mutation:credit": "stryker run",

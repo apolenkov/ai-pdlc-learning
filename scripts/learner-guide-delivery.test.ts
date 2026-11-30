@@ -108,7 +108,7 @@ await test('every openspec status command in the handoff names --all or --change
       assert.match(
         invocation,
         /--(?:all|change)\b/u,
-        `${id}: openspec status exits 1 without --change or --all (pinned @fission-ai/openspec@1.12.0), got: ${invocation}`,
+        `${id}: openspec status with multiple active changes requires --change or --all (pinned @fission-ai/openspec@2.2.0), got: ${invocation}`,
       );
     }
   }

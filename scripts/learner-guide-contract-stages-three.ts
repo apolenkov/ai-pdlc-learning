@@ -89,21 +89,13 @@ const assertStageThreeChanges = (guides: LearnerGuides): void => {
     'manual step 3 init creates only the OpenSpec root and generates no agent tooling',
   );
   assert.doesNotMatch(third, /--tools kilocode/u, 'the false kilocode init flag must not return');
-  assert.doesNotMatch(
-    third,
-    /--tools opencode/u,
-    'the OpenCode init flag stays out of stage 3; only the .opencode artifact is named',
-  );
+  assert.doesNotMatch(third, /--tools opencode/u, 'the OpenCode init flag stays out of stage 3');
   assert.doesNotMatch(
     third,
     /\.kilocode|opsx/iu,
     'init --tools none creates no .kilocode directory and no /opsx workflow',
   );
-  assert.match(
-    third,
-    /\.kilo\/skills/u,
-    'step 3 must name the native .kilo skills already present in the checkout',
-  );
+  assert.match(third, /\.agents\/skills\//u, 'step 3 must name the directory for project skills');
   assert.match(
     third,
     /отдельн\p{L}*[^.]{0,120}учебн\p{L}* образ\p{L}*/iu,

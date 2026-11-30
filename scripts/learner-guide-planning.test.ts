@@ -37,7 +37,7 @@ await test('step 3 explains manual planning and the handoff at each action', asy
   const steps = (await loadGuides())['3'].steps;
   const actions = (index: number) => visibleStepText(steps[index]!);
   assert.match(actions(1), /после создания[^.]*stage-3-reset-years/iu);
-  assert.match(actions(2), /Инструкции для модели.*?\.kilo\/skills/u);
+  assert.match(actions(2), /Инструкции для модели.*?\.agents\/skills\//u);
   assert.match(actions(2), /README\.md.*?замените.*?шаг 3/iu);
   assert.match(actions(3), /status.*?состояние/u);
   assert.match(actions(3), /instructions.*?подсказк/u);
@@ -106,7 +106,7 @@ await test('step 3 puts the first cumulative contract in ADDED when main specs a
   assert.match(contract.result, /пересчётом по фактическим файлам/u);
 });
 
-await test('step 3 init creates only the OpenSpec root; native .kilo skills ship with the checkout', async () => {
+await test('step 3 init creates only the OpenSpec root and the learner checks the supplied skills', async () => {
   const step = (await loadGuides())['3'].steps.find(
     (item) => item.title === 'Обновите правила и подготовьте OpenSpec',
   );
@@ -127,8 +127,8 @@ await test('step 3 init creates only the OpenSpec root; native .kilo skills ship
   assert.match(text, /openspec\/specs\/\.gitkeep/u, 'the init specs placeholder must be named');
   assert.match(
     text,
-    /\.kilo\/skills/u,
-    'the native .kilo skills already present in the checkout must be named',
+    /\.agents\/skills\//u,
+    'the learner must know where to look for the project skills',
   );
   assert.match(
     text,
@@ -230,7 +230,7 @@ await test('step 3 copied model prompt preserves the complete proposal and unrou
   assert.match(prompt, /не запускай Apply, archive, sync, commit или push/u);
 });
 
-await test('step 3 commit stages no generated agent directory; only an optional OpenCode one is conditional', async () => {
+await test('step 3 commit stages the planning documents without staging agent directories', async () => {
   const save = (await loadGuides())['3'].steps.find((step) =>
     step.title.startsWith('Проверьте выбранные правки'),
   )!;
@@ -240,16 +240,7 @@ await test('step 3 commit stages no generated agent directory; only an optional 
     /\.kilocode/u,
     'init --tools none creates no .kilocode directory; nothing must stage it',
   );
-  assert.match(
-    text,
-    /if \[ -d \.opencode \]; then git add -- \.opencode; fi/u,
-    'the OpenCode-route init directory must be staged only when init actually created it',
-  );
-  assert.match(
-    text,
-    /фактически созданн\p{L}*/iu,
-    'the step must tell the learner to stage the directory init actually created',
-  );
+  assert.doesNotMatch(text, /git add[^<]*(?:\.opencode|\.agents)/u);
   assert.doesNotMatch(
     text,
     /--tools opencode/u,
