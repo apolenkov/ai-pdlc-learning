@@ -1,11 +1,11 @@
 # landing-route — ролик шапки публичной главной (TASK-944, запрос TASK-923)
 
-Статус: **v1** собран 23.11.2026. Ролик для `figure.hero-media` публичной главной (метка `<!-- landing-film -->`): 5 глав по порядку страницы — Главная, Карта PDLC, Намерение и план, Анализ, Справка. 70,6 с, 17 реплик, −16,2 LUFS, true peak −5,2 dBTP, 2118 кадров. Звук — только голос, без музыки и эффектов. Веб-версия 720p выкладывается в релиз `media-v1` публичного репозитория по URL из `video-manifest.json`; мастер 1080p и рендеры — вне Git, их sha256 — в `MEDIA.sha256` (пути как на диске: `shasum -a 256 -c MEDIA.sha256` из этого каталога после сборки). Требования — OpenSpec `landing-route-film`.
+Статус: **v2** собран 30.11.2026 (TASK-1068): кадр главной переснят после публичного PR ai-pdlc-learning#3, голос, субтитры, главы и постер — от v1. **v1** собран 23.11.2026. Ролик для `figure.hero-media` публичной главной (метка `<!-- landing-film -->`): 5 глав по порядку страницы — Главная, Карта PDLC, Намерение и план, Анализ, Справка. 70,6 с, 17 реплик, −16,2 LUFS, true peak −5,42 dBTP (v1 — −5,2), 2118 кадров. Звук — только голос, без музыки и эффектов. Веб-версия 720p выкладывается в релиз `media-v1` публичного репозитория по URL из `video-manifest.json`; мастер 1080p и рендеры — вне Git, их sha256 — в `MEDIA.sha256` (пути как на диске: `shasum -a 256 -c MEDIA.sha256` из этого каталога после сборки). Требования — OpenSpec `landing-route-film`.
 
 ## Что внутри
 
 - `film/` — сборка hyperframes 0.8.172 по шаблону «окно страницы» обзорного ролика (`kit/pagewin.*`; `kit/kit.js` — ссылка на файл `landing-overview-sections`, `tools/scene.mjs` копирует его в сцену как файл).
-- `film/assets/page/` — кадр опубликованной главной (public main `16d112d`, 1664×2091 CSS × DPR 2) и прямоугольники её частей; оба пишет `film/tools/shoot-page.ts`, он же обновляет блок `R` в `kit/pagewin.js` и высоту страницы в `kit/pagewin.css`. Координат вручную в сценах нет.
+- `film/assets/page/` — кадр опубликованной главной (public main `08a31ac3`, 1664×2307 CSS × DPR 2; v1 — `16d112d`, 2091) и прямоугольники её частей; оба пишет `film/tools/shoot-page.ts`, он же обновляет блок `R` в `kit/pagewin.js` и высоту страницы в `kit/pagewin.css`. Координат вручную в сценах нет.
 - `film/work/vo-input.md` — текст диктора (5 блоков, 847 знаков); `film/work/scenes/NN.js` — сцены; `compositions/` собирает из них `tools/wrap-scene.mjs`.
 - `film/assets/vo/scene-NN.*` — голос Allan, `eleven_v4`, lead 2,0 с у сцены 1; тайминги слов — из синтеза ElevenLabs (with-timestamps). Исходные блоки — `film/assets/vo-v3/`.
 - `landing-route.vtt` — субтитры (`tools/make-vtt.mjs`), `landing-route.chapters.{json,vtt}` — главы по сценам (`tools/make-chapters.mjs`).
@@ -20,12 +20,21 @@ node video/voice-landing.mjs --only=landing-route        # голос; нуже�
 cd video/landing-route/film
 node tools/wrap-scene.mjs && node tools/build-index.mjs .
 node tools/make-vtt.mjs ../landing-route.vtt && node tools/make-chapters.mjs
-node tools/scene.mjs N check|snapshot|render              # N = 1..5
+for n in 1 2 3 4 5; do node tools/scene.mjs $n check && node tools/scene.mjs $n render || exit 1; done   # кадры для глаз: node tools/scene.mjs N snapshot --at 1,5,9
 sh tools/assemble.sh                                      # renders/final/: 1080p, 720p, постер
+cp ../landing-route-poster.webp renders/final/   # v2: сохранить постер v1, иначе pin-media возьмёт кадр 0 из assemble.sh
 node tools/pin-media.mjs                                  # манифест, MEDIA.sha256, постер рядом с манифестом
 ```
 
 `tools/assemble.sh` склеивает рендеры сцен, дополняет голос каждой сцены тишиной до её длины, нормализует громкость в два прохода (loudnorm −16 LUFS: замер, затем второй проход по замеру; если линейное усиление вывело бы пик за −5,5 dBTP, ffmpeg сам переходит в динамический режим) и ограничивает пик −5,2 dBFS до кодирования AAC. Гейты: каждый рендер сцены — ровно её длительность × 30 кадров; по готовому 720p — число кадров = сумма сцен × 30, дорожки одной длины, декод без ошибок, −16 ± 0,5 LUFS, true peak ≤ −4,5 dBTP. Постер — через `cwebp` (ffmpeg из Homebrew собран без libwebp).
+
+## Проверки v2
+
+- Кадр снят `tools/shoot-page.ts` с публичной главной 30.11; точки камеры сцен сдвинуты на смещение своих разделов (полоса PDLC +212, «Намерение и план» +237, «Анализ» +236, «Справка» +215).
+- Сцена 01: выноска «До результата» над правым краем заголовка: справа в шапке теперь плеер, под заголовком — описание; «Один маршрут» гаснет до её появления. Сцена 02: кольцо «Практикум» на `ctas[4]` (`ctas[3]` — «Карта зрелости» этапа 04); «В работе» отмечает узлы этапов 03, 05–07, а не ссылки «Карта зрелости →». Сцена 04: кольца на обеих карточках раздела «02 · Анализ»; выноска первой карточки — «Ступени зрелости», по названию карточки «Ступени зрелости анализа» (голос v1 называет её картой зрелости анализа).
+- `hyperframes check` пяти сцен — 0 ошибок и предупреждений; `assemble.sh`: 2118 кадров, 70,6 с, −16,2 LUFS, true peak −5,42 dBTP.
+- Выноски одной сцены не видны одновременно: следующая появляется, когда предыдущая уже погасла (гаснет 0,3 с после `until`); это проверяет тест `scripts/landing-route-film.test.ts`.
+- Субтитры, главы, голос и постер побайтно совпадают с v1 (постер v1 перед `tools/pin-media.mjs` скопирован в `film/renders/final/`, иначе его заменит кадр 0 из `assemble.sh`); кадры пяти сцен сверены с v1 на одинаковых таймкодах.
 
 ## Проверки v1
 
