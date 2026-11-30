@@ -21,9 +21,9 @@ cd video/landing-route/film
 node tools/wrap-scene.mjs && node tools/build-index.mjs .
 node tools/make-vtt.mjs ../landing-route.vtt && node tools/make-chapters.mjs
 for n in 1 2 3 4 5; do node tools/scene.mjs $n check && node tools/scene.mjs $n render || exit 1; done   # кадры для глаз: node tools/scene.mjs N snapshot --at 1,5,9
-sh tools/assemble.sh                                      # renders/final/: 1080p, 720p, постер
-cp ../landing-route-poster.webp renders/final/   # v2: сохранить постер v1, иначе pin-media возьмёт кадр 0 из assemble.sh
-node tools/pin-media.mjs                                  # манифест, MEDIA.sha256, постер рядом с манифестом
+sh tools/assemble.sh &&                                   # renders/final/: 1080p, 720p, постер
+  cp ../landing-route-poster.webp renders/final/ &&       # v2: сохранить постер v1, иначе pin-media возьмёт кадр 0 из assemble.sh
+  node tools/pin-media.mjs                                # манифест, MEDIA.sha256, постер рядом с манифестом
 ```
 
 `tools/assemble.sh` склеивает рендеры сцен, дополняет голос каждой сцены тишиной до её длины, нормализует громкость в два прохода (loudnorm −16 LUFS: замер, затем второй проход по замеру; если линейное усиление вывело бы пик за −5,5 dBTP, ffmpeg сам переходит в динамический режим) и ограничивает пик −5,2 dBFS до кодирования AAC. Гейты: каждый рендер сцены — ровно её длительность × 30 кадров; по готовому 720p — число кадров = сумма сцен × 30, дорожки одной длины, декод без ошибок, −16 ± 0,5 LUFS, true peak ≤ −4,5 dBTP. Постер — через `cwebp` (ffmpeg из Homebrew собран без libwebp).

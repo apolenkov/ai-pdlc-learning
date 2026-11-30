@@ -160,9 +160,19 @@ await test('landing-route: в тексте, субтитрах и сценах �
     assert.doesNotMatch(read(file), /custom\s?dev|команд[аеуыой]+\s+развития|аудит/iu, file);
 });
 
-// W.call (film/kit/pagewin.js) гасит выноску за 0,3 с после `until`, значит выноска видна до until + 0,3.
-// Для любых двух соседних по `at` выносок сцены нужно prev.until + 0,3 <= next.at.
-const FADE = 0.3;
+// Длительность исчезновения выноски берём из W.call (film/kit/pagewin.js): выноска видна до until + эта длительность.
+// Для любых двух соседних по `at` выносок сцены нужно prev.until + эта длительность <= next.at.
+const FADE_RE =
+  /if \(o2\.until != null\) tl\.to\(e, \{[^}]*duration: ([\d.]+)[^}]*\}, o2\.until\)/u;
+const fadeDuration = (): number => {
+  const src = read('film/kit/pagewin.js');
+  const from = src.indexOf('W.call =');
+  const found = FADE_RE.exec(from < 0 ? '' : src.slice(from));
+  assert.ok(found, 'pagewin.js: в W.call не найдено исчезновение выноски по until');
+  const fade = Number(found[1]);
+  assert.ok(Number.isFinite(fade), 'pagewin.js: в W.call не найдено исчезновение выноски по until');
+  return fade;
+};
 const norm = (s: string): string => s.toLowerCase().replace(/ё/g, 'е');
 
 interface RecordedCall {
@@ -259,6 +269,7 @@ const recordCalls = (
 };
 
 await test('landing-route: выноски сцены не видны одновременно', () => {
+  const fade = fadeDuration();
   const rects = readJson('film/assets/page/rects.json')['rects'];
   assert.ok(isRecord(rects), 'rects.json: ожидался объект rects');
   const durationsByN = new Map(
@@ -295,8 +306,8 @@ await test('landing-route: выноски сцены не видны однов�
         `${what}: «${prev.text}» без until — такая выноска может быть только последней`,
       );
       assert.ok(
-        Number(prev.until) + FADE <= next.at + 1e-6,
-        `сцена ${id}: «${prev.text}» гаснет до ${String(Number(prev.until))} с, «${next.text}» появляется в ${String(next.at)} с`,
+        Number(prev.until) + fade <= next.at + 1e-6,
+        `сцена ${id}: «${prev.text}» гаснет с ${String(r3(Number(prev.until)))} до ${String(r3(Number(prev.until) + fade))} с, «${next.text}» появляется в ${String(r3(next.at))} с`,
       );
     }
   }
