@@ -303,7 +303,8 @@ await test('step 3 continues the accepted step 2 result VS Code-first without a 
       ].join('\n');
       assert.doesNotMatch(
         visible,
-        /SHA/u,
+        // OpenSpec uses SHALL in requirement examples.
+        /\bSHA\b/u,
         `${id}: the visible route must hand off via MR and personal branch, not a manual SHA`,
       );
       assert.match(

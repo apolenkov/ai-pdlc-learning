@@ -6,7 +6,7 @@ export const steps: LearnerStep[] = [
     why: 'OpenSpec создаёт структуру изменения, а\u00a0контекст и\u00a0правила помогают модели не придумывать продукт. Владелец продукта и\u00a0техлид утверждают подготовленные черновики до первого запроса.',
     actions: [
       'Во встроенном терминале VS Code запустите команду ниже из корня своей копии. Она создаёт <code>openspec/config.yaml</code> со <code>schema: spec-driven</code> и\u00a0языковым контекстом <code>ru</code>, папки <code>openspec/specs/</code> и <code>openspec/changes/archive/</code>.',
-      'Команды для Kilo появятся в <code>.kilo/command/</code>, навыки — в <code>.kilocode/skills/openspec-*/</code> (так создаёт их сама команда <code>openspec init</code>; в выданных базах шагов 1–5 курса папки другие, это нормально). Перезапустите VS Code. Дальше обращайтесь к\u00a0модели обычным текстом.',
+      'Флаг <code>--scope project</code> сохраняет навыки в\u00a0проекте. Откройте в\u00a0проводнике VS Code файл маршрутизатора <code>.agents/skills/openspec/SKILL.md</code>. Перезапустите VS Code. Дальше обращайтесь к\u00a0модели обычным текстом.',
       `Передайте модели запрос ниже. Владелец продукта проверяет и\u00a0утверждает <code>README.md</code>: что это за продукт и\u00a0с\u00a0чего начать. Техлид утверждает <code>AGENTS.md</code>. Аналитик сверяет термины в <code>CONTEXT.md</code> и пять частей шаблона (<a href="p1-zachem.html#step-04">шаг «Составьте замысел» подготовки «Зачем меняем процесс»</a>: шапка с автором, владельцем решения, состоянием и источником, затем проблема, результат, границы, признаки успеха, открытые вопросы).`,
       'Просмотрите разницу файлов в\u00a0Source Control. Сохраните окружение коммитом в\u00a0своей ветке; требования и\u00a0код на этом шаге не пишите.',
     ],
@@ -14,7 +14,7 @@ export const steps: LearnerStep[] = [
     examples: [
       {
         label: 'Инициализация · терминал VS Code',
-        content: 'openspec init --tools kilocode --language ru --no-animation .',
+        content: 'openspec init --tools kilocode --scope project --language ru --no-animation .',
       },
       {
         label: 'Запрос модели · подготовка окружения',
@@ -24,7 +24,7 @@ export const steps: LearnerStep[] = [
     ],
     result: 'Окружение проверено людьми и\u00a0сохранено отдельным коммитом в\u00a0личной ветке.',
     trouble:
-      'Если OpenSpec не найден, подготовьте CLI по <a href="../corporate-resources.html#tools">справке инструментов</a>. Если Kilo не видит навыки после перезапуска, покажите организатору пути .kilo/command/ и\u00a0.kilocode/skills/; правила чтения корпоративного Kilo он проверит. Если модель пишет требования или код, остановите её и\u00a0верните к\u00a0запросу окружения.',
+      'Если OpenSpec не найден, подготовьте CLI по <a href="../corporate-resources.html#tools">справке инструментов</a>. Если Kilo не видит навыки после перезапуска, сообщите организатору, есть ли в\u00a0рабочей копии файл <code>.agents/skills/openspec/SKILL.md</code>. Если модель пишет требования или код, остановите её и\u00a0верните к\u00a0запросу окружения.',
     advanced: null,
     nextUse: { href: '#step-04' },
   },

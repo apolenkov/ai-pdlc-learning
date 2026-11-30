@@ -15,7 +15,7 @@ export const stage: LearnerGuide = {
     'Kilo Code',
     'корпоративная модель',
     'Git',
-    'Node.js 22+',
+    'Node.js 22.20.0+',
     'npm',
     'OpenSpec · хранилище (Store)',
     'Jira',

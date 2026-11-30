@@ -117,13 +117,17 @@ await test('new project entry initializes its environment and stays on the exist
   );
   assert.match(renderedStepHtml(html, 2)!, /course\/&lt;LOGIN&gt;\/stage-4-new/u);
   const environment = renderedStepHtml(html, 3)!;
-  assert.match(environment, /openspec init --tools kilocode --language ru --no-animation \./u);
+  assert.match(
+    environment,
+    /openspec init --tools kilocode --scope project --language ru --no-animation \./u,
+  );
   for (const file of [
     'README.md',
     'CONTEXT.md',
     'AGENTS.md',
     'intents/intent-template.md',
     'openspec/config.yaml',
+    '.agents/skills/openspec/SKILL.md',
   ]) {
     assert.ok(environment.includes(file), `the initialized environment exposes ${file}`);
   }

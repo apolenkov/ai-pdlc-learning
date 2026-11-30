@@ -113,8 +113,8 @@ await test('step 3 rules step shows the authentic --tools none init capture inst
   assert.ok(shot, 'the authentic --tools none init capture must fill the step screenshot slot');
   assert.match(
     shot.caption,
-    /\.kilo\/skills/u,
-    'the caption must name the checkout-provided Kilo skills that init did not create',
+    /\.agents\/skills/u,
+    'the caption must name the checkout-provided project skills that init did not create',
   );
   assert.equal(
     step.mockup,
@@ -321,8 +321,8 @@ await test('step 3 init step renders the authentic init capture after the action
   assert.equal(shot.height, 768);
   assert.match(
     shot.caption,
-    /\.kilo\/skills/u,
-    'the caption names the checkout-provided .kilo skills that init did not create',
+    /\.agents\/skills/u,
+    'the caption names the checkout-provided .agents/skills that init did not create',
   );
   assert.match(
     shot.caption,

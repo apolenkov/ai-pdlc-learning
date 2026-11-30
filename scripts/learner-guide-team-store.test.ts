@@ -9,10 +9,13 @@ import { steps as legacySources } from '../docs/pages/sdlc-development/guides/co
 
 await test('team CI selects both a change and its registered Store without prompting', () => {
   const actions = setup[0]!.actions.join('\n');
-  assert.match(actions, /store register \. --yes/u);
   assert.match(
     actions,
-    /npm exec --yes --package=@fission-ai\/openspec@1\.15\.0 -- openspec validate limit-credit-amount --strict --no-interactive --store sdd-credit-calculator-product-meta/u,
+    /<code>npm exec --yes --package=@fission-ai\/openspec@2\.2\.0 -- openspec store register \. --yes<\/code>/u,
+  );
+  assert.match(
+    actions,
+    /npm exec --yes --package=@fission-ai\/openspec@2\.2\.0 -- openspec validate limit-credit-amount --strict --no-interactive --store sdd-credit-calculator-product-meta/u,
   );
   assert.match(actions, /--all/u);
   assert.doesNotMatch(actions, /<code>openspec validate --strict<\/code>/u);

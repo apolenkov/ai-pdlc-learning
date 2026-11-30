@@ -11,8 +11,8 @@ const assertKiloDefault = (kiloSetup: string) => {
   );
   assert.match(
     kiloSetup,
-    /Node\.js 22\+ и OpenSpec CLI нужны начиная с шага 3/u,
-    'Node.js 22+ and OpenSpec must begin with step 3',
+    /Node\.js 22\.20\.0\+ и OpenSpec CLI нужны начиная с шага 3/u,
+    'Node.js 22.20.0+ and OpenSpec must begin with step 3',
   );
   assert.match(
     kiloSetup,
@@ -56,9 +56,12 @@ const assertKiloDefault = (kiloSetup: string) => {
   );
   assert.match(
     kiloSetup,
-    /\.kilo\/skills/u,
-    'native skills must arrive with both the continuous and standalone starters',
+    /\.agents\/skills\//u,
+    'the resource must name the project skills directory',
   );
+  assert.match(kiloSetup, /<code>\/opsx:propose<\/code>[^.]*<code>openspec-propose<\/code>/u);
+  assert.match(kiloSetup, /<code>\/openspec [^<]+<\/code>/u);
+  assert.ok(kiloSetup.includes('<code>$openspec</code>'));
   assert.doesNotMatch(
     kiloSetup,
     /не содерж\p{L}*[^.]{0,80}project skills[^.]{0,40}(?:для|в)\s+Kilo|пока не содержат project skills для Kilo/iu,
@@ -152,6 +155,14 @@ await test('the canonical resource makes Kilo the course-wide default and scopes
   );
 });
 
+await test('the OpenSpec installation steps pin the CLI and its expected version output', async () => {
+  const resource = await readFile('docs/pages/sdlc-development/corporate-resources.html', 'utf8');
+  const install = resource.match(/id="openspec-install-title"[^>]*>[\s\S]*?<\/section>/u)?.[0];
+  assert.ok(install, 'missing OpenSpec installation steps');
+  assert.ok(install.includes('<code>npm install -g @fission-ai/openspec@2.2.0</code>'));
+  assert.match(install, /<code>openspec --version<\/code>[^<]*<code>2\.2\.0<\/code>/u);
+});
+
 await test('the installation request covers domain tools only', async () => {
   const resource = await readFile('docs/pages/sdlc-development/corporate-resources.html', 'utf8');
   const requestTemplate =
@@ -169,7 +180,7 @@ await test('the installation request covers domain tools only', async () => {
   );
   assert.match(
     resource,
-    /Для шагов 1–2 вам нужны Git и VS Code[\s\S]{0,240}Kilo Code потребуется для выбранных блоков «С моделью» в шагах 1–3 и для шага 5[\s\S]{0,160}Начиная с шага 3 также нужны Node\.js 22\+ и OpenSpec/u,
+    /Для шагов 1–2 вам нужны Git и VS Code[\s\S]{0,240}Kilo Code потребуется для выбранных блоков «С моделью» в шагах 1–3 и для шага 5[\s\S]{0,160}Начиная с шага 3 также нужны Node\.js 22\.20\.0\+ и OpenSpec/u,
     'the request must distinguish learner requirements by stage and keep Kilo optional',
   );
 });
