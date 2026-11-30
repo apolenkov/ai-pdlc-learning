@@ -5,8 +5,7 @@ import { resolve } from 'node:path';
 import { test } from 'node:test';
 import vm from 'node:vm';
 
-import ts from 'typescript';
-
+import { fadeDurationOf } from './landing-route-test-support.ts';
 import { mediaUrl } from './media-release.ts';
 
 const dir = resolve(import.meta.dirname, '../video/landing-route');
@@ -164,85 +163,7 @@ await test('landing-route: в тексте, субтитрах и сценах �
 
 // Длительность исчезновения выноски берём из W.call (film/kit/pagewin.js): выноска видна до until + эта длительность.
 // Для любых двух соседних по `at` выносок сцены нужно prev.until + эта длительность <= next.at.
-const spaced = (text: string): string => text.replace(/\s+/gu, '');
-const walkNodes = (node: ts.Node, visit: (node: ts.Node) => void): void => {
-  visit(node);
-  ts.forEachChild(node, (child) => walkNodes(child, visit));
-};
-
-// then-ветка исчезновения: tl.to(e, { … }, o2.until). Возвращаем объектный литерал параметров.
-const fadeCall = (stmt: ts.Node): ts.ObjectLiteralExpression | undefined => {
-  if (!ts.isExpressionStatement(stmt) || !ts.isCallExpression(stmt.expression)) return undefined;
-  const call = stmt.expression;
-  if (call.expression.getText() !== 'tl.to' || call.arguments.length !== 3) return undefined;
-  const target = call.arguments[0];
-  const at = call.arguments[2];
-  if (target === undefined || target.getText() !== 'e') return undefined;
-  if (at === undefined || at.getText() !== 'o2.until') return undefined;
-  const vars = call.arguments[1];
-  return vars !== undefined && ts.isObjectLiteralExpression(vars) ? vars : undefined;
-};
-
-// Исчезновение выноски: if (o2.until != null) tl.to(e, { … }, o2.until).
-const fadeIf = (node: ts.Node): ts.ObjectLiteralExpression | undefined =>
-  ts.isIfStatement(node) && spaced(node.expression.getText()) === 'o2.until!=null'
-    ? fadeCall(node.thenStatement)
-    : undefined;
-
-const durationOf = (vars: ts.ObjectLiteralExpression): ts.NumericLiteral | undefined => {
-  const prop = vars.properties.find(
-    (p): p is ts.PropertyAssignment =>
-      ts.isPropertyAssignment(p) && p.name.getText() === 'duration',
-  );
-  return prop !== undefined && ts.isNumericLiteral(prop.initializer) ? prop.initializer : undefined;
-};
-
-// Тело функции из единственного в файле присваивания W.call = … .
-const wCallBody = (root: ts.Node): ts.Node => {
-  const assigns: ts.BinaryExpression[] = [];
-  walkNodes(root, (node) => {
-    if (
-      ts.isBinaryExpression(node) &&
-      node.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
-      ts.isPropertyAccessExpression(node.left) &&
-      node.left.getText() === 'W.call'
-    )
-      assigns.push(node);
-  });
-  assert.equal(assigns.length, 1, 'pagewin.js: ожидалось ровно одно присваивание W.call');
-  const right = assigns[0]?.right;
-  const body =
-    right !== undefined && (ts.isArrowFunction(right) || ts.isFunctionExpression(right))
-      ? right.body
-      : undefined;
-  assert.ok(body !== undefined, 'pagewin.js: W.call присваивается не функция');
-  return body;
-};
-
-const fadeDuration = (): number => {
-  const src = ts.createSourceFile(
-    'pagewin.js',
-    read('film/kit/pagewin.js'),
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.JS,
-  );
-  const fades: ts.ObjectLiteralExpression[] = [];
-  walkNodes(wCallBody(src), (node) => {
-    const vars = fadeIf(node);
-    if (vars !== undefined) fades.push(vars);
-  });
-  assert.ok(fades.length > 0, 'pagewin.js: в W.call не найдено исчезновение выноски по until');
-  assert.equal(fades.length, 1, 'pagewin.js: в W.call больше одного исчезновения выноски по until');
-  const [vars] = fades;
-  assert.ok(vars !== undefined, 'pagewin.js: в W.call не найдено исчезновение выноски по until');
-  const duration = durationOf(vars);
-  assert.ok(
-    duration !== undefined,
-    'pagewin.js: duration исчезновения в W.call — не числовой литерал',
-  );
-  return Number(duration.text);
-};
+const fadeDuration = (): number => fadeDurationOf(read('film/kit/pagewin.js'));
 const norm = (s: string): string => s.toLowerCase().replace(/ё/g, 'е');
 
 interface RecordedCall {
@@ -380,5 +301,80 @@ await test('landing-route: выноски сцены не видны однов�
         `сцена ${id}: «${prev.text}» гаснет с ${String(r3(Number(prev.until)))} до ${String(r3(Number(prev.until) + fade))} с, «${next.text}» появляется в ${String(r3(next.at))} с`,
       );
     }
+  }
+});
+
+await test('landing-route: длительность исчезновения читается только из действующего кода W.call', () => {
+  const src = read('film/kit/pagewin.js');
+  const FADE =
+    'if (o2.until != null) tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until);';
+  assert.equal(
+    src.split(FADE).length - 1,
+    1,
+    'pagewin.js: строка исчезновения выноски встречается ровно один раз',
+  );
+  const cases: readonly (readonly [what: string, line: string, want: number | RegExp])[] = [
+    ['без изменений', FADE, 0.3],
+    ['duration: 0.4', FADE.replace('duration: 0.3', 'duration: 0.4'), 0.4],
+    [
+      'два duration',
+      FADE.replace('duration: 0.3', 'duration: 0.3, duration: 0.4'),
+      /не одно свойство duration/u,
+    ],
+    ['spread', FADE.replace('duration: 0.3', 'duration: 0.3, ...{ duration: 0.4 }'), /spread/u],
+    ['не литерал', FADE.replace('duration: 0.3', 'duration: 0.3 + 0.2'), /не числовой литерал/u],
+    ['строчный комментарий', `// ${FADE}`, /не найдено/u],
+    ['блочный комментарий', `/* ${FADE} */`, /не найдено/u],
+    [
+      'закомментированный дубль над строкой',
+      `// if (o2.until != null) tl.to(e, { autoAlpha: 0, duration: 0.1 }, o2.until);\n${FADE}`,
+      0.3,
+    ],
+    [
+      'блок с двумя tl.to',
+      'if (o2.until != null) { tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until); tl.to(e, { autoAlpha: 0, duration: 0.4 }, o2.until); }',
+      /больше одного tl.to/u,
+    ],
+    [
+      'блок с одним tl.to',
+      'if (o2.until != null) { tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until); }',
+      0.3,
+    ],
+    [
+      'без условия',
+      'tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until);',
+      /не найдено/u,
+    ],
+    [
+      'строковый ключ duration',
+      FADE.replace('duration: 0.3', 'duration: 0.3, "duration": 0.4'),
+      /не только свойства вида имя: значение/u,
+    ],
+    [
+      'вычисляемый ключ duration',
+      FADE.replace('duration: 0.3', 'duration: 0.3, ["duration"]: 0.4'),
+      /не только свойства вида имя: значение/u,
+    ],
+    [
+      'геттер duration',
+      FADE.replace('duration: 0.3', 'duration: 0.3, get duration() { return 0.4; }'),
+      /не только свойства вида имя: значение/u,
+    ],
+    [
+      'второй tl.to с переносом строки',
+      'if (o2.until != null) { tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until); tl\n      .to(e, { autoAlpha: 0, duration: 0.4 }, o2.until); }',
+      /больше одного tl.to/u,
+    ],
+    [
+      "второй tl['to']",
+      'if (o2.until != null) { tl.to(e, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, o2.until); tl["to"](e, { autoAlpha: 0, duration: 0.4 }, o2.until); }',
+      /больше одного tl.to/u,
+    ],
+  ];
+  for (const [what, line, want] of cases) {
+    const patched = src.replace(FADE, line);
+    assert.ok(patched.includes(line), `${what}: замена не сработала`);
+    if (typeof want === 'number') assert.equal(fadeDurationOf(patched), want, what);
+    else assert.throws(() => fadeDurationOf(patched), want, what);
   }
 });
