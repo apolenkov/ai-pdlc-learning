@@ -1,11 +1,12 @@
+import { readAnalyticsDeck } from './analytics-deck-source.ts';
 import assert from 'node:assert/strict';
 import { access, readdir, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 
 const read = (name: string): Promise<string> =>
   readFile(new URL(`../docs/pages/sdlc-development/${name}`, import.meta.url), 'utf8');
-const [deck, reference, guide, metarepository, cue, mapRhythm] = await Promise.all([
-  read('analytics-process-sdd.html'),
+const deck = readAnalyticsDeck();
+const [reference, guide, metarepository, cue, mapRhythm] = await Promise.all([
   read('help-reference.css'),
   read('guides/guide.css'),
   read('guides/metarepository.css'),

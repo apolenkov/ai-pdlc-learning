@@ -1,10 +1,11 @@
+import { readAnalyticsDeck } from './analytics-deck-source.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
 
 const PAGES = resolve(import.meta.dirname, '../docs/pages/sdlc-development');
-const DECK = readFileSync(resolve(PAGES, 'analytics-process-sdd.html'), 'utf8');
+const DECK = readAnalyticsDeck();
 const NAV = readFileSync(resolve(PAGES, 'site-nav.css'), 'utf8');
 
 /** Body of the first `@media <query> { ... }` block, found by brace balance. */

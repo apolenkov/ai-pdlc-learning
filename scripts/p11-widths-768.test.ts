@@ -1,3 +1,4 @@
+import { readAnalyticsDeck } from './analytics-deck-source.ts';
 import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
@@ -65,10 +66,10 @@ const tableColumns = (source: string, caption: string, count = 3, breaks = /\s+/
 };
 
 const guideCss = await read('guides/learning-enhancements/06-course-figures.css');
-const guideReview = await read('guides/content/stage-3-star-review.ts');
+const guideReview = await read('guides/content/stage-3-star-review-step-check.ts');
 const guideTeam = await read('guides/content/stage-4-team-step-timeline.ts');
 const guideStandard = await read('guides/content/stage-sdd-steps-standard.ts');
-const deck = await read('analytics-process-sdd.html');
+const deck = readAnalyticsDeck();
 
 await test('a course table wraps its words and scrolls instead of squeezing a column at 720-1040', () => {
   assert.match(

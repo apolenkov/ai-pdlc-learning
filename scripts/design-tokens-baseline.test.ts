@@ -77,6 +77,7 @@ await test('course styles do not use more raw colours, off-scale radii or litera
   const parts = LEARNING_ENHANCEMENT_PARTS.map((part) => `guides/learning-enhancements/${part}`);
   const now = measure(PAGES, [
     ...Object.keys(BASELINE).filter((file) => file !== 'guides/learning-enhancements.css'),
+    'site-nav-frame.css',
     ...parts,
   ]);
   // The published stylesheet is the sum of its split parts: measure the parts together, not each alone.
@@ -88,6 +89,15 @@ await test('course styles do not use more raw colours, off-scale radii or litera
   };
   const current: Readonly<Record<string, CoreMetrics>> = {
     ...now,
+    'site-nav.css': {
+      rawColors: now['site-nav.css']!.rawColors + now['site-nav-frame.css']!.rawColors,
+      radiusOffScale:
+        now['site-nav.css']!.radiusOffScale + now['site-nav-frame.css']!.radiusOffScale,
+      literalShadows:
+        now['site-nav.css']!.literalShadows + now['site-nav-frame.css']!.literalShadows,
+      colorTokenDefs:
+        now['site-nav.css']!.colorTokenDefs + now['site-nav-frame.css']!.colorTokenDefs,
+    },
     'guides/learning-enhancements.css': enhancement,
   };
   for (const [file, base] of Object.entries(BASELINE))
@@ -99,7 +109,7 @@ await test('course styles do not use more raw colours, off-scale radii or litera
 });
 
 await test('site-nav.css :root carries the token contract', () => {
-  const tokens = rootTokens(readFileSync(resolve(PAGES, 'site-nav.css'), 'utf8'));
+  const tokens = rootTokens(readFileSync(resolve(PAGES, 'site-nav-frame.css'), 'utf8'));
   for (const [name, value] of Object.entries(TOKEN_CONTRACT))
     assert.equal(tokens.get(name), value, name);
 });
@@ -107,7 +117,7 @@ await test('site-nav.css :root carries the token contract', () => {
 await test('the course root tokens equal the customdev ones when CUSTOMDEV_DIR points at the source', (t) => {
   const source = process.env.CUSTOMDEV_DIR;
   if (!source) return t.skip('CUSTOMDEV_DIR is not set');
-  const mine = rootTokens(readFileSync(resolve(PAGES, 'site-nav.css'), 'utf8'));
+  const mine = rootTokens(readFileSync(resolve(PAGES, 'site-nav-frame.css'), 'utf8'));
   const theirs = rootTokens(
     readFileSync(resolve(source, 'docs/pages/sdlc-development/site-nav.css'), 'utf8'),
   );

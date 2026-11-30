@@ -4,8 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 /**
  * Source parts of `guides/learning-enhancements.css`, in publishing order.
- * The site build concatenates them into the single stylesheet the pages link,
- * so the published CSS keeps one request per page.
+ * The published stylesheet imports these files in cascade order.
  */
 export const LEARNING_ENHANCEMENT_PARTS = [
   '01-step-shell-and-platforms.css',
