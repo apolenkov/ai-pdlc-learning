@@ -404,7 +404,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes(
   const names = await readCourseNames();
   for (const page of [INDEX, INTENT_INDEX]) {
     const shell = await readFile(resolve(ROOT, page), 'utf8');
-    if (!shell.includes(MAP_START) || !shell.includes(MAP_END))
+    if (shell.indexOf(MAP_START) < 0 || shell.indexOf(MAP_END) < shell.indexOf(MAP_START))
       throw new Error(`${page}: place ${MAP_START} and ${MAP_END} where the map belongs`);
   }
   await writeFile(resolve(ROOT, INDEX_MAP_PART), await renderCourseMap(names));

@@ -38,13 +38,13 @@ await test('every hand-edited HTML source and every page part stays within the a
   const checked: string[] = [];
   const pages = await splitPages();
   for (const file of await sourceFiles()) {
-    if (!/\.(html|css|js)$/u.test(file)) continue;
-    const bytes = await readFile(file);
-    const isHtml = file.endsWith('.html');
-    // roles.html and glossary.html are written by scripts/help-reference/build.ts: TASK-1103.
-    if (isHtml && GENERATED.test(bytes.toString('utf8'))) continue;
     const inParts = pages.some((page) => file.startsWith(partsDirectory(page) + sep));
-    if (!isHtml && !inParts) continue;
+    // Every file in a parts directory counts; outside them only HTML sources do.
+    if (!inParts && !file.endsWith('.html')) continue;
+    const bytes = await readFile(file).catch(() => undefined);
+    if (!bytes) continue; // a directory
+    // roles.html and glossary.html are written by scripts/help-reference/build.ts: TASK-1103.
+    if (!inParts && GENERATED.test(bytes.toString('utf8'))) continue;
     checked.push(posix(file));
     if (bytes.length > SIZE_LIMIT) over.push(`${posix(file)}: ${bytes.length} bytes`);
   }
@@ -82,7 +82,8 @@ await test('no script reads the shell of a split page past the common reader', a
     for (const call of text.matchAll(
       /\breadFile(?:Sync)?\(((?:[^;()]|\((?:[^;()]|\([^;()]*\))*\))*)\)/gu,
     )) {
-      const argument = call[1]!;
+      // join(dir, 'guides', 'index.html') names the same file as 'guides/index.html'.
+      const argument = call[1]!.replace(/['"`]\s*,\s*['"`]/gu, '/');
       if (/\b(out|output|outputDir|dist|site|SITE)\b/u.test(argument)) continue;
       if (shells.some((shell) => argument.includes(`${shell}'`) || argument.includes(`${shell}\``)))
         direct.push(`scripts/${name}: ${call[0].replace(/\s+/gu, ' ')}`);
@@ -134,6 +135,29 @@ await test('a missing, repeated or unused part stops the build and names the fil
     await assert.rejects(readPageSource(resolve(root, page), root), message);
     assert.throws(() => readPageSourceSync(resolve(root, page), root), message);
   }
+});
+
+await test('a CRLF part loses its one trailing line break', async (t) => {
+  const root = await fixture(t, {
+    'p.html': '<a><!-- page-part: a.html --></a>',
+    'p/a.html': 'foo\r\n',
+  });
+  assert.equal(await readPageSource(resolve(root, 'p.html'), root), '<a>foo</a>');
+});
+
+await test('a marker with an unsupported name or a missing course map part stops the build', async (t) => {
+  const root = await fixture(t, {
+    'bad.html': '<!-- page-part: схема.svg -->',
+    'mapless.html': `${MAP_START}\n${MAP_END}`,
+  });
+  await assert.rejects(
+    readPageSource(resolve(root, 'bad.html'), root),
+    /bad\.html: malformed page-part marker/u,
+  );
+  await assert.rejects(
+    readPageSource(resolve(root, 'mapless.html'), root),
+    /mapless\.html: course-map\.html is missing in mapless\//u,
+  );
 });
 
 await test('a generated course map part is spliced between the map markers', async (t) => {

@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import routeSteps from '../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
@@ -47,7 +46,7 @@ const assertStepReferences = (html: string, page: string): void => {
 const guideSources = async (): Promise<{ id: string; html: string }[]> => {
   const directory = resolve(import.meta.dirname, '../docs/pages/sdlc-development/guides');
   const sources = [
-    { id: 'catalog', html: resolveCourseNames(await readFile(`${directory}/index.html`, 'utf8')) },
+    { id: 'catalog', html: resolveCourseNames(await readPageSource(`${directory}/index.html`)) },
   ];
   for (const step of routeSteps) sources.push({ id: step.id, html: await renderGuide(step.id) });
   return sources;

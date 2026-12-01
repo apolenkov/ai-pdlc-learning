@@ -3,7 +3,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { basename, dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { spliceCourseMap } from './course-map.ts';
+import { MAP_START, spliceCourseMap } from './course-map.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -23,7 +23,7 @@ export const partsDirectory = (page: string): string =>
 const label = (path: string, root: string): string => relative(root, path).split(sep).join('/');
 
 /** A part is stored with one trailing LF, as editors save it; the LF is not part of the page. */
-const partText = (text: string): string => (text.endsWith('\n') ? text.slice(0, -1) : text);
+const partText = (text: string): string => text.replace(/\r?\n$/u, '');
 
 type Reader = { names: string[]; read: (name: string) => string | undefined };
 
@@ -38,13 +38,22 @@ const assemble = (shell: string, page: string, parts: Reader, root: string): str
       throw new Error(`${where} is missing in ${label(partsDirectory(page), root)}/`);
     return partText(text);
   });
+  if (html.includes('<!-- page-part:'))
+    throw new Error(
+      `${label(page, root)}: malformed page-part marker, expected <!-- page-part: name --> with a name of letters, digits, . _ -`,
+    );
   const unused = parts.names.filter((name) => name !== COURSE_MAP_PART && !used.has(name));
   if (unused.length)
     throw new Error(
       `${label(page, root)}: no page-part marker for ${unused.map((name) => `${label(partsDirectory(page), root)}/${name}`).join(', ')}`,
     );
   const map = parts.names.includes(COURSE_MAP_PART) ? parts.read(COURSE_MAP_PART) : undefined;
-  return map === undefined ? html : spliceCourseMap(html, map, label(page, root));
+  if (map !== undefined) return spliceCourseMap(html, map, label(page, root));
+  if (html.includes(MAP_START))
+    throw new Error(
+      `${label(page, root)}: ${COURSE_MAP_PART} is missing in ${label(partsDirectory(page), root)}/ (node --experimental-strip-types scripts/course-map.ts --write)`,
+    );
+  return html;
 };
 
 const pagePath = (page: string, root: string): string =>

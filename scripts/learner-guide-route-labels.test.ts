@@ -259,7 +259,7 @@ await test('hero prose rejects invalid internal steps, course numbers and route 
 await test('published guide prose and catalog use registered route numbers and titles without retired codes', async (t) => {
   const directory = resolve(import.meta.dirname, '../docs/pages/sdlc-development/guides');
   await t.test('catalog', async () => {
-    const html = resolveCourseNames(await readFile(resolve(directory, 'index.html'), 'utf8'));
+    const html = resolveCourseNames(await readPageSource(resolve(directory, 'index.html')));
     assertRouteLabels(html, 'catalog');
   });
   for (const step of routeSteps) {
