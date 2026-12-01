@@ -278,8 +278,11 @@ def pre_push(stdin: str, remote: str, url: str) -> int:
     seen: set[tuple[str, str]] = set()
     paths: set[str] = set()
     blobs: dict[str, str] = {}
-    for line in stdin.splitlines():
-        parts = line.split()
+    # Git ends each line with LF and separates the four fields by one ASCII space. A ref name may
+    # hold U+00A0, U+0085 or U+2028: str.split() and str.splitlines() break on those too, and the
+    # dropped line would leave the ref's commits unchecked.
+    for line in stdin.split("\n"):
+        parts = re.split(r"[ \t]+", line.strip(" \t\r"))
         if len(parts) != 4:
             continue
         local_ref, local_sha, remote_ref, remote_sha = parts
