@@ -83,7 +83,8 @@ await test('no script reads the shell of a split page past the common reader', a
       /\breadFile(?:Sync)?\(((?:[^;()]|\((?:[^;()]|\([^;()]*\))*\))*)\)/gu,
     )) {
       // join(dir, 'guides', 'index.html') names the same file as 'guides/index.html'.
-      const argument = call[1]!.replace(/['"`]\s*,\s*['"`]/gu, '/');
+      const raw = call[1]!;
+      const argument = `${raw}\n${raw.replace(/['"`]\s*,\s*['"`]/gu, '/')}`;
       if (/\b(out|output|outputDir|dist|site|SITE)\b/u.test(argument)) continue;
       if (shells.some((shell) => argument.includes(`${shell}'`) || argument.includes(`${shell}\``)))
         direct.push(`scripts/${name}: ${call[0].replace(/\s+/gu, ' ')}`);
@@ -153,6 +154,11 @@ await test('a marker with an unsupported name or a missing course map part stops
   await assert.rejects(
     readPageSource(resolve(root, 'bad.html'), root),
     /bad\.html: malformed page-part marker/u,
+  );
+  await writeFile(resolve(root, 'tight.html'), '<!--page-part: a.html-->');
+  await assert.rejects(
+    readPageSource(resolve(root, 'tight.html'), root),
+    /tight\.html: malformed page-part marker/u,
   );
   await assert.rejects(
     readPageSource(resolve(root, 'mapless.html'), root),

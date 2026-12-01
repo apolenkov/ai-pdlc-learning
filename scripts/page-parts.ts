@@ -38,7 +38,7 @@ const assemble = (shell: string, page: string, parts: Reader, root: string): str
       throw new Error(`${where} is missing in ${label(partsDirectory(page), root)}/`);
     return partText(text);
   });
-  if (html.includes('<!-- page-part:'))
+  if (/<!--\s*page-part\b/u.test(html))
     throw new Error(
       `${label(page, root)}: malformed page-part marker, expected <!-- page-part: name --> with a name of letters, digits, . _ -`,
     );
