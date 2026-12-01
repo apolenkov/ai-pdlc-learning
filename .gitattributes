@@ -7,6 +7,9 @@
 # Built by npm run help:build from scripts/help-reference/.
 docs/pages/sdlc-development/roles.html linguist-generated=true
 docs/pages/sdlc-development/glossary.html linguist-generated=true
+docs/pages/sdlc-development/roles/role-groups.html linguist-generated=true
+docs/pages/sdlc-development/glossary/sections-1.html linguist-generated=true
+docs/pages/sdlc-development/glossary/sections-2.html linguist-generated=true
 
 # written by `node --experimental-strip-types scripts/course-map.ts --write`; the build splices it into guides/intent.html, edit the page, not this part
 docs/pages/sdlc-development/guides/intent/course-map.html linguist-generated=true

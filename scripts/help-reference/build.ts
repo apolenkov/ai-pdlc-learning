@@ -1,6 +1,7 @@
-import { writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
 
+import { SIZE_LIMIT } from '../page-parts.ts';
 import { escapeHtml, renderSiteNavigation } from '../site-navigation-contract.ts';
 import { helpReferenceCatalog, validateHelpReferenceCatalog } from './catalog.ts';
 import { roleSchemaPanels, roleTeamPanels } from './role-panels.ts';
@@ -81,8 +82,17 @@ const renderRoleCards = (roles: readonly ReferenceRole[]): string =>
 const renderReferenceSources = (sources: readonly ReferenceSource[]): string =>
   `<aside class="reference-links" aria-label="Выборочные источники для терминов"><strong>Выборочные источники</strong><div>${sources.map((source) => `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)}&nbsp;↗</a>`).join('')}</div></aside>`;
 
-const rolesDocument = (roles: readonly ReferenceRole[]): string => {
-  const groups = roleGroups(roles);
+type RoleGroups = ReturnType<typeof roleGroups>;
+
+const renderRoleGroups = (groups: RoleGroups): string =>
+  groups
+    .map((group) => {
+      const presentation = roleGroupPresentation(group.label);
+      return `<section id="role-group-${presentation.key}" class="reference-role-group" aria-labelledby="role-group-${presentation.key}-title"><header><div><h3 id="role-group-${presentation.key}-title">${escapeHtml(group.label)}</h3><p>${escapeHtml(presentation.description)}</p></div><span>${group.roles.length} ролей</span></header><div class="reference-role-grid">${renderRoleCards(group.roles)}</div></section>`;
+    })
+    .join('');
+
+const rolesDocument = (roles: readonly ReferenceRole[], groups: RoleGroups): string => {
   return referenceDocument(
     'Роли и зоны ответственности',
     'Полный справочник ролей и зон ответственности для материалов курса AI PDLC Learning.',
@@ -101,17 +111,15 @@ const rolesDocument = (roles: readonly ReferenceRole[]): string => {
         })
         .join('')}</nav>
       <div class="reference-role-list" role="group" aria-label="Роли и зоны ответственности">
-        ${groups
-          .map((group) => {
-            const presentation = roleGroupPresentation(group.label);
-            return `<section id="role-group-${presentation.key}" class="reference-role-group" aria-labelledby="role-group-${presentation.key}-title"><header><div><h3 id="role-group-${presentation.key}-title">${escapeHtml(group.label)}</h3><p>${escapeHtml(presentation.description)}</p></div><span>${group.roles.length} ролей</span></header><div class="reference-role-grid">${renderRoleCards(group.roles)}</div></section>`;
-          })
-          .join('')}
+        <!-- page-part: role-groups.html -->
       </div>
     </section>
     ${roleTeamPanels()}`,
   );
 };
+
+const renderGlossaryGroup = (group: ReferenceGlossaryGroup): string =>
+  `<section id="glossary-group-${escapeHtml(group.key)}" class="reference-glossary-group" aria-labelledby="glossary-group-${escapeHtml(group.key)}-title"><header><div><h3 id="glossary-group-${escapeHtml(group.key)}-title">${escapeHtml(group.label)}</h3><p>${escapeHtml(group.description)}</p></div><span>${termCount(group.entries.length)}</span></header><dl>${group.entries.map((entry) => `<div class="reference-glossary-row"><dt>${escapeHtml(entry.term)}</dt><dd>${escapeHtml(entry.definition)}</dd></div>`).join('')}</dl></section>`;
 
 const glossaryDocument = (
   glossaryGroups: readonly ReferenceGlossaryGroup[],
@@ -130,7 +138,7 @@ const glossaryDocument = (
       <nav class="reference-group-index" aria-label="Разделы глоссария">${glossaryGroups.map((group) => `<a href="#glossary-group-${escapeHtml(group.key)}"><span>${escapeHtml(group.label)}</span><small>${termCount(group.entries.length)}</small></a>`).join('')}</nav>
       ${renderReferenceSources(sources)}
       <div class="reference-glossary-list" role="group" aria-label="Термины и определения">
-        ${glossaryGroups.map((group) => `<section id="glossary-group-${escapeHtml(group.key)}" class="reference-glossary-group" aria-labelledby="glossary-group-${escapeHtml(group.key)}-title"><header><div><h3 id="glossary-group-${escapeHtml(group.key)}-title">${escapeHtml(group.label)}</h3><p>${escapeHtml(group.description)}</p></div><span>${termCount(group.entries.length)}</span></header><dl>${group.entries.map((entry) => `<div class="reference-glossary-row"><dt>${escapeHtml(entry.term)}</dt><dd>${escapeHtml(entry.definition)}</dd></div>`).join('')}</dl></section>`).join('')}
+        <!-- page-part: sections-1.html --><!-- page-part: sections-2.html -->
       </div>
     </section>`,
   );
@@ -158,12 +166,29 @@ export const buildHelpReferencePages = async (
   catalog: HelpReferenceCatalog = helpReferenceCatalog,
 ): Promise<void> => {
   validateHelpReferenceCatalog(catalog);
-  const roles = rolesDocument(catalog.roles);
-  const glossary = glossaryDocument(catalog.glossaryGroups, catalog.sources);
-  await Promise.all([
-    writeFile(resolve(directory, 'roles.html'), roles),
-    writeFile(resolve(directory, 'glossary.html'), glossary),
+  const groups = roleGroups(catalog.roles);
+  const sections = catalog.glossaryGroups.map(renderGlossaryGroup);
+  const middle = Math.ceil(sections.length / 2);
+  // Fixed part names keep regeneration deterministic when the catalog grows or shrinks.
+  const files = new Map([
+    ['roles.html', rolesDocument(catalog.roles, groups)],
+    ['roles/role-groups.html', renderRoleGroups(groups) + '\n'],
+    ['glossary.html', glossaryDocument(catalog.glossaryGroups, catalog.sources)],
+    ['glossary/sections-1.html', sections.slice(0, middle).join('') + '\n'],
+    ['glossary/sections-2.html', sections.slice(middle).join('') + '\n'],
   ]);
+  for (const [name, content] of files) {
+    const bytes = Buffer.byteLength(content);
+    if (bytes > SIZE_LIMIT)
+      throw new Error(`${name}: ${bytes} bytes exceeds the 20,000-byte limit`);
+  }
+  await Promise.all(
+    [...files].map(async ([name, content]) => {
+      const path = resolve(directory, name);
+      await mkdir(dirname(path), { recursive: true });
+      await writeFile(path, content);
+    }),
+  );
 };
 
 if (import.meta.main) await buildHelpReferencePages();

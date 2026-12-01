@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -43,7 +43,7 @@ await test('the glossary contains the course terms and counts the rows in each s
     );
   }
 
-  const html = await readFile('docs/pages/sdlc-development/glossary.html', 'utf8');
+  const html = await readPageSource('glossary.html');
   assert.equal(Array.from(html.matchAll(/<dt>/gu)).length, 77);
   assert.match(html, /<h2 id="glossary-table-title">77 терминов в пяти разделах<\/h2>/u);
   const counts = [10, 30, 15, 5, 17];
@@ -147,6 +147,7 @@ await test('invalid catalog entries fail before either reference page is written
       { glossaryGroups: [...glossaryGroups, { ...group, key: 'another' }] },
       /duplicate glossary term/u,
     ],
+    [{ roles: [{ ...role, responsibility: 'Я'.repeat(10_000) }] }, /role-groups\.html: \d+ bytes/u],
     [{ sources: [{ label: 'Example', url: 'http://example.org' }] }, /non-https/u],
   ];
   for (const [change, error] of cases) {
@@ -171,7 +172,7 @@ await test('the builder escapes visible text in both pages', async (t) => {
     glossaryGroups: [{ ...group, entries: [{ term: 'Example', definition: text }] }],
   });
   for (const file of ['glossary.html', 'roles.html']) {
-    const html = await readFile(join(directory, file), 'utf8');
+    const html = await readPageSource(join(directory, file));
     assert.ok(html.includes('&lt;example&gt; &amp; &quot;label&quot;'));
     assert.ok(!html.includes(text));
   }
