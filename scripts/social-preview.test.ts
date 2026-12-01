@@ -18,11 +18,20 @@ await test('the preview tags come from the page title and lede, with absolute ht
   assert.ok(html.indexOf('og:title') < html.indexOf('</head>'));
 });
 
+await test('entities in the page are decoded once, then escaped for the attribute', () => {
+  const html = addSocialPreview(
+    '<head><title>A &amp; B</title></head><p class="catalog-lede">&laquo;x&raquo; "q"</p>',
+  );
+  assert.match(html, /og:title" content="A &amp; B"/u);
+  assert.match(html, /og:description" content="«x» &quot;q&quot;"/u);
+});
+
 await test('a page without a lede fails instead of publishing an empty preview', () => {
   assert.throws(() => addSocialPreview('<head><title>A</title></head>'), /lede/u);
 });
 
 await test('the built landing carries the tags and ships a 1200x627 cover under 5 MB', async () => {
+  process.env['COURSE_NAV'] = 'public';
   const plan = await planLearningSite();
   const index = plan.find((entry) => entry.path === 'index.html');
   assert.ok(index && 'content' in index);
