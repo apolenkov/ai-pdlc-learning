@@ -4,7 +4,7 @@
       [data-composition-id="scene-03"] .cm { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
       [data-composition-id="scene-03"] .cm-l1 { display: flex; align-items: center; gap: 22px; }
       [data-composition-id="scene-03"] .cm-tag { flex: none; padding: 4px 18px; border-radius: 12px; background: var(--k-accent-tint); color: var(--k-accent-soft); font-size: 32px; font-weight: 700; }
-      [data-composition-id="scene-03"] .cm-cmd { font-family: var(--k-font-mono); font-size: 36px; font-weight: 600; color: var(--k-code-inline); white-space: nowrap; }
+      [data-composition-id="scene-03"] .cm-cmd { font-family: var(--k-font-mono); font-size: 30px; font-weight: 600; color: var(--k-code-inline); white-space: nowrap; }
       [data-composition-id="scene-03"] .cm-l2 { display: flex; align-items: center; gap: 16px; min-height: 56px; }
       [data-composition-id="scene-03"] .cm-lab { font-size: 32px; font-weight: 600; color: var(--k-text-2); opacity: 0; }
       [data-composition-id="scene-03"] .cm-ch { font-family: var(--k-font-mono); font-size: 32px; font-weight: 500; padding: 6px 16px; border-radius: 10px; background: var(--k-win); border: 2px solid var(--k-line); white-space: nowrap; opacity: 0; }
@@ -41,13 +41,13 @@
 
         /* ---- Одна команда и то, что она создаёт ---- */
         const cmd = Kit.aside(S, { parent: s1, x: 96, y: 198, w: 1728, h: 164, tail: false,
-          html: '<div class="cm"><div class="cm-l1"><span class="cm-tag">терминал</span><span class="cm-cmd">openspec init --tools kilocode --language ru --no-animation .</span></div>' +
+          html: '<div class="cm"><div class="cm-l1"><span class="cm-tag">терминал</span><span class="cm-cmd">openspec init --tools kilocode --scope project --language ru --no-animation .</span></div>' +
             '<div class="cm-l2"><span class="cm-lab">создаёт</span><span class="cm-ch c1">openspec/config.yaml</span><span class="cm-ch c2">openspec/specs/</span><span class="cm-ch c3">openspec/changes/archive/</span></div></div>' });
         cmd.show(1.2);
         const cq = (s) => cmd.el.querySelector(s);
         const T_CFG = t("настройки"), T_DIR = t("папки");
         rev(cq(".cm-lab"), T_CFG - 0.1); rev(cq(".c1"), T_CFG); rev(cq(".c2"), T_DIR, 0.45, { x: -24 }); rev(cq(".c3"), T_DIR + 0.2, 0.45, { x: -24 });
-        read("openspec init --tools kilocode --language ru --no-animation .", 1.2, DUR, 0.8);
+        read("openspec init --tools kilocode --scope project --language ru --no-animation .", 1.2, DUR, 0.8);
         read("создаёт openspec/config.yaml", T_CFG, DUR); read("openspec/specs/", T_DIR, DUR); read("openspec/changes/archive/", T_DIR + 0.2, DUR);
 
         /* ---- Запрос модели → черновики ---- */
