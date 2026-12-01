@@ -28,7 +28,9 @@ export interface LintRange {
 export const lintRanges = (input: string, known: (sha: string) => boolean): LintRange[] => {
   const ranges: LintRange[] = [];
   for (const line of input.split('\n')) {
-    const parts = line.trim().split(/\s+/u);
+    // Git separates the four fields by one ASCII space; a ref name may hold any other blank, such
+    // as U+00A0, so splitting on \s would drop that ref and leave its commits unchecked.
+    const parts = line.replace(/^[ \t\r]+|[ \t\r]+$/gu, '').split(/[ \t]+/u);
     if (parts.length !== 4) continue;
     const [, local = ZERO, , remote = ZERO] = parts;
     if (local === ZERO) continue;
