@@ -247,6 +247,18 @@ await test('pre-push checks commit messages, author and committer', async (t) =>
   blocked(repo.push('o', 'u', [ref(repo.git('rev-parse', 'HEAD'), base)]), 'host');
 });
 
+await test('a ref name with a no-break space or another Unicode line break is still checked', async (t) => {
+  // Git separates the four pre-push fields by one ASCII space and ends a line with LF; a ref name
+  // may hold U+00A0, U+0085 or U+2028, which must not split the line and leave its commits unchecked.
+  const repo = await makeRepo(t);
+  const base = repo.commit('base');
+  await repo.write('notes.md', `see https://${HOST}/x\n`);
+  const head = repo.commit('notes');
+  for (const name of ['refs/heads/a\u00a0b', 'refs/heads/a\u0085b', 'refs/heads/a\u2028b']) {
+    blocked(repo.push('o', 'u', [ref(head, base, name)]), 'host');
+  }
+});
+
 await test('annotated tags: message, tagger and nested tags', async (t) => {
   const repo = await makeRepo(t);
   const head = repo.commit('clean');
