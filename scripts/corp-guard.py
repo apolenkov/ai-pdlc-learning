@@ -20,8 +20,8 @@ Modes (wired in lefthook.yml):
                         tagger, nested tags), every outgoing commit (message, author, committer),
                         the full path list of each outgoing commit's tree and the content of every
                         outgoing blob. A new branch is checked against its whole history; only
-                        objects reachable from the target remote's own tracking refs (remote name
-                        configured with the same URL) are taken as already published.
+                        objects reachable from what the target server lists now (git ls-remote,
+                        remote name configured with the same URL) are taken as already published.
 
 Content: a NUL-free blob is read as UTF-8. NUL never means "safe": UTF-16 text (by BOM, or by
 the share of NUL bytes without one) is decoded whole, and in every blob with NUL the readable runs
@@ -219,15 +219,28 @@ def commit_msg(path: str) -> int:
 
 
 def published(remote: str, url: str) -> list[str]:
-    """Tracking refs of the target remote, only when `remote` is configured with this very URL."""
+    """What the target server has right now, as `^sha` excludes for `git rev-list`.
+
+    Only when `remote` is configured with this very URL. One `git ls-remote` of the URL lists the
+    server's branches and tags; only commits and tags this clone has count. Local tracking refs are
+    not used: a branch deleted on the server leaves a stale one that would hide unpublished commits,
+    and a ref pushed without a fetch has none. A server that does not answer excludes nothing, so the
+    whole history is checked."""
     try:
         urls = {git("remote", "get-url", remote).decode().strip(), git("remote", "get-url", "--push", remote).decode().strip()}
     except subprocess.CalledProcessError:
         return []
     if url not in urls:
         return []
-    refs = git("for-each-ref", "--format=%(objectname)", f"refs/remotes/{remote}/").decode().split()
-    return [f"^{r}" for r in refs]
+    try:
+        listed = git("ls-remote", "--heads", "--tags", url).decode()
+    except subprocess.CalledProcessError:
+        return []
+    shas = sorted({ln.split("\t", 1)[0] for ln in listed.splitlines() if ln.strip()})
+    if not shas:
+        return []
+    known = git("cat-file", "--batch-check=%(objectname) %(objecttype)", data="".join(f"{s}\n" for s in shas).encode())
+    return [f"^{sha}" for sha, typ in (ln.split(" ", 1) for ln in known.decode().splitlines()) if typ in ("commit", "tag")]
 
 
 def tree_paths(batch: Batch, tree: str, prefix: str, seen: set[tuple[str, str]], out: set[str]) -> None:
