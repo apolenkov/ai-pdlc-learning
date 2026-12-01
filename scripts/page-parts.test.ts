@@ -86,7 +86,13 @@ await test('no script reads the shell of a split page past the common reader', a
       const raw = call[1]!;
       const argument = `${raw}\n${raw.replace(/['"`]\s*,\s*['"`]/gu, '/')}`;
       if (/\b(out|output|outputDir|dist|site|SITE)\b/u.test(argument)) continue;
-      if (shells.some((shell) => argument.includes(`${shell}'`) || argument.includes(`${shell}\``)))
+      if (
+        shells.some(
+          (shell) =>
+            /['"`]/u.test(argument.charAt(argument.indexOf(shell) + shell.length)) &&
+            argument.includes(shell),
+        )
+      )
         direct.push(`scripts/${name}: ${call[0].replace(/\s+/gu, ' ')}`);
     }
   }

@@ -38,7 +38,7 @@ const assemble = (shell: string, page: string, parts: Reader, root: string): str
       throw new Error(`${where} is missing in ${label(partsDirectory(page), root)}/`);
     return partText(text);
   });
-  if (/<!--\s*page-part\b/u.test(html))
+  if (/<!--\s*page-part(?![\w-])/u.test(html))
     throw new Error(
       `${label(page, root)}: malformed page-part marker, expected <!-- page-part: name --> with a name of letters, digits, . _ -`,
     );
@@ -49,7 +49,7 @@ const assemble = (shell: string, page: string, parts: Reader, root: string): str
     );
   const map = parts.names.includes(COURSE_MAP_PART) ? parts.read(COURSE_MAP_PART) : undefined;
   if (map !== undefined) return spliceCourseMap(html, map, label(page, root));
-  if (html.includes(MAP_START))
+  if (html.includes(MAP_START) && basename(page) !== COURSE_MAP_PART)
     throw new Error(
       `${label(page, root)}: ${COURSE_MAP_PART} is missing in ${label(partsDirectory(page), root)}/ (node --experimental-strip-types scripts/course-map.ts --write)`,
     );
