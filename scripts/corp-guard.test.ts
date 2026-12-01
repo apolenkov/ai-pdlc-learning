@@ -207,6 +207,35 @@ await test('a new branch is checked against its whole history, not against other
   blocked(repo.push('public', 'https://public.example/x.git', [ref(head, 'f'.repeat(40))]), 'host');
 });
 
+await test('published history is what the target server lists now, not stale tracking refs', async (t) => {
+  const repo = await makeRepo(t);
+  const bare = join(repo.root, 'corp.git');
+  assert.equal(spawnSync('git', ['init', '-q', '--bare', bare]).status, 0);
+  repo.git('remote', 'add', 'corp', bare);
+  repo.commit('clean base');
+  repo.git('push', '-q', 'corp', 'main');
+  repo.git('checkout', '-q', '-b', 'retired');
+  await repo.write('old.md', `${HOST}\n`);
+  const retired = repo.commit('old history');
+  repo.git('push', '-q', 'corp', 'retired');
+  // The server drops the branch; the local refs/remotes/corp/retired stays behind.
+  assert.equal(
+    spawnSync('git', ['--git-dir', bare, 'update-ref', '-d', 'refs/heads/retired']).status,
+    0,
+  );
+  blocked(repo.push('corp', bare, [ref(retired, ZERO, 'refs/heads/again')]), 'host');
+  // The server has a commit with no local tracking ref for it: it is published all the same.
+  repo.git('push', '-q', bare, 'retired:refs/heads/kept');
+  repo.git('update-ref', '-d', 'refs/remotes/corp/retired');
+  assert.equal(repo.push('corp', bare, [ref(retired, ZERO, 'refs/heads/again')]).status, 0);
+  // A server that does not answer publishes nothing: the full history is checked.
+  repo.git('remote', 'set-url', 'corp', join(repo.root, 'gone.git'));
+  blocked(
+    repo.push('corp', join(repo.root, 'gone.git'), [ref(retired, ZERO, 'refs/heads/again')]),
+    'host',
+  );
+});
+
 await test('pre-push checks commit messages, author and committer', async (t) => {
   const repo = await makeRepo(t);
   repo.git('commit', '-q', '--allow-empty', '-m', 'clean');
