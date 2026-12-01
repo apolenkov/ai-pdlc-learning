@@ -17,6 +17,7 @@ const runtimeAssets = [
   'examples/credit-calculator.js',
   'favicon.ico',
   'favicon.svg',
+  'og-cover.png',
   'corporate-resources.css',
   'harness-levels.css',
   'stage-maturity.css',

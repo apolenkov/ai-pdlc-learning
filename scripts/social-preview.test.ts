@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+
+import { planLearningSite } from './build-learning-pages.ts';
+import { addSocialPreview, SITE_URL } from './social-preview.ts';
+
+const page =
+  '<html><head><title>A · B</title></head><body><p class="catalog-lede">Lede <b>text</b>.</p></body></html>';
+
+await test('the preview tags come from the page title and lede, with absolute https URLs', () => {
+  const html = addSocialPreview(page);
+  assert.match(html, /<meta property="og:title" content="A · B">/u);
+  assert.match(html, /<meta property="og:description" content="Lede text\.">/u);
+  assert.match(html, new RegExp(`<meta property="og:url" content="${SITE_URL}">`, 'u'));
+  assert.match(html, /og:image" content="https:\/\/[^"]+\/og-cover\.png"/u);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image">/u);
+  assert.ok(html.indexOf('og:title') < html.indexOf('</head>'));
+});
+
+await test('a page without a lede fails instead of publishing an empty preview', () => {
+  assert.throws(() => addSocialPreview('<head><title>A</title></head>'), /lede/u);
+});
+
+await test('the built landing carries the tags and ships a 1200x627 cover under 5 MB', async () => {
+  const plan = await planLearningSite();
+  const index = plan.find((entry) => entry.path === 'index.html');
+  assert.ok(index && 'content' in index);
+  assert.match(index.content, /og:image:width" content="1200"/u);
+  const cover = plan.find((entry) => entry.path === 'og-cover.png');
+  assert.ok(cover && 'from' in cover);
+  const bytes = await readFile(cover.from);
+  assert.ok(bytes.length < 5_000_000);
+  assert.equal(bytes.readUInt32BE(16), 1200);
+  assert.equal(bytes.readUInt32BE(20), 627);
+});
