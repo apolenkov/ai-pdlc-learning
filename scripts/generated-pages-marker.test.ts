@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { access, mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { resolve } from 'node:path';
+import { relative, resolve, sep } from 'node:path';
 import test from 'node:test';
 
 import { buildHelpReferencePages } from './help-reference/build.ts';
 import { replaceSiteNavigation } from './site-navigation-contract.ts';
-import { readPageSource } from './page-parts.ts';
+import { readPageSource, SIZE_LIMIT } from './page-parts.ts';
 
 const pages = resolve('docs/pages/sdlc-development');
 const generated = ['glossary.html', 'roles.html'];
@@ -34,12 +34,27 @@ await test('the generator reproduces both course files with their final navigati
   const directory = await mkdtemp(resolve(tmpdir(), 'course-help-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
   await buildHelpReferencePages(directory);
-  assert.deepEqual((await readdir(directory)).sort(), generated);
+  const files = await readdir(directory, { recursive: true, withFileTypes: true });
+  const paths = files
+    .filter((file) => file.isFile())
+    .map((file) => relative(directory, resolve(file.parentPath, file.name)).split(sep).join('/'))
+    .sort();
+  assert.deepEqual(paths, [
+    'glossary.html',
+    'glossary/sections-1.html',
+    'glossary/sections-2.html',
+    'roles.html',
+    'roles/role-groups.html',
+  ]);
+  for (const path of paths) {
+    const rebuilt = await readFile(resolve(directory, path));
+    assert.ok(rebuilt.length <= SIZE_LIMIT, path);
+    assert.deepEqual(rebuilt, await readFile(resolve(pages, path)), path);
+  }
   for (const name of generated) {
-    const rebuilt = await readFile(resolve(directory, name));
-    const html = rebuilt.toString('utf8');
+    const html = await readPageSource(resolve(directory, name));
     assert.equal(replaceSiteNavigation(html, { section: 'help' }), html, name);
-    assert.deepEqual(rebuilt, await readFile(resolve(pages, name)), name);
+    assert.equal(html, await readPageSource(resolve(pages, name)), name);
   }
 });
 

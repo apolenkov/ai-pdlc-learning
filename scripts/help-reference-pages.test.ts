@@ -1,15 +1,18 @@
-import { readFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import puppeteer from 'puppeteer-core';
+import { buildLearningSite } from './build-learning-pages.ts';
 import { findChrome } from './find-chrome.ts';
 import { readPageSource } from './page-parts.ts';
 
 const ROOT = resolve('.');
 
-const read = (file: string): Promise<string> => readFile(resolve(ROOT, file), 'utf8');
+const read = (file: string): Promise<string> =>
+  file.endsWith('.html') ? readPageSource(file) : readFile(resolve(ROOT, file), 'utf8');
 
 /** Visible card of one role on the generated roles page, from its heading to the article end. */
 const roleCard = (html: string, name: string): string => {
@@ -93,7 +96,10 @@ await test('glossary exposes a grouped index and source links', async () => {
   assert.match(glossary, /target="_blank" rel="noopener noreferrer"/u);
 });
 
-await test('rendered reference pages use plain section headings, matching link colors and unboxed rules', async () => {
+await test('rendered reference pages use plain section headings, matching link colors and unboxed rules', async (t) => {
+  const pages = await mkdtemp(resolve(tmpdir(), 'course-help-site-'));
+  t.after(() => rm(pages, { recursive: true, force: true }));
+  await buildLearningSite(pages);
   const browser = await puppeteer.launch({
     executablePath: await findChrome(),
     headless: true,
@@ -101,7 +107,6 @@ await test('rendered reference pages use plain section headings, matching link c
   });
   try {
     const page = await browser.newPage();
-    const pages = resolve(ROOT, 'docs/pages/sdlc-development');
     const colors = async (selector: string) => {
       const color = () => page.$eval(selector, (link) => getComputedStyle(link).color);
       const normal = await color();
