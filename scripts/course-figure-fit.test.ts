@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { test } from 'node:test';
+import { readPageSource } from './page-parts.ts';
+import { fileURLToPath } from 'node:url';
 
 // SVG text never wraps, so every label of a course diagram must fit its card by its own geometry.
 // Inter advance per glyph in em, measured on the built pages: letters 0.50-0.58, digits 0.6, spaces and punctuation 0.28.
@@ -78,7 +80,9 @@ const sources = [
 const figures = async (): Promise<{ file: string; svg: string; wide: boolean }[]> => {
   const all: { file: string; svg: string; wide: boolean }[] = [];
   for (const file of sources) {
-    const source = await readFile(new URL(file, root), 'utf8');
+    const source = file.endsWith('.html')
+      ? await readPageSource(fileURLToPath(new URL(file, root)))
+      : await readFile(new URL(file, root), 'utf8');
     for (const match of source.matchAll(/<svg\b[^>]*>.*?<\/svg>/gsu)) {
       const before = source.slice(0, match.index);
       const figure = before.lastIndexOf('<figure');

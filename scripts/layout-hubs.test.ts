@@ -6,12 +6,16 @@ import test from 'node:test';
 
 import { crumbItems } from '../docs/pages/sdlc-development/route-strip/crumbs.ts';
 import { STEPS_INTENT } from '../docs/pages/sdlc-development/route-strip/strip.ts';
+import { readPageSource } from './page-parts.ts';
 
 // Layout review TASK-904, hub pages of the course: each defect was measured at 1440×900 before the
 // fix; these checks keep the fixed state. Numbers are the defect ids of the review.
 const ROOT = resolve(import.meta.dirname, '..');
 const PAGES = 'docs/pages/sdlc-development';
-const read = (file: string): Promise<string> => readFile(resolve(ROOT, PAGES, file), 'utf8');
+const read = (file: string): Promise<string> =>
+  file.endsWith('.html')
+    ? readPageSource(resolve(ROOT, PAGES, file))
+    : readFile(resolve(ROOT, PAGES, file), 'utf8');
 
 /** Body of the first rule whose selector list equals `selector` exactly. */
 const rule = (css: string, selector: string): string => {

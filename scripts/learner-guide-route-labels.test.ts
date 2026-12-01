@@ -7,6 +7,7 @@ import courseNames from '../docs/pages/sdlc-development/course-names.json' with 
 import routeSteps from '../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
 import { resolveCourseNames } from './course-names.ts';
 import { renderGuide } from './learner-guide-test-support.ts';
+import { readPageSource } from './page-parts.ts';
 
 const names: Record<string, { title: string; short: string; file: string }> = courseNames.guides;
 const normalize = (value: string): string => value.replace(/\s+/gu, ' ').trim();
@@ -100,9 +101,8 @@ await test('course pages use seven analysis steps, four intent steps and unnumbe
 
 await test('course catalog uses seven steps and conditional preparation', async () => {
   const catalog = resolveCourseNames(
-    await readFile(
+    await readPageSource(
       resolve(import.meta.dirname, '../docs/pages/sdlc-development/guides/index.html'),
-      'utf8',
     ),
   );
   const text = visibleText(catalog, true);
@@ -259,7 +259,7 @@ await test('hero prose rejects invalid internal steps, course numbers and route 
 await test('published guide prose and catalog use registered route numbers and titles without retired codes', async (t) => {
   const directory = resolve(import.meta.dirname, '../docs/pages/sdlc-development/guides');
   await t.test('catalog', async () => {
-    const html = resolveCourseNames(await readFile(resolve(directory, 'index.html'), 'utf8'));
+    const html = resolveCourseNames(await readPageSource(resolve(directory, 'index.html')));
     assertRouteLabels(html, 'catalog');
   });
   for (const step of routeSteps) {
@@ -317,9 +317,8 @@ await test('route contract rejects a wrong number, a title extension and a retir
 
 await test('prose has zero unquoted "шаг N ·" references in every guide and the catalog', async (t) => {
   const catalog = resolveCourseNames(
-    await readFile(
+    await readPageSource(
       resolve(import.meta.dirname, '../docs/pages/sdlc-development/guides/index.html'),
-      'utf8',
     ),
   );
   await t.test('catalog', () => assertRouteLabels(catalog, 'catalog'));

@@ -24,6 +24,7 @@ import {
   routeState,
 } from '../docs/pages/sdlc-development/route-strip/model.ts';
 import { renderStrip, STEPS } from '../docs/pages/sdlc-development/route-strip/strip.ts';
+import { readPageSource } from './page-parts.ts';
 
 const numbered = buildRoute(courseNames, {});
 const intentNumbered = buildRoute(courseNames, {}, 'intent');
@@ -97,9 +98,8 @@ await test('video title generation keeps part numbers without totals and reprodu
 });
 
 await test('the course map on the guides index is generated from route and matches the page plates and links', async () => {
-  const index = await readFile(
+  const index = await readPageSource(
     resolve(root, 'docs/pages/sdlc-development/guides/index.html'),
-    'utf8',
   );
   const names = await readCourseNames(root);
   assert.equal(

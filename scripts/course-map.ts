@@ -340,7 +340,7 @@ export const readCourseNames = async (root: string = ROOT): Promise<CourseNames>
   };
 };
 
-/** `node scripts/course-map.ts --write` writes the block into guides/index.html and the intent map part; the tests fail when either differs from the generated block. */
+/** `node scripts/course-map.ts --write` writes the analysis and intent map parts; the tests fail when either differs from the generated block. */
 export const spliceCourseMap = (html: string, map: string, source: string = INDEX): string => {
   const start = html.indexOf(MAP_START);
   const end = html.indexOf(MAP_END);
@@ -385,6 +385,8 @@ export const INTENT_INDEX = 'docs/pages/sdlc-development/guides/intent.html';
  * splices this part in. Written by `course-map.ts --write`, never edited by hand.
  */
 export const INTENT_MAP_PART = 'docs/pages/sdlc-development/guides/intent/course-map.html';
+/** The generated analysis map part of guides/index.html (TASK-1065), spliced in like the intent map. */
+export const INDEX_MAP_PART = 'docs/pages/sdlc-development/guides/index/course-map.html';
 
 /** The generated intent map part. */
 export const readIntentMapPart = async (root: string = ROOT): Promise<string> =>
@@ -399,15 +401,13 @@ export const readIntentPageSource = async (root: string = ROOT): Promise<string>
   );
 
 if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes('--write')) {
-  const path = resolve(ROOT, INDEX);
   const names = await readCourseNames();
-  await writeFile(
-    path,
-    spliceCourseMap(await readFile(path, 'utf8'), await renderCourseMap(names)),
-  );
-  const intentPage = await readFile(resolve(ROOT, INTENT_INDEX), 'utf8');
-  if (!intentPage.includes(MAP_START) || !intentPage.includes(MAP_END))
-    throw new Error(`${INTENT_INDEX}: place ${MAP_START} and ${MAP_END} where the map belongs`);
+  for (const page of [INDEX, INTENT_INDEX]) {
+    const shell = await readFile(resolve(ROOT, page), 'utf8');
+    if (shell.indexOf(MAP_START) < 0 || shell.indexOf(MAP_END) < shell.indexOf(MAP_START))
+      throw new Error(`${page}: place ${MAP_START} and ${MAP_END} where the map belongs`);
+  }
+  await writeFile(resolve(ROOT, INDEX_MAP_PART), await renderCourseMap(names));
   await writeFile(resolve(ROOT, INTENT_MAP_PART), await renderCourseMap(names, ROOT, 'intent'));
   await writeFile(resolve(ROOT, ROUTE_STEPS), await renderRouteSteps(names));
 }

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
+import { readPageSource } from './page-parts.ts';
 
 // The course map is a wrapping flex row of cards a third wide. A short last row used to grow its
 // cards (1440: three cards at 446px, then two at 674px), so the columns of the rows did not line up;
@@ -73,7 +74,7 @@ await test('the map list is a flex row of equal columns: a short last row does n
   assert.match(branches.body, /padding:2px 0 0;/u, 'branch rows start on the same column edge');
   assert.doesNotMatch(branches.body, /border-left/u);
   assert.doesNotMatch(css, /\.course-map__list--branches[^{]*\{[^}]*flex:/u);
-  const html = await read(MAP_HTML);
+  const html = await readPageSource(MAP_HTML);
   assert.match(
     html,
     /<ol class="course-map__list course-map__list--branches"[^>]*><li class="course-map__step course-map__step--branch"/u,
@@ -104,7 +105,7 @@ await test('a lone card takes the whole row and reads its facts in two columns',
 });
 
 await test('the product metarepository card names its film in the generated map', async () => {
-  const html = await read(MAP_HTML);
+  const html = await readPageSource(MAP_HTML);
   assert.match(
     html,
     /id="map-П4"[^]*?<li data-film="guides\/p4-metarepository\.html" hidden><span>Ролик<\/span><a href="p4-metarepository\.html#lesson-video">3:45<\/a><\/li>/u,

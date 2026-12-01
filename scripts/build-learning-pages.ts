@@ -22,7 +22,6 @@ import {
   readMetarepositoryMarkdown,
 } from './build-metarepository-guide.ts';
 import { renderComparisonTable } from './comparison-table.ts';
-import { INTENT_MAP_PART, spliceCourseMap } from './course-map.ts';
 import { examplePagePath, renderExamplePage } from './example-pages.ts';
 import {
   EXAMPLE_MARKDOWN,
@@ -41,6 +40,7 @@ import {
   PUBLIC_ROOT,
   withNavigationRow,
 } from './site-navigation-contract.ts';
+import { readPageSource } from './page-parts.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = 'docs/pages/sdlc-development';
@@ -313,7 +313,7 @@ export const planLearningSite = async (): Promise<SiteEntry[]> => {
     ['intent-maturity-map.html', 'intent-maturity-map.html', './'],
     ['examples/credit-calculator.html', 'examples/credit-calculator.html', '../'],
   ] as const) {
-    let html = await read(source(from));
+    let html = await readPageSource(source(from));
     // The slide-7 override (#37) stays last in the cascade, after the deck's own parts.
     if (from === 'analytics-process-sdd.html')
       html = html.replace(
@@ -339,16 +339,12 @@ export const planLearningSite = async (): Promise<SiteEntry[]> => {
         ? LEARNING_ENHANCEMENT_PARTS.map(
             (part) => `@import url("./learning-enhancements/${part}");`,
           ).join('\n')
-        : await read(resolve(ROOT, GUIDES, name));
+        : name.endsWith('.html')
+          ? // Large pages are a shell plus parts, and the course maps of index.html and intent.html are
+            // generated parts (TASK-718, TASK-1065): the published page gets them put back in.
+            await readPageSource(resolve(ROOT, GUIDES, name))
+          : await read(resolve(ROOT, GUIDES, name));
     if (name === 'index.html') content = renderComparisonTable(content);
-    // The generated intent map lives in its own part, so the hand-written page stays below the
-    // agent-size-guard limit (TASK-718); the published page gets it spliced back in.
-    if (name === 'intent.html')
-      content = spliceCourseMap(
-        content,
-        await read(resolve(ROOT, INTENT_MAP_PART)),
-        `guides/${name}`,
-      );
     write(
       `guides/${name}`,
       name.endsWith('.html') ? placeHtml(content, '../') : rewriteHome(content, '../'),

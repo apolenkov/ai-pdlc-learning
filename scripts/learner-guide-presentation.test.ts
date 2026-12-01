@@ -15,12 +15,13 @@ import { crumbItems } from '../docs/pages/sdlc-development/route-strip/crumbs.ts
 import { routeState, GROUP_WORDS } from '../docs/pages/sdlc-development/route-strip/model.ts';
 import courseNames from '../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { resolve } from 'node:path';
+import { readPageSource } from './page-parts.ts';
 import './learner-guide-presentation.test/outcome-grid.ts';
 import './learner-guide-presentation.test/course-map-prev.ts';
 
 await test('route outcome items keep natural inline text flow inside each card', async () => {
   const [catalog, css] = await Promise.all([
-    readFile('docs/pages/sdlc-development/guides/index.html', 'utf8'),
+    readPageSource('docs/pages/sdlc-development/guides/index.html'),
     readFile('docs/pages/sdlc-development/guides/guide.css', 'utf8'),
   ]);
   const inlineItem = catalog.match(/<li><strong>Код моделью:<\/strong>([^<]+)<\/li>/u)?.[1] ?? '';
@@ -102,7 +103,7 @@ await test('a half-width guide card without a partner in its row takes the full 
 });
 
 await test('the shared installation warning stays once on the catalog and out of individual guides', async () => {
-  const catalog = await readFile('docs/pages/sdlc-development/guides/index.html', 'utf8');
+  const catalog = await readPageSource('docs/pages/sdlc-development/guides/index.html');
   assert.equal(
     catalog.match(/machine-install-warning/gu)?.length ?? 0,
     1,
@@ -228,7 +229,7 @@ await test('the catalog names the step 5 implementation section by its rendered 
   const html = await renderGuide('3-star');
   const summary = html.match(/id="implementation"><summary>([^<]*)<\/summary>/u)?.[1] ?? '';
   assert.ok(summary, 'the rendered step 5 guide must expose the implementation handoff summary');
-  const catalog = await readFile('docs/pages/sdlc-development/guides/index.html', 'utf8');
+  const catalog = await readPageSource('docs/pages/sdlc-development/guides/index.html');
   assert.ok(
     catalog.includes(`«${summary}»`),
     'the catalog must point learners at the section by its rendered name',

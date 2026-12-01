@@ -1,0 +1,104 @@
+      <section class="route-board" aria-label="Практика с требованиями">
+        <p class="route-block-title">Git · требования и совместная проверка <span>шаги {{NUMBER:1}}–{{NUMBER:2}} курса · Git</span></p>
+        <div class="route-row route-row--solo">
+          <div class="route-marker" aria-hidden="true">{{NUMBER:1}}</div>
+          <article class="route-card route-card--base">
+            <div class="route-card-head"><span class="route-kind">Основа</span><span class="route-inherits">Старт · шаг {{NUMBER:1}} курса</span></div>
+            <h2>Требования в Git</h2>
+            <p>За один ручной проход уточните правило ошибки и сценарий в <code>specification.md</code>. Вы увидите хорошую спецификацию, сверите с ней свой файл, опубликуете личную ветку и сохраните ссылку для шага {{SHORT_STEP:2}}.</p>
+            <ul class="route-tools"><li>VS Code</li><li>Markdown</li><li>GitLab</li><li>Jira</li></ul>
+            <p><strong>Результат:</strong> вы увидели хорошую спецификацию и сверили с ней свой файл; опубликованная личная ветка — вход для шага {{SHORT_STEP:2}}.</p>
+            <p><strong>Роли:</strong> аналитик пишет и проверяет текст; организатор выдаёт доступ.</p>
+            <p class="submission-note route-example"><span class="route-example__path"><strong>Пример:</strong> <a href="https://github.com/apolenkov/ai-pdlc-learning-stage-1/tree/main">учебный образец шага {{NUMBER:1}} на GitHub</a></span><span>В GitLab работайте в копии от организатора. Инструкция и команды — в гайде ниже.</span></p>
+            <a class="route-open" href="s1-git.html"><span>Открыть «Требования в Git»</span><span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <div class="route-row route-row--solo">
+          <div class="route-marker" aria-hidden="true">{{NUMBER:2}}</div>
+          <article class="route-card route-card--base">
+            <div class="route-card-head"><span class="route-kind">Контроль</span><span class="route-inherits">После шага {{SHORT_STEP:1}}</span></div>
+            <h2>Проверяем и согласуем требования</h2>
+            <p>Проверьте учебный черновик требований по пяти вопросам, исправьте требование сброса и откройте запрос на слияние в свою ветку шага {{NUMBER:1}}.</p>
+            <ul class="route-tools"><li>Запрос на слияние</li><li>Комментарии</li><li>Одобрение людей</li></ul>
+            <p><strong>Результат:</strong> проверенный по пяти вопросам и исправленный черновик, восемь сценариев и запрос с одобрением людей — вход для шага {{SHORT_STEP:3}}.</p>
+            <p><strong>Роли:</strong> аналитик проверяет и правит учебный черновик; модель помогает по желанию; люди дают одобрение по <a href="#acceptance-rule">правилу приёмки</a>.</p>
+            <p class="submission-note route-example"><span class="route-example__path"><strong>Отдельный старт с шага {{SHORT_STEP:2}}:</strong> <a href="https://github.com/apolenkov/ai-pdlc-learning-stage-2/tree/main">учебный образец шага {{NUMBER:2}} на GitHub</a></span><span>В основном маршруте продолжайте собственный репозиторий шага {{NUMBER:1}} курса.</span></p>
+            <a class="route-open" href="s2-review.html"><span>Открыть «Проверяем и согласуем требования»</span><span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <p class="route-block-title">OpenSpec · изменение требований <span>шаг {{SHORT_STEP:3}}</span></p>
+      <section class="specification-bridge" aria-labelledby="specification-bridge-title">
+        <div>
+          <span class="route-kind">От спецификации к изменению</span>
+          <h2 id="specification-bridge-title">От спецификации к управляемому изменению</h2>
+          <p>На шагах {{NUMBER:1}}–{{NUMBER:2}} хватает одного файла <code>specification.md</code>. С шага {{NUMBER:3}} требования оформляются <a href="p3-sdd.html">изменением OpenSpec</a>: отдельно зачем, что проверяем и как сделаем (схема <a href="https://openspec.dev/docs/schemas/spec-driven"><code>spec-driven</code></a>).</p>
+        </div>
+        <ol class="specification-bridge__steps">
+          <li><strong>Спецификация</strong><span>цель и границы, требования и сценарии, проектные замечания, открытые вопросы, условия готовности</span></li>
+          <li><strong>Предложение</strong><span>зачем нужно изменение и его границы</span></li>
+          <li><strong>Требования</strong><span>то, что можно проверить</span></li>
+          <li><strong>Устройство решения → задачи</strong><span>Устройство решения — как будет сделано. Задачи — шаги реализации.</span></li>
+        </ol>
+      </section>
+        <div class="route-row route-row--solo">
+          <div class="route-marker" aria-hidden="true">{{NUMBER:3}}</div>
+          <article class="route-card route-card--base">
+            <div class="route-card-head"><span class="route-kind">Прослеживаемость · изменение</span><span class="route-inherits">После шага {{SHORT_STEP:2}}</span></div>
+            <h2>Оформляем изменение в OpenSpec</h2>
+            <p>В той же папке подготовьте изменение в OpenSpec: перенесите все восемь сценариев шага {{NUMBER:2}} курса в действующее изменение и добавьте срок в годах. Требования пока описывают будущее поведение; задачи реализации остаются незавершёнными. Нужны Node.js 22.20.0+ и OpenSpec CLI.</p>
+            <ul class="route-tools"><li>OpenSpec</li><li>Исходное состояние и изменение</li><li>Одобрение людей</li></ul>
+            <p><strong>Результат:</strong> полный add-reset-and-years-term и одобрение людей в запросе на слияние — вход для шага {{SHORT_STEP:4-team}}, затем для шага {{SHORT_STEP:3-star}}.</p>
+            <p><strong>Роли:</strong> аналитик переносит требования; команда проверяет по <a href="#acceptance-rule">правилу приёмки</a>.</p>
+            <p class="submission-note route-example"><span class="route-example__path"><strong>Отдельный старт с шага {{SHORT_STEP:3}}:</strong> <code>ai-pdlc-learning-stage-3/</code></span><span>Если вы пришли из шага 2 «Проверяем и согласуем», продолжайте личную ветку без повторного копирования и переноса требований.</span><span class="route-example__links"><a class="guide-repo-link" href="https://github.com/apolenkov/ai-pdlc-learning-stage-3/tree/main">Учебный образец для старта с шага {{SHORT_STEP:3}} на GitHub →</a></span></p>
+            <a class="route-open" href="s3-openspec.html"><span>Открыть «Оформляем изменение в OpenSpec»</span><span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      <p class="route-block-title">Контекст продукта · шаги {{NUMBER:4-team}}–{{NUMBER:4-legacy}} курса <span>— после шага {{SHORT_STEP:3}}</span></p>
+      <div class="route-row route-row--solo route-row--r4"><div class="route-marker" aria-hidden="true">{{NUMBER:4-team}}</div><div class="r4-entries">
+      <aside class="team-practice star-route star-route--team" aria-labelledby="star-route-team-title">
+        <div>
+          <span class="route-kind">{{STEP:4-team}}</span>
+          <h2 id="star-route-team-title">Как работает команда продукта</h2>
+        </div>
+        <div>
+          <p>Обзор без практики: кто в команде за что отвечает, где лежат требования и код, какие права настраивает техлид. Git и OpenSpec CLI не нужны.</p>
+          <a class="route-open" href="s4-team.html"><span>Открыть «Как работает команда продукта»</span><span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+      <aside class="team-practice star-route" aria-labelledby="star-route-title" data-route-marker="{{NUMBER:3-star}}">
+        <div>
+          <span class="route-kind">{{STEP:3-star}}</span>
+          <h2 id="star-route-title">Требования в контексте продукта</h2>
+          <p><strong>Вход</strong> — запрос в Jira, замысел 2 «лимит суммы из системы банка» и проверенный организатором комплект (или ваш принятый результат шага {{SHORT_STEP:3}}).</p>
+          <p><strong>Выход</strong> — одобренное изменение <code>limit-credit-amount</code> с <code>design.md</code>.</p>
+        </div>
+        <div><strong>Что делаете</strong>
+          <ol><li>В форке обсудите требование с моделью и создайте изменение.</li><li>Сверьте интеграцию с архитектором.</li><li>Дайте модели проверить изменение в новой задаче без истории. Получите <a href="#acceptance-rule">одобрение людей</a>. Код не меняйте.</li></ol>
+          <p class="submission-note route-example"><span class="route-example__path"><strong>Учебный метарепозиторий:</strong> <code>ai-pdlc-learning-stage-4-requirements/</code></span><span>Требования — в корне. Снимки в <code>.workspace</code> — для чтения.</span><span class="route-example__links"><a class="guide-repo-link" href="https://github.com/apolenkov/ai-pdlc-learning-stage-4-requirements/tree/main">Учебный образец на GitHub →</a><a href="https://openspec.dev/docs/stores">Хранилища OpenSpec →</a></span></p>
+          <a class="route-open" href="s4-product.html"><span>Открыть «Требования в контексте продукта»</span><span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+      <aside class="team-practice star-route star-route--new" aria-labelledby="star-route-new-title" data-route-marker="{{NUMBER:4-new}}">
+        <div>
+          <span class="route-kind">{{STEP:4-new}}</span>
+          <h2 id="star-route-new-title">Начинаем требования для нового продукта</h2>
+        </div>
+        <div>
+          <p>Вход — пустой репозиторий от организатора и запрос владельца продукта. Выход — окружение метарепозитория и принятое изменение <code>add-monthly-payment</code> с ADDED-требованиями. Модель готовит черновики, владелец продукта отвечает на вопросы; независимая проверка моделью предшествует одобрению людей. После реализации и архива на этапе разработки появится главная спецификация. Следующие изменения продукта оформляются как на шаге {{SHORT_STEP:3-star}}.</p>
+          <a class="route-open" href="s4a-new.html"><span>Открыть «Начинаем требования для нового продукта»</span><span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+      <aside class="team-practice star-route star-route--legacy" aria-labelledby="star-route-legacy-title" data-route-marker="{{NUMBER:4-legacy}}">
+        <div>
+          <span class="route-kind">{{STEP:4-legacy}}</span>
+          <h2 id="star-route-legacy-title">Описываем действующий продукт</h2>
+        </div>
+        <div>
+          <p>Вход — работающий продукт, старое ТЗ в Word, страница Confluence и наблюдения аналитика. Выход — принятое изменение <code>baseline-current-state</code> с требованиями текущего состояния по компонентам. Модель готовит черновик, аналитик разбирает расхождения, а источники проверяет та же модель в новой задаче Kilo. Затем люди дают одобрение по <a href="#acceptance-rule">правилу приёмки</a>. После архива на этапе разработки это первое изменение станет главной спецификацией.</p>
+          <a class="route-open" href="s4b-legacy.html"><span>Открыть «Описываем действующий продукт»</span><span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+      </div></div>
+      </section>

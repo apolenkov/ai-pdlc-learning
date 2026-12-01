@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import { pageOutputPaths } from './pages-route-manifest.ts';
 import { planLearningSite } from './build-learning-pages.ts';
+import { readPageSource } from './page-parts.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const siteSource = resolve(root, 'docs/pages/sdlc-development');
@@ -117,7 +118,7 @@ await test('the public build publishes addressable maturity maps for stages 03â€
 
 await test('the PDLC map opens each maturity map and keeps the existing course routes', async () => {
   const landing = await readFile(resolve(siteSource, 'index.html'), 'utf8');
-  const guideHome = await readFile(resolve(siteSource, 'guides/index.html'), 'utf8');
+  const guideHome = await readPageSource(resolve(siteSource, 'guides/index.html'));
 
   for (const path of maturityPages) {
     assert.ok(landing.includes(`href="./${path}"`), `landing links to ${path}`);

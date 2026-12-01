@@ -5,6 +5,7 @@ import { test } from 'node:test';
 
 import { deckStylesheetPart } from './analytics-deck-source.ts';
 import { planLearningSite } from './build-learning-pages.ts';
+import { readPageSource } from './page-parts.ts';
 
 const pages = resolve(import.meta.dirname, '../docs/pages/sdlc-development');
 const deckOrder = [
@@ -53,7 +54,7 @@ function leadingImports(css: string): string[] {
 }
 
 await test('the analytics deck links every part once in cascade order', async () => {
-  const html = await readFile(join(pages, 'analytics-process-sdd.html'), 'utf8');
+  const html = await readPageSource(join(pages, 'analytics-process-sdd.html'));
   const links: string[] = [];
   for (const [tag] of html.replaceAll(/<!--[^]*?-->/gu, '').matchAll(/<link\b[^>]*>/giu)) {
     const part = deckStylesheetPart(tag);

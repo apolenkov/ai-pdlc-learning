@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import routeSteps from '../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
@@ -16,6 +15,7 @@ import {
   svgNodes,
   visibleText,
 } from './learner-guide-step-reference-rules.ts';
+import { readPageSource } from './page-parts.ts';
 
 /* TASK-571: runs of the «шаг N «Имя»» rule over the course. The tables and the checker live
    in learner-guide-step-reference-rules.ts; this file owns the sources, the floors that stop
@@ -46,7 +46,7 @@ const assertStepReferences = (html: string, page: string): void => {
 const guideSources = async (): Promise<{ id: string; html: string }[]> => {
   const directory = resolve(import.meta.dirname, '../docs/pages/sdlc-development/guides');
   const sources = [
-    { id: 'catalog', html: resolveCourseNames(await readFile(`${directory}/index.html`, 'utf8')) },
+    { id: 'catalog', html: resolveCourseNames(await readPageSource(`${directory}/index.html`)) },
   ];
   for (const step of routeSteps) sources.push({ id: step.id, html: await renderGuide(step.id) });
   return sources;
@@ -228,9 +228,8 @@ await test('the checker accepts the valid reference forms', async () => {
 });
 
 await test('the catalog step tokens keep the case word before the token', async () => {
-  const source = await readFile(
+  const source = await readPageSource(
     resolve(import.meta.dirname, '../docs/pages/sdlc-development/guides/index.html'),
-    'utf8',
   );
   const tokens = [...source.matchAll(/\{\{SHORT_STEP:([^}]+)\}\}/gu)];
   // A floor, not a count: the catalog names its steps by the token (29 after the withdrawn film's chapter left).

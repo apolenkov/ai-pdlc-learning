@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
+import { readPageSourceSync } from './page-parts.ts';
 
 const tagAttributes = (tag: string): Map<string, string> => {
   const attributes = new Map<string, string>();
@@ -23,7 +24,7 @@ export const deckStylesheetPart = (tag: string): string | undefined => {
 
 export function readAnalyticsDeck(): string {
   const pages = resolve(import.meta.dirname, '../docs/pages/sdlc-development');
-  const html = readFileSync(resolve(pages, 'analytics-process-sdd.html'), 'utf8');
+  const html = readPageSourceSync(resolve(pages, 'analytics-process-sdd.html'));
   return html.replace(/<link\b[^>]*>/giu, (tag) => {
     const part = deckStylesheetPart(tag);
     return part ? `<style>${readFileSync(resolve(pages, part), 'utf8')}</style>` : tag;

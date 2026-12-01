@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { guideContent, readGuideSource } from './guide-content.ts';
+import { readPageSource } from './page-parts.ts';
 
 const assertKiloDefault = (kiloSetup: string) => {
   assert.match(
@@ -95,7 +95,7 @@ const assertKiloDefault = (kiloSetup: string) => {
 };
 
 await test('the canonical resource makes Kilo the course-wide default and scopes the collapsed OpenCode alternative', async () => {
-  const resource = await readFile('docs/pages/sdlc-development/corporate-resources.html', 'utf8');
+  const resource = await readPageSource('docs/pages/sdlc-development/corporate-resources.html');
   const platformSetup =
     resource.match(/<dt>Windows \/ VDI<\/dt>[\s\S]*?<dt>Что ставит npm ci<\/dt>/u)?.[0] ?? '';
   assert.doesNotMatch(
@@ -156,7 +156,7 @@ await test('the canonical resource makes Kilo the course-wide default and scopes
 });
 
 await test('the OpenSpec installation steps pin the CLI and its expected version output', async () => {
-  const resource = await readFile('docs/pages/sdlc-development/corporate-resources.html', 'utf8');
+  const resource = await readPageSource('docs/pages/sdlc-development/corporate-resources.html');
   const install = resource.match(/id="openspec-install-title"[^>]*>[\s\S]*?<\/section>/u)?.[0];
   assert.ok(install, 'missing OpenSpec installation steps');
   assert.ok(install.includes('<code>npm install -g @fission-ai/openspec@2.2.0</code>'));
@@ -164,7 +164,7 @@ await test('the OpenSpec installation steps pin the CLI and its expected version
 });
 
 await test('the installation request covers domain tools only', async () => {
-  const resource = await readFile('docs/pages/sdlc-development/corporate-resources.html', 'utf8');
+  const resource = await readPageSource('docs/pages/sdlc-development/corporate-resources.html');
   const requestTemplate =
     resource.match(/<pre id="installation-request-template"[^>]*>[\s\S]*?<\/pre>/u)?.[0] ?? '';
   assert.match(
@@ -186,7 +186,7 @@ await test('the installation request covers domain tools only', async () => {
 });
 
 await test('Windows and VDI installation uses the Kilo extension without OpenCode or WSL', async () => {
-  const resource = await readFile('docs/pages/sdlc-development/corporate-resources.html', 'utf8');
+  const resource = await readPageSource('docs/pages/sdlc-development/corporate-resources.html');
   const windows = resource.match(/<dt>Windows \/ VDI<\/dt>\s*<dd>([\s\S]*?)<\/dd>/u)?.[1];
   assert.ok(windows);
   assert.match(windows, /kilocode\.kilo-code/u);
@@ -293,7 +293,7 @@ await test('onUI stays out of learner prerequisites and preparation notes', asyn
   for (const [id, note] of Object.entries(env.accessPreparation)) {
     assert.doesNotMatch(note, /onUI/iu, `${id}: onUI must not appear in learner preparation notes`);
   }
-  const catalog = await readFile('docs/pages/sdlc-development/guides/index.html', 'utf8');
+  const catalog = await readPageSource('docs/pages/sdlc-development/guides/index.html');
   const machineWarning =
     catalog.match(
       /<aside class="warning machine-install-warning"[^>]*>([\s\S]*?)<\/aside>/u,

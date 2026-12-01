@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import puppeteer from 'puppeteer-core';
 import { findChrome } from './find-chrome.ts';
+import { readPageSource } from './page-parts.ts';
 
 const ROOT = resolve('.');
 
@@ -359,7 +360,7 @@ await test('reference pages land on hash anchors immediately, keeping the reduce
 });
 
 await test('the intent map links to the analysis levels in the course', async () => {
-  const map = await read('docs/pages/sdlc-development/intent-maturity-map.html');
+  const map = await readPageSource('docs/pages/sdlc-development/intent-maturity-map.html');
   assert.equal(map.match(/href="guides\/index\.html#maturity-levels"/gu)?.length, 2);
   assert.doesNotMatch(map, /href="(?:\.\/)?analysis-maturity-map\.html(?:[#?][^"]*)?"/u);
 });
