@@ -27,6 +27,14 @@ await test('ranges: known remote sha, new ref, unknown remote sha, deleted ref',
   );
 });
 
+await test('a ref name with a no-break space is still checked', () => {
+  const ref = 'refs/heads/fix/a\u00a0b';
+  assert.deepEqual(
+    lintRanges(`${ref} ${A} ${ref} ${ZERO}\n${ref} ${A} ${ref} ${B}\r\n`, (sha) => sha === B),
+    [{ to: A }, { from: B, to: A }],
+  );
+});
+
 const makeRepo = async (t: test.TestContext) => {
   const root = await mkdtemp(join(tmpdir(), 'pre-push-commitlint-'));
   t.after(() => rm(root, { recursive: true, force: true }));
