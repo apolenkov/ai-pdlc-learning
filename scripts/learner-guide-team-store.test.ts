@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { loadGuides, renderGuide } from './learner-guide-test-support.ts';
 import { steps as setup } from '../docs/pages/sdlc-development/guides/content/stage-4-team-step-setup.ts';
 import { steps as repositories } from '../docs/pages/sdlc-development/guides/content/stage-4-team-step-repositories.ts';
 import { steps as timeline } from '../docs/pages/sdlc-development/guides/content/stage-4-team-step-timeline.ts';
 import { steps as legacySources } from '../docs/pages/sdlc-development/guides/content/stage-4-legacy-step-source-copy.ts';
+import { readPageSource } from './page-parts.ts';
 
 await test('team CI selects both a change and its registered Store without prompting', () => {
   const actions = setup[0]!.actions.join('\n');
@@ -48,7 +48,7 @@ await test('team layout and handoff separate meta context from Store and label t
   const handoff = (await renderGuide('3-star')).split('id="implementation"')[1]!;
   assert.match(handoff, /stage-4-requirements[\s\S]*учебный Store-пример/u);
   assert.doesNotMatch(handoff, /Требования редактируются в product-meta/u);
-  const deck = await readFile('docs/pages/sdlc-development/analytics-process-sdd.html', 'utf8');
+  const deck = await readPageSource('docs/pages/sdlc-development/analytics-process-sdd.html');
   assert.match(deck, /отдельный product-specs \(OpenSpec Store\)/u);
   assert.match(deck, /Учебный Store-пример/u);
   assert.doesNotMatch(deck, /OpenSpec в product-meta/u);

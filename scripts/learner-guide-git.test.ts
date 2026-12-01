@@ -8,6 +8,7 @@ import { loadGuides, renderGuide } from './learner-guide-test-support.ts';
 import { renderStrip, STEPS } from '../docs/pages/sdlc-development/route-strip/strip.ts';
 import { crumbItems } from '../docs/pages/sdlc-development/route-strip/crumbs.ts';
 import { routeState } from '../docs/pages/sdlc-development/route-strip/model.ts';
+import { readPageSource } from './page-parts.ts';
 
 const assertDownloadableMarkdownExample = async (stage: LearnerGuides['0a']) => {
   const extra = stage.steps[0]!.advanced ?? '';
@@ -138,9 +139,9 @@ const assertGitBranchesAndFigures = (
 
 await test('the course links Git commands to the eight actions in the standalone guide', async () => {
   const [index, guide, resources] = await Promise.all([
-    readFile('docs/pages/sdlc-development/guides/index.html', 'utf8'),
+    readPageSource('docs/pages/sdlc-development/guides/index.html'),
     readFile('docs/pages/sdlc-development/guides/p2-git.html', 'utf8'),
-    readFile('docs/pages/sdlc-development/corporate-resources.html', 'utf8'),
+    readPageSource('docs/pages/sdlc-development/corporate-resources.html'),
   ]);
   assert.match(
     index,
@@ -253,7 +254,7 @@ await test('Git and Markdown is an independent help guide with a contextual lear
   assert.ok(markdown, '0a: the standalone course teaches Markdown');
   assert.match(markdown.why ?? '', /заголовок[\s\S]*спис[\s\S]*пустая строка/u);
   assert.match(markdown.why ?? '', /построчно/u);
-  const guidesIndex = await readFile('docs/pages/sdlc-development/guides/index.html', 'utf8');
+  const guidesIndex = await readPageSource('docs/pages/sdlc-development/guides/index.html');
   assert.match(
     guidesIndex,
     /href="p2-git\.html"/u,

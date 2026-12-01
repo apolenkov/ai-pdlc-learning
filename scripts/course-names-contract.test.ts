@@ -11,6 +11,7 @@ import { resolveCourseNames } from './course-names.ts';
 import { guideContent } from './guide-content.ts';
 import { pageRedirects, retiredHome, retiredPageRedirects } from './pages-route-manifest.ts';
 import { buildRoute, routeLabel } from '../docs/pages/sdlc-development/route-strip/model.ts';
+import { readPageSource } from './page-parts.ts';
 
 const namesPath = 'docs/pages/sdlc-development/course-names.json';
 const numbered = buildRoute(courseNames, {});
@@ -108,7 +109,7 @@ function assertIndexGuides(source: string) {
 
 await test('the course index names each guide at its stable route and keeps preparation in the map', async () => {
   const index = resolveCourseNames(
-    await readFile(resolve(root, 'docs/pages/sdlc-development/guides/index.html'), 'utf8'),
+    await readPageSource(resolve(root, 'docs/pages/sdlc-development/guides/index.html')),
   );
   assertIndexGuides(index);
   const prep = courseNames.guides['0'];
@@ -264,7 +265,7 @@ await test('course placeholders use unnumbered preparation and stable course and
 
 await test('published catalog resolves the course greeting and numbered menu without placeholders or a duplicate route', async () => {
   const html = placeHtml(
-    await readFile(resolve(root, 'docs/pages/sdlc-development/guides/index.html'), 'utf8'),
+    await readPageSource(resolve(root, 'docs/pages/sdlc-development/guides/index.html')),
     '../',
   );
   assert.ok(
@@ -286,13 +287,11 @@ await test('published catalog resolves the course greeting and numbered menu wit
 });
 
 await test('the course index and the SDD overview call route steps by numbers and the SDD guide by its title', async () => {
-  const index = await readFile(
+  const index = await readPageSource(
     resolve(root, 'docs/pages/sdlc-development/guides/index.html'),
-    'utf8',
   );
-  const overview = await readFile(
+  const overview = await readPageSource(
     resolve(root, 'docs/pages/sdlc-development/analytics-process-sdd.html'),
-    'utf8',
   );
   for (const [name, text] of [
     ['index', index],

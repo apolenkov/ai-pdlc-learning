@@ -1,12 +1,12 @@
 import { type GuideId } from './learner-guide-contract.ts';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { readGuideSource } from './guide-content.ts';
 import { loadGuides, renderGuide, renderedStepHtml } from './learner-guide-test-support.ts';
 import { renderStrip, STEPS } from '../docs/pages/sdlc-development/route-strip/strip.ts';
 import { crumbItems } from '../docs/pages/sdlc-development/route-strip/crumbs.ts';
 import { routeState } from '../docs/pages/sdlc-development/route-strip/model.ts';
+import { readPageSource } from './page-parts.ts';
 
 await test('the delivery practicum renders seven role-led steps after step 5 and an archive after merge', async () => {
   const guide = (await loadGuides()).delivery;
@@ -59,7 +59,7 @@ await test('the delivery practicum renders seven role-led steps after step 5 and
     /Аналитик —[\s\S]*specs\/credit-calculator\/spec\.md[\s\S]*changes\/archive\//u,
   );
   assert.match(archive, /p1-zachem\.html#step-05/u);
-  const catalog = await readFile('docs/pages/sdlc-development/guides/index.html', 'utf8');
+  const catalog = await readPageSource('guides/index.html');
   const section = catalog.slice(
     catalog.indexOf('<section id="implementation"'),
     catalog.indexOf('<section class="route-outcome" aria-labelledby="route-outcome-title"'),

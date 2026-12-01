@@ -8,16 +8,15 @@ import {
 import { routeState } from '../../docs/pages/sdlc-development/route-strip/model.ts';
 import courseNames from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import { readIntentPageSource } from '../course-map.ts';
+import { readPageSource } from '../page-parts.ts';
 
 await test('the map and back arrows follow the course order, with a separate prerequisite on the first intent card', async () => {
   const pages = {
-    analysis: await readFile(
+    analysis: await readPageSource(
       resolve(import.meta.dirname, '../../docs/pages/sdlc-development/guides/index.html'),
-      'utf8',
     ),
     // The intent map is a generated part: compare against the page as the build publishes it.
     intent: await readIntentPageSource(),

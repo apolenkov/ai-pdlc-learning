@@ -1,0 +1,77 @@
+    <section class="slide slide--dark is-active" id="slide-1" data-slide="1" aria-labelledby="slide-1-title" tabindex="-1">
+      <div class="slide-head">
+        <div>
+          <p class="eyebrow">классический SDLC</p>
+          <h1 class="hero-title" id="slide-1-title">Разработка ускорилась. Теперь важен <span>весь путь.</span></h1>
+          <p class="hero-claim">Сравниваем весь путь изменения — от замысла и спецификации до проверки, выпуска и наблюдаемого результата.</p>
+        </div>
+      </div>
+      <div class="slide-content">
+        <section class="opening-context" aria-label="Смена фокуса в классическом жизненном цикле разработки">
+          <article><span class="context-label">ПРОБЛЕМА · фокус на разработке</span><p>В классическом SDLC основная сложность и время часто воспринимаются как задача разработки.</p></article>
+          <article><span class="context-label">ЦЕЛЬ · фокус на спецификации</span><p>Когда код создаётся быстрее, внимание смещается к спецификации, ревью и подтверждению результата.</p></article>
+        </section>
+        <section class="stage-map local-flow-panel" aria-label="Семь этапов классического SDLC и смещение фокуса к спецификации">
+          <div class="visual-kicker"><span>Классический SDLC, для сравнения</span><strong>Фокус: спецификация и проверка</strong></div>
+          <div class="local-flow">
+            <div class="stage"><span class="stage-number">01</span><span class="stage-label">Планирование</span><span class="card-copy">цель и приоритет</span></div>
+            <div class="stage stage--active" aria-current="step"><span class="stage-number">02</span><span class="stage-label">Анализ и спецификация</span><span class="card-copy">границы и условия готовности</span></div>
+            <div class="stage stage--active"><span class="stage-number">03</span><span class="stage-label">Дизайн</span><span class="card-copy">решение и архитектура</span></div>
+            <div class="stage"><span class="stage-number">04</span><span class="stage-label">Разработка</span><span class="card-copy">реализация быстрее</span></div>
+            <div class="stage"><span class="stage-number">05</span><span class="stage-label">Тестирование</span><span class="card-copy">проверка качества</span></div>
+            <div class="stage"><span class="stage-number">06</span><span class="stage-label">Развёртывание</span><span class="card-copy">проверка в среде</span></div>
+            <div class="stage stage--target"><span class="stage-number">07</span><span class="stage-label">Эксплуатация</span><span class="card-copy">эффект и обратная связь</span></div>
+          </div>
+        </section>
+        <section class="evidence-strip" aria-label="Отраслевые сигналы и измерения команды">
+          <article><strong>Отраслевая рамка</strong><span>Жизненный цикл включает больше, чем написание кода.</span></article>
+          <article><strong>Опросы</strong><span>85% считают, что узкое место сместилось с написания кода на ревью и проверку; 79% отмечают рост личной продуктивности без ускорения поставки (GitLab, 1528 респондентов, 06.2026).</span></article>
+          <article><strong>Что проверяем у себя</strong><span>Локальное узкое место и время на спецификацию измеряем на данных своей команды.</span></article>
+        </section>
+        <p class="slide-links"><a href="https://dora.dev/guides/dora-metrics/" target="_blank" rel="noopener noreferrer">DORA: метрики потока <span aria-hidden="true">↗</span></a><a href="https://about.gitlab.com/press/releases/2026-06-23-gitlab-research-reveals-organizations-are-generating-ai-code-faster-than-they-can-control-it/" target="_blank" rel="noopener noreferrer">GitLab: внешний сигнал <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <footer class="slide-footer"><span class="slide-number">01 / 07</span><span>SDLC сохраняет семь этапов; меняется управленческий фокус — к спецификации и ревью.</span></footer>
+    </section>
+
+    <section class="slide slide--dark" id="slide-2" data-slide="2" aria-labelledby="slide-2-title">
+      <header class="slide-head">
+        <div><p class="eyebrow">концепция</p><h2 class="slide-title" id="slide-2-title">Разработка, управляемая спецификацией <span>(Specification-Driven Development, SDD)</span></h2><p class="lead">Спецификация — проверяемый план до генерации кода: цель, границы, сценарии и условия готовности. Результаты проверок могут потребовать скорректировать спецификацию.</p></div>
+      </header>
+      <div class="slide-content two-column">
+        <article class="definition">
+          <span class="definition-term">SDD</span>
+          <p><strong>Specification-Driven Development</strong> — сначала формулируем, <strong>что должно измениться</strong>, затем пропускаем это через проверки качества и передаём команде разработки. Подтверждения показывают, что нужно оставить, а что — скорректировать.</p>
+          <section class="spec-anatomy" aria-label="Состав качественной спецификации"><div><strong>Цель изменения</strong>зачем это нужно</div><div><strong>Границы изменения</strong>что входит и не входит</div><div><strong>Сценарии</strong>как ведёт себя система</div><div><strong>Условия готовности</strong>как подтвердим результат</div></section>
+        </article>
+        <div class="sdd-loop-column">
+        <ol class="loop" aria-label="Цикл разработки, управляемой спецификацией">
+          <li><span class="loop-index">01</span><span class="loop-label">Спецификация · цель и границы</span><span class="loop-arrow">→</span></li>
+          <li><span class="loop-index">02</span><span class="loop-label">Проверки качества · полнота и согласованность</span><span class="loop-arrow">→</span></li>
+          <li><span class="loop-index">03</span><span class="loop-label">Реализация · человек + модель</span><span class="loop-arrow">→</span></li>
+          <li><span class="loop-index">04</span><span class="loop-label">Подтверждения · код, тесты и условия готовности</span><span class="loop-arrow">→</span></li>
+          <li><span class="loop-index">05</span><span class="loop-label">Коррекция · уточняем спецификацию</span><span class="loop-arrow">↺</span></li>
+        </ol>
+        </div>
+      </div>
+      <p class="slide-links"><a href="guides/s1-git.html">Инструкция: спецификация <span aria-hidden="true">→</span></a><a href="guides/s2-review.html">Инструкция: проверка <span aria-hidden="true">→</span></a></p>
+      <footer class="slide-footer"><span class="slide-number">02 / 07</span><span>SDD переносит проверку на уровень цели и границ изменения до кода.</span></footer>
+    </section>
+
+    <section class="slide slide--dark" id="slide-3" data-slide="3" aria-labelledby="slide-3-title">
+      <header class="slide-head">
+        <div><p class="eyebrow">матрица процесса</p><h2 class="slide-title" id="slide-3-title">Четыре слоя делают путь <span>проверяемым</span></h2><p class="lead">Каждый слой добавляет артефакт и явную проверку. Так устроен путь изменения в целевой модели.</p></div>
+        <p class="slide-note">Сначала фиксируем замысел (шапка и пять частей: проблема, результат, границы, признаки успеха, открытые вопросы), затем добавляем версию, независимое содержание и техническую готовность.</p>
+      </header>
+      <div class="slide-content">
+        <section class="process-matrix" aria-label="Четыре слоя процесса анализа">
+          <div class="process-matrix-head"><span>Слой</span><span>Проблема</span><span>Артефакт и инструменты</span><span>Проверка</span><span>Качество результата</span></div>
+          <article class="process-matrix-row process-layer--1"><div class="process-layer-label"><strong>01 · замысел</strong><span>Передача идеи</span></div><div data-label="Проблема" class="process-tile process-tile--was"><b>Word · Google Docs · чат · почта</b><span>Идея передаётся вручную; задача приходит без обязательного ревью.</span></div><div data-label="Артефакт и инструменты" class="process-tile"><b>intent.md в Git</b><span>Что нужно и зачем — в одном файле с историей версий.</span></div><div data-label="Проверка" class="process-tile"><b>Инициатор · владелец решения</b><span>Инициатор подтверждает смысл, владелец решения принимает замысел.</span></div><div data-label="Качество результата" class="process-tile process-tile--quality"><b>Замысел согласован</b><span>От него считаются требования.</span></div></article>
+          <article class="process-matrix-row process-layer--2"><div class="process-layer-label"><strong>02 · спецификация</strong><span>Единая версия</span></div><div data-label="Проблема" class="process-tile process-tile--was"><b>Документ отдельно от кода</b><span>Версии расходятся, решения остаются в переписке.</span></div><div data-label="Артефакт и инструменты" class="process-tile"><b>Markdown-спецификация в Git</b><span>Границы, сценарии и условия готовности. Confluence — зеркало Git; рекомендуется GitLab.</span></div><div data-label="Проверка" class="process-tile"><b>Проверка автора</b><span>Факты и полнота до передачи дальше.</span></div><div data-label="Качество результата" class="process-tile process-tile--quality"><b>Готово к проверке</b><span>Есть версия, которую можно проверить.</span></div></article>
+          <article class="process-matrix-row process-layer--3"><div class="process-layer-label"><strong>03 · содержание</strong><span>Независимый контроль</span></div><div data-label="Проблема" class="process-tile process-tile--was"><b>Ревью по желанию</b><span>Одобрение не привязано к версии документа.</span></div><div data-label="Артефакт и инструменты" class="process-tile"><b>Git · версия спецификации · Jira</b><span>Артефакты остаются прослеживаемыми.</span></div><div data-label="Проверка" class="process-tile"><b>Владелец продукта · аналитик</b><span>«Это то, что я просил» — смысл, полнота и проверяемость.</span></div><div data-label="Качество результата" class="process-tile process-tile--quality"><b>Одобрение и комментарий</b><span>Содержание проверено независимыми ролями.</span></div></article>
+          <article class="process-matrix-row process-layer--4"><div class="process-layer-label"><strong>04 · готовность</strong><span>Связи и решение</span></div><div data-label="Проблема" class="process-tile process-tile--was"><b>Реализуемость после старта</b><span>Ограничения выясняются уже в разработке.</span></div><div data-label="Артефакт и инструменты" class="process-tile"><b>OpenSpec · product-meta</b><span>Затронутые сервисы и ограничения.</span></div><div data-label="Проверка" class="process-tile-pair"><div class="process-tile"><b>Техлид</b><span>Реализуемость, ИБ и тестируемость; слияние после одобрения и комментариев.</span></div><div class="process-tile"><b>Архитектор</b><span>Комментарий по признакам или при споре.</span></div></div><div data-label="Качество результата" class="process-tile process-tile--quality"><b>Одобрение и комментарии</b><span>Изменение готово к разработке.</span></div></article>
+        </section>
+        <p class="slide-links"><a href="guides/s2-review.html">Инструкция: проверка <span aria-hidden="true">→</span></a><a href="guides/s3-openspec.html">Инструкция: OpenSpec <span aria-hidden="true">→</span></a></p>
+      </div>
+      <footer class="slide-footer"><span class="slide-number">03 / 07</span><span>Четыре слоя — от замысла до готовности — делают проверку видимой.</span></footer>
+    </section>
+

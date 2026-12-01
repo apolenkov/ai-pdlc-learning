@@ -16,6 +16,7 @@ import {
   GUIDE_VIDEOS,
 } from './guide-video.ts';
 import { fixture, playerFixture, placeFilm } from './guide-video-test-support.ts';
+import { readPageSource } from './page-parts.ts';
 
 await test('without the mp4 the built page is untouched', async (t) => {
   const { root, out, page } = await fixture(false);
@@ -202,9 +203,8 @@ await test('the main player is in the lesson goal without file links or a duplic
   }
   // Owner's word 19.10 10:02: no "now playing" line, no key hints and no transcript under the film.
   assert.doesNotMatch(markup, /lesson-video__(now|keys)|Клавиши|Сейчас:|К тексту шага/u);
-  const map = await readFile(
+  const map = await readPageSource(
     resolve(import.meta.dirname, '..', 'docs/pages/sdlc-development/guides/index.html'),
-    'utf8',
   );
   assert.equal(
     [

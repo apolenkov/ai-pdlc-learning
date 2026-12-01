@@ -8,6 +8,12 @@
 - Карта курса на `guides/intent.html` тоже не в странице: между пустыми маркерами `<!-- course-map:start/end -->`
   сборка вставляет генерируемую часть `guides/intent/course-map.html` (пишет `scripts/course-map.ts --write`),
   чтобы страница оставалась ниже лимита agent-size-guard. Правьте страницу, часть не трогайте.
+  Так же устроена карта на `guides/index.html`: часть `guides/index/course-map.html`.
+- Большие страницы (`guides/index.html`, `corporate-resources.html`, `intent-maturity-map.html`,
+  `analytics-process-sdd.html`) — каркас и части: маркер `<!-- page-part: имя -->` в каркасе сборка заменяет
+  файлом `<страница>/имя` без одного завершающего перевода строки. Правьте каркас или часть; выросшую часть
+  делите на две. Каждый HTML-исходник и каждая часть — не больше 20 000 байт (тест `scripts/page-parts.test.ts`).
+  Тесты читают страницу целиком через `readPageSource` из `scripts/page-parts.ts`, не каркас.
 - Тексты шагов учебников лежат в `guides/content/*.ts`: один модуль на шаг, модуль этапа собирает шаги.
   Модуль не больше 20 000 байт (лимит agent-size-guard, тест `scripts/guide-content-size.test.ts`):
   выросший шаг выносите в новый модуль, крупный рисунок или длинное поле шага — в свой файл.

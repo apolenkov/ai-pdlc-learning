@@ -7,6 +7,7 @@ import test from 'node:test';
 import { buildHelpReferencePages } from './help-reference/build.ts';
 import { helpReferenceCatalog } from './help-reference/catalog.ts';
 import type { HelpReferenceCatalog } from './help-reference/types.ts';
+import { readPageSource } from './page-parts.ts';
 
 await test('the glossary contains the course terms and counts the rows in each section and index link', async () => {
   const { glossaryGroups, sources } = helpReferenceCatalog;
@@ -34,7 +35,7 @@ await test('the glossary contains the course terms and counts the rows in each s
   );
   assert.ok(pages.length > 20, `${pages.length} pages`);
   for (const page of pages) {
-    const text = await readFile(`docs/pages/sdlc-development/${page}`, 'utf8');
+    const text = await readPageSource(`docs/pages/sdlc-development/${page}`);
     assert.doesNotMatch(
       text,
       /Wiki\.js|Document Cloud|HiveTrace|Диаграмма Ганта|ИТ[0-4]|ИБ[0-4]/u,

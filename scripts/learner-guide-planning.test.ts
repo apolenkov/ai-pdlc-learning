@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import { guideContent } from './guide-content.ts';
@@ -9,6 +8,7 @@ import {
   visibleStepText,
 } from './learner-guide-contract.ts';
 import { loadGuides, renderGuide, renderedStepHtml } from './learner-guide-test-support.ts';
+import { readPageSource } from './page-parts.ts';
 
 await test('C13 preserves branch checks before creation and scopes the step 3 alternate entry', async () => {
   const guides = await loadGuides();
@@ -398,9 +398,8 @@ await test('SDD and step 5 pages use the five-part intent, named review and acce
 });
 
 await test('one acceptance rule on the course page distinguishes manager approval from reviewer comments and the five stage pages link to it', async () => {
-  const index = await readFile(
+  const index = await readPageSource(
     resolve(import.meta.dirname, '../docs/pages/sdlc-development/guides/index.html'),
-    'utf8',
   );
   const rule = index.match(/<p id="acceptance-rule">([\s\S]*?)<\/p>/u)?.[1];
   assert.equal(index.match(/id="acceptance-rule"/gu)?.length, 1, 'one acceptance rule');

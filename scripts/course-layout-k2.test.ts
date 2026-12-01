@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { mountFixture } from './route-strip-test-support.ts';
 import { renderGuide } from './learner-guide-test-support.ts';
@@ -9,6 +8,8 @@ import {
   STEPS_INTENT,
 } from '../docs/pages/sdlc-development/route-strip/strip.ts';
 import { routeState } from '../docs/pages/sdlc-development/route-strip/model.ts';
+import { readPageSource } from './page-parts.ts';
+import { fileURLToPath } from 'node:url';
 
 await test('a detailed practice card switches the map from preparation to the viewed step', (t) => {
   const f = mountFixture(t, true);
@@ -53,9 +54,8 @@ await test('the OpenSpec exercise crops the original and opens the full-resoluti
 });
 
 await test('the step five route card separates its inputs, output, and ordered actions', async () => {
-  const source = await readFile(
-    new URL('../docs/pages/sdlc-development/guides/index.html', import.meta.url),
-    'utf8',
+  const source = await readPageSource(
+    fileURLToPath(new URL('../docs/pages/sdlc-development/guides/index.html', import.meta.url)),
   );
   const card = source.match(
     /<aside[^>]+aria-labelledby="star-route-title"[^>]*>([^]*?)<\/aside>/u,

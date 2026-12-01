@@ -1,0 +1,84 @@
+        <article id="step-resources" class="resource-card resource-card--corporate">
+          <header><h3 id="step-needs-title">Что нужно по шагам</h3></header>
+          <div class="reference-table-wrap">
+            <table class="reference-table" aria-labelledby="step-needs-title">
+              <thead><tr><th scope="col" style="position: static">Шаг</th><th scope="col" style="position: static">Что нужно</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1. Требования в Git</th><td data-label="Что нужно"><a href="#jira">Jira</a> и <a href="#git">GitLab</a>: вход и доступ; <a href="#tools">Git и VS Code</a>; для блоков «С моделью» — <a href="#kilo-vscode">Kilo Code</a>.</td></tr>
+                <tr><th scope="row">2. Проверяем и согласуем</th><td data-label="Что нужно">Тот же комплект, что на шаге 1; продолжайте в той же рабочей копии.</td></tr>
+                <tr><th scope="row">3. Изменение в OpenSpec</th><td data-label="Что нужно">Тот же комплект, что на шаге 1, плюс <a href="#tools">Node.js 22.20.0+ и OpenSpec CLI</a>.</td></tr>
+                <tr><th scope="row">4. Команда продукта</th><td data-label="Что нужно">Только браузер: Git и OpenSpec CLI на этом шаге не нужны.</td></tr>
+                <tr><th scope="row">5. Контекст продукта</th><td data-label="Что нужно">Git, Node.js 22.20.0+, npm и OpenSpec CLI; VS Code с Kilo Code и утверждённой моделью; право создать задачу в проекте вашей команды и связать её с учебным эпиком курса.</td></tr>
+                <tr><th scope="row">6а. Начинаем требования для нового продукта</th><td data-label="Что нужно">Выданный организатором пустой репозиторий; Git, Node.js 22.20.0+, OpenSpec CLI; VS Code с Kilo Code и моделью.</td></tr>
+                <tr><th scope="row">6б. Описываем действующий продукт</th><td data-label="Что нужно">Выданная база legacy; Git для своей копии базы, Word и экспорт текста из Confluence; VS Code с Kilo Code и моделью.</td></tr>
+                <tr><th scope="row">7. Практикум разработки</th><td data-label="Что нужно">Принятая база шага 5 и две папки — форк требований и копия кода; нужны Git, OpenSpec CLI и VS Code с Kilo Code и моделью.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+        <article id="jira" class="resource-card resource-card--corporate">
+          <header><h3>Jira</h3><span class="resource-card__action">Адрес — в корпоративной инструкции</span></header>
+          <dl><div><dt>Как войти</dt><dd>Откройте Jira, войдите с корпоративной учётной записью и выберите проект вашей команды.</dd></div><div><dt>Кто выдаёт доступ</dt><dd>администраторы проекта вашей команды; их список выдаёт организатор курса.</dd></div><div><dt>Если не получилось</dt><dd>Если Jira не открывается, проверьте рабочую сеть и запросите сетевой доступ. Если Jira открывается, но проект вашей команды недоступен, обратитесь к любому администратору проекта.</dd></div><div><dt>Проверка готовности</dt><dd>Проект вашей команды открывается, а разрешённые вашей ролью действия доступны.</dd></div></dl>
+        </article>
+
+        <article id="git" class="resource-card resource-card--corporate">
+          <header><h3>Корпоративный GitLab</h3></header>
+          <dl><div><dt>Как войти</dt><dd>Откройте GitLab и выберите вход через корпоративный <strong>SAML Single Sign-On</strong>. Если система не открывается, проверьте подключение к рабочей сети и запросите доступ к рабочей сети; вход выполняется кнопкой SAML.</dd></div><div><dt>Кто выдаёт доступ</dt><dd>Корпоративная система Git: SAML-вход, доступ к группе вашей команды и право создать fork учебного репозитория в личном namespace. Write в центральном репозитории не нужен; <code>main</code> защищена, работайте в личных ветках <code>course/&lt;login&gt;/...</code>.</dd></div><div><dt>Если не получилось</dt><dd>Если fork не создаётся, проверьте рабочую сеть и разрешённый namespace. Если push отклонён, выполните <code>git remote get-url origin</code>: адрес должен вести в ваш namespace; затем проверьте имя личной ветки. Если корпоративная политика запрещает fork, остановитесь и сообщите организатору.</dd></div><div><dt>Проверка готовности</dt><dd>Личная ветка <code>course/&lt;login&gt;/...</code> отправлена в <code>origin</code> и не отстаёт от него, а MR создан внутри fork; как это проверить, описано в блоке «Токен и Git CLI: авторизация и диагностика». Получите одобрение владельца продукта и комментарии аналитика и техлида; архитектора подключите по признакам или при споре. Затем можно объединить MR с личной base-веткой fork. Модель одобрение не даёт.</dd></div></dl>
+
+          <section class="resource-card__request" aria-labelledby="git-vscode-path-title">
+            <h4 id="git-vscode-path-title">Основной путь: fork в GitLab → клонирование и работа в VS Code</h4>
+            <p>Создайте личный fork учебного репозитория из группы вашей команды и откройте его в VS Code: сами действия коротко повторяет <a href="guides/p2-git.html#git-process-title">карта Git-процесса</a>, подробности и пояснения — в подготовке «Markdown, Git, GitLab». Каждому действию соответствует место на карте: <a href="guides/p2-git.html#git-process-fork">Fork и Clone</a> → <a href="guides/p2-git.html#git-process-branch">Create Branch</a> → <a href="guides/p2-git.html#git-process-change">правка и diff</a> → <a href="guides/p2-git.html#git-process-commit">Stage и Commit</a> → <a href="guides/p2-git.html#git-process-push">Push</a> → <a href="guides/p2-git.html#git-process-pr">MR</a> → <a href="guides/p2-git.html#git-process-review">review</a> → <a href="guides/p2-git.html#git-process-merge">merge</a>.</p>
+          </section>
+
+          <details class="resource-more">
+            <summary>Токен и Git CLI: авторизация и диагностика (продвинутый уровень)</summary>
+            <div class="resource-more__body">
+              <p>Терминальный Git и запрос пароля из VS Code при работе по HTTPS используют личный токен доступа, а не пароль домена.</p>
+              <ol class="resource-steps">
+                <li>Войдите в GitLab через <strong>SAML Single Sign-On</strong>.</li>
+                <li>Создайте токен: аватар → <strong>Edit profile</strong> → <strong>Access tokens</strong> → <strong>Add new token</strong>; имя <code>course-git</code>, срок действия — короткий, scopes <code>read_repository</code> и <code>write_repository</code>; скопируйте токен сразу — он показывается один раз.</li>
+                <li>При первом <code>clone</code> или <code>push</code>: <strong>Username</strong> — корпоративный логин GitLab, <strong>Password</strong> — токен, а не пароль домена.</li>
+                <li>Проверьте доступ к репозиторию: <code>git ls-remote https://&lt;адрес GitLab&gt;/&lt;логин&gt;/&lt;репозиторий&gt;.git</code>. Увидите список ссылок репозитория — ветки и теги; если вместо него появилась ошибка доступа, проверьте токен и вход через SAML.</li>
+                <li>Проверьте менеджер учётных данных: <code>git config --global --get credential.helper</code>. Увидите имя помощника, например <code>manager</code> на Windows или <code>osxkeychain</code> на macOS; пустой ответ значит, что Git будет спрашивать логин и токен при каждом действии.</li>
+                <li>Обновите сведения об удалённых ветках: <code>git fetch</code>. Команда завершится без ошибок и покажет новые ветки, если они появились.</li>
+                <li>Проверьте свою ветку: <code>git status --short --branch</code>. В строке с вашей веткой видно, на сколько она ушла вперёд или отстала от <code>origin</code>.</li>
+                <li>Токен не вставляйте в чат, файлы, URL и скриншоты; при утечке отзовите его в <strong>Access tokens</strong> и выпустите новый.</li>
+              </ol>
+            </div>
+          </details>
+        </article>
+
+        <article id="confluence" class="resource-card resource-card--corporate">
+          <header><h3>Confluence</h3><span class="resource-card__action">Адрес — в корпоративной инструкции</span></header>
+          <dl><div><dt>Как войти</dt><dd>Откройте Confluence и войдите с корпоративной учётной записью.</dd></div><div><dt>Кто выдаёт доступ</dt><dd>Владелец нужной страницы или пространства.</dd></div><div><dt>Если не получилось</dt><dd>Если Confluence не открывается, проверьте рабочую сеть и запросите сетевой доступ. Если вход выполнен, но страница закрыта, запросите права у её владельца.</dd></div><div><dt>Проверка готовности</dt><dd>Открывается именно нужная страница или пространство.</dd></div></dl>
+        </article>
+
+        <article id="ai" class="resource-card resource-card--corporate">
+          <header><h3>Корпоративный ИИ</h3><span class="resource-card__action">Инструкцию выдаёт организатор курса</span></header>
+          <dl><div><dt>Как начать</dt><dd><ol class="resource-steps"><li>Откройте инструкцию и войдите.</li><li>Выберите утверждённый инструмент и модель по инструкции.</li><li>Отправьте тестовый запрос.</li></ol></dd></div><div><dt>Кто выдаёт доступ</dt><dd>Ответственный, указанный в корпоративной инструкции.</dd></div><div><dt>Если не получилось</dt><dd>При недоступной инструкции запросите сетевой доступ. При ошибке модели остановитесь и передайте ответственному точный текст ошибки без ключей и других секретов.</dd></div><div><dt>Проверка готовности</dt><dd>Тестовый запрос к корпоративной модели возвращает ответ.</dd></div></dl>
+
+          <section class="resource-card__request" aria-labelledby="ai-access-request-title">
+            <h4 id="ai-access-request-title">Текст обращения к администратору модели</h4>
+            <p>Для учебного маршрута укажите цель и проект в заявке на доступ к корпоративной LLM. Подставьте свой корпоративный логин и выданную учебную задачу.</p>
+            <button class="copy-request" type="button" data-copy="#ai-access-request-template">Скопировать текст заявки</button>
+            <span class="copy-status" role="status" aria-live="polite"></span>
+            <pre id="ai-access-request-template" class="resource-request-template" tabindex="0">Заявка на доступ к корпоративной LLM
+
+Цель использования: прохождение учебного маршрута SDD (Custom Development) —
+подготовка плановых документов OpenSpec (proposal, спецификации, design, tasks)
+и ИИ-ревью требований. Нужные сценарии: Brainstorming, Research, анализ,
+планирование, реализация и ревью. Использование только для обучения,
+не для продуктового кода.
+
+Для бюджета: доступ и потребление утверждённой модели для <число участников>
+на <период обучения>. Лимит и модель — по корпоративной политике.
+
+Проект: проект вашей команды, учебный эпик курса
+(либо выданная учебная задача в этом проекте).
+
+Корпоративный логин: <ваш логин>
+
+Пароли, токены и ключи к заявке не прикладывайте.</pre>
+          </section>
+        </article>
+

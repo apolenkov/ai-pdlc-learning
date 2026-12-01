@@ -1,0 +1,17 @@
+        <article id="tools" class="resource-card resource-card--corporate">
+          <span id="installation" class="anchor-alias" aria-hidden="true"></span>
+          <header><h3>Установка инструментов</h3><div class="action-group"><a class="resource-card__action" href="https://openspec.dev/docs/installation" target="_blank" rel="noopener noreferrer">OpenSpec</a><a class="resource-card__action" href="https://github.com/onllm-dev/onUI" target="_blank" rel="noopener noreferrer">onUI</a></div></header>
+          <aside class="resource-warning" role="note"><strong>Установка и ИБ:</strong> на доменной Windows и в VDI установку инструментов курса согласуйте с ИБ/ИТ по заявке. Для работы с моделью используйте Kilo Code в VS Code. Установку onUI для авторов и проверяющих тоже согласуйте. OpenCode можно выбрать только на личном компьютере с macOS или Linux. Для личных машин используйте официальные инструкции из этой карточки. Если загрузка или магазин расширений заблокированы, запросите согласованный корпоративный пакет.</aside>
+
+          <section class="resource-card__request" aria-labelledby="openspec-install-title">
+            <h4 id="openspec-install-title">OpenSpec CLI: установка из npm</h4>
+            <p><strong>Единый рецепт курса для всех ОС — npm-вариант <a href="https://openspec.dev/docs/installation" target="_blank" rel="noopener noreferrer">официальной инструкции OpenSpec</a>.</strong> Для установки OpenSpec 2.2.0 через npm нужен Node.js 22.20.0 или новее. Инструменты для вашего шага — в таблице «Что нужно по шагам». На Windows и в VDI глобальную установку выполняйте только согласованным пакетом и выданными правами после <a href="#installation-request">заявки на установку ПО</a>; sudo и обходные схемы не применяйте.</p>
+            <ol class="resource-steps">
+              <li>Для курса проверьте Node.js версии <code>22.20.0</code> или новее: <code>node --version</code>. Если версия ниже, установите Node.js LTS с <a href="https://nodejs.org/en/download/" target="_blank" rel="noopener noreferrer">официальной страницы</a>.</li>
+              <li>Установите CLI закреплённой курсом версии: <code>npm install -g @fission-ai/openspec@2.2.0</code>. Эта версия закреплена в <code>package-lock.json</code> учебных репозиториев.</li>
+              <li>Проверьте установку: <code>openspec --version</code> должна вывести <code>2.2.0</code>. В учебном проекте после <code>npm ci</code> проверьте локальную версию командой <code>npm exec -- openspec --version</code>. Ожидайте тот же номер.</li>
+              <li>Когда дойдёте до инициализации, выполните команду из гайда в корне проекта.</li>
+            </ol>
+            <p>Если нужен только CLI, выберите автономный установщик для своей ОС в <a href="https://openspec.dev/docs/installation" target="_blank" rel="noopener noreferrer">инструкции OpenSpec</a> и проверьте <code>openspec --version</code>. Для <code>npm ci</code> и тестов учебного проекта нужен Node.js. На Windows и в VDI используйте согласованный пакет.</p>
+          </section>
+

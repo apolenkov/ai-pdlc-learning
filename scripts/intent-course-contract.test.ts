@@ -26,6 +26,7 @@ import {
 import { guideContent } from './guide-content.ts';
 import { pageOutputPaths } from './pages-route-manifest.ts';
 import { overview } from '../docs/pages/sdlc-development/guides/content/stage-i-overview.ts';
+import { readPageSource } from './page-parts.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const readSource = (path: string): Promise<string> => readFile(resolve(root, path), 'utf8');
@@ -177,7 +178,7 @@ await test('intent course page carries the strip hook and the overview copy', as
 });
 
 await test('the intent course scale takes its level names from the maturity map and stops at level 3', async () => {
-  const map = await readSource('docs/pages/sdlc-development/intent-maturity-map.html');
+  const map = await readPageSource('docs/pages/sdlc-development/intent-maturity-map.html');
   const mapLevels = [...map.matchAll(/<h3>([^<]+)<\/h3>/gu)].map((match) => match[1]!.trim());
   const names = overview.levels.map((level) => level.name.replace(/^Уровень \d+ · /u, ''));
   assert.deepEqual(names, ['Записано', 'Проверяемо', 'В репозитории с одобрением']);

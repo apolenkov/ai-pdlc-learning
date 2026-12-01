@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
+import { readPageSource } from './page-parts.ts';
 
 const site = (path: string) =>
-  readFile(new URL(`../docs/pages/sdlc-development/${path}`, import.meta.url), 'utf8');
+  path.endsWith('.html')
+    ? readPageSource(`docs/pages/sdlc-development/${path}`)
+    : readFile(new URL(`../docs/pages/sdlc-development/${path}`, import.meta.url), 'utf8');
 const enhancements = (file: string) => site(`guides/learning-enhancements/${file}`);
 
 /** Declarations of the rule whose selector list is exactly `selector`. */

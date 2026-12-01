@@ -5,6 +5,7 @@ import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 
 import { guideContent, readGuideSource } from './guide-content.ts';
+import { readPageSource } from './page-parts.ts';
 
 const root = resolve(import.meta.dirname, '..');
 
@@ -55,7 +56,13 @@ await test('visible course pages use titles instead of numbered block labels', a
   ).filter((file): file is string => file !== undefined);
   const violations: string[] = [];
   for (const file of present)
-    checkVisibleCourseText(file, await readFile(resolve(directory, file), 'utf8'), violations);
+    checkVisibleCourseText(
+      file,
+      file.endsWith('.html')
+        ? await readPageSource(resolve(directory, file))
+        : await readFile(resolve(directory, file), 'utf8'),
+      violations,
+    );
   // The HTML shells receive their instructional copy from both browser scripts.
   const source = await readGuideSource();
   for (const stage of Object.keys(guideContent.stages)) {

@@ -10,6 +10,7 @@ import {
   renderedStepHtml,
   disclosureText,
 } from './learner-guide-test-support.ts';
+import { readPageSource } from './page-parts.ts';
 
 await test('legacy entry teaches the first Change, preserves the step 5 rail and separates archive from analysis', async () => {
   const html = await renderGuide('4-legacy');
@@ -308,7 +309,7 @@ await test('the team page is a five-step step 5 sub-page that does not promise p
     'the template shown on the page is the file in the standard',
   );
   assert.match(html, /Default\.md/u);
-  const index = await readFile('docs/pages/sdlc-development/guides/index.html', 'utf8');
+  const index = await readPageSource('docs/pages/sdlc-development/guides/index.html');
   assert.match(index, /href="s4-team\.html"/u, 'the catalog links the team page');
   assert.match(
     await readFile('standards/sdlc-analysis-standard/tools/standard-cli.ts', 'utf8'),

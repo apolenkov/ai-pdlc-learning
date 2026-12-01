@@ -6,6 +6,7 @@ import test from 'node:test';
 
 import { buildHelpReferencePages } from './help-reference/build.ts';
 import { replaceSiteNavigation } from './site-navigation-contract.ts';
+import { readPageSource } from './page-parts.ts';
 
 const pages = resolve('docs/pages/sdlc-development');
 const generated = ['glossary.html', 'roles.html'];
@@ -20,7 +21,9 @@ await test('only the two generated reference pages carry the marker after the do
   }
   for (const name of ['intent-maturity-map.html', 'help-reference.css']) {
     assert.doesNotMatch(
-      await readFile(resolve(pages, name), 'utf8'),
+      name.endsWith('.html')
+        ? await readPageSource(resolve(pages, name))
+        : await readFile(resolve(pages, name), 'utf8'),
       /(?:<!--|\/\*)\s*GENERATED/iu,
       name,
     );

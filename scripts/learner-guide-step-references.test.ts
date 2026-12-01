@@ -16,6 +16,7 @@ import {
   svgNodes,
   visibleText,
 } from './learner-guide-step-reference-rules.ts';
+import { readPageSource } from './page-parts.ts';
 
 /* TASK-571: runs of the «шаг N «Имя»» rule over the course. The tables and the checker live
    in learner-guide-step-reference-rules.ts; this file owns the sources, the floors that stop
@@ -228,9 +229,8 @@ await test('the checker accepts the valid reference forms', async () => {
 });
 
 await test('the catalog step tokens keep the case word before the token', async () => {
-  const source = await readFile(
+  const source = await readPageSource(
     resolve(import.meta.dirname, '../docs/pages/sdlc-development/guides/index.html'),
-    'utf8',
   );
   const tokens = [...source.matchAll(/\{\{SHORT_STEP:([^}]+)\}\}/gu)];
   // A floor, not a count: the catalog names its steps by the token (29 after the withdrawn film's chapter left).

@@ -6,6 +6,7 @@ import { readIntentPageSource } from './course-map.ts';
 import { addGuideVideo } from './guide-video.ts';
 import { fixture, playerFixture } from './guide-video-test-support.ts';
 import { renderGuide } from './learner-guide-test-support.ts';
+import { readPageSource } from './page-parts.ts';
 
 const SITE_DIR = resolve(import.meta.dirname, '..', 'docs/pages/sdlc-development');
 const GUIDES_DIR = join(SITE_DIR, 'guides');
@@ -16,7 +17,7 @@ const stepLinks = async (file: string): Promise<{ page: string; step: string }[]
   const html =
     file === 'guides/intent.html'
       ? await readIntentPageSource()
-      : await readFile(join(SITE_DIR, file), 'utf8');
+      : await readPageSource(join(SITE_DIR, file));
   return [...html.matchAll(/href="[^"#]*?([a-z0-9-]+\.html)#(step-[a-z0-9-]+)"/gu)].map(
     ([, page, step]) => ({ page: page!, step: step! }),
   );

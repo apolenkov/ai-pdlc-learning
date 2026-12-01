@@ -1,0 +1,84 @@
+      <section class="comparison" id="why-markdown-git" aria-labelledby="comparison-title">
+        <h2 id="comparison-title">Почему Markdown и Git, а не шаблон в Confluence с согласованием</h2>
+        <p>Главное — требования в машиночитаемом виде: Markdown и OpenSpec дают исходник; повторяемую сверку сценариев с кодом и тестами выполняют агенты и автоматика, а люди проверяют их доказательства и спорные случаи.</p>
+        <div class="comparison-row">
+          <h3>Работа ИИ-агентов</h3>
+          <div class="comparison-pair"><p><strong>Confluence и цепочка согласования</strong>Агент может читать и менять страницы через разрешённые инструменты или API, но доступ и нужную версию получает отдельно.</p><p><strong>Markdown, Git и GitLab</strong>Агент берёт принятую версию требований рядом с кодом; на шагах {{NUMBER:1}}–{{NUMBER:3-star}} модель готовит и проверяет требования, в <a href="d1-delivery.html">практикуме разработки</a> пишет код, а другая модель сверяет его с принятым изменением; люди подтверждают результат.</p></div>
+        </div>
+        <div class="comparison-row">
+          <h3>Согласование и ответственность</h3>
+          <div class="comparison-pair"><p><strong>Confluence и цепочка согласования</strong>Цепочка согласования в Confluence может не пустить документ без обязательных согласований, но это зависит от редакции и расширений. В GitLab CE одобрения необязательны.</p><p><strong>Markdown, Git и GitLab</strong>Решения принимают люди: одно одобрение владельца продукта и комментарии в запросе на слияние; в GitLab CE это держится на шаблоне запроса и ручной проверке техлида.</p></div>
+        </div>
+        <div class="comparison-row">
+          <h3>Изменения и история</h3>
+          <div class="comparison-pair"><p><strong>Confluence и цепочка согласования</strong>Есть история страниц, сравнение версий и комментарии к выделенному тексту; связь с кодом — ссылка на версию страницы.</p><p><strong>Markdown, Git и GitLab</strong>Git хранит историю; в MR виден построчный diff всего изменения до принятия версии, обсуждение привязано к конкретным строкам.</p></div>
+        </div>
+        <div class="comparison-row">
+          <h3>Связь «требование → код → тест»</h3>
+          <div class="comparison-pair"><p><strong>Confluence и цепочка согласования</strong>Ссылки на задачи, код и тесты хранят вручную; цепочка согласования их полноту не проверяет.</p><p><strong>Markdown, Git и GitLab</strong>Сценариям задают идентификаторы, а код, тесты и MR ссылаются на них; связь держится на правилах команды и закреплённых версиях репозиториев.</p></div>
+        </div>
+        <div class="comparison-row">
+          <h3>Проверки в CI</h3>
+          <div class="comparison-pair"><p><strong>Confluence и цепочка согласования</strong>Согласование в Confluence само тесты не запускает; для автоматических проверок нужны интеграции.</p><p><strong>Markdown, Git и GitLab</strong>Настроенный CI проверяет структуру, ссылки и тесты, результат виден в MR; в учебных упражнениях проверки локальные, CI — в репозитории продукта (см. <a href="s4-team.html">шаг 4</a>).</p></div>
+        </div>
+        <div class="comparison-row">
+          <h3>Цена выбора</h3>
+          <div class="comparison-pair"><p><strong>Confluence и цепочка согласования</strong>Удобен для работы в браузере; если процесс уже даёт нужные связи и проверки, смена формата сама по себе ничего не улучшит.</p><p><strong>Markdown, Git и GitLab</strong>Нужны навыки работы с файлами, ветками, MR и конфликтами; выбираем этот путь для требований, которые проверяются вместе с разработкой, Confluence остаётся местом обзоров.</p></div>
+        </div>
+        <p class="sources">Возможности инструментов: <a href="https://confluence.atlassian.com/doc/page-history-and-page-comparison-views-139379.html">история и сравнение страниц Confluence</a>, <a href="https://confluence.atlassian.com/doc/comment-on-pages-and-blog-posts-139483.html">комментарии к выделенному тексту Confluence</a>, <a href="https://docs.gitlab.com/user/project/merge_requests/reviews/">ревью в GitLab</a>, <a href="https://docs.gitlab.com/ci/pipelines/merge_request_pipelines/">проверки MR в CI</a>, <a href="https://docs.gitlab.com/user/project/merge_requests/approvals/">одобрения MR и доступность по редакциям GitLab</a>.</p>
+        <p><a href="p2-git.html">{{STEP:0a}}</a></p>
+        <p class="video-links">В ролике: <a href="p1-zachem.html#lesson-video">{{SHORT_STEP:0}} — «проблема и цель»</a>.</p>
+      </section>
+      <section class="git-rationale" aria-labelledby="git-rationale-title">
+        <h2 id="git-rationale-title">Зачем меняем процесс и инструменты</h2>
+        <p class="git-rationale-lead">Связываем потребность, требования, решения и проверки, чтобы следующий участник и модель брали понятный контекст нужной версии. Смысл формулируют и проверяют люди, результат принимает владелец решения.</p>
+        <ol class="sdlc-overview" aria-label="Полный цикл и текущая практика"><li>Намерение и план</li><li class="sdlc-overview__current"><strong>Анализ требований</strong><span>сейчас учимся здесь</span></li><li>Архитектура и дизайн</li><li>Реализация</li><li>Тестирование</li><li>Выпуск</li><li>Наблюдение</li></ol>
+        <p>Общая идея передачи согласованных материалов между этапами описана в <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">playbook Anthropic (англ.)</a>. У него шесть этапов; в нашей карте анализ выделен отдельно. Здесь подробно учимся анализу.</p>
+        <ol class="git-rationale-flow">
+          <li>
+            <span class="git-rationale-stage">Откуда начинаем</span>
+            <h3>Контекст приходится собирать</h3>
+            <div class="context-sources" role="group" aria-label="Разрозненные источники"><span>Документ Word</span><span>Страница Confluence</span><span>Код продукта</span></div>
+            <p>Материалы лежат в разных местах. Перед задачей человек ищет нужные версии и передаёт их модели.</p>
+          </li>
+          <li>
+            <span class="git-rationale-stage">Первый шаг курса</span>
+            <h3>Согласованные версии в Git</h3>
+            <div class="context-version"><svg class="intro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 15l3 3 5-6"/></svg><span>Требования<br><strong>Проверены командой</strong></span></div>
+            <p>Видно, что изменилось, кто проверил правки и какая версия принята. Изменения модели проходят ту же проверку.</p>
+          </li>
+          <li>
+            <span class="git-rationale-stage">К этому идём · пример на шаге {{NUMBER:3-star}} курса</span>
+            <h3>Общий контекст для ИИ</h3>
+            <div class="context-repository"><strong>Требования в контексте продукта</strong><ul><li>Требования и документация</li><li>Архитектурные схемы и решения</li><li>Связанные репозитории кода</li></ul></div>
+            <p>Единая точка входа связывает материалы продукта. Модель получает нужные источники и их версии для конкретной задачи.</p>
+          </li>
+        </ol>
+        <p class="git-rationale-note">Git хранит версии; актуальность материалов и результат работы модели проверяют люди. Метарепозиторий может связывать несколько репозиториев. <a href="p1-zachem.html">Подробнее о новом процессе анализа · {{SHORT_STEP:0}}</a>.</p>
+      </section>
+      <nav class="learning-path" aria-label="Основной учебный путь">
+        <p class="route-block-title">Практика на одном примере: кредитный калькулятор</p>
+        <ol><li><a href="s1-git.html"><strong>{{SHORT_STEP:1}}</strong></a></li><li><a href="s2-review.html"><strong>{{SHORT_STEP:2}}</strong></a></li><li><a href="s3-openspec.html"><strong>{{SHORT_STEP:3}}</strong></a></li><li><a href="s4-product.html"><strong>{{SHORT_STEP:3-star}}</strong></a></li></ol>
+        <p class="learning-path__note">Шаг 4 «Команда продукта» — обзор без практики между шагами 3 и 5: <a href="s4-team.html">открыть страницу шага</a>.</p>
+      </nav>
+      <div class="route-legend" role="group" aria-label="Обозначения маршрута">
+        <span><span class="model-label"><svg class="model-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8V4H9M2 12v4m20-4v4"/><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M8 13v2m8-2v2m-7 2h6"/></svg>С моделью</span> · помощь на шагах {{NUMBER:1}}–{{NUMBER:3}} курса по желанию, на шаге {{NUMBER:3-star}} курса — часть задания</span>
+      </div>
+
+      <section class="course-introduction" aria-labelledby="course-introduction-title">
+        <h2 id="course-introduction-title">Подготовка</h2>
+        <details class="route-preparation-details">
+          <summary>Перед практикой: доступы и рабочее место</summary>
+          <div class="route-preparation-body">
+            <p>Проверьте три вещи до первого задания:</p>
+            <ul class="route-before">
+              <li><a href="../corporate-resources.html#git" target="_blank" rel="noopener noreferrer">GitLab и право создать форк</a> — вашу личную копию репозитория на сервере. Если форки запрещены, сообщите организатору.</li>
+              <li><a href="../corporate-resources.html#tools" target="_blank" rel="noopener noreferrer">Git и редактор VS Code</a> — чтобы работать с файлами на компьютере.</li>
+              <li><a href="../corporate-resources.html#jira" target="_blank" rel="noopener noreferrer">Доступ к проекту вашей команды в Jira</a> — для задач курса.</li>
+            </ul>
+            <p id="git-process-title">Создание копии, сохранение версий и отправка на проверку разобраны в <a href="p2-git.html#git-process-title">карте Git-процесса в подготовке «Markdown, Git, GitLab»</a>. Для шага {{NUMBER:3-star}} курса предусмотрена отдельная копия репозитория требований — по инструкции шага {{SHORT_STEP:3-star}}.</p>
+            <p>Практика OpenSpec обязательна: перед ней поставьте Node.js 22.20.0+ и OpenSpec CLI (заявка и согласование ИБ и ИТ — по предупреждению ниже). Шаги {{NUMBER:1}}–{{NUMBER:3}} курса идут в одной учебной папке; для шага {{SHORT_STEP:3-star}} предусмотрена отдельная копия репозитория требований.</p>
+            <aside class="warning machine-install-warning" role="note"><strong>Установка инструментов:</strong> если на маршруте нужны Git, Node.js, OpenSpec, Kilo Code или VS Code, на Windows и в VDI (виртуальном рабочем столе) до установки оформите заявку и получите согласование служб информационной безопасности (ИБ) и информационных технологий (ИТ); используйте <a href="../corporate-resources.html#installation-request" target="_blank" rel="noopener noreferrer">заявку на установку ПО</a>. На доменной Windows и в VDI работайте с моделью через Kilo Code в VS Code. OpenCode можно выбрать только на личном компьютере с macOS или Linux. Для личных машин используйте официальные инструкции из <a href="../corporate-resources.html#tools" target="_blank" rel="noopener noreferrer">карточки ресурсов</a>.</aside>
+          </div>
+        </details>
+      </section>
