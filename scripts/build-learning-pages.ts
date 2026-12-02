@@ -41,6 +41,7 @@ import {
   withNavigationRow,
 } from './site-navigation-contract.ts';
 import { readPageSource } from './page-parts.ts';
+import { addSocialPreview } from './social-preview.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = 'docs/pages/sdlc-development';
@@ -298,9 +299,10 @@ export const planLearningSite = async (): Promise<SiteEntry[]> => {
   for (const name of SHARED_FILES) await copy(source(name), name);
   write('course-motion.js', await bundleMotion());
   if (courseNavigationRow() === 'public') {
-    write('index.html', placeHtml(await read(source('index.html')), './'));
+    write('index.html', addSocialPreview(placeHtml(await read(source('index.html')), './')));
     write('landing.css', await readLandingCss());
     await copy(source('landing.js'), 'landing.js');
+    await copy(source('og-cover.png'), 'og-cover.png');
   } else {
     write('index.html', redirectStub('guides/index.html'));
   }

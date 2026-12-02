@@ -4,7 +4,7 @@
   "commandRunner": {
     "command": "node --experimental-strip-types --test scripts/output-guard.test.ts scripts/build-learning-output-safety.test.ts scripts/course-motion.test.ts"
   },
-  "mutate": ["scripts/build-learning-pages.ts:129-199"],
+  "mutate": ["scripts/build-learning-pages.ts:130-200"],
   "coverageAnalysis": "off",
   "concurrency": 1,
   "timeoutMS": 5000,
