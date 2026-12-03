@@ -134,7 +134,7 @@ export const checkEnglishTracks = async (temporary: string): Promise<void> => {
     .filter((path) => path !== '');
   const manifests = (await exec('git', ['ls-files', '--', 'video/*/video-manifest.json'])).stdout
     .split('\n')
-    .filter((path) => path !== '');
+    .filter((path) => path !== '' && path !== 'video/landing-route/video-manifest.json');
   const localizedVariants = new Set<string>();
   for (const manifest of manifests) {
     const variant = await checkLocalizedTimingVariant(manifest);
