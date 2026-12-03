@@ -43,5 +43,9 @@
   "Где требования, а где код": "Where the requirements are and where the code is",
   "Главная спецификация: как продукт работает сейчас. Руками её не правят.": "Main spec: how the product works now. It is not edited by hand.",
   "Главные спецификации": "Main specs",
-  "Готовая ветка проходит три проверки, открывается запрос в выданную базу и собирается одобрение по правилу приёмки. После принятия изменения передача — одно сообщение с пятью полями.": "The finished branch passes three checks, a merge request to the issued base is opened, and approval is collected per the acceptance rule. After the change is accepted, the handoff is a single message with five fields."
+  "Готовая ветка проходит три проверки, открывается запрос в выданную базу и собирается одобрение по правилу приёмки. После принятия изменения передача — одно сообщение с пятью полями.": "The finished branch passes three checks, a merge request to the issued base is opened, and approval is collected per the acceptance rule. After the change is accepted, the handoff is a single message with five fields.",
+  "В папке требований на чистой машине сначала установите зависимости по зафиксированным версиям:": "On a clean machine, first install the requirements repository dependencies at their pinned versions:",
+  "Затем в терминале проверьте локальный CLI:": "Then check the local CLI in the terminal:",
+  "Учебная версия CLI —": "The course CLI version is",
+  ". Без установки зависимостей npm может запустить глобальный OpenSpec другой версии либо завершиться ошибкой выбора исполняемого файла. При несовпадении версии проверьте установку и путь к CLI перед продолжением.": ". Without the dependencies, npm may run a different global version of OpenSpec or fail to find an executable. If the version differs, check the installation and CLI path before continuing."
 }

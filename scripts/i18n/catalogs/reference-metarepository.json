@@ -117,5 +117,7 @@
   "CLI перечислил команды": "the CLI lists",
   "версии 1.x внутри репозитория, они отличаются от сгенерированных и могут содержать правки команды. Перенесите нужные инструкции в навык и только потом удалите эти файлы в том же MR. Файлы, о которых CLI пишет": "version 1.x commands inside the repository, they differ from the generated files and may contain team changes. Move any needed instructions into a skill before deleting these files in the same MR. Files the CLI describes as",
   ", в MR не входят: перед удалением проверьте, не нужны ли они в других проектах.": ", are not part of the MR. Before deleting them, check whether other projects need them.",
-  "Создайте первое изменение из репозитория кода.": "Create the first change from the code repository."
+  "Создайте первое изменение из репозитория кода.": "Create the first change from the code repository.",
+  "Поправка к ролику.": "Video correction.",
+  "Кадр настройки навыков снят на прежней версии OpenSpec. Для учебного OpenSpec 2.2.0 выполните эту команду в корне репозитория кода:": "The skill setup scene was recorded with an earlier version of OpenSpec. In the course version (2.2.0), run this command from the root of the code repository:"
 }

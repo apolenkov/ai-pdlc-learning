@@ -17,7 +17,16 @@ await test('team CI selects both a change and its registered Store without promp
     actions,
     /npm exec --yes --package=@fission-ai\/openspec@2\.2\.0 -- openspec validate limit-credit-amount --strict --no-interactive --store sdd-credit-calculator-product-meta/u,
   );
-  assert.match(actions, /--all/u);
+  assert.match(
+    actions,
+    /npm exec --yes --package=@fission-ai\/openspec@2\.2\.0 -- openspec validate --all --strict --no-interactive --store sdd-credit-calculator-product-meta/u,
+  );
+  assert.match(actions, /полный SHA исходного коммита MR[^]*?diff MR/u);
+  assert.match(actions, /код 0 и сообщение <code>No items found to validate\.<\/code>/u);
+  assert.match(
+    actions,
+    /course\/example\/stage-4-import-base[^]*?IMPORT_BASE_SHA=[0-9a-f]{40}[^]*?PLANNING_SHA=[0-9a-f]{40}[^]*?SERVICE_SHA=[0-9a-f]{40}/u,
+  );
   assert.doesNotMatch(actions, /<code>openspec validate --strict<\/code>/u);
   for (const action of setup[0]!.actions) {
     assert.ok((action.match(/<pre><code>/gu) ?? []).length <= 1);

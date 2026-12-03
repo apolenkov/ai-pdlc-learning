@@ -33,7 +33,7 @@
   "Developer: кнопка Approve (одобрение) и комментарии": "Developer: the Approve button and comments",
   "Developer: своя ветка и запрос в выданную базу": "Developer: their own branch and a merge request into the assigned base branch",
   "Developer: своя ветка с design.md → MR в ветку изменения; комментарии по признакам или при споре": "Developer: their own branch with design.md → MR into the change branch; comments when triggers apply or in a dispute",
-  "GitLab проверяет сам (CE 15.10)": "GitLab checks automatically (CE 15.10)",
+  "Старый стенд (GitLab CE 15.10)": "Older instance (GitLab CE 15.10)",
   "Jira — только статус и ссылки.": "Jira holds only the status and links.",
   "Jira; метарепозиторий (": "Jira; the meta-repository (",
   "Kilo в папке требований, с утверждённой моделью": "Kilo in the requirements folder, with the approved model",

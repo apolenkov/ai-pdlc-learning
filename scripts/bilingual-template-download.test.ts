@@ -87,9 +87,9 @@ await test('built English downloads serve translated analysis and metarepository
     ...(await sortedMarkdownParts('metarepository-en')).map((path) => readFile(path, 'utf8')),
   ];
   assert.equal(metarepositoryDownload, (await Promise.all(expectedMetarepository)).join(''));
-  const metarepositoryTemplate = extractMarkdownLiteralRuns(metarepositoryDownload).filter(
-    (node) => node.tag === 'pre',
-  )[21];
+  const metarepositoryTemplate = extractMarkdownLiteralRuns(metarepositoryDownload).find(
+    (node) => node.tag === 'pre' && node.text.includes('# EXP-001:'),
+  );
   assert.ok(metarepositoryTemplate);
   assert.match(metarepositoryTemplate.text, /# EXP-001: <observable outcome>/u);
   assert.doesNotMatch(metarepositoryTemplate.text, /[\u0400-\u04ff]/u);

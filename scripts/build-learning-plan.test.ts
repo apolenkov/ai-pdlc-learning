@@ -49,6 +49,27 @@ await test('preparation guide four ships from Markdown with adjacent steps and t
     guide,
     /class="terminal-copy">[^]*?class="copy-example">Скопировать<\/button>[^]*?<pre tabindex="0"><code/u,
   );
+  for (const [locale, note, description] of [
+    ['ru', 'Поправка к ролику.', 'Кадр настройки навыков снят на прежней версии OpenSpec.'],
+    [
+      'en',
+      'Video correction.',
+      'The skill setup scene was recorded with an earlier version of OpenSpec.',
+    ],
+    ['he', 'תיקון לסרטון.', 'הקטע על הגדרת מיומנויות צולם בגרסה קודמת של OpenSpec.'],
+  ] as const) {
+    const localized = page(`${locale}/guides/p4-metarepository.html`);
+    const correction =
+      /<section class="lesson-goal"[^>]*><\/section>\s*<p><strong>([^<]+)<\/strong>([^<]+)<\/p>\s*<div class="terminal-copy">([^]*?)<\/pre>/u.exec(
+        localized,
+      );
+    assert.equal(correction?.[1], note);
+    assert.ok(correction?.[2]?.trim().startsWith(description), locale);
+    assert.match(
+      correction?.[3] ?? '',
+      /class="copy-example"[^]*?<code[^>]*>openspec init --tools claude,codex --scope project\n/u,
+    );
+  }
   assert.match(guide, /rel="prev" href="p3-sdd.html"/u);
   assert.match(guide, /rel="next" href="s1-git.html"/u);
   assert.match(guide, /href="metarepository.md" download/u);

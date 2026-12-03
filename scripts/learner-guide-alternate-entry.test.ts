@@ -284,7 +284,7 @@ await test('the team page is a five-step step 5 sub-page that does not promise p
   );
   const text = html.replace(/<[^>]+>/gu, ' ').replace(/\s+/gu, ' ');
   assert.match(text, /Maintainer и выше/u);
-  assert.match(text, /в платной редакции[^.]*проверяется автоматически/iu);
+  assert.match(text, /На старом стенде GitLab CE 15\.10 одобрения проверяет техлид/u);
   assert.match(text, /владелец продукта, аналитик, техлид/iu);
   assert.match(text, /аналитик, не автор запроса/iu);
   assert.doesNotMatch(
@@ -300,7 +300,7 @@ await test('the team page is a five-step step 5 sub-page that does not promise p
     assert.match(template, new RegExp(role, 'u'));
   assert.match(
     template,
-    /Правило ручное: GitLab CE 15\.10 не проверяет одобрение, автора и сброс одобрения — техлид сверяет перед слиянием\./u,
+    /На старом стенде с GitLab CE 15\.10 техлид перед слиянием вручную проверяет одобрение, автора и сброс одобрения\./u,
   );
   const example = team.steps[3]!.example?.content ?? '';
   assert.equal(
