@@ -29,9 +29,10 @@ await test('retired public addresses redirect to the correct locale home and kee
   );
   for (const { outputPath } of retiredPageRedirects) {
     const variants = [
-      { path: outputPath, locale: 'ru', target: '/ai-pdlc-learning/ru' },
-      { path: `en/${outputPath}`, locale: 'en', target: '/ai-pdlc-learning/en' },
-      { path: `ru/${outputPath}`, locale: 'ru', target: '/ai-pdlc-learning/ru' },
+      { path: outputPath, locale: 'ru', target: '/ai-pdlc-learning/ru/' },
+      { path: `en/${outputPath}`, locale: 'en', target: '/ai-pdlc-learning/en/' },
+      { path: `ru/${outputPath}`, locale: 'ru', target: '/ai-pdlc-learning/ru/' },
+      { path: `he/${outputPath}`, locale: 'he', target: '/ai-pdlc-learning/he/' },
     ] as const;
     for (const variant of variants) {
       const stub = await readFile(join(output, variant.path), 'utf8');
@@ -45,7 +46,7 @@ await test('retired public addresses redirect to the correct locale home and kee
       const pageUrl = new URL(`https://apolenkov.github.io/ai-pdlc-learning/${variant.path}`);
       const refreshTarget = /<meta http-equiv="refresh" content="0;url=([^"]+)"/u.exec(stub)?.[1];
       if (!refreshTarget) throw new Error(`${variant.path}: missing meta refresh target`);
-      assert.equal(new URL(refreshTarget, pageUrl).pathname.replace(/\/$/u, ''), variant.target);
+      assert.equal(new URL(refreshTarget, pageUrl).pathname, variant.target);
 
       const script = /<script>([\s\S]*?)<\/script>/u.exec(stub)?.[1] ?? '';
       const scriptTarget =
@@ -53,7 +54,7 @@ await test('retired public addresses redirect to the correct locale home and kee
         /location\.replace\("([^"]+)"/u.exec(script)?.[1];
       if (!scriptTarget || !script.includes('location.replace'))
         throw new Error(`${variant.path}: missing scripted redirect`);
-      assert.equal(new URL(scriptTarget, pageUrl).pathname.replace(/\/$/u, ''), variant.target);
+      assert.equal(new URL(scriptTarget, pageUrl).pathname, variant.target);
       assert.match(script, /location\.hash/u, `${variant.path}: keep fragments`);
 
       if (variant.locale === 'en') {
@@ -63,9 +64,12 @@ await test('retired public addresses redirect to the correct locale home and kee
           variant.path,
         );
         assert.match(stub, /Open the English home page/u, variant.path);
+      } else if (variant.locale === 'he') {
+        assert.match(stub, /dir="rtl"/u, variant.path);
+        assert.match(stub, /לדף הבית בעברית/u, variant.path);
       } else {
         assert.match(stub, /<title>Страница на русском · AI PDLC Learning<\/title>/u, variant.path);
-        assert.match(stub, /Русская версия страницы/u, variant.path);
+        assert.match(stub, /Открыть русскую главную страницу/u, variant.path);
       }
     }
     assert.ok(!(SITE_FILE_LIST as readonly string[]).includes(outputPath), outputPath);

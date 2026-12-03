@@ -104,7 +104,7 @@ const videoOf = (name: string, tracked: Set<string>): Video => {
   const folder = `${VIDEO}/${name}`;
   const tracks = [...tracked]
     .filter((path) => path.startsWith(`${folder}/`) && path.endsWith('.vtt'))
-    .filter((path) => !path.endsWith('.chapters.vtt') && !path.endsWith('.en.vtt'))
+    .filter((path) => !path.endsWith('.chapters.vtt') && !/\.(?:en|he)\.vtt$/u.test(path))
     .sort();
   const site = `${SITE_TRACKS}/${name}.vtt`;
   if (tracked.has(site)) tracks.push(site);
@@ -410,7 +410,7 @@ guards.push(
       .split('\n')
       .filter((path) => path !== '');
     const russianTracks = listed.filter(
-      (path) => !path.endsWith('.en.vtt') && !path.endsWith('.chapters.en.vtt'),
+      (path) => !/\.(?:en|he)\.vtt$/u.test(path) && !path.endsWith('.chapters.en.vtt'),
     );
     const known = new Set<string>();
     for (const video of videos)

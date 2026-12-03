@@ -39,3 +39,17 @@ html[lang='he'] .route-page .r4-entries > .star-route[data-route-marker]::before
     --branch-marker-inset: -67px;
   }
 }
+
+html[lang='he'] .step-instructions .step-actions {
+  /* The shared course stylesheet marks its physical left padding as important. */
+  padding-inline: var(--action-list-indent) 0 !important;
+}
+html[lang='he'] .step-instructions .step-actions > li {
+  padding-inline: var(--action-text-indent) 0;
+}
+
+html[lang='he'] .intent-plan-table-scroll tbody td:first-child {
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
