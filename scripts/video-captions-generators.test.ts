@@ -7,6 +7,7 @@ import { promisify } from 'node:util';
 import { after, test } from 'node:test';
 import { checkAlignmentSources } from './video-captions-generators.test/alignment-sources.ts';
 import { DURATION_EXCEPTIONS } from './video-captions-generators.test/duration-exceptions.ts';
+import { checkEnglishTracks } from './video-captions-generators.test/english-tracks.ts';
 
 const exec = promisify(execFile);
 const VIDEO = 'video';
@@ -103,7 +104,7 @@ const videoOf = (name: string, tracked: Set<string>): Video => {
   const folder = `${VIDEO}/${name}`;
   const tracks = [...tracked]
     .filter((path) => path.startsWith(`${folder}/`) && path.endsWith('.vtt'))
-    .filter((path) => !path.endsWith('.chapters.vtt'))
+    .filter((path) => !path.endsWith('.chapters.vtt') && !path.endsWith('.en.vtt'))
     .sort();
   const site = `${SITE_TRACKS}/${name}.vtt`;
   if (tracked.has(site)) tracks.push(site);
@@ -398,24 +399,33 @@ guards.push(
 );
 
 guards.push(
+  test('EN captions preserve source timing or match the English dub alignment', async () => {
+    await checkEnglishTracks(temporary);
+  }),
+);
+
+guards.push(
   test('каждая закоммиченная дорожка сравнена или явно отнесена к ручным', async () => {
     const listed = (await exec('git', ['ls-files', '--', '*.vtt'])).stdout
       .split('\n')
       .filter((path) => path !== '');
+    const russianTracks = listed.filter(
+      (path) => !path.endsWith('.en.vtt') && !path.endsWith('.chapters.en.vtt'),
+    );
     const known = new Set<string>();
     for (const video of videos)
       for (const track of [...video.tracks, ...video.chapters]) known.add(track);
     assert.deepEqual(
-      listed.filter((path) => !known.has(path)),
+      russianTracks.filter((path) => !known.has(path)),
       [],
-      'в Git есть дорожки, которые тест не видит: добавь их ролику',
+      'в Git есть русские дорожки, которые тест не видит: добавь их ролику',
     );
     assert.deepEqual(
-      [...known].filter((path) => !listed.includes(path)),
+      [...known].filter((path) => !russianTracks.includes(path)),
       [],
-      'тест ждёт дорожки, которых нет в Git',
+      'тест ждёт русские дорожки, которых нет в Git',
     );
-    for (const track of listed) {
+    for (const track of russianTracks) {
       // Главы — тоже дорожки: раздел короче 0,7 с нечитаем, скан общий для всех VTT.
       const flashing = cuesOf(await readFile(track, 'utf8'))
         .filter((cue) => cue.duration < MIN_HARD_SECONDS)
