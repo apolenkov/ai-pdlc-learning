@@ -4,7 +4,7 @@
   "Владелец продукта — одобрение": "Product owner — approval",
   "Владелец продукта — одобрение · Аналитик, Техлид — комментарии": "Product owner — approval · Analyst, Tech lead — comments",
   "Владелец продукта · «это то, что я просил»": "Product owner · “this is what I asked for”",
-  "Вместо учебного черновика подготовит собственный полный текст по замыслу 1. Используйте корпоративную модель в Kilo в VS Code; подключение — в корпоративных ресурсах. Таблица ответов относится только к учебному черновику.": "Instead of the training draft, it prepares its own full text from Intent 1. Use the corporate model in Kilo in VS Code; connection details are in the corporate resources. The answer table applies only to the training draft.",
+  "Вместо учебного черновика подготовит собственный полный текст по замыслу 1. Используйте корпоративную модель в Kilo в VS Code; подключение — в корпоративных ресурсах. Таблица ответов относится только к учебному черновику.": "Instead of the training draft, it prepares its own full text from Intent 1. Use the company model in Kilo in VS Code; connection details are on the Company Resources page. The answer table applies only to the training draft.",
   "Вопрос": "Question",
   "Вперёд: Шаг 3 · Изменение в OpenSpec": "Next: Step 3 · Change in OpenSpec",
   "Всё одобрение нужно на последнем варианте правок. Комментарии ботов и одобрение предыдущей версии не засчитываются.": "Every approval must be on the latest version of the edits. Bot comments and approvals of an earlier version do not count.",

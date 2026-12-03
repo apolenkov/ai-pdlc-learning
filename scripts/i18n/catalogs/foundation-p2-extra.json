@@ -27,7 +27,7 @@
   "Задача": "Task",
   "Команда": "Team",
   "Где": "Artifact",
-  "Корпоративные ресурсы курса →": "Course corporate resources →",
+  "Корпоративные ресурсы курса →": "Course Company Resources →",
   "(merge branch) → другая-граница. To reproduce the example exactly, use the terminal:": "(merge branch) → другая-граница. To reproduce the example exactly, use the terminal:",
   ". The project must stay empty: intent.md is already in с-git. Then follow the step for a new empty project. The first Push will send the existing history.": ". The project must stay empty: intent.md is already in the “с-git” folder. Then follow the step for a new empty project. The first Push will send the existing history.",
   "After steps 1–7, the history has four Commits; черновик.txt exists on the computer outside Git.": "After steps 1–7, the history has four Commits; черновик.txt exists on the computer outside Git.",
