@@ -23,10 +23,19 @@ await test('team CI selects both a change and its registered Store without promp
   );
   assert.match(actions, /полный SHA исходного коммита MR[^]*?diff MR/u);
   assert.match(actions, /код 0 и сообщение <code>No items found to validate\.<\/code>/u);
+  assert.match(actions, /При ошибке регистрации Store остановитесь/u);
   assert.match(
     actions,
-    /course\/example\/stage-4-import-base[^]*?IMPORT_BASE_SHA=[0-9a-f]{40}[^]*?PLANNING_SHA=[0-9a-f]{40}[^]*?SERVICE_SHA=[0-9a-f]{40}/u,
+    /Путь в <code>Using OpenSpec root<\/code> должен вести в проверяемый клон/u,
   );
+  for (const expected of [
+    'course/example/stage-4-import-base',
+    'IMPORT_BASE_SHA=39c543efe3d1a3a253b584c22ad4dee296a53daa',
+    'PLANNING_SHA=a304386b1a33d160cbc297de2812ddeaeddfe380',
+    'SERVICE_SHA=1b3fd5f8b47e6b57591b55741f9c929d49976d68',
+  ]) {
+    assert.ok(actions.includes(expected), expected);
+  }
   assert.doesNotMatch(actions, /<code>openspec validate --strict<\/code>/u);
   for (const action of setup[0]!.actions) {
     assert.ok((action.match(/<pre><code>/gu) ?? []).length <= 1);
