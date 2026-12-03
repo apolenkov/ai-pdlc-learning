@@ -129,10 +129,10 @@
   "Обязательное подтверждение ответственным сотрудником перед выполнением важного или рискованного действия.": "Required approval from a responsible person before an important or risky action is carried out.",
   "Tool use": "Tool use",
   "Способность модели обращаться к разрешённым инструментам и API для выполнения ограниченных действий.": "A model's ability to use authorized tools and an API for bounded actions.",
-  "Kimi K3": "Kimi K3",
   "Открытая по весам модель Moonshot AI. Для размещения on-prem требуются высокопроизводительный GPU-кластер и отдельная оценка качества, стоимости и безопасности.": "An open-weight model from Moonshot AI. On-prem deployment requires a high-performance GPU cluster and a separate assessment of quality, cost, and security.",
-  "GPT-6.1 Sol": "GPT-6.1 Sol",
-  "Облачная модель OpenAI семейства GPT-6. В глоссарии она используется как целевой профиль для сложных задач с режимом reasoning: high.": "An OpenAI cloud model in the GPT-6 family. This glossary uses it as a target profile for complex tasks with reasoning effort set to high.",
   "Reasoning effort": "Reasoning effort",
-  "Полный глоссарий терминов и сокращений для материалов курса AI PDLC Learning.": "A complete glossary of terms and abbreviations used in the AI PDLC Learning course."
+  "Полный глоссарий терминов и сокращений для материалов курса AI PDLC Learning.": "A complete glossary of terms and abbreviations used in the AI PDLC Learning course.",
+  "Kimi K3.1 Pro": "Kimi K3.1 Pro",
+  "GPT-6.2 Sol и GPT-6.2 Astra": "GPT-6.2 Sol and GPT-6.2 Astra",
+  "Облачные модели OpenAI. Sol подходит для повседневной работы, Astra — для сложных задач. Глубина рассуждения задаётся отдельно.": "OpenAI cloud models. Sol suits everyday work, while Astra suits complex tasks. Reasoning effort is a separate setting."
 }

@@ -2,6 +2,12 @@
 
 Метарепозиторий помогает человеку и агенту начать задачу с нужным контекстом: выбрать продукт, найти действующие требования, проверить исходные версии кода и понять условия приёмки. Требования и изменения хранит общий Store (хранилище требований), а код, проверки и выпуск остаются в репозиториях кода.
 
+**Поправка к ролику.** Кадр настройки навыков снят на прежней версии OpenSpec. Для учебного OpenSpec 2.2.0 выполните эту команду в корне репозитория кода:
+
+```sh
+openspec init --tools claude,codex --scope project
+```
+
 Учебный пример: продукт <code class="meta-token">a</code>, два репозитория кода (<code class="meta-token">web</code> и <code class="meta-token">api</code>) и общий Store <code class="meta-token">product-specs</code>. Репозитории кода ссылаются на Store указателем и своих specs/ и changes/ не хранят (в OpenSpec это режим store-only). Метарепозиторий и Store — два разных Git-репозитория. Имена <code class="meta-token">meta-repo</code>, <code class="meta-token">a</code>, <code class="meta-token">web</code>, <code class="meta-token">api</code>, <code class="meta-token">product-specs</code> и <code class="meta-token">EXP-001</code> условные; замените их реальными.
 
 Store — механизм OpenSpec для требований, общих для нескольких репозиториев кода. Остальное — рабочая договорённость команды: контекст и ссылки — в метарепозитории, общие требования — в Store, закреплённые версии сервисов — в карточке продукта (см. [«Как работает команда продукта»](s4-team.html)).
