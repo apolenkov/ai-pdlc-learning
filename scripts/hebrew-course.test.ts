@@ -52,7 +52,7 @@ const protectedPhrases = (source: string): string[] => {
 const literalIdentifiers = (source: string): string[] =>
   [
     ...source.matchAll(
-      /`([^`]+)`|(?:граница-[бв]|другая-граница|черновик\.txt|(?:без|с)-git|ФТ-\d+|Проверка Pull|Первая версия intent|<[А-ЯЁ0-9]+(?:_[А-ЯЁ0-9]+)+>)/gu,
+      /`([^`]+)`|(?:граница-[бв]|другая-граница|черновик\.txt|(?:без|с)-git|ФТ-\d+|Проверка Pull|Первая версия intent|<(?:REPOSITORY_LINK|STEP_3_REQUEST_LINK)>)/gu,
     ),
   ].map(([match, code]) => code ?? match);
 
@@ -66,9 +66,12 @@ const numbers = (value: string): string[] =>
 const missingTerms = (source: string, translated: string): string[] => {
   // Catalog keys collapse whitespace, while copyable translations retain their line breaks.
   const normalized = normalizeTranslationText(translated);
-  const terms = [...protectedPhrases(source), ...literalIdentifiers(source)];
+  const expectedSource = source
+    .replaceAll('<ССЫЛКА_НА_РЕПОЗИТОРИЙ>', '<REPOSITORY_LINK>')
+    .replaceAll('<ССЫЛКА_НА_ЗАПРОС_ШАГА_3>', '<STEP_3_REQUEST_LINK>');
+  const terms = [...protectedPhrases(expectedSource), ...literalIdentifiers(expectedSource)];
   const missing = [...new Set(terms)].filter((term) => {
-    const expected = source.split(term).length - 1;
+    const expected = expectedSource.split(term).length - 1;
     return normalized.split(term).length - 1 < expected;
   });
   if (
@@ -77,7 +80,7 @@ const missingTerms = (source: string, translated: string): string[] => {
     if (translated !== 'העתקה: ' + source.slice('Скопировать: '.length))
       missing.push('copied command');
   } else {
-    const prose = literalIdentifiers(source).reduce(
+    const prose = literalIdentifiers(expectedSource).reduce(
       (value, id) => value.replaceAll(id, ''),
       translated,
     );
@@ -85,7 +88,7 @@ const missingTerms = (source: string, translated: string): string[] => {
   }
   // A hyphen attaching a Russian or Hebrew prefix to a name is not a CLI flag.
   const sourceTerms = latinTerms(
-    source.replace(/([\p{Script=Cyrillic}])[-־](?=[A-Za-z.@])/gu, '$1'),
+    expectedSource.replace(/([\p{Script=Cyrillic}])[-־](?=[A-Za-z.@])/gu, '$1'),
   );
   const targetTerms = latinTerms(
     translated.replace(/([א-ת\p{Script=Cyrillic}])[-־](?=[A-Za-z.@])/gu, '$1'),
