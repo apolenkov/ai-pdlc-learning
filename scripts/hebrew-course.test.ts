@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { test } from 'node:test';
+import { compareCaptionQuantities } from './hebrew-vtt-quantities.ts';
 import { GUIDE_VIDEOS } from './guide-video.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
 import { tmpdir } from 'node:os';
@@ -27,6 +28,88 @@ const captions = (source: string) =>
       const time = lines.findIndex((line) => line.includes('-->'));
       return { header: lines.slice(0, time + 1), value: lines.slice(time + 1).join(' ') };
     });
+
+// Match whole technical names, including CLI flags, filenames and directory separators.
+// A group of adjacent Latin words in the original must occur as one phrase in Hebrew.
+const latinWord = /(?:--?|[.@])?[A-Za-z][A-Za-z0-9]*(?:[./_+#-]+[A-Za-z0-9]+)*[+/]*/gu;
+const latinTerms = (value: string): string[] =>
+  [...value.matchAll(latinWord)].map(([term]) => term);
+const protectedPhrases = (source: string): string[] => {
+  const phrase = new RegExp(latinWord.source + '(?: ' + latinWord.source + ')*', 'gu');
+  return [...source.matchAll(phrase)].map(([term]) => term);
+};
+
+const literalIdentifiers = (source: string): string[] =>
+  [
+    ...source.matchAll(
+      /`([^`]+)`|(?:граница-[бв]|другая-граница|черновик\.txt|(?:без|с)-git|ФТ-\d+|Проверка Pull|Первая версия intent)/gu,
+    ),
+  ].map(([match, code]) => code ?? match);
+
+const foreignCurrency = /₪|ש[״"']ח|(?<![א-ת])[בהלוכ]{0,2}שקל(?:ים|י)?(?![א-ת])/u;
+
+const numbers = (value: string): string[] =>
+  (value.match(/\d+(?:[ \u00a0\u202f,]\d{3}(?!\d))*(?:[.,]\d+)?/gu) ?? [])
+    .map((number) => number.replace(/[ \u00a0\u202f,](?=\d{3}(?:\D|$))/gu, '').replace(',', '.'))
+    .sort();
+
+const missingTerms = (source: string, translated: string): string[] => {
+  const terms = [...protectedPhrases(source), ...literalIdentifiers(source)];
+  const missing = [...new Set(terms)].filter((term) => {
+    const expected = source.split(term).length - 1;
+    return translated.split(term).length - 1 < expected;
+  });
+  if (
+    /^Скопировать: (?:git|openspec|npm|cd|printf|mkdir|node|touch|if|New-Item|cat)\b/u.test(source)
+  ) {
+    if (translated !== 'העתקה: ' + source.slice('Скопировать: '.length))
+      missing.push('copied command');
+  } else {
+    const prose = literalIdentifiers(source).reduce(
+      (value, id) => value.replaceAll(id, ''),
+      translated,
+    );
+    if (/\p{Script=Cyrillic}/u.test(prose)) missing.push('untranslated prose');
+  }
+  // A hyphen attaching a Russian or Hebrew prefix to a name is not a CLI flag.
+  const sourceTerms = latinTerms(
+    source.replace(/([\p{Script=Cyrillic}])[-־](?=[A-Za-z.@])/gu, '$1'),
+  );
+  const targetTerms = latinTerms(
+    translated.replace(/([א-ת\p{Script=Cyrillic}])[-־](?=[A-Za-z.@])/gu, '$1'),
+  );
+  if (sourceTerms.sort().join('|') !== targetTerms.sort().join('|')) missing.push('Latin tokens');
+  if (/В терминале/iu.test(source) && !/טרמינל|מסוף/u.test(translated)) missing.push('terminal');
+  if (numbers(source).join('|') !== numbers(translated).join('|')) missing.push('numbers');
+  const rubles = source.match(/₽|рубл[а-яё]*|руб\./giu) ?? [];
+  const hebrewRubles = translated.match(/₽|רובל(?:ים)?/gu) ?? [];
+  if (foreignCurrency.test(translated) || hebrewRubles.length < rubles.length)
+    missing.push('currency');
+  return missing;
+};
+
+await test('Hebrew catalogs preserve Latin terms, code literals and numbers from the source', async () => {
+  const dir = 'scripts/i18n/hebrew/catalogs';
+  const failures: string[] = [];
+  for (const file of (await readdir(dir)).sort()) {
+    const catalog: unknown = JSON.parse(await text(join(dir, file)));
+    assert.ok(catalog && typeof catalog === 'object' && !Array.isArray(catalog), file);
+    for (const [source, translated] of Object.entries(catalog)) {
+      assert.ok(typeof translated === 'string', file);
+      const missing = missingTerms(source, translated);
+      if (missing.length) failures.push(JSON.stringify({ file, source, missing }));
+    }
+  }
+  assert.equal(failures.length, 0, failures.join('\n'));
+});
+
+await test('spoken amounts and fractions remain comparable after localization', () => {
+  const amount = compareCaptionQuantities('сто миллионов один рубль', '100,000,001 רובל');
+  assert.deepEqual(amount.sourceValues, [100_000_001]);
+  assert.deepEqual(amount.translatedValues, amount.sourceValues);
+  assert.equal(compareCaptionQuantities('полтора месяца', 'חצי חודש').matches, false);
+  assert.equal(compareCaptionQuantities('двести сорок месяцев', '44 חודשים').matches, false);
+});
 
 await test('every published Hebrew track preserves the original cue and chapter timing', async () => {
   const films = [
@@ -56,6 +139,19 @@ await test('every published Hebrew track preserves the original cue and chapter 
       hebrew.every((cue) => /[א-ת]/u.test(cue.value)),
       film.vtt,
     );
+    for (const [index, cue] of original.entries()) {
+      const value = hebrew[index]!.value;
+      const at = film.vtt + ' cue ' + (index + 1);
+      const quantity = compareCaptionQuantities(cue.value, value);
+      assert.deepEqual(quantity.translatedValues, quantity.sourceValues, at);
+      // Compare written digits as well on cues outside a financial context.
+      if (!quantity.checked) {
+        const actual = numbers(value);
+        for (const expected of numbers(cue.value)) assert.ok(actual.includes(expected), at);
+      }
+      assert.ok(!foreignCurrency.test(value), at);
+      if (/рубл|₽/iu.test(cue.value)) assert.match(value, /רובל|₽/u, at);
+    }
     const ru = await chapterList(film.chapters);
     const he = await chapterList(film.chapters.replace(/\.json$/u, '.he.json'));
     assert.equal(he.length, ru.length);
@@ -90,8 +186,8 @@ await test('the normal build serves Hebrew at each content route with reciprocal
     assert.match(he, /<title>[^<]*[א-ת][^<]*<\/title>/u, page);
     assert.match(he, /property="og:locale" content="he_IL"/u, page);
     assert.deepEqual(
-      he.match(/<pre\b[^>]*>[\s\S]*?<\/pre>/giu),
-      ru.match(/<pre\b[^>]*>[\s\S]*?<\/pre>/giu),
+      he.match(/<(pre|code)\b[^>]*>[\s\S]*?<\/\1>/giu),
+      ru.match(/<(pre|code)\b[^>]*>[\s\S]*?<\/\1>/giu),
       page,
     );
   }

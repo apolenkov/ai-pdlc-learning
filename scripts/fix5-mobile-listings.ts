@@ -78,12 +78,21 @@ const assertListingEdges = async (
       return {
         commands: instructions.querySelectorAll('.terminal-copy').length,
         framed: parseFloat(style.borderInlineStartWidth) > 0,
+        locale: document.documentElement.lang,
+        direction: getComputedStyle(instructions).direction,
         left,
         right,
         expectedLeft: start,
         expectedRight: start + span,
       };
     });
+    const expectedLocale = file.startsWith('he/') ? 'he' : file.startsWith('en/') ? 'en' : 'ru';
+    assert.equal(solo.locale, expectedLocale, `B12: ${file} uses its own locale`);
+    assert.equal(
+      solo.direction,
+      expectedLocale === 'he' ? 'rtl' : 'ltr',
+      `B12: ${file} sets the direction used to align the standalone intent example`,
+    );
     assert.equal(solo.commands, 0);
     assert.ok(
       solo.framed &&

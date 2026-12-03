@@ -10,6 +10,8 @@ import {
   verifyVideoAsset,
 } from './guide-video.ts';
 import { LANDING_VIDEO, readLandingVideoManifest } from './landing-video.ts';
+import { findTranslation } from './i18n/core.ts';
+import { hebrewDictionary } from './i18n/hebrew/catalogs.ts';
 
 const sourceRoot = process.cwd();
 const outputRoot = resolve(process.argv[2] || 'public');
@@ -23,6 +25,7 @@ const sharedBytes = async (
   return bytes;
 };
 const escape = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
+const hebrewGuideMaps = new Set<string>();
 const playerConfig = (html: string, file: string): Map<string, string> => {
   const escaped = escape(file);
   const match = html.match(
@@ -38,7 +41,7 @@ const playerConfig = (html: string, file: string): Map<string, string> => {
 };
 const checkGuideMapLinks = async (
   spec: (typeof GUIDE_VIDEOS)[number],
-  locale: 'en' | 'ru',
+  locale: 'en' | 'ru' | 'he',
   video: { file: string },
 ) => {
   let hasMapLink = false;
@@ -49,6 +52,7 @@ const checkGuideMapLinks = async (
       new RegExp(`<li data-film="${escape(mapKey(spec))}" data-src="([^"]+)"`, 'u'),
     );
     if (!row?.[1]) continue;
+    if (locale === 'he') hebrewGuideMaps.add(mapName);
     hasMapLink = true;
     assert.equal(
       resolve(dirname(mapPage), row[1]),
@@ -59,7 +63,22 @@ const checkGuideMapLinks = async (
   if (spec.page !== 'guides/index.html' && spec.page !== 'guides/intent.html')
     assert.ok(hasMapLink, `No localized course map link for ${video.file}`);
 };
-const checkGuide = async (spec: (typeof GUIDE_VIDEOS)[number], locale: 'en' | 'ru') => {
+const hebrewTrackPaths = (spec: (typeof GUIDE_VIDEOS)[number]) => ({
+  vtt: spec.vtt.replace(/\.vtt$/u, '.he.vtt'),
+  chapters: spec.chapters.replace(/\.chapters\.json$/u, '.chapters.he.json'),
+});
+
+const playerGoal = (spec: (typeof GUIDE_VIDEOS)[number], locale: 'en' | 'ru' | 'he'): string => {
+  if (!spec.extra) return '';
+  if (locale === 'en') return spec.extra.goalEn ?? spec.extra.goal;
+  if (locale === 'he')
+    return (
+      findTranslation(spec.extra.goal, hebrewDictionary(spec.page, sourceRoot)) ?? spec.extra.goal
+    );
+  return spec.extra.goal;
+};
+
+const checkGuide = async (spec: (typeof GUIDE_VIDEOS)[number], locale: 'en' | 'ru' | 'he') => {
   const manifest = await readVideoManifest(sourceRoot, spec);
   if (locale === 'en' && manifest.localized?.en?.video) {
     assert.ok(
@@ -70,7 +89,8 @@ const checkGuide = async (spec: (typeof GUIDE_VIDEOS)[number], locale: 'en' | 'r
   const video = locale === 'en' ? (manifest.localized?.en?.video ?? manifest) : manifest;
   const mediaDir = resolve(mediaRoot, 'guides/assets/video');
   await sharedBytes(video, resolve(mediaDir, video.file));
-  const tracks = localizedTrackPaths(spec, locale, manifest);
+  const tracks =
+    locale === 'he' ? hebrewTrackPaths(spec) : localizedTrackPaths(spec, locale, manifest);
   for (const sourceTrack of [tracks.vtt, tracks.chapters]) {
     const output = resolve(mediaDir, basename(sourceTrack));
     const bytes = await readFile(output);
@@ -94,10 +114,7 @@ const checkGuide = async (spec: (typeof GUIDE_VIDEOS)[number], locale: 'en' | 'r
   assert.equal(config.get('vtt'), basename(tracks.vtt));
   assert.equal(config.get('asset-base'), '../../media/guides/assets/video/');
   if (spec.extra) {
-    assert.equal(
-      config.get('goal'),
-      locale === 'en' ? (spec.extra.goalEn ?? spec.extra.goal) : spec.extra.goal,
-    );
+    assert.equal(config.get('goal'), playerGoal(spec, locale));
   }
   assert.ok(
     html.includes('../../media/guides/assets/video/guide-video.js'),
@@ -107,9 +124,11 @@ const checkGuide = async (spec: (typeof GUIDE_VIDEOS)[number], locale: 'en' | 'r
 };
 
 for (const spec of GUIDE_VIDEOS) {
-  for (const locale of ['en', 'ru'] as const) await checkGuide(spec, locale);
-  process.stdout.write(`Shared guide media and EN/RU player tracks verified: ${spec.page}\n`);
+  for (const locale of ['en', 'ru', 'he'] as const) await checkGuide(spec, locale);
+  process.stdout.write(`Shared guide media and EN/RU/HE player tracks verified: ${spec.page}\n`);
 }
+assert.ok(hebrewGuideMaps.has('guides/index.html'), 'HE course overview has no video links');
+assert.ok(hebrewGuideMaps.has('guides/intent.html'), 'HE intent map has no video links');
 
 const landingManifest = await readLandingVideoManifest(sourceRoot);
 const landingSourceDir = dirname(resolve(sourceRoot, LANDING_VIDEO.manifest));
@@ -143,6 +162,38 @@ for (const locale of ['en', 'ru'] as const) {
     html.includes(`../media/landing-route/${captions.file}`),
     `${page} does not display ${captions.file}`,
   );
+}
+const hebrewLandingTracks = [
+  landingManifest.tracks.captions.file.replace(/\.vtt$/u, '.he.vtt'),
+  landingManifest.tracks.chapters.file.replace(/\.vtt$/u, '.he.vtt'),
+];
+const hebrewLandingPage = resolve(outputRoot, 'he', LANDING_VIDEO.page);
+const hebrewLandingHtml = await readFile(hebrewLandingPage, 'utf8');
+const hebrewLandingFigure = hebrewLandingHtml.match(
+  /<figure class="hero-media">[\s\S]*?<\/figure>/u,
+)?.[0];
+assert.ok(hebrewLandingFigure, `${hebrewLandingPage} has no localized landing player`);
+await sharedBytes(landingManifest, resolve(landingTargetDir, landingManifest.file));
+assert.ok(hebrewLandingFigure.includes(`../media/landing-route/${landingManifest.file}`));
+assert.match(
+  hebrewLandingFigure,
+  new RegExp(
+    `<track kind="captions" srclang="he" label="כתוביות בעברית" [^>]*src="../media/landing-route/${escape(hebrewLandingTracks[0]!)}" default>`,
+    'u',
+  ),
+);
+assert.match(
+  hebrewLandingFigure,
+  new RegExp(
+    `<track kind="chapters" srclang="he" label="פרקים" [^>]*src="../media/landing-route/${escape(hebrewLandingTracks[1]!)}">`,
+    'u',
+  ),
+);
+for (const file of hebrewLandingTracks) {
+  const source = resolve(landingSourceDir, file);
+  const output = resolve(landingTargetDir, file);
+  const bytes = await readFile(source);
+  assert.deepEqual(await readFile(output), bytes, `${output} differs from ${source}`);
 }
 const rootLanding = await readFile(resolve(outputRoot, LANDING_VIDEO.page), 'utf8');
 assert.ok(
