@@ -3,7 +3,7 @@ import { basename } from 'node:path';
 import { creditTemplate } from './guide-video-credit.ts';
 import { guideVideoOverlay } from './guide-video-overlay.ts';
 import type { VideoManifest } from './video-manifest.ts';
-import type { VideoSpec } from './guide-video.ts';
+import type { VideoSpec } from './guide-video-spec.ts';
 
 const escapeAttribute = (value: string): string =>
   value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');

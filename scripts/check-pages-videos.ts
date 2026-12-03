@@ -41,10 +41,17 @@ const checkGuide = async (spec: (typeof GUIDE_VIDEOS)[number], locale: 'en' | 'r
   const video = locale === 'en' ? (manifest.localized?.en?.video ?? manifest) : manifest;
   const mediaDir = resolve(mediaRoot, 'guides/assets/video');
   await sharedBytes(video, resolve(mediaDir, video.file));
-  const tracks = localizedTrackPaths(spec, locale);
+  const tracks = localizedTrackPaths(spec, locale, manifest);
   for (const sourceTrack of [tracks.vtt, tracks.chapters]) {
     const output = resolve(mediaDir, basename(sourceTrack));
     const bytes = await readFile(output);
+    if (
+      sourceTrack === tracks.vtt &&
+      locale === 'en' &&
+      manifest.localized?.en?.video &&
+      manifest.localized.en.captions
+    )
+      verifyVideoAsset(bytes, manifest.localized.en.captions);
     assert.deepEqual(
       bytes,
       await readFile(resolve(sourceRoot, sourceTrack)),

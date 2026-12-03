@@ -17,9 +17,12 @@ export type VideoAsset = Readonly<{
   url: string;
   audio?: typeof VOICE_ONLY;
 }>;
+export type LocalizedCaptionAsset = Readonly<{ file: string; sha256: string; size: number }>;
 export type VideoManifest = VideoAsset &
   Readonly<{
-    localized?: Readonly<{ en?: Readonly<{ video?: VideoAsset }> }>;
+    localized?: Readonly<{
+      en?: Readonly<{ video?: VideoAsset; captions?: LocalizedCaptionAsset }>;
+    }>;
   }>;
 
 /** Raw sources of a film (recordings, voice-over): tracked manifest, git-ignored files (see README, "Исходные записи"). */
@@ -66,14 +69,36 @@ const readLocalizedVideoAsset = (value: unknown): VideoAsset => {
   return { file, sha256: digest, size, url, ...(audio === undefined ? {} : { audio }) };
 };
 
+const readLocalizedCaptionAsset = (value: unknown): LocalizedCaptionAsset => {
+  assertRecord(value, 'English caption asset must be an object');
+  const { file, sha256: digest, size } = value;
+  assert.ok(typeof file === 'string' && /^[^/\\]+\.vtt$/iu.test(file), 'Localized caption file');
+  assert.ok(
+    typeof digest === 'string' && /^[a-f0-9]{64}$/u.test(digest),
+    'Localized caption sha256',
+  );
+  assert.ok(
+    typeof size === 'number' && Number.isSafeInteger(size) && size > 0,
+    'Localized caption size',
+  );
+  return { file, sha256: digest, size };
+};
+
 const readLocalizedVideos = (value: unknown): VideoManifest['localized'] => {
   if (value === undefined) return undefined;
   assertRecord(value, 'Localized videos must be an object');
   const english = value.en;
   if (english === undefined) return undefined;
   assertRecord(english, 'English video assets must be an object');
-  if (english.video === undefined) return { en: {} };
-  return { en: { video: readLocalizedVideoAsset(english.video) } };
+  const video = english.video === undefined ? undefined : readLocalizedVideoAsset(english.video);
+  const captions =
+    english.captions === undefined ? undefined : readLocalizedCaptionAsset(english.captions);
+  return {
+    en: {
+      ...(video ? { video } : {}),
+      ...(captions ? { captions } : {}),
+    },
+  };
 };
 
 export const readVideoManifest = async (

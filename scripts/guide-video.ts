@@ -5,33 +5,20 @@ import { fileURLToPath } from 'node:url';
 
 import { revealCourseMapFilm } from './course-map.ts';
 import { playerData } from './guide-video-player-data.ts';
+import type { VideoSpec } from './guide-video-spec.ts';
 import {
   GUIDE_VIDEO_DIR,
   GUIDE_VIDEO_MANIFEST,
   readVideoManifest,
   sha256,
+  verifyVideoAsset,
   type VideoManifest,
 } from './video-manifest.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export * from './video-manifest.ts';
 export { MEDIA_RELEASE, mediaUrl } from './media-release.ts';
-
-export type VideoSpec = Readonly<{
-  page: string;
-  manifest: string;
-  vtt: string;
-  vttEn?: string;
-  chapters: string;
-  chaptersEn?: string;
-  aria: string;
-  ariaEn?: string;
-  poster: string;
-  steps: boolean;
-  playerTitle?: string;
-  playerTitleEn?: string;
-  extra?: Readonly<{ id: string; anchor: string; goal: string; goalEn?: string }>;
-}>;
+export type { VideoSpec } from './guide-video-spec.ts';
 export const BLOCK_0A: VideoSpec = {
   page: 'guides/p2-git.html',
   manifest: `${GUIDE_VIDEO_DIR}/${GUIDE_VIDEO_MANIFEST}`,
@@ -289,13 +276,25 @@ const readVerifiedVideo = async (
   return bytes;
 };
 
-export const localizedTrackPaths = (spec: VideoSpec, locale: 'en' | 'ru') => ({
-  vtt: locale === 'en' ? (spec.vttEn ?? spec.vtt.replace(/\.vtt$/u, '.en.vtt')) : spec.vtt,
-  chapters:
-    locale === 'en'
-      ? (spec.chaptersEn ?? spec.chapters.replace(/\.chapters\.json$/u, '.chapters.en.json'))
-      : spec.chapters,
-});
+export const localizedTrackPaths = (
+  spec: VideoSpec,
+  locale: 'en' | 'ru',
+  manifest?: VideoManifest,
+) => {
+  const dubCaptions = manifest?.localized?.en?.video ? manifest.localized.en.captions : undefined;
+  return {
+    vtt:
+      locale === 'en'
+        ? dubCaptions
+          ? `${dirname(spec.manifest)}/${dubCaptions.file}`
+          : (spec.vttEn ?? spec.vtt.replace(/\.vtt$/u, '.en.vtt'))
+        : spec.vtt,
+    chapters:
+      locale === 'en'
+        ? (spec.chaptersEn ?? spec.chapters.replace(/\.chapters\.json$/u, '.chapters.en.json'))
+        : spec.chapters,
+  };
+};
 
 const addPlayerAssets = async (
   source: string,
@@ -419,8 +418,10 @@ export const addGuideVideo = async (
   const assetBase = siteRoot
     ? `${relative(dirname(page), target).replaceAll('\\', '/')}/`
     : 'assets/video/';
-  const tracks = localizedTrackPaths(spec, locale);
+  const tracks = localizedTrackPaths(spec, locale, manifest);
   const vttBytes = await readFile(resolve(root, tracks.vtt));
+  if (locale === 'en' && manifest.localized?.en?.video && manifest.localized.en.captions)
+    verifyVideoAsset(vttBytes, manifest.localized.en.captions);
   const chaptersBytes = await readFile(resolve(root, tracks.chapters));
   const hasPoster = await addPlayerAssets(
     source,
