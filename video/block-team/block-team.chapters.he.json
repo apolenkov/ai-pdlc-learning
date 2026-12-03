@@ -1,0 +1,62 @@
+[
+  {
+    "n": 0,
+    "title": "מבוא",
+    "step": null,
+    "chapter": "מבוא",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 69
+  },
+  {
+    "n": 1,
+    "title": "למה צריך תמונה כזאת",
+    "step": 1,
+    "chapter": "למה צריך תמונה כזאת",
+    "start": 69,
+    "titleStart": 69,
+    "speechStart": 69,
+    "end": 91.7
+  },
+  {
+    "n": 2,
+    "title": "יום עבודה בצוות לפי תפקידים",
+    "step": 2,
+    "chapter": "יום עבודה בצוות לפי תפקידים",
+    "start": 91.7,
+    "titleStart": 91.7,
+    "speechStart": 91.7,
+    "end": 129.5
+  },
+  {
+    "n": 3,
+    "title": "מאגר אחד או כמה מאגרים",
+    "step": 3,
+    "chapter": "מאגר אחד או כמה מאגרים",
+    "start": 129.5,
+    "titleStart": 129.5,
+    "speechStart": 129.5,
+    "end": 164.9
+  },
+  {
+    "n": 4,
+    "title": "הגדרת GitLab",
+    "step": 4,
+    "chapter": "הגדרת GitLab",
+    "start": 164.9,
+    "titleStart": 164.9,
+    "speechStart": 164.9,
+    "end": 210.4
+  },
+  {
+    "n": 5,
+    "title": "שלושה שלבים וארבע בקשות",
+    "step": 5,
+    "chapter": "שלושה שלבים וארבע בקשות",
+    "start": 210.4,
+    "titleStart": 210.4,
+    "speechStart": 210.4,
+    "end": 247.4
+  }
+]

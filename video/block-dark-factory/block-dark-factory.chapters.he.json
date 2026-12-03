@@ -1,0 +1,82 @@
+[
+  {
+    "n": 0,
+    "title": "מבוא",
+    "step": null,
+    "chapter": "מבוא",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 30.4
+  },
+  {
+    "n": 1,
+    "title": "מהו המפעל",
+    "step": null,
+    "chapter": "מהו המפעל",
+    "start": 30.4,
+    "titleStart": 30.4,
+    "speechStart": 30.4,
+    "end": 53.3
+  },
+  {
+    "n": 2,
+    "title": "מאיפה מגיעות המשימות",
+    "step": null,
+    "chapter": "מאיפה מגיעות המשימות",
+    "start": 53.3,
+    "titleStart": 53.3,
+    "speechStart": 53.3,
+    "end": 76.7
+  },
+  {
+    "n": 3,
+    "title": "בלילה הסוכנים עובדים",
+    "step": null,
+    "chapter": "בלילה הסוכנים עובדים",
+    "start": 76.7,
+    "titleStart": 76.7,
+    "speechStart": 76.7,
+    "end": 94.2
+  },
+  {
+    "n": 4,
+    "title": "בבוקר האנשים מחליטים",
+    "step": null,
+    "chapter": "בבוקר האנשים מחליטים",
+    "start": 94.2,
+    "titleStart": 94.2,
+    "speechStart": 94.2,
+    "end": 116.3
+  },
+  {
+    "n": 5,
+    "title": "לולאת השיפור העצמי",
+    "step": null,
+    "chapter": "לולאת השיפור העצמי",
+    "start": 116.3,
+    "titleStart": 116.3,
+    "speechStart": 116.3,
+    "end": 128.6
+  },
+  {
+    "n": 6,
+    "title": "מבט מפוכח על עומס העבודה",
+    "step": null,
+    "chapter": "מבט מפוכח על עומס העבודה",
+    "start": 128.6,
+    "titleStart": 128.6,
+    "speechStart": 128.6,
+    "end": 144.2
+  },
+  {
+    "n": 7,
+    "title": "האנשים נשארים בתהליך",
+    "step": null,
+    "chapter": "האנשים נשארים בתהליך",
+    "start": 144.2,
+    "titleStart": 144.2,
+    "speechStart": 144.2,
+    "end": 174.3
+  }
+]

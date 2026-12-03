@@ -1,0 +1,52 @@
+[
+  {
+    "n": 0,
+    "title": "מבוא",
+    "step": null,
+    "chapter": "מבוא",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 27.2
+  },
+  {
+    "n": 1,
+    "title": "על מי השינוי משפיע ומה נשאר כפי שהוא",
+    "step": null,
+    "chapter": "על מי השינוי משפיע ומה נשאר כפי שהוא",
+    "start": 27.2,
+    "titleStart": 27.2,
+    "speechStart": 27.2,
+    "end": 74
+  },
+  {
+    "n": 2,
+    "title": "שאלות פתוחות: למי פונים, מהו המקור ומתי דרושה תשובה",
+    "step": null,
+    "chapter": "שאלות פתוחות: למי פונים, מהו המקור ומתי דרושה תשובה",
+    "start": 74,
+    "titleStart": 74,
+    "speechStart": 74,
+    "end": 117.6
+  },
+  {
+    "n": 3,
+    "title": "כותרת המסמך ושתי בדיקות",
+    "step": null,
+    "chapter": "כותרת המסמך ושתי בדיקות",
+    "start": 117.6,
+    "titleStart": 117.6,
+    "speechStart": 117.6,
+    "end": 159.3
+  },
+  {
+    "n": 4,
+    "title": "המסמך לצעדים 1–2 מוכן",
+    "step": null,
+    "chapter": "המסמך לצעדים 1–2 מוכן",
+    "start": 159.3,
+    "titleStart": 159.3,
+    "speechStart": 159.3,
+    "end": 181
+  }
+]

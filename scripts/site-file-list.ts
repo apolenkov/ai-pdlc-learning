@@ -1,3 +1,4 @@
+import { hasHebrewPage } from './i18n/hebrew/catalogs.ts';
 import { LEARNING_ENHANCEMENT_PARTS } from './learning-enhancements-css.ts';
 import { examplePagePath } from './example-pages.ts';
 import {
@@ -64,6 +65,13 @@ const rootSiteFiles = [
 
 /** Published files include a complete asset mirror for each locale. Retired route stubs are asserted separately. */
 export const SITE_FILE_LIST = [
+  'he/hebrew-runtime.js',
+  'he/hebrew.css',
+  ...rootSiteFiles
+    .filter(
+      (path) => path.endsWith('.html') && hasHebrewPage(path, resolve(import.meta.dirname, '..')),
+    )
+    .map((path) => 'he/course-translations/' + path.replace(/\.html$/u, '.js')),
   ...rootSiteFiles,
   ...bilingualStaticFiles(rootSiteFiles),
   ...translationScriptFiles(resolve(import.meta.dirname, '..')),

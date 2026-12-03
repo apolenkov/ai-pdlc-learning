@@ -43,6 +43,8 @@ import {
 } from './site-navigation-contract.ts';
 import { readPageSource } from './page-parts.ts';
 import { addSocialPreview } from './social-preview.ts';
+import { addHebrewMedia } from './i18n/hebrew/videos.ts';
+import { addHebrewRoutes } from './i18n/hebrew/routes.ts';
 import { addBilingualRoutes } from './bilingual-routes.ts';
 import { PRIMARY_LOCALE, SOURCE_LOCALE, VIDEO_LOCALES } from './bilingual-locales.ts';
 
@@ -426,9 +428,9 @@ export const planLearningSite = async (): Promise<SiteEntry[]> => {
   }
   write('favicon.svg', FAVICON);
   write('favicon.ico', FAVICON);
-  return courseNavigationRow() === 'public'
-    ? addBilingualRoutes(entries, ROOT, englishSources, englishAssets)
-    : entries;
+  if (courseNavigationRow() !== 'public') return entries;
+  const bilingual = await addBilingualRoutes(entries, ROOT, englishSources, englishAssets);
+  return addHebrewRoutes(bilingual, entries, ROOT, placeHtml);
 };
 
 /** Build the whole course site into `outputDir`. Sources are only read, never written. */
@@ -460,6 +462,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       const added = await addLandingVideo(localeOutput, ROOT, locale, outputDir);
       process.stdout.write(`Landing video ${locale}: ${added ? 'added' : 'block hidden'}\n`);
     }
+    await addHebrewMedia(outputDir, ROOT);
   } else {
     const embedded = await addGuideVideos(outputDir, undefined, ROOT, SOURCE_LOCALE);
     process.stdout.write(`Lesson videos ru: ${embedded.size} added\n`);

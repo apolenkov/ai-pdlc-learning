@@ -53,7 +53,7 @@ const assertListingEdges = async (
         text: el.textContent,
         hasListing: Boolean(el.querySelector('.terminal-copy, pre')),
       }));
-      assert.match(mrAction.text, /GitLab:.*?New\s+merge\s+request/isu, `${label}, item 12`);
+      assert.match(mrAction.text, /GitLab.*?New\s+merge\s+request/isu, `${label}, item 12`);
       assert.equal(mrAction.hasListing, false, `${label}, item 12: unexpected command listing`);
     }
     for (const box of [...bounds.commands, ...bounds.examples]) {
@@ -72,19 +72,31 @@ const assertListingEdges = async (
       const example = instructions.querySelector(':scope > .step-example')!;
       const { left, right } = example.getBoundingClientRect();
       const style = getComputedStyle(example);
+      const span = Math.min(list.width, parseFloat(style.maxInlineSize));
+      const start =
+        getComputedStyle(instructions).direction === 'rtl' ? list.right - span : list.left;
       return {
         commands: instructions.querySelectorAll('.terminal-copy').length,
         framed: parseFloat(style.borderInlineStartWidth) > 0,
+        locale: document.documentElement.lang,
+        direction: getComputedStyle(instructions).direction,
         left,
         right,
-        listLeft: list.left,
-        expectedRight: list.left + Math.min(list.width, parseFloat(style.maxInlineSize)),
+        expectedLeft: start,
+        expectedRight: start + span,
       };
     });
+    const expectedLocale = file.startsWith('he/') ? 'he' : file.startsWith('en/') ? 'en' : 'ru';
+    assert.equal(solo.locale, expectedLocale, `B12: ${file} uses its own locale`);
+    assert.equal(
+      solo.direction,
+      expectedLocale === 'he' ? 'rtl' : 'ltr',
+      `B12: ${file} sets the direction used to align the standalone intent example`,
+    );
     assert.equal(solo.commands, 0);
     assert.ok(
       solo.framed &&
-        Math.abs(solo.left - solo.listLeft) < 1 &&
+        Math.abs(solo.left - solo.expectedLeft) < 1 &&
         Math.abs(solo.right - solo.expectedRight) < 1,
       `B12: ${file} standalone intent.md example at ${width}px: ${JSON.stringify(solo)}`,
     );

@@ -1,0 +1,92 @@
+[
+  {
+    "n": 0,
+    "title": "מבוא",
+    "step": null,
+    "chapter": "מבוא",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 59.9
+  },
+  {
+    "n": 1,
+    "title": "מפת מאגר־העל",
+    "step": 1,
+    "chapter": "מפת מאגר־העל",
+    "start": 59.9,
+    "titleStart": 59.9,
+    "speechStart": 59.9,
+    "end": 82
+  },
+  {
+    "n": 2,
+    "title": "Fork והענף שהוקצה לכם",
+    "step": 2,
+    "chapter": "Fork והענף שהוקצה לכם",
+    "start": 82,
+    "titleStart": 82,
+    "speechStart": 82,
+    "end": 102.2
+  },
+  {
+    "n": 3,
+    "title": "הכנה ופתיחת ענף משלכם",
+    "step": 3,
+    "chapter": "הכנה ופתיחת ענף משלכם",
+    "start": 102.2,
+    "titleStart": 102.2,
+    "speechStart": 102.2,
+    "end": 120.6
+  },
+  {
+    "n": 4,
+    "title": "משימה ב־Jira",
+    "step": 4,
+    "chapter": "משימה ב־Jira",
+    "start": 120.6,
+    "titleStart": 120.6,
+    "speechStart": 120.6,
+    "end": 132.1
+  },
+  {
+    "n": 5,
+    "title": "השאלות של המודל",
+    "step": 5,
+    "chapter": "השאלות של המודל",
+    "start": 132.1,
+    "titleStart": 132.1,
+    "speechStart": 132.1,
+    "end": 168
+  },
+  {
+    "n": 6,
+    "title": "השינוי",
+    "step": 6,
+    "chapter": "השינוי",
+    "start": 168,
+    "titleStart": 168,
+    "speechStart": 168,
+    "end": 187.5
+  },
+  {
+    "n": 7,
+    "title": "בדיקה ואישור",
+    "step": 7,
+    "chapter": "בדיקה ואישור",
+    "start": 187.5,
+    "titleStart": 187.5,
+    "speechStart": 187.5,
+    "end": 247.9
+  },
+  {
+    "n": 8,
+    "title": "שמירה והעברה",
+    "step": 8,
+    "chapter": "שמירה והעברה",
+    "start": 247.9,
+    "titleStart": 247.9,
+    "speechStart": 247.9,
+    "end": 280.1
+  }
+]

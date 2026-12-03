@@ -1,0 +1,62 @@
+[
+  {
+    "n": 0,
+    "title": "מבוא",
+    "step": null,
+    "chapter": "מבוא",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 42.7
+  },
+  {
+    "n": 1,
+    "title": "חמישה מושגים",
+    "step": 1,
+    "chapter": "חמישה מושגים",
+    "start": 42.7,
+    "titleStart": 42.7,
+    "speechStart": 42.7,
+    "end": 70
+  },
+  {
+    "n": 2,
+    "title": "מבנה המאגר",
+    "step": 2,
+    "chapter": "מבנה המאגר",
+    "start": 70,
+    "titleStart": 70,
+    "speechStart": 70,
+    "end": 101.5
+  },
+  {
+    "n": 3,
+    "title": "Store צעד אחר צעד",
+    "step": 3,
+    "chapter": "Store צעד אחר צעד",
+    "start": 101.5,
+    "titleStart": 101.5,
+    "speechStart": 101.5,
+    "end": 163.1
+  },
+  {
+    "n": 4,
+    "title": "גרסת הקוד",
+    "step": 4,
+    "chapter": "גרסת הקוד",
+    "start": 163.1,
+    "titleStart": 163.1,
+    "speechStart": 163.1,
+    "end": 184.5
+  },
+  {
+    "n": 5,
+    "title": "החוזה ובקשות השינוי",
+    "step": 5,
+    "chapter": "החוזה ובקשות השינוי",
+    "start": 184.5,
+    "titleStart": 184.5,
+    "speechStart": 184.5,
+    "end": 211.1
+  }
+]

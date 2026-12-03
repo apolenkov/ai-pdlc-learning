@@ -1,0 +1,62 @@
+[
+  {
+    "n": 0,
+    "title": "מבוא",
+    "step": null,
+    "chapter": "מבוא",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 67.1
+  },
+  {
+    "n": 1,
+    "title": "מפרט לפני קוד",
+    "step": null,
+    "chapter": "מפרט לפני קוד",
+    "start": 67.1,
+    "titleStart": 67.1,
+    "speechStart": 67.1,
+    "end": 106.5
+  },
+  {
+    "n": 2,
+    "title": "איפה נמצאות הדרישות",
+    "step": null,
+    "chapter": "איפה נמצאות הדרישות",
+    "start": 106.5,
+    "titleStart": 106.5,
+    "speechStart": 106.5,
+    "end": 138.8
+  },
+  {
+    "n": 3,
+    "title": "תקן לניתוח דרישות",
+    "step": null,
+    "chapter": "תקן לניתוח דרישות",
+    "start": 138.8,
+    "titleStart": 138.8,
+    "speechStart": 138.8,
+    "end": 160.4
+  },
+  {
+    "n": 4,
+    "title": "שלוש רמות",
+    "step": null,
+    "chapter": "שלוש רמות",
+    "start": 160.4,
+    "titleStart": 160.4,
+    "speechStart": 160.4,
+    "end": 191.5
+  },
+  {
+    "n": 5,
+    "title": "לאן ממשיכים",
+    "step": null,
+    "chapter": "לאן ממשיכים",
+    "start": 191.5,
+    "titleStart": 191.5,
+    "speechStart": 191.5,
+    "end": 218.8
+  }
+]

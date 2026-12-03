@@ -32,6 +32,7 @@ await test('retired public addresses redirect to the correct locale home and kee
       { path: outputPath, locale: 'ru', target: '/ai-pdlc-learning/ru/' },
       { path: `en/${outputPath}`, locale: 'en', target: '/ai-pdlc-learning/en/' },
       { path: `ru/${outputPath}`, locale: 'ru', target: '/ai-pdlc-learning/ru/' },
+      { path: `he/${outputPath}`, locale: 'he', target: '/ai-pdlc-learning/he/' },
     ] as const;
     for (const variant of variants) {
       const stub = await readFile(join(output, variant.path), 'utf8');
@@ -63,6 +64,9 @@ await test('retired public addresses redirect to the correct locale home and kee
           variant.path,
         );
         assert.match(stub, /Open the English home page/u, variant.path);
+      } else if (variant.locale === 'he') {
+        assert.match(stub, /dir="rtl"/u, variant.path);
+        assert.match(stub, /לדף הבית בעברית/u, variant.path);
       } else {
         assert.match(stub, /<title>Страница на русском · AI PDLC Learning<\/title>/u, variant.path);
         assert.match(stub, /Открыть русскую главную страницу/u, variant.path);

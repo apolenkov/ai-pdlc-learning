@@ -1,0 +1,52 @@
+[
+  {
+    "n": 0,
+    "title": "הקורס",
+    "step": null,
+    "chapter": "הקורס",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 8.6
+  },
+  {
+    "n": 1,
+    "title": "הצעדים",
+    "step": null,
+    "chapter": "הצעדים",
+    "start": 8.6,
+    "titleStart": 8.6,
+    "speechStart": 8.6,
+    "end": 15.5
+  },
+  {
+    "n": 2,
+    "title": "Intent",
+    "step": null,
+    "chapter": "Intent",
+    "start": 15.5,
+    "titleStart": 15.5,
+    "speechStart": 15.5,
+    "end": 23.5
+  },
+  {
+    "n": 3,
+    "title": "אישור",
+    "step": null,
+    "chapter": "אישור",
+    "start": 23.5,
+    "titleStart": 23.5,
+    "speechStart": 23.5,
+    "end": 31.6
+  },
+  {
+    "n": 4,
+    "title": "מאיפה מתחילים",
+    "step": null,
+    "chapter": "מאיפה מתחילים",
+    "start": 31.6,
+    "titleStart": 31.6,
+    "speechStart": 31.6,
+    "end": 40.9
+  }
+]

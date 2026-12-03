@@ -1,0 +1,72 @@
+[
+  {
+    "n": 0,
+    "title": "מבוא",
+    "step": null,
+    "chapter": "מבוא",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 70.5
+  },
+  {
+    "n": 1,
+    "title": "קלט ופלט",
+    "step": 1,
+    "chapter": "קלט ופלט",
+    "start": 70.5,
+    "titleStart": 70.5,
+    "speechStart": 70.5,
+    "end": 102.4
+  },
+  {
+    "n": 2,
+    "title": "מאגר ריק ועותק שלו",
+    "step": 2,
+    "chapter": "מאגר ריק ועותק שלו",
+    "start": 102.4,
+    "titleStart": 102.4,
+    "speechStart": 102.4,
+    "end": 124.4
+  },
+  {
+    "n": 3,
+    "title": "סביבת העבודה עם המודל",
+    "step": 3,
+    "chapter": "סביבת העבודה עם המודל",
+    "start": 124.4,
+    "titleStart": 124.4,
+    "speechStart": 124.4,
+    "end": 151.1
+  },
+  {
+    "n": 4,
+    "title": "הכוונה והשינוי הראשון",
+    "step": 4,
+    "chapter": "הכוונה והשינוי הראשון",
+    "start": 151.1,
+    "titleStart": 151.1,
+    "speechStart": 151.1,
+    "end": 201.2
+  },
+  {
+    "n": 5,
+    "title": "בדיקה ואישור",
+    "step": 5,
+    "chapter": "בדיקה ואישור",
+    "start": 201.2,
+    "titleStart": 201.2,
+    "speechStart": 201.2,
+    "end": 243.6
+  },
+  {
+    "n": 6,
+    "title": "השלב הבא: סדנת הפיתוח",
+    "step": 6,
+    "chapter": "השלב הבא: סדנת הפיתוח",
+    "start": 243.6,
+    "titleStart": 243.6,
+    "speechStart": 243.6,
+    "end": 270.3
+  }
+]

@@ -1,0 +1,59 @@
+html[lang='he'] :is(pre, code, kbd, samp, textarea, .terminal, .terminal-block) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[lang='he'] :is(pre, textarea, .terminal, .terminal-block) {
+  text-align: left;
+}
+html[lang='he'] :is(pre[data-i18n-pre], pre[data-i18n-pre] > code, code[data-i18n-inline='prompt']) {
+  direction: rtl;
+  text-align: right;
+}
+html[lang='he'] code {
+  overflow-wrap: anywhere;
+}
+html[lang='he'] :is(td, th, li, h1, h2, h3, p) {
+  overflow-wrap: break-word;
+}
+html[lang='he'] .language-switch [role='group'] {
+  direction: rtl;
+}
+/* Place the numbered markers in the RTL grid's reserved first column. */
+html[lang='he'] .route-page {
+  --marker-inset: -83px;
+  --branch-marker-inset: -87px;
+}
+html[lang='he'] .route-page [data-route-marker]::before {
+  left: auto;
+  inset-inline-start: var(--marker-inset);
+}
+html[lang='he'] .route-page .r4-entries > .star-route[data-route-marker]::before {
+  left: auto;
+  inset-inline-start: var(--branch-marker-inset);
+}
+@media (max-width: 1000px) {
+  html[lang='he'] .route-page {
+    --marker-inset: -73px;
+    --branch-marker-inset: -77px;
+  }
+}
+@media (max-width: 760px) {
+  html[lang='he'] .route-page {
+    --marker-inset: -63px;
+    --branch-marker-inset: -67px;
+  }
+}
+
+html[lang='he'] .step-instructions .step-actions {
+  /* The shared course stylesheet marks its physical left padding as important. */
+  padding-inline: var(--action-list-indent) 0 !important;
+}
+html[lang='he'] .step-instructions .step-actions > li {
+  padding-inline: var(--action-text-indent) 0;
+}
+
+html[lang='he'] .intent-plan-table-scroll tbody td:first-child {
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}

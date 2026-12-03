@@ -26,6 +26,7 @@ export {
   type SiteLocale,
   type VideoLocale,
 } from './bilingual-locales.ts';
+import { hasHebrewPage } from './i18n/hebrew/catalogs.ts';
 import { loadEnglishDictionary, translateHtml } from './i18n/html.ts';
 
 export type SiteEntry = { path: string; content: string } | { path: string; from: string };
@@ -89,6 +90,7 @@ const publicLocalesForPage = (
   SUPPORTED_LOCALES.filter(
     ({ code }) =>
       code === SOURCE_LOCALE ||
+      (code === 'he' && hasHebrewPage(path, root)) ||
       (code === PRIMARY_LOCALE && (authoredEnglish || hasPageTranslation(path, root))),
   );
 const catalogsForPage = (path: string, root: string): readonly string[] => {
@@ -217,19 +219,10 @@ const legacyRedirect = (
   const relativePath = posix.relative(posix.dirname(outputPath), normalized) || '.';
   const redirect = relativePath + suffix;
   const canonical = `${SITE_ORIGIN}${PUBLIC_BASE_PATH}${normalized}${suffix}`;
-  const title =
-    locale === PRIMARY_LOCALE
-      ? 'This section has moved · AI PDLC Learning'
-      : 'Страница на русском · AI PDLC Learning';
-  const linkText =
-    locale === PRIMARY_LOCALE
-      ? normalized === PRIMARY_LOCALE
-        ? 'Open the English home page'
-        : 'Open this page in English'
-      : normalized === SOURCE_LOCALE
-        ? 'Открыть русскую главную страницу'
-        : 'Русская версия страницы';
-  return `<!doctype html>\n<html lang="${locale}" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=${redirect}"><link rel="canonical" href="${canonical}"><title>${title}</title><script>const target=new URL(${JSON.stringify(redirect)},location.href);target.search=location.search;if(location.hash)target.hash=location.hash;location.replace(target.href);</script></head><body><p><a href="${redirect}">${linkText}</a></p></body></html>\n`;
+  const { dir, redirectTitle, redirectLabel, redirectHomeLabel } = SUPPORTED_LOCALES.find(
+    ({ code }) => code === locale,
+  )!;
+  return `<!doctype html>\n<html lang="${locale}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=${redirect}"><link rel="canonical" href="${canonical}"><title>${redirectTitle} · AI PDLC Learning</title><script>const target=new URL(${JSON.stringify(redirect)},location.href);target.search=location.search;if(location.hash)target.hash=location.hash;location.replace(target.href);</script></head><body><p><a href="${redirect}">${normalized === locale ? redirectHomeLabel : redirectLabel}</a></p></body></html>\n`;
 };
 
 const relativeHomeFor = (path: string): string => '../'.repeat(path.split('/').length - 1);
@@ -263,17 +256,18 @@ const localizedContentPage = async (
   const translated = hasCatalog || authoredEnglish !== undefined;
   const relativeHome = relativeHomeFor(path);
   const publicLocales = publicLocalesForPage(path, root, authoredEnglish !== undefined);
-  const russian = translated
-    ? addLanguageSwitch(
-        source,
-        path,
-        SOURCE_LOCALE,
-        relativeHome,
-        false,
-        relativeHome,
-        publicLocales,
-      )
-    : source;
+  const russian =
+    publicLocales.length > 1
+      ? addLanguageSwitch(
+          source,
+          path,
+          SOURCE_LOCALE,
+          relativeHome,
+          false,
+          relativeHome,
+          publicLocales,
+        )
+      : source;
   const localized: SiteEntry[] = [{ path: `ru/${path}`, content: russian }];
 
   if (translated) {
@@ -351,6 +345,7 @@ const localizedRedirectPage = (
     legacy: { path, content: legacyRedirect(russianTarget, path) },
     localized: [
       { path: `ru/${path}`, content: legacyRedirect(russianTarget, `ru/${path}`) },
+      { path: `he/${path}`, content: legacyRedirect(`he/${route}`, `he/${path}`, 'he') },
       {
         path: `en/${path}`,
         content: legacyRedirect(englishTarget, `en/${path}`, locale),
@@ -400,6 +395,7 @@ export const addBilingualRoutes = async (
           content: legacyRedirect(`${PRIMARY_LOCALE}/`, `en/${path}`, PRIMARY_LOCALE),
         },
         { path: `ru/${path}`, content: legacyRedirect(`${SOURCE_LOCALE}/`, `ru/${path}`) },
+        { path: `he/${path}`, content: legacyRedirect('he/', `he/${path}`, 'he') },
       );
       continue;
     }

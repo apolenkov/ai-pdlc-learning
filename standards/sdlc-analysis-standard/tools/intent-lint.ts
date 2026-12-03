@@ -137,6 +137,41 @@ const LANGUAGE_RULES = {
       success: (mode) => `intent lint passed (mode ${mode})`,
     },
   },
+  he: {
+    headerFields: ['יוזם', 'בעל ההחלטה', 'מצב', 'מקור'],
+    assistantField: 'עוזר (אנליסט)',
+    sections: {
+      problem: 'בעיה',
+      outcome: 'תוצאה',
+      boundaries: 'גבולות',
+      success: 'סימני הצלחה',
+      questions: 'שאלות פתוחות',
+      plan: 'תוכנית שינויים',
+      risks: 'סיכונים',
+    },
+    measurementFields: ['מדד', 'ערך בסיס', 'יעד', 'תאריך בדיקה', 'שיטת מדידה', 'אחראי'],
+    undefinedPattern: /לא\s+נקבע/iu,
+    undefinedTerm: 'לא נקבע',
+    reasonPattern: /[-—:：][\s\S]*\S/u,
+    messages: {
+      headerMissing: (field) => `הכותרת חסרה את השדה «${field}» או שהשדה ריק.`,
+      placeholderField: (field) => `השדה «${field}» מכיל מציין מקום <…>.`,
+      placeholderSection: (section) => `הסעיף «${section}» מכיל מציין מקום <…>.`,
+      placeholderPlanRow: (id) => `בשורה «${id}» בטבלת השינויים יש מציין מקום <…>.`,
+      sectionMissing: (section) => `הסעיף «${section}» חסר או ריק.`,
+      measurementMissing: (section, field) => `בסעיף «${section}» חסר השדה «${field}» או שהוא ריק.`,
+      undefinedReason: (field, term) =>
+        `בשדה «${field}» הערך «${term}» מותר רק אם מציינים אחריו סיבה באמצעות מקף או נקודתיים.`,
+      planMissing: (section) => `בסעיף «${section}» חסרה טבלת שינויים.`,
+      planRowShort: () => 'בשורה בטבלת השינויים יש פחות משש עמודות.',
+      planId: (id) => `המזהה «${id}» חייב להיות בתבנית change-N.`,
+      duplicateId: (id) => `המזהה «${id}» מופיע יותר מפעם אחת.`,
+      emptyCell: (id) => `בשורה «${id}» יש תא ריק.`,
+      mixedLanguage: () => 'תבנית הכוונה משלבת סימוני שפה.',
+      summary: (count, mode) => `intent lint: נמצאו ${count} הפרות (מצב ${mode})`,
+      success: (mode) => `intent lint passed (מצב ${mode})`,
+    },
+  },
 } satisfies Record<string, LanguageRules>;
 
 export type IntentLanguage = keyof typeof LANGUAGE_RULES;

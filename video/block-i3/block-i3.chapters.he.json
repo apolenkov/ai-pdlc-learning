@@ -1,0 +1,52 @@
+[
+  {
+    "n": 0,
+    "title": "מבוא",
+    "step": null,
+    "chapter": "מבוא",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 33.3
+  },
+  {
+    "n": 1,
+    "title": "מהי תוכנית שינויים",
+    "step": null,
+    "chapter": "מהי תוכנית שינויים",
+    "start": 33.3,
+    "titleStart": 33.3,
+    "speechStart": 33.3,
+    "end": 78.8
+  },
+  {
+    "n": 2,
+    "title": "שלושה שינויים במחשבון",
+    "step": null,
+    "chapter": "שלושה שינויים במחשבון",
+    "start": 78.8,
+    "titleStart": 78.8,
+    "speechStart": 78.8,
+    "end": 138.2
+  },
+  {
+    "n": 3,
+    "title": "סיכונים ותוכנית חלופית",
+    "step": null,
+    "chapter": "סיכונים ותוכנית חלופית",
+    "start": 138.2,
+    "titleStart": 138.2,
+    "speechStart": 138.2,
+    "end": 178.5
+  },
+  {
+    "n": 4,
+    "title": "התוכנית מוכנה",
+    "step": null,
+    "chapter": "התוכנית מוכנה",
+    "start": 178.5,
+    "titleStart": 178.5,
+    "speechStart": 178.5,
+    "end": 200.6
+  }
+]

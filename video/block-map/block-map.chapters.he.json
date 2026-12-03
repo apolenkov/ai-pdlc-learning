@@ -1,0 +1,62 @@
+[
+  {
+    "n": 0,
+    "title": "מבוא",
+    "step": null,
+    "chapter": "מבוא",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 24.8
+  },
+  {
+    "n": 1,
+    "title": "מה מופיע במפה",
+    "step": 1,
+    "chapter": "מה מופיע במפה",
+    "start": 24.8,
+    "titleStart": 24.8,
+    "speechStart": 26.8,
+    "end": 47
+  },
+  {
+    "n": 2,
+    "title": "מאיפה מתחילים",
+    "step": 2,
+    "chapter": "מאיפה מתחילים",
+    "start": 47,
+    "titleStart": 47,
+    "speechStart": 49,
+    "end": 60.4
+  },
+  {
+    "n": 3,
+    "title": "בחירת מסלול",
+    "step": 3,
+    "chapter": "בחירת מסלול",
+    "start": 60.4,
+    "titleStart": 60.4,
+    "speechStart": 62.4,
+    "end": 74.5
+  },
+  {
+    "n": 4,
+    "title": "איך חוזרים",
+    "step": 4,
+    "chapter": "איך חוזרים",
+    "start": 74.5,
+    "titleStart": 74.5,
+    "speechStart": 76.5,
+    "end": 86.6
+  },
+  {
+    "n": 5,
+    "title": "בקצב שלכם",
+    "step": 5,
+    "chapter": "בקצב שלכם",
+    "start": 86.6,
+    "titleStart": 86.6,
+    "speechStart": 88.6,
+    "end": 107.5
+  }
+]

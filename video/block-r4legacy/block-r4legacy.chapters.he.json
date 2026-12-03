@@ -1,0 +1,82 @@
+[
+  {
+    "n": 0,
+    "title": "מבוא",
+    "step": null,
+    "chapter": "מבוא",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 71
+  },
+  {
+    "n": 1,
+    "title": "קלט ופלט",
+    "step": 1,
+    "chapter": "קלט ופלט",
+    "start": 71,
+    "titleStart": 71,
+    "speechStart": 71,
+    "end": 94.9
+  },
+  {
+    "n": 2,
+    "title": "עותק של הבסיס ומקורות המידע",
+    "step": 2,
+    "chapter": "עותק של הבסיס ומקורות המידע",
+    "start": 94.9,
+    "titleStart": 94.9,
+    "speechStart": 94.9,
+    "end": 117.7
+  },
+  {
+    "n": 3,
+    "title": "שלושה רכיבים",
+    "step": 3,
+    "chapter": "שלושה רכיבים",
+    "start": 117.7,
+    "titleStart": 117.7,
+    "speechStart": 117.7,
+    "end": 136.8
+  },
+  {
+    "n": 4,
+    "title": "הטיוטה של המודל",
+    "step": 4,
+    "chapter": "הטיוטה של המודל",
+    "start": 136.8,
+    "titleStart": 136.8,
+    "speechStart": 136.8,
+    "end": 163.3
+  },
+  {
+    "n": 5,
+    "title": "שש אי־התאמות",
+    "step": 5,
+    "chapter": "שש אי־התאמות",
+    "start": 163.3,
+    "titleStart": 163.3,
+    "speechStart": 163.3,
+    "end": 212.3
+  },
+  {
+    "n": 6,
+    "title": "בדיקה ואישור",
+    "step": 6,
+    "chapter": "בדיקה ואישור",
+    "start": 212.3,
+    "titleStart": 212.3,
+    "speechStart": 212.3,
+    "end": 256.8
+  },
+  {
+    "n": 7,
+    "title": "הבקשה הבאה",
+    "step": 7,
+    "chapter": "הבקשה הבאה",
+    "start": 256.8,
+    "titleStart": 256.8,
+    "speechStart": 256.8,
+    "end": 277
+  }
+]

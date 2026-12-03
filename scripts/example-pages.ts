@@ -5,7 +5,7 @@ import { escapeHtml, renderSiteNavigation } from './site-navigation-contract.ts'
 /** A browser opens a bare .md without a charset and shows mojibake, so every example file gets a readable page next to it. */
 /** An intent header is one field per line; marked would merge the lines into one paragraph, so each field line ending before the next field gets a hard break. */
 const INTENT_HEADER_FIELDS =
-  /(?:Инициатор|Владелец решения|Помощник \(аналитик\)|Состояние|Источник|Дата|Принятие|Initiator|Decision owner|Assistant \(analyst\)|Status|Source|Date|Acceptance)/u
+  /(?:Инициатор|Владелец решения|Помощник \(аналитик\)|Состояние|Источник|Дата|Принятие|Initiator|Decision owner|Assistant \(analyst\)|Status|Source|Date|Acceptance|יוזם|בעל ההחלטה|עוזר \(אנליסט\)|מצב|מקור)/u
     .source;
 const INTENT_HEADER_BREAK = new RegExp(
   `^(${INTENT_HEADER_FIELDS}:[^\\n]*?)[ ]*\\n(?=${INTENT_HEADER_FIELDS}:)`,
@@ -71,19 +71,33 @@ const parseExampleMarkdown = (
   markdown: string,
   markdownPath: string,
   markdownName: string,
-  locale: 'ru' | 'en',
+  locale: 'ru' | 'en' | 'he',
 ): { body: string; title: string } => {
-  const horizontalScrollLabel =
-    locale === 'en' ? 'horizontal scrolling' : 'прокрутка по горизонтали';
-  const diagramLabel =
-    locale === 'en'
-      ? 'Diagram. Scroll horizontally in a narrow window'
-      : 'Схема с прокруткой при узком окне';
-  const diagramAlt =
-    locale === 'en'
-      ? `Diagram from a Mermaid block in ${markdownName}; source text is below`
-      : `Схема из блока mermaid файла ${markdownName}; исходный текст — ниже`;
-  const diagramSourceLabel = locale === 'en' ? 'Mermaid source' : 'Исходный текст схемы (Mermaid)';
+  const localeLabels = {
+    ru: {
+      horizontalScroll: 'прокрутка по горизонтали',
+      diagram: 'Схема с прокруткой при узком окне',
+      diagramAlt: (name: string) => `Схема из блока mermaid файла ${name}; исходный текст — ниже`,
+      diagramSource: 'Исходный текст схемы (Mermaid)',
+    },
+    en: {
+      horizontalScroll: 'horizontal scrolling',
+      diagram: 'Diagram. Scroll horizontally in a narrow window',
+      diagramAlt: (name: string) => `Diagram from a Mermaid block in ${name}; source text is below`,
+      diagramSource: 'Mermaid source',
+    },
+    he: {
+      horizontalScroll: 'גלילה אופקית',
+      diagram: 'תרשים. גללו אופקית בחלון צר',
+      diagramAlt: (name: string) =>
+        `תרשים מתוך בלוק Mermaid בקובץ ${name}; הטקסט המקורי מופיע למטה`,
+      diagramSource: 'מקור Mermaid',
+    },
+  }[locale];
+  const horizontalScrollLabel = localeLabels.horizontalScroll;
+  const diagramLabel = localeLabels.diagram;
+  const diagramAlt = localeLabels.diagramAlt(markdownName);
+  const diagramSourceLabel = localeLabels.diagramSource;
   let title = '';
   let sectionTitle = '';
   let diagrams = 0;
@@ -139,7 +153,7 @@ export const renderExamplePage = (
   markdownPath: string,
   guideRoot: string,
   caption = EXAMPLE_CAPTIONS[markdownPath] ?? '',
-  locale: 'ru' | 'en' = 'ru',
+  locale: 'ru' | 'en' | 'he' = 'ru',
 ): string => {
   const markdownName = markdownPath.split('/').at(-1)!;
   const { body: parsedBody, title } = parseExampleMarkdown(
@@ -163,11 +177,36 @@ export const renderExamplePage = (
     const [intro, ...sections] = article.split(/(?=<h2>)/u);
     article = `${intro}<div class="intent-summary-sections">${sections.map((section) => `<section>${section}</section>`).join('')}</div>`;
   }
-  const downloadLabel = locale === 'en' ? 'Download' : 'Скачать';
-  const pageType = locale === 'en' ? 'Example' : 'Пример';
-  const actionsLabel = locale === 'en' ? 'Page actions' : 'Действия со страницей';
-  const footerLabel = locale === 'en' ? '← Back to the learning path' : '← К учебному маршруту';
-  const skipLinkLabel = locale === 'en' ? 'Skip to main content' : 'К основному содержанию';
+  const localeLabels = {
+    ru: {
+      download: 'Скачать',
+      pageType: 'Пример',
+      actions: 'Действия со страницей',
+      footer: '← К учебному маршруту',
+      skipLink: 'К основному содержанию',
+    },
+    en: {
+      download: 'Download',
+      pageType: 'Example',
+      actions: 'Page actions',
+      footer: '← Back to the learning path',
+      skipLink: 'Skip to main content',
+    },
+    he: {
+      download: 'הורדה',
+      pageType: 'דוגמה',
+      actions: 'פעולות בדף',
+      footer: '← חזרה למסלול הלימוד',
+      skipLink: 'דילוג לתוכן הראשי',
+    },
+  }[locale];
+  const {
+    download: downloadLabel,
+    pageType,
+    actions: actionsLabel,
+    footer: footerLabel,
+    skipLink: skipLinkLabel,
+  } = localeLabels;
   const download = `<a class="meta-download" href="${name}" download aria-label="${downloadLabel} .md (${name})" title="${downloadLabel} ${name}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>${downloadLabel} .md</a>`;
   return `<!doctype html>
 <!-- Generated from ${name} by scripts/example-pages.ts. -->

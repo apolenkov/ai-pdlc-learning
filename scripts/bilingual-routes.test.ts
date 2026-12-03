@@ -240,12 +240,14 @@ await test('shared language switch preserves the current query and fragment', ()
   assert.match(languageSwitchScript, /\.language-switch a/u);
 });
 
-await test('every shared static asset is emitted below both locale roots', () => {
+await test('every shared static asset is emitted below each registered locale root', () => {
   assert.deepEqual(bilingualStaticFiles(['site-nav.css', 'favicon.svg']), [
     'en/site-nav.css',
     'en/favicon.svg',
     'ru/site-nav.css',
     'ru/favicon.svg',
+    'he/site-nav.css',
+    'he/favicon.svg',
   ]);
 });
 
