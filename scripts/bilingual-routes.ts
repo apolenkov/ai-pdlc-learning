@@ -122,24 +122,84 @@ export const translatedPagePaths = (root: string): string[] => [
 
 const isHtml = (path: string): boolean => path.endsWith('.html');
 
+const rewriteRootUrl = (value: string): string => {
+  if (/^(?:\/\/|#)/u.test(value)) return value;
+  const originalValue = value;
+  const isAbsoluteUrl = /^[a-z][a-z\d+.-]*:/iu.test(value);
+  let absoluteOrigin = '';
+  if (isAbsoluteUrl) {
+    try {
+      const absolute = new URL(value);
+      if (absolute.origin !== SITE_ORIGIN) return value;
+      absoluteOrigin = absolute.origin;
+      value = `${absolute.pathname}${absolute.search}${absolute.hash}`;
+    } catch {
+      return value;
+    }
+  }
+  const separator = value.search(/[?#]/u);
+  const rawPath = separator < 0 ? value : value.slice(0, separator);
+  const suffix = separator < 0 ? '' : value.slice(separator);
+  const projectBase = PUBLIC_BASE_PATH.replace(/\/$/u, '');
+  const isProjectPath = rawPath === projectBase || rawPath.startsWith(`${projectBase}/`);
+  if (absoluteOrigin && !isProjectPath) return originalValue;
+  const path = isProjectPath
+    ? rawPath.slice(projectBase.length).replace(/^\/+/, '')
+    : rawPath.replace(/^\//u, '').replace(/^\.\//u, '');
+  if (path.startsWith('../')) return value;
+  if (path.startsWith(`${PRIMARY_LOCALE}/`))
+    return `${absoluteOrigin}${PUBLIC_BASE_PATH}${path}${suffix}`;
+  const sourceLocalePrefix = `${SOURCE_LOCALE}/`;
+  const englishPath = path.startsWith(sourceLocalePrefix)
+    ? path.slice(sourceLocalePrefix.length)
+    : path;
+  if (!path) {
+    const isRoot = ['', '/', './', PUBLIC_BASE_PATH, projectBase].includes(rawPath);
+    return isRoot ? `${absoluteOrigin}${PUBLIC_BASE_PATH}${suffix}` : value;
+  }
+  return `${absoluteOrigin}${PUBLIC_BASE_PATH}${PRIMARY_LOCALE}/${englishPath}${suffix}`;
+};
+
+const rewriteSrcset = (value: string): string =>
+  value.trimStart().startsWith('data:')
+    ? value
+    : value.replace(
+        /(^|,)\s*([^\s,]+)([^,]*)/gu,
+        (_match, separator: string, url: string, rest: string) =>
+          `${separator}${separator && rest ? ' ' : ''}${rewriteRootUrl(url)}${rest}`,
+      );
+
+const rewriteTagUrls = (tag: string): string =>
+  tag.replace(
+    /(\s)(href|src|poster|srcset|imagesrcset)(\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s>]+))/giu,
+    (
+      _match,
+      space: string,
+      attribute: string,
+      equals: string,
+      double?: string,
+      single?: string,
+      bare?: string,
+    ) => {
+      const value = double ?? single ?? bare ?? '';
+      const quote = double !== undefined ? '"' : single !== undefined ? "'" : '';
+      const rewrittenValue = /^(?:srcset|imagesrcset)$/iu.test(attribute)
+        ? rewriteSrcset(value)
+        : rewriteRootUrl(value);
+      return `${space}${attribute}${equals}${quote}${rewrittenValue}${quote}`;
+    },
+  );
+
 const rootEnglishLinks = (html: string): string =>
   html.replace(
-    /\b(href|src)=(['"])([^'"]*)\2/giu,
-    (_match, attr: string, quote: string, value: string) => {
-      if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/iu.test(value)) {
-        if (!value.startsWith(PUBLIC_BASE_PATH)) return `${attr}=${quote}${value}${quote}`;
+    /<!--[\s\S]*?-->|<(script|style|pre|code|textarea)\b(?:[^>"']+|"[^"]*"|'[^']*')*>[\s\S]*?<\/\1\s*>|<[a-z][a-z\d:-]*(?:[^>"']+|"[^"]*"|'[^']*')*>/giu,
+    (part) => {
+      if (part.startsWith('<!--')) return part;
+      if (/^<(?:script|style|pre|code|textarea)\b/iu.test(part)) {
+        const openTag = /^<[a-z][a-z\d:-]*(?:[^>"']+|"[^"]*"|'[^']*')*>/iu.exec(part)?.[0];
+        return openTag ? `${rewriteTagUrls(openTag)}${part.slice(openTag.length)}` : part;
       }
-      const separator = value.search(/[?#]/u);
-      const rawPath = separator < 0 ? value : value.slice(0, separator);
-      const suffix = separator < 0 ? '' : value.slice(separator);
-      const path = rawPath.startsWith(PUBLIC_BASE_PATH)
-        ? rawPath.slice(PUBLIC_BASE_PATH.length)
-        : rawPath.replace(/^\//u, '').replace(/^\.\//u, '');
-      if (!path) {
-        const isRoot = ['', '/', './', PUBLIC_BASE_PATH].includes(rawPath);
-        return `${attr}=${quote}${isRoot ? `${PUBLIC_BASE_PATH}${suffix}` : value}${quote}`;
-      }
-      return `${attr}=${quote}${PUBLIC_BASE_PATH}en/${path}${suffix}${quote}`;
+      return rewriteTagUrls(part);
     },
   );
 
@@ -161,7 +221,13 @@ const legacyRedirect = (
       ? 'This section has moved · AI PDLC Learning'
       : 'Страница на русском · AI PDLC Learning';
   const linkText =
-    locale === PRIMARY_LOCALE ? 'Open the English home page' : 'Русская версия страницы';
+    locale === PRIMARY_LOCALE
+      ? normalized === PRIMARY_LOCALE
+        ? 'Open the English home page'
+        : 'Open this page in English'
+      : normalized === SOURCE_LOCALE
+        ? 'Открыть русскую главную страницу'
+        : 'Русская версия страницы';
   return `<!doctype html>\n<html lang="${locale}" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=${redirect}"><link rel="canonical" href="${canonical}"><title>${title}</title><script>const target=new URL(${JSON.stringify(redirect)},location.href);target.search=location.search;if(location.hash)target.hash=location.hash;location.replace(target.href);</script></head><body><p><a href="${redirect}">${linkText}</a></p></body></html>\n`;
 };
 
@@ -257,18 +323,27 @@ const localizedRedirectPage = (
 ): { localized: SiteEntry[]; legacy: SiteEntry } => {
   const { path } = entry;
   const redirectTarget = /http-equiv="refresh"\s+content="0;url=([^"]+)"/iu.exec(source)?.[1];
+  const targetValue = redirectTarget?.split(/[?#]/u)[0] ?? '';
+  const targetIsDirectory =
+    /(?:^|\/)(?:\.{1,2})\/?$/u.test(targetValue) || targetValue.endsWith('/');
   const targetPath = redirectTarget
-    ? posix.normalize(posix.join(dirname(path), redirectTarget.split(/[?#]/u)[0]!))
+    ? posix.normalize(posix.join(dirname(path), targetValue)).replace(/\/+$/u, '')
     : '';
   const targetFragment = redirectTarget?.includes('#')
     ? `#${redirectTarget.split('#').at(-1)}`
     : '';
-  const resolved = targetPath === '.' || targetPath === '..' ? '' : targetPath;
+  const resolved =
+    !targetPath || targetPath === '.' || targetPath === '..' || targetPath.startsWith('../')
+      ? ''
+      : targetPath;
+  const lookupPath = targetIsDirectory ? `${resolved ? `${resolved}/` : ''}index.html` : resolved;
   const locale =
-    resolved && (hasPageTranslation(resolved, root) || englishSources.has(resolved))
+    !resolved || hasPageTranslation(lookupPath, root) || englishSources.has(lookupPath)
       ? PRIMARY_LOCALE
       : SOURCE_LOCALE;
-  const route = resolved ? `${resolved}${targetFragment}` : targetFragment;
+  const route = resolved
+    ? `${resolved}${targetIsDirectory ? '/' : ''}${targetFragment}`
+    : targetFragment;
   const russianTarget = `ru/${route}`;
   const englishTarget = `${locale}/${route}`;
   return {

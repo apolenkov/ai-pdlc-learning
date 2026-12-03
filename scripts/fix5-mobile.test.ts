@@ -108,7 +108,7 @@ const pairedSteps: Record<string, number[]> = {
 
 const assertListingEdges = async (page: Page, file: string, width: number): Promise<void> => {
   const sourceRoute = file.replace(/^(?:en|ru)\//u, '');
-  for (const number of pairedSteps[file] ?? []) {
+  for (const number of pairedSteps[sourceRoute] ?? []) {
     const step = `#step-${String(number).padStart(2, '0')} .step-instructions`;
     const bounds = await page.$eval(step, (instructions) => {
       const edges = (el: Element) => {
@@ -154,16 +154,8 @@ const assertListingEdges = async (page: Page, file: string, width: number): Prom
     }
   }
   if (sourceRoute === 'guides/p2-git.html') {
-    // Found by title: the Git guide was renumbered to 14 sections, the example must not depend on it.
-    const soloStep = await page.$$eval(
-      '[id^="step-"]',
-      (steps) =>
-        steps.find((step) =>
-          (step.querySelector('h2, h3')?.textContent ?? '').includes('Создайте intent.md'),
-        )?.id,
-    );
-    assert.ok(soloStep, `B12: ${file} has no «Создайте intent.md» step at ${width}px`);
-    const solo = await page.$eval(`#${soloStep} .step-instructions`, (instructions) => {
+    // Step 1 has the stable standalone intent.md example in both locales; its title is translated.
+    const solo = await page.$eval('#step-01 .step-instructions', (instructions) => {
       const list = instructions.querySelector('.step-actions')!.getBoundingClientRect();
       const example = instructions.querySelector(':scope > .step-example')!;
       const { left, right } = example.getBoundingClientRect();

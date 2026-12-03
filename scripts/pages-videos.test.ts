@@ -305,6 +305,19 @@ await test('Pages verifies localized tracks against manifests in one shared medi
   }
 
   const first = GUIDE_VIDEOS[0]!;
+  const firstManifestPath = resolve(root, first.manifest);
+  const firstManifestBytes = await readFile(firstManifestPath);
+  const firstManifestRaw: unknown = JSON.parse(firstManifestBytes.toString('utf8'));
+  assert.ok(isRecord(firstManifestRaw));
+  const firstLocalized = recordField(firstManifestRaw, 'localized');
+  const firstEnglish = recordField(firstLocalized, 'en');
+  assert.ok(firstEnglish?.video && firstEnglish.captions);
+  delete firstEnglish.captions;
+  await writeJson(firstManifestPath, firstManifestRaw);
+  const missingVariantCaptions = run();
+  assert.notEqual(missingVariantCaptions.status, 0);
+  assert.match(missingVariantCaptions.stderr, /must have a verified captions pin/u);
+  await writeFile(firstManifestPath, firstManifestBytes);
   const firstFile = 'guide-0.mp4';
   const firstOutput = resolve(guideMedia, firstFile);
   const missing = await rm(firstOutput).then(() => run());

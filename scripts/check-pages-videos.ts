@@ -36,8 +36,37 @@ const playerConfig = (html: string, file: string): Map<string, string> => {
     [...match[0].matchAll(/data-([a-z-]+)="([^"]*)"/gu)].map(([, key, value]) => [key!, value!]),
   );
 };
+const checkGuideMapLinks = async (
+  spec: (typeof GUIDE_VIDEOS)[number],
+  locale: 'en' | 'ru',
+  video: { file: string },
+) => {
+  let hasMapLink = false;
+  for (const mapName of ['guides/index.html', 'guides/intent.html']) {
+    const mapPage = resolve(outputRoot, locale, mapName);
+    const mapHtml = await readFile(mapPage, 'utf8');
+    const row = mapHtml.match(
+      new RegExp(`<li data-film="${escape(mapKey(spec))}" data-src="([^"]+)"`, 'u'),
+    );
+    if (!row?.[1]) continue;
+    hasMapLink = true;
+    assert.equal(
+      resolve(dirname(mapPage), row[1]),
+      resolve(mediaRoot, 'guides/assets/video', video.file),
+      `${mapPage} points the map preview at the wrong shared media file`,
+    );
+  }
+  if (spec.page !== 'guides/index.html' && spec.page !== 'guides/intent.html')
+    assert.ok(hasMapLink, `No localized course map link for ${video.file}`);
+};
 const checkGuide = async (spec: (typeof GUIDE_VIDEOS)[number], locale: 'en' | 'ru') => {
   const manifest = await readVideoManifest(sourceRoot, spec);
+  if (locale === 'en' && manifest.localized?.en?.video) {
+    assert.ok(
+      manifest.localized.en.captions,
+      `English video ${manifest.localized.en.video.file} must have a verified captions pin`,
+    );
+  }
   const video = locale === 'en' ? (manifest.localized?.en?.video ?? manifest) : manifest;
   const mediaDir = resolve(mediaRoot, 'guides/assets/video');
   await sharedBytes(video, resolve(mediaDir, video.file));
@@ -74,23 +103,7 @@ const checkGuide = async (spec: (typeof GUIDE_VIDEOS)[number], locale: 'en' | 'r
     html.includes('../../media/guides/assets/video/guide-video.js'),
     `${page} does not load the shared player`,
   );
-  let hasMapLink = false;
-  for (const mapName of ['guides/index.html', 'guides/intent.html']) {
-    const mapPage = resolve(outputRoot, locale, mapName);
-    const mapHtml = await readFile(mapPage, 'utf8');
-    const row = mapHtml.match(
-      new RegExp(`<li data-film="${escape(mapKey(spec))}" data-src="([^"]+)"`, 'u'),
-    );
-    if (!row?.[1]) continue;
-    hasMapLink = true;
-    assert.equal(
-      resolve(dirname(mapPage), row[1]),
-      resolve(mediaDir, video.file),
-      `${mapPage} points the map preview at the wrong shared media file`,
-    );
-  }
-  if (spec.page !== 'guides/index.html' && spec.page !== 'guides/intent.html')
-    assert.ok(hasMapLink, `No localized course map link for ${video.file}`);
+  await checkGuideMapLinks(spec, locale, video);
 };
 
 for (const spec of GUIDE_VIDEOS) {

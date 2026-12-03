@@ -112,7 +112,7 @@ await test('root route serves English and old pilot paths redirect to Russian wi
     [
       entry(
         'index.html',
-        '<!doctype html><html lang="ru"><head></head><body><header></header><main><h1>Карта PDLC</h1><a href="guides/index.html#catalog">Каталог</a></main></body></html>',
+        '<!doctype html><html lang="ru"><head></head><body><header></header><main><h1>Карта PDLC</h1><a href="./">Домой</a><a href="guides/index.html#catalog">Каталог</a><img src="./hero.png" data-src="../lazy.png" data-href="./opaque"><script>const href = "./script-target";</script></main></body></html>',
       ),
       entry(
         'guides/index.html',
@@ -137,7 +137,11 @@ await test('root route serves English and old pilot paths redirect to Russian wi
   );
   assert.match(homepage, /hreflang="x-default"/u);
   assert.match(homepage, /<h1>PDLC Map<\/h1>/u);
+  assert.match(homepage, /href="\/ai-pdlc-learning\/"/u);
   assert.match(homepage, /href="\/ai-pdlc-learning\/en\/guides\/index\.html#catalog"/u);
+  assert.match(homepage, /src="\/ai-pdlc-learning\/en\/hero\.png"/u);
+  assert.match(homepage, /data-src="\.\.\/lazy\.png" data-href="\.\/opaque"/u);
+  assert.match(homepage, /const href = "\.\/script-target";/u);
   for (const locale of ['en', 'ru'] as const) {
     const switchHref: string | undefined = new RegExp(
       `<a href="([^"]+)" lang="${locale}"`,
@@ -185,6 +189,46 @@ await test('untranslated English routes use the Russian fallback', async () => {
     ).pathname,
     '/ai-pdlc-learning/ru/guides/not-translated.html',
   );
+});
+
+await test('relative directory redirects resolve to the correct locale home', async () => {
+  const entries = await addBilingualRoutes(
+    [
+      entry(
+        'guides/dot.html',
+        '<!doctype html><html lang="ru"><head><meta http-equiv="refresh" content="0;url=."></head><body></body></html>',
+      ),
+      entry(
+        'guides/parent.html',
+        '<!doctype html><html lang="ru"><head><meta http-equiv="refresh" content="0;url=.."></head><body></body></html>',
+      ),
+    ],
+    root,
+  );
+  const content = new Map(
+    entries
+      .filter((item): item is Extract<SiteEntry, { content: string }> => 'content' in item)
+      .map(({ path, content }) => [path, content]),
+  );
+  const expected = [
+    ['guides/dot.html', '/ai-pdlc-learning/ru/guides/'],
+    ['en/guides/dot.html', '/ai-pdlc-learning/en/guides/'],
+    ['ru/guides/dot.html', '/ai-pdlc-learning/ru/guides/'],
+    ['guides/parent.html', '/ai-pdlc-learning/ru/'],
+    ['en/guides/parent.html', '/ai-pdlc-learning/en/'],
+    ['ru/guides/parent.html', '/ai-pdlc-learning/ru/'],
+  ] as const;
+  for (const [path, expectedPath] of expected) {
+    const html = content.get(path);
+    assert.ok(html, `${path} is emitted`);
+    const target = /http-equiv="refresh" content="0;url=([^"]+)"/u.exec(html)?.[1];
+    assert.ok(target, `${path} has a redirect target`);
+    assert.equal(
+      new URL(target, `https://apolenkov.github.io/ai-pdlc-learning/${path}`).pathname,
+      expectedPath,
+      path,
+    );
+  }
 });
 
 await test('shared language switch preserves the current query and fragment', () => {
