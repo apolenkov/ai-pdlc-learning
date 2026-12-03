@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { cp, mkdir, readFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { promisify } from 'node:util';
 import { readLandingVideoManifest } from '../landing-video.ts';
-import { readVideoManifest, verifyVideoAsset } from '../video-manifest.ts';
+import {
+  readVideoManifest,
+  verifyVideoAsset,
+  type LocalizedCaptionAsset,
+} from '../video-manifest.ts';
 
 const exec = promisify(execFile);
 const TIME = /^(\d{2}):([0-5]\d):([0-5]\d)\.(\d{3}) --> (\d{2}):([0-5]\d):([0-5]\d)\.(\d{3})$/u;
@@ -34,6 +38,63 @@ const parseCues = (contents: string, path: string): Cue[] =>
           .trim(),
       };
     });
+
+export const checkVisualChapterBounds = (
+  track: string,
+  slug: string,
+  russian: Cue[],
+  english: Cue[],
+  chapters: Record<string, unknown>[],
+  duration: number,
+): void => {
+  assert.equal(
+    english.length,
+    russian.length,
+    `${track} (${slug}): cue count differs from Russian source`,
+  );
+  assert.ok(chapters.length > 0, `${track} (${slug}): no visual chapters`);
+  const starts = chapters.map((chapter, index) => {
+    assert.ok(
+      typeof chapter.start === 'number' && Number.isFinite(chapter.start),
+      `${track} (${slug}): visual chapter ${index + 1} has no numeric start`,
+    );
+    return chapter.start;
+  });
+  for (let index = 1; index < starts.length; index++)
+    assert.ok(
+      starts[index]! > starts[index - 1]!,
+      `${track} (${slug}): visual chapter ${index + 1} start is not after the previous chapter`,
+    );
+
+  const label = (index: number): string => {
+    const name = chapters[index]?.chapter ?? chapters[index]?.title;
+    return typeof name === 'string' ? name : `#${index + 1}`;
+  };
+  const tolerance = 0.001;
+  let chapterIndex = 0;
+  for (const [index, sourceCue] of russian.entries()) {
+    while (chapterIndex + 1 < starts.length && sourceCue.start >= starts[chapterIndex + 1]!)
+      chapterIndex++;
+    const chapterStart = starts[chapterIndex]!;
+    const nextStart = starts[chapterIndex + 1];
+    const upperBound = nextStart ?? duration;
+    const cue = english[index]!;
+    const chapterLabel = label(chapterIndex);
+    if (cue.start < chapterStart - tolerance)
+      assert.fail(
+        `${track} (${slug}) cue ${index + 1}: starts at ${cue.start.toFixed(3)} before visual chapter "${chapterLabel}" start boundary ${chapterStart.toFixed(3)} s`,
+      );
+    if (cue.end > upperBound + tolerance) {
+      const boundary =
+        nextStart === undefined
+          ? `manifest.duration ${duration.toFixed(3)} s after final visual chapter "${chapterLabel}"`
+          : `next visual chapter "${label(chapterIndex + 1)}" start boundary ${upperBound.toFixed(3)} s`;
+      assert.fail(
+        `${track} (${slug}) cue ${index + 1}: ends at ${cue.end.toFixed(3)} past ${boundary}`,
+      );
+    }
+  }
+};
 
 const checkTimingBounds = (path: string, cues: Cue[], duration: number): void => {
   let previousStart = -1;
@@ -77,31 +138,17 @@ const checkEnglishLandingTrack = async (track: string, temporary: string): Promi
   );
 };
 
-const checkLocalizedTimingVariant = async (manifestPath: string): Promise<string | undefined> => {
-  const rawManifest: unknown = JSON.parse(await readFile(manifestPath, 'utf8'));
-  if (!isRecord(rawManifest)) return undefined;
-  const localized = rawManifest.localized;
-  if (!isRecord(localized) || !isRecord(localized.en) || !isRecord(localized.en.captions))
-    return undefined;
-  const manifest = await readVideoManifest(undefined, { manifest: manifestPath });
-  const caption = manifest.localized?.en?.captions;
-  if (!caption) return undefined;
-  const videoDir = dirname(manifestPath);
-  const slug = videoDir.split('/').at(-1) ?? '';
+const checkCaptionVariant = async (
+  videoDir: string,
+  caption: LocalizedCaptionAsset,
+  duration: number,
+): Promise<string | undefined> => {
+  const slug = basename(videoDir);
   const baselineFile = `${slug}.en.vtt`;
   const captionPath = join(videoDir, caption.file);
   const bytes = await readFile(captionPath);
   verifyVideoAsset(bytes, caption);
-  if (caption.file === baselineFile) {
-    if (slug === 'landing-route')
-      assert.equal(
-        caption.file,
-        'landing-route.en.vtt',
-        'landing dub must select its 17-cue EN track',
-      );
-    return undefined;
-  }
-
+  if (caption.file === baselineFile) return undefined;
   const variantPath = captionPath;
   const basePath = join(videoDir, baselineFile);
   const baselineContents = await readFile(basePath, 'utf8');
@@ -118,9 +165,23 @@ const checkLocalizedTimingVariant = async (manifestPath: string): Promise<string
       baseline[index]?.text,
       `${variantPath} cue ${index + 1}: English text differs from baseline`,
     );
-  assert.ok(typeof rawManifest.duration === 'number', `${manifestPath}: video duration missing`);
-  checkTimingBounds(variantPath, variant, rawManifest.duration);
+  checkTimingBounds(variantPath, variant, duration);
+  const russianPath = join(videoDir, `${slug}.vtt`);
+  const russian = parseCues(await readFile(russianPath, 'utf8'), russianPath);
+  const chaptersPath = join(videoDir, `${slug}.chapters.json`);
+  const chapters = await parsedChapters(chaptersPath);
+  checkVisualChapterBounds(variantPath, slug, russian, variant, chapters, duration);
   return variantPath;
+};
+
+const checkLocalizedTimingVariant = async (manifestPath: string): Promise<string | undefined> => {
+  const raw: unknown = JSON.parse(await readFile(manifestPath, 'utf8'));
+  if (!isRecord(raw) || !isRecord(raw.localized) || !isRecord(raw.localized.en)) return undefined;
+  const caption = (await readVideoManifest(undefined, { manifest: manifestPath })).localized?.en
+    ?.captions;
+  if (!caption) return undefined;
+  assert.ok(typeof raw.duration === 'number', `${manifestPath}: video duration missing`);
+  return checkCaptionVariant(dirname(manifestPath), caption, raw.duration);
 };
 
 const parsedChapters = async (path: string): Promise<Record<string, unknown>[]> => {
@@ -137,9 +198,16 @@ export const checkEnglishTracks = async (temporary: string): Promise<void> => {
     .split('\n')
     .filter((path) => path !== '' && path !== 'video/landing-route/video-manifest.json');
   const localizedVariants = new Set<string>();
-  const landingCaptions = (await readLandingVideoManifest()).localized?.en.captions.file;
-  if (landingCaptions && landingCaptions !== 'landing-route.en.vtt')
-    localizedVariants.add(join('video/landing-route', landingCaptions));
+  const landingManifest = await readLandingVideoManifest();
+  const landingCaptions = landingManifest.localized?.en.captions;
+  if (landingCaptions) {
+    const variant = await checkCaptionVariant(
+      'video/landing-route',
+      landingCaptions,
+      landingManifest.duration,
+    );
+    if (variant) localizedVariants.add(variant);
+  }
   for (const manifest of manifests) {
     const variant = await checkLocalizedTimingVariant(manifest);
     if (variant) localizedVariants.add(variant);

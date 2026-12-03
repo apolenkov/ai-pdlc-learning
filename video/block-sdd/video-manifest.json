@@ -8,15 +8,15 @@
   "localized": {
     "en": {
       "video": {
-        "file": "077a83214c06-block-sdd.deepgram.en.mp4",
-        "sha256": "077a83214c069ce98c08194ba029ebbe6be5f04d8a74a0a5bff6ac85a0aa3b45",
-        "size": 6650366,
-        "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/077a83214c06-block-sdd.deepgram.en.mp4",
+        "file": "08c4f4701693-block-sdd.deepgram.en.mp4",
+        "sha256": "08c4f47016935cbd3fd55c72296bf2a3e924de3a64d20e29f1cb1a933d345c7d",
+        "size": 5603941,
+        "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/08c4f4701693-block-sdd.deepgram.en.mp4",
         "audio": "voice-only"
       },
       "captions": {
         "file": "block-sdd.deepgram.en.vtt",
-        "sha256": "2bbc0585420bdff7ade9e96cddd670bb2882ae143631058614e5a1e52b66565b",
+        "sha256": "1281b6780bef731b97c646652bf1010215010154e0762eef20e90d2f50c2cdfe",
         "size": 5409
       }
     }
