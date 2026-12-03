@@ -1,4 +1,4 @@
-import { findTranslation } from '../../../../scripts/i18n/core.ts';
+import { findTranslation } from '../i18n/core.ts';
 import { minutes, routeLabel, type RouteStep } from './model.ts';
 
 declare global {

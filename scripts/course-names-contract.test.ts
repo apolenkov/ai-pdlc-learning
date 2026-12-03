@@ -218,7 +218,7 @@ await test('the build plan selects the landing, its assets and the retired-page 
   const saved = process.env.COURSE_NAV;
   try {
     for (const [row, target] of [
-      ['public', './'],
+      ['public', './ru/'],
       ['customdev', '../'],
     ] as const) {
       process.env.COURSE_NAV = row;
@@ -236,10 +236,17 @@ await test('the build plan selects the landing, its assets and the retired-page 
       for (const name of ['environment-scales.html', 'environment-contours.html']) {
         const entry = plan.find((item) => item.path === name);
         assert.ok(entry && 'content' in entry, `${row}: ${name} is written`);
-        assert.ok(
-          entry.content.includes(`location.replace("${target}" + location.hash)`),
-          `${row}: ${name} leads to ${target}`,
-        );
+        if (row === 'public') {
+          assert.match(entry.content, /new URL\("ru\/",location\.href\)/u);
+          assert.match(entry.content, /target\.search=location\.search/u);
+          assert.match(entry.content, /target\.hash=location\.hash/u);
+          assert.match(entry.content, /location\.replace\(target\.href\)/u);
+        } else {
+          assert.ok(
+            entry.content.includes(`location.replace("${target}" + location.hash)`),
+            `${row}: ${name} leads to ${target}`,
+          );
+        }
       }
     }
   } finally {
