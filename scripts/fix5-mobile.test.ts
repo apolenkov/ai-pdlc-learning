@@ -250,8 +250,6 @@ await test('built course: navigation geometry and expanded More at all supported
   const address = server.address();
   assert.ok(address && typeof address !== 'string');
   try {
-    const page = await browser.newPage();
-    const failures = trackResourceFailures(page);
     const files = (await readdir(output, { recursive: true })).filter((name) =>
       name.endsWith('.html'),
     );
@@ -264,7 +262,9 @@ await test('built course: navigation geometry and expanded More at all supported
       const html = await readFile(resolve(output, file), 'utf8');
       if (!filmPages.has(file) && !html.includes('data-global-nav')) continue;
       checked++;
-      await page.goto(pageUrl(address.port, file), { waitUntil: 'networkidle0' });
+      const page = await browser.newPage();
+      const failures = trackResourceFailures(page);
+      await page.goto(pageUrl(address.port, file), { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);
       for (const width of [320, 390, 768, 1024, 1440]) {
         await page.setViewport({ width, height: 1000 });
@@ -310,6 +310,8 @@ await test('built course: navigation geometry and expanded More at all supported
         }
       }
       if (route === 'guides/p2-git.html') await assertNoviceLinkOpensPreparation(page);
+      assert.deepEqual(failures, [], `${file}: CSS/JS must load`);
+      await page.close();
     }
     assert.deepEqual(geometryFailures, []);
     assert.ok(checked > 0, 'built pages with shared navigation must be checked');
