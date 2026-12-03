@@ -1,0 +1,102 @@
+[
+  {
+    "n": 0,
+    "title": "מבוא",
+    "step": null,
+    "chapter": "מבוא",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 117.6
+  },
+  {
+    "n": 1,
+    "title": "טעות בהעברת המידע",
+    "step": null,
+    "chapter": "טעות בהעברת המידע",
+    "start": 117.6,
+    "titleStart": 117.6,
+    "speechStart": 117.6,
+    "end": 146.9
+  },
+  {
+    "n": 2,
+    "title": "בירור הבקשה",
+    "step": null,
+    "chapter": "בירור הבקשה",
+    "start": 146.9,
+    "titleStart": 146.9,
+    "speechStart": 146.9,
+    "end": 179.4
+  },
+  {
+    "n": 3,
+    "title": "כתיבת הכוונה",
+    "step": null,
+    "chapter": "כתיבת הכוונה",
+    "start": 179.4,
+    "titleStart": 179.4,
+    "speechStart": 179.4,
+    "end": 230.6
+  },
+  {
+    "n": 4,
+    "title": "תיאור ההתנהגות",
+    "step": null,
+    "chapter": "תיאור ההתנהגות",
+    "start": 230.6,
+    "titleStart": 230.6,
+    "speechStart": 230.6,
+    "end": 259.2
+  },
+  {
+    "n": 5,
+    "title": "בדיקה",
+    "step": null,
+    "chapter": "בדיקה",
+    "start": 259.2,
+    "titleStart": 259.2,
+    "speechStart": 259.2,
+    "end": 293.6
+  },
+  {
+    "n": 6,
+    "title": "אישור והעברה",
+    "step": null,
+    "chapter": "אישור והעברה",
+    "start": 293.6,
+    "titleStart": 293.6,
+    "speechStart": 293.6,
+    "end": 325.8
+  },
+  {
+    "n": 7,
+    "title": "גרסאות ומקורות",
+    "step": null,
+    "chapter": "גרסאות ומקורות",
+    "start": 325.8,
+    "titleStart": 325.8,
+    "speechStart": 325.8,
+    "end": 348.4
+  },
+  {
+    "n": 8,
+    "title": "עבודה עם המודל",
+    "step": null,
+    "chapter": "עבודה עם המודל",
+    "start": 348.4,
+    "titleStart": 348.4,
+    "speechStart": 348.4,
+    "end": 369.8
+  },
+  {
+    "n": 9,
+    "title": "השלב הבא",
+    "step": null,
+    "chapter": "השלב הבא",
+    "start": 369.8,
+    "titleStart": 369.8,
+    "speechStart": 369.8,
+    "end": 386.2
+  }
+]

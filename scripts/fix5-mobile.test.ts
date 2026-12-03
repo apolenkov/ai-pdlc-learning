@@ -1,3 +1,4 @@
+import { SUPPORTED_LOCALES } from './bilingual-locales.ts';
 import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { createServer } from 'node:http';
@@ -106,8 +107,13 @@ const pairedSteps: Record<string, number[]> = {
   'guides/i4-accept.html': [3],
 };
 
+const localizedPrefix = new RegExp(
+  '^(?:' + SUPPORTED_LOCALES.map(({ code }) => code).join('|') + ')/',
+  'u',
+);
+
 const assertListingEdges = async (page: Page, file: string, width: number): Promise<void> => {
-  const sourceRoute = file.replace(/^(?:en|ru)\//u, '');
+  const sourceRoute = file.replace(localizedPrefix, '');
   for (const number of pairedSteps[sourceRoute] ?? []) {
     const step = `#step-${String(number).padStart(2, '0')} .step-instructions`;
     const bounds = await page.$eval(step, (instructions) => {
@@ -141,7 +147,7 @@ const assertListingEdges = async (page: Page, file: string, width: number): Prom
         text: el.textContent,
         hasListing: Boolean(el.querySelector('.terminal-copy, pre')),
       }));
-      assert.match(mrAction.text, /GitLab:.*?New\s+merge\s+request/isu, `${label}, item 12`);
+      assert.match(mrAction.text, /GitLab.*?New\s+merge\s+request/isu, `${label}, item 12`);
       assert.equal(mrAction.hasListing, false, `${label}, item 12: unexpected command listing`);
     }
     for (const box of [...bounds.commands, ...bounds.examples]) {
@@ -160,19 +166,22 @@ const assertListingEdges = async (page: Page, file: string, width: number): Prom
       const example = instructions.querySelector(':scope > .step-example')!;
       const { left, right } = example.getBoundingClientRect();
       const style = getComputedStyle(example);
+      const span = Math.min(list.width, parseFloat(style.maxInlineSize));
+      const start =
+        getComputedStyle(instructions).direction === 'rtl' ? list.right - span : list.left;
       return {
         commands: instructions.querySelectorAll('.terminal-copy').length,
         framed: parseFloat(style.borderInlineStartWidth) > 0,
         left,
         right,
-        listLeft: list.left,
-        expectedRight: list.left + Math.min(list.width, parseFloat(style.maxInlineSize)),
+        expectedLeft: start,
+        expectedRight: start + span,
       };
     });
     assert.equal(solo.commands, 0);
     assert.ok(
       solo.framed &&
-        Math.abs(solo.left - solo.listLeft) < 1 &&
+        Math.abs(solo.left - solo.expectedLeft) < 1 &&
         Math.abs(solo.right - solo.expectedRight) < 1,
       `B12: ${file} standalone intent.md example at ${width}px: ${JSON.stringify(solo)}`,
     );
@@ -185,9 +194,9 @@ const assertLessonLayout = async (
   width: number,
   expectsFilm: boolean,
 ): Promise<void> => {
-  const sourceRoute = file.replace(/^(?:en|ru)\//u, '');
+  const sourceRoute = file.replace(localizedPrefix, '');
   if (sourceRoute === 'guides/examples/intent-plan/strong-intent.html' && width === 390) {
-    const bounds = await page.$eval('[role="region"][aria-label^="План изменений"]', (wrapper) => {
+    const bounds = await page.$eval('.intent-plan-table-scroll[role="region"]', (wrapper) => {
       const id = wrapper.querySelector('table tbody tr:first-child td:first-child')!;
       const range = document.createRange();
       range.selectNodeContents(id);
@@ -297,9 +306,10 @@ const assertExpandedMenu = async (page: Page, file: string, width: number): Prom
     true,
     `${file} at ${width}: expanded menu exposes every page control`,
   );
-  const homeRoutes = new Set(['index.html', 'en/index.html', 'ru/index.html']);
   await page.focus(
-    homeRoutes.has(file) ? '[data-nav-item="help"]' : '[data-global-nav] .site-catalog-return',
+    file.replace(localizedPrefix, '') === 'index.html'
+      ? '[data-nav-item="help"]'
+      : '[data-global-nav] .site-catalog-return',
   );
   await page.keyboard.press('Escape');
   assert.deepEqual(
@@ -431,7 +441,7 @@ await test('built course: navigation geometry and expanded More at all supported
           geometryFailures.push(
             ...problems.map((problem) => `${file} at ${width}, expanded=${expanded}: ${problem}`),
           );
-          if (!expanded && file.replace(/^(?:en|ru)\//u, '') === 'analytics-process-sdd.html') {
+          if (!expanded && file.replace(localizedPrefix, '') === 'analytics-process-sdd.html') {
             await page.click('#next');
             geometryFailures.push(
               ...(await page.evaluate(navigationProblems)).map(
@@ -442,7 +452,7 @@ await test('built course: navigation geometry and expanded More at all supported
           if (expanded) await assertExpandedMenu(page, file, width);
         }
       }
-      if (file.replace(/^(?:en|ru)\//u, '') === 'guides/p2-git.html')
+      if (file.replace(localizedPrefix, '') === 'guides/p2-git.html')
         await assertNoviceLinkOpensPreparation(page);
     }
     assert.deepEqual(geometryFailures, []);

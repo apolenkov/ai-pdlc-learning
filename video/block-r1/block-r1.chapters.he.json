@@ -1,0 +1,82 @@
+[
+  {
+    "n": 0,
+    "title": "מבוא",
+    "step": null,
+    "chapter": "מבוא",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 66.4
+  },
+  {
+    "n": 1,
+    "title": "כוונה",
+    "step": 1,
+    "chapter": "כוונה",
+    "start": 66.4,
+    "titleStart": 66.4,
+    "speechStart": 66.4,
+    "end": 96.5
+  },
+  {
+    "n": 2,
+    "title": "תבנית המפרט",
+    "step": 2,
+    "chapter": "תבנית המפרט",
+    "start": 96.5,
+    "titleStart": 96.5,
+    "speechStart": 96.5,
+    "end": 130.7
+  },
+  {
+    "n": 3,
+    "title": "ענף עבודה משלכם",
+    "step": 3,
+    "chapter": "ענף עבודה משלכם",
+    "start": 130.7,
+    "titleStart": 130.7,
+    "speechStart": 130.7,
+    "end": 150.8
+  },
+  {
+    "n": 4,
+    "title": "כלל ותרחיש",
+    "step": 4,
+    "chapter": "כלל ותרחיש",
+    "start": 150.8,
+    "titleStart": 150.8,
+    "speechStart": 150.8,
+    "end": 193.4
+  },
+  {
+    "n": 5,
+    "title": "אתם והמודל",
+    "step": 5,
+    "chapter": "אתם והמודל",
+    "start": 193.4,
+    "titleStart": 193.4,
+    "speechStart": 193.4,
+    "end": 215.6
+  },
+  {
+    "n": 6,
+    "title": "השוואה לדוגמה",
+    "step": 6,
+    "chapter": "השוואה לדוגמה",
+    "start": 215.6,
+    "titleStart": 215.6,
+    "speechStart": 215.6,
+    "end": 242.3
+  },
+  {
+    "n": 7,
+    "title": "שמירה ושליחה",
+    "step": 7,
+    "chapter": "שמירה ושליחה",
+    "start": 242.3,
+    "titleStart": 242.3,
+    "speechStart": 242.3,
+    "end": 264.5
+  }
+]

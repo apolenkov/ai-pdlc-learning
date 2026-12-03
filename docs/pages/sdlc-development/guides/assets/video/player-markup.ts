@@ -1,12 +1,25 @@
 import type { Chapter, PlayerElements } from './player-types.ts';
 import { clock, lead, label } from './player-common.ts';
 
+const escapeHtml = (value: string): string =>
+  value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+
 const COPY = {
   en: {
     lessonHeading: 'Lesson video',
     stepHeading: 'Video for this step',
     trackLabel: 'English',
     chaptersLabel: 'Video chapters',
+  },
+  he: {
+    lessonHeading: 'סרטון השיעור',
+    stepHeading: 'סרטון לצעד הזה',
+    trackLabel: 'עברית',
+    chaptersLabel: 'פרקי הסרטון',
   },
   ru: {
     lessonHeading: 'Видео к уроку',
@@ -34,7 +47,18 @@ export const createVideoSection = (
   const suffix = data.dataset.id ? `-${data.dataset.id}` : '';
   const options = data.dataset;
   const english = document.documentElement?.lang.toLowerCase().startsWith('en') ?? false;
-  const copy = english ? COPY.en : COPY.ru;
+  const hebrew = document.documentElement?.lang === 'he';
+  const locale = hebrew ? 'he' : english ? 'en' : 'ru';
+  const copy = COPY[locale];
+  const chapterLabel = (chapter: Chapter): string =>
+    escapeHtml(
+      hebrew && chapter.step
+        ? `${stepMode ? 'צעד' : 'חלק'} ${chapter.step} · ${chapter.title}`
+        : label(chapter, stepMode),
+    );
+  const aria = escapeHtml(
+    options.aria ?? (hebrew ? copy.lessonHeading : 'Видео к уроку: Markdown, Git и GitLab с нуля'),
+  );
   const section = document.createElement('section');
   section.className = `card card--wide lesson-video${slot ? ' lesson-video--step' : ''}`;
   section.id = `lesson-video${suffix}`;
@@ -45,15 +69,15 @@ export const createVideoSection = (
     <div class="lesson-video__layout">
       <div class="lesson-video__stage">
         <div class="lesson-video__frame">
-        <video controls preload="metadata" playsinline${options.poster ? ` poster="${new URL(options.poster, base).href}"` : ''} aria-label="${options.aria ?? 'Видео к уроку: Markdown, Git и GitLab с нуля'}" aria-keyshortcuts="n p c" tabindex="0">
-          <track kind="subtitles" srclang="${english ? 'en' : 'ru'}" label="${copy.trackLabel}" src="${new URL(options.vtt ?? 'block-0a.vtt', base).href}" default>
+        <video controls preload="metadata" playsinline${options.poster ? ` poster="${new URL(options.poster, base).href}"` : ''} aria-label="${aria}" aria-keyshortcuts="n p c" tabindex="0">
+          <track kind="subtitles" srclang="${locale}" label="${copy.trackLabel}" src="${new URL(options.vtt ?? 'block-0a.vtt', base).href}" default>
         </video>
         </div>
       </div>
       <nav class="lesson-video__chapters" aria-label="${copy.chaptersLabel}"><ol>${chapters
         .map(
           (chapter, index) =>
-            `<li><button type="button" data-chapter="${index}"><span class="lesson-video__time">${clock(lead(chapter))}</span><span>${label(chapter, stepMode)}</span></button></li>`,
+            `<li><button type="button" data-chapter="${index}"><span class="lesson-video__time">${clock(lead(chapter))}</span><span>${chapterLabel(chapter)}</span></button></li>`,
         )
         .join('')}</ol></nav>
     </div>${slot ? '' : '</details>'}`;

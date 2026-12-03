@@ -1,0 +1,52 @@
+[
+  {
+    "n": 1,
+    "title": "דף הבית",
+    "step": null,
+    "chapter": "דף הבית",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 2,
+    "end": 12.5
+  },
+  {
+    "n": 2,
+    "title": "מפת PDLC",
+    "step": null,
+    "chapter": "מפת PDLC",
+    "start": 12.5,
+    "titleStart": 12.5,
+    "speechStart": 12.5,
+    "end": 35.4
+  },
+  {
+    "n": 3,
+    "title": "כוונה ותכנון",
+    "step": null,
+    "chapter": "כוונה ותכנון",
+    "start": 35.4,
+    "titleStart": 35.4,
+    "speechStart": 35.4,
+    "end": 50.3
+  },
+  {
+    "n": 4,
+    "title": "ניתוח דרישות",
+    "step": null,
+    "chapter": "ניתוח דרישות",
+    "start": 50.3,
+    "titleStart": 50.3,
+    "speechStart": 50.3,
+    "end": 58.9
+  },
+  {
+    "n": 5,
+    "title": "עזרה",
+    "step": null,
+    "chapter": "עזרה",
+    "start": 58.9,
+    "titleStart": 58.9,
+    "speechStart": 58.9,
+    "end": 70.6
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "n": 0,
+    "title": "מבוא",
+    "step": null,
+    "chapter": "מבוא",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 25.6
+  },
+  {
+    "n": 1,
+    "title": "שתי בדיקות: מבנה ומשמעות",
+    "step": null,
+    "chapter": "שתי בדיקות: מבנה ומשמעות",
+    "start": 25.6,
+    "titleStart": 25.6,
+    "speechStart": 25.6,
+    "end": 67.6
+  },
+  {
+    "n": 2,
+    "title": "מסמך שלם שתוכנו חלש",
+    "step": null,
+    "chapter": "מסמך שלם שתוכנו חלש",
+    "start": 67.6,
+    "titleStart": 67.6,
+    "speechStart": 67.6,
+    "end": 112.9
+  },
+  {
+    "n": 3,
+    "title": "הערות, אישור והעברה",
+    "step": null,
+    "chapter": "הערות, אישור והעברה",
+    "start": 112.9,
+    "titleStart": 112.9,
+    "speechStart": 112.9,
+    "end": 169
+  },
+  {
+    "n": 4,
+    "title": "מה למדתם ולאן ממשיכים",
+    "step": null,
+    "chapter": "מה למדתם ולאן ממשיכים",
+    "start": 169,
+    "titleStart": 169,
+    "speechStart": 169,
+    "end": 192.3
+  }
+]

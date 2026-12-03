@@ -1,0 +1,41 @@
+html[lang='he'] :is(pre, code, kbd, samp, textarea, .terminal, .terminal-block) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[lang='he'] :is(pre, textarea, .terminal, .terminal-block) {
+  text-align: left;
+}
+html[lang='he'] code {
+  overflow-wrap: anywhere;
+}
+html[lang='he'] :is(td, th, li, h1, h2, h3, p) {
+  overflow-wrap: break-word;
+}
+html[lang='he'] .language-switch [role='group'] {
+  direction: rtl;
+}
+/* Place the numbered markers in the RTL grid's reserved first column. */
+html[lang='he'] .route-page {
+  --marker-inset: -83px;
+  --branch-marker-inset: -87px;
+}
+html[lang='he'] .route-page [data-route-marker]::before {
+  left: auto;
+  inset-inline-start: var(--marker-inset);
+}
+html[lang='he'] .route-page .r4-entries > .star-route[data-route-marker]::before {
+  left: auto;
+  inset-inline-start: var(--branch-marker-inset);
+}
+@media (max-width: 1000px) {
+  html[lang='he'] .route-page {
+    --marker-inset: -73px;
+    --branch-marker-inset: -77px;
+  }
+}
+@media (max-width: 760px) {
+  html[lang='he'] .route-page {
+    --marker-inset: -63px;
+    --branch-marker-inset: -67px;
+  }
+}

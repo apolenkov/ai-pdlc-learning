@@ -6,6 +6,9 @@ export const SUPPORTED_LOCALES = [
     dir: 'ltr',
     ogLocale: 'en_US',
     videoLocale: 'en',
+    redirectTitle: 'This section has moved',
+    redirectHomeLabel: 'Open the English home page',
+    redirectLabel: 'Open this page in English',
   },
   {
     code: 'ru',
@@ -14,6 +17,19 @@ export const SUPPORTED_LOCALES = [
     dir: 'ltr',
     ogLocale: 'ru_RU',
     videoLocale: 'ru',
+    redirectTitle: 'Страница на русском',
+    redirectHomeLabel: 'Открыть русскую главную страницу',
+    redirectLabel: 'Русская версия страницы',
+  },
+  {
+    code: 'he',
+    label: 'שפה',
+    nativeLabel: 'עברית (HE)',
+    dir: 'rtl',
+    ogLocale: 'he_IL',
+    redirectTitle: 'הדף עבר לכתובת חדשה',
+    redirectHomeLabel: 'לדף הבית בעברית',
+    redirectLabel: 'לדף בעברית',
   },
 ] as const;
 
