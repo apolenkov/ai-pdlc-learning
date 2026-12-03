@@ -459,3 +459,10 @@ await test('the built DOM preserves code and pre text across all 43 EN/RU route 
   }
   assert.deepEqual(failures, [], JSON.stringify(failures, null, 2));
 });
+
+await test('a sentence-final period does not change a literal file path', () => {
+  assert.deepEqual(
+    extractMarkdownArtifactIdentifiers('Прочитай только <ROOT>/.agents/skills/setup/SKILL.md.'),
+    extractMarkdownArtifactIdentifiers('Read only <ROOT>/.agents/skills/setup/SKILL.md in full.'),
+  );
+});

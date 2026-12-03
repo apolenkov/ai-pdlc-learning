@@ -27,7 +27,10 @@ const artifactPatterns = [
 
 /** Find literal file paths, filenames, and branch-like names even when prose omits code marks. */
 export const extractMarkdownArtifactIdentifiers = (markdown: string): string[] =>
-  artifactPatterns.flatMap((pattern) => [...markdown.matchAll(pattern)].map((match) => match[0]));
+  artifactPatterns.flatMap((pattern) =>
+    // A sentence-final period is prose, not part of the path: "SKILL.md." equals "SKILL.md".
+    [...markdown.matchAll(pattern)].map((match) => match[0].replace(/\.+$/u, '')),
+  );
 
 /** Compare code/pre nodes as the browser receives them, preserving their exact text. */
 export const compareLiteralNodes = (

@@ -12,6 +12,7 @@ const TRANSLATABLE_ATTRIBUTES = [
 ] as const;
 type TranslationState = {
   text: WeakMap<Text, string>;
+  literals: WeakMap<Element, string>;
   attributes: WeakMap<Element, Map<string, string>>;
   translateDynamicText?: DynamicTextTranslator;
 };
@@ -88,6 +89,27 @@ const translateDynamicText = (
   return `On this step, you spent ${duration(match[1]!)}; on the full route, ${duration(match[2]!)}. Time stays in this browser and is not sent anywhere; it counts while the tab is visible.`;
 };
 
+/**
+ * Translate a marked prompt or template as one block. Page enhancements may split its text
+ * into several nodes (for example, a span around `--`), so per-node lookup cannot find it.
+ */
+const translateLiteralBlock = (
+  literal: Element,
+  dictionary: TranslationDictionary,
+  state: TranslationState,
+): boolean => {
+  const target = literal.matches('pre')
+    ? (literal.querySelector(':scope > code') ?? literal)
+    : literal;
+  const text = target.textContent ?? '';
+  if (state.literals.get(target) === text) return true;
+  const translation = findTranslation(text, dictionary);
+  if (translation === undefined || translation === text) return false;
+  target.textContent = translation;
+  state.literals.set(target, translation);
+  return true;
+};
+
 const translateTextNode = (
   node: Text,
   dictionary: TranslationDictionary,
@@ -100,6 +122,7 @@ const translateTextNode = (
   );
   const protectedAncestor = parent.closest([...PROTECTED_ELEMENTS].join(','));
   if (protectedAncestor && !translatableLiteral) return;
+  if (translatableLiteral && translateLiteralBlock(translatableLiteral, dictionary, state)) return;
   if (state.text.get(node) === node.data) return;
   const translation =
     findTranslation(node.data, dictionary) ?? state.translateDynamicText?.(node.data);
@@ -155,8 +178,11 @@ const translateNode = (
     node,
     NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
   );
-  let descendant: Node | null;
-  while ((descendant = walker.nextNode())) {
+  // Collect first: translating a literal block replaces its text nodes, and a walker cannot
+  // continue from a detached node.
+  const descendants: Node[] = [];
+  for (let next = walker.nextNode(); next; next = walker.nextNode()) descendants.push(next);
+  for (const descendant of descendants) {
     if (descendant instanceof Text) translateTextNode(descendant, dictionary, state);
     else if (
       descendant instanceof Element &&
@@ -188,6 +214,7 @@ export const installRuntimeTranslation = (
     (locale === 'en' ? (value: string) => translateDynamicText(value, translations) : undefined);
   const state: TranslationState = {
     text: new WeakMap(),
+    literals: new WeakMap(),
     attributes: new WeakMap(),
     ...(dynamicText ? { translateDynamicText: dynamicText } : {}),
   };
