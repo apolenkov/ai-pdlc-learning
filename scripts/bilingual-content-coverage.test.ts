@@ -14,6 +14,8 @@ import { translatedPagePaths } from './bilingual-routes.ts';
 import { examplePagePath } from './example-pages.ts';
 import { EXAMPLE_MARKDOWN, PUBLIC_GUIDE_BINARY_ASSETS } from './guide-content.ts';
 import { pageOutputPaths } from './pages-route-manifest.ts';
+import { truncateContext } from '../docs/pages/sdlc-development/guides/renderer/copy-buttons.ts';
+import { findTranslation } from './i18n/core.ts';
 
 const siteRoot = process.cwd();
 const translatableAttributes = [
@@ -92,7 +94,7 @@ const missingLiteralTokens = async (page: Page, tokens: string[]): Promise<strin
     tokens,
   );
 
-const literalTokensForRoute = (route: string): string[] =>
+const literalTokensForRoute = (route: string, locale: 'en' | 'ru'): string[] =>
   route === 'guides/p2-git.html'
     ? [
         'intent-1.md',
@@ -106,13 +108,14 @@ const literalTokensForRoute = (route: string): string[] =>
         'получено',
       ]
     : route === 'guides/s4b-legacy.html'
-      ? ['ФТ-2']
+      ? [locale === 'en' ? 'FR-2' : 'ФТ-2']
       : [];
 
 type CoverageScan = Readonly<{
   text: string[];
   attributes: string[];
   missingLiteralTokens: string[];
+  terminalCopyLabels: Array<{ aria: string; firstLine: string }>;
 }>;
 
 const scanEnglishPage = async (page: Page, literalTokens: string[]): Promise<CoverageScan> =>
@@ -139,19 +142,41 @@ const scanEnglishPage = async (page: Page, literalTokens: string[]): Promise<Cov
           text.push((node.textContent ?? '').trim());
       }
       const attributes: string[] = [];
+      const terminalCopyLabels: Array<{ aria: string; firstLine: string }> = [];
+      const terminalCopyLabel = (
+        element: Element,
+        name: string,
+        value: string | null,
+      ): { aria: string; firstLine: string } | undefined => {
+        if (
+          name !== 'aria-label' ||
+          !element.matches('button.copy-example') ||
+          element.closest('.terminal-copy') === null ||
+          !value?.startsWith('Copy: ')
+        )
+          return undefined;
+        const code = element.closest('.terminal-copy')?.querySelector('pre code')?.textContent;
+        const firstLine = code
+          ?.split('\n')
+          .map((line) => line.trim())
+          .find((line) => line.length > 0)
+          ?.replace(/^\$\s*/u, '')
+          .trim();
+        return firstLine ? { aria: value, firstLine } : undefined;
+      };
       for (const element of document.documentElement.querySelectorAll('*')) {
         if (element.closest('code,pre,script,style,textarea')) continue;
         for (const name of attributeNames) {
           const value = element.getAttribute(name);
-          const spokenText =
-            name === 'aria-label' ? value?.replace(/^Copy:\s+[\s\S]*$/u, 'Copy: command') : value;
-          if (spokenText && hasUntranslated(spokenText)) attributes.push(name + '=' + spokenText);
+          const copyLabel = terminalCopyLabel(element, name, value);
+          if (copyLabel) terminalCopyLabels.push(copyLabel);
+          else if (value && hasUntranslated(value)) attributes.push(name + '=' + value);
         }
       }
       const missingLiteralTokens = tokens.filter(
         (token) => !document.documentElement.textContent?.includes(token),
       );
-      return { text, attributes, missingLiteralTokens };
+      return { text, attributes, missingLiteralTokens, terminalCopyLabels };
     },
     { attributeNames: translatableAttributes, tokens: literalTokens },
   );
@@ -274,12 +299,21 @@ await test('every English-translated route renders without untranslated Russian 
 
   for (const route of routes) {
     await openStablePage(page, origin + '/en/' + route);
-    const literalTokens = literalTokensForRoute(route);
-    const result = await scanEnglishPage(page, literalTokens);
+    const englishLiteralTokens = literalTokensForRoute(route, 'en');
+    const result = await scanEnglishPage(page, englishLiteralTokens);
+    const dictionary = await page.evaluate(() => window.courseEnglishDictionary ?? {});
+    for (const { aria, firstLine } of result.terminalCopyLabels) {
+      const context = truncateContext(firstLine);
+      const fullLabel = findTranslation(`Скопировать: ${context}`, dictionary);
+      const translatedContext = findTranslation(context, dictionary);
+      const expected = fullLabel ?? `Copy: ${translatedContext ?? context}`;
+      if (aria !== expected) result.attributes.push(`aria-label=${aria}; expected=${expected}`);
+    }
     const missingRussianLiteralTokens: string[] = [];
-    if (literalTokens.length) {
+    const russianLiteralTokens = literalTokensForRoute(route, 'ru');
+    if (russianLiteralTokens.length) {
       await openStablePage(page, origin + '/ru/' + route);
-      missingRussianLiteralTokens.push(...(await missingLiteralTokens(page, literalTokens)));
+      missingRussianLiteralTokens.push(...(await missingLiteralTokens(page, russianLiteralTokens)));
     }
     if (
       result.text.length ||

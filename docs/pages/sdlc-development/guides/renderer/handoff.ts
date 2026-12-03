@@ -137,7 +137,18 @@ const implementationHandoff = (
     handoffKind === 'store'
       ? 'https://github.com/apolenkov/ai-pdlc-learning-stage-4-code/blob/main/docs/developer-handoff.md'
       : 'https://github.com/apolenkov/ai-pdlc-learning-stage-3/blob/main/docs/developer-handoff.md';
-  const implementationHandoffBody = `<div class="beginner-extra__body"><p>${handoffSources[handoffKind]}</p><p>Сначала согласованный источник → папки и ветка → план → отдельное разрешение на код. Эти команды проверяют подготовку и план, а не выполняют реализацию.</p>${renderHandoffCommands(handoffKind)}${renderExample({ label: 'Первое сообщение разработчика модели', content: handoffMessages[handoffKind] })}${handoffKind === 'store' ? `<p><strong>Дальше — практикум.</strong> <a href="d1-delivery.html">шаг\u00a07\u00a0«Практикум разработки»</a>: код, независимая проверка, приёмка разработчиком и аналитиком, слияние в main форков и архив.</p>` : ''}<p>Только после разрешения разработчик выполняет план, проверяет весь накопительный контракт и запускает сервис. Зелёные проверки исходной основы не означают, что новые функции уже готовы.</p>${afterImplementationCommands}<p>Откройте адрес из терминала и проверьте согласованные сценарии в браузере. При несовпадении ветки, root или SHA остановитесь; не сбрасывайте чужие правки.</p>${archiveNote}<p><a href="d1-delivery.html">шаг\u00a07\u00a0«Практикум разработки»</a> · <a href="${developerHandoffUrl}">Подробные команды передачи разработчику</a></p></div>`;
+  const messageExample = {
+    label: 'Первое сообщение разработчика модели',
+    content: handoffMessages[handoffKind],
+    i18nPre: 'prompt' as const,
+  };
+  const renderedMessageExample = renderExample(
+    messageExample,
+    'strong',
+    true,
+    messageExample.i18nPre,
+  );
+  const implementationHandoffBody = `<div class="beginner-extra__body"><p>${handoffSources[handoffKind]}</p><p>Сначала согласованный источник → папки и ветка → план → отдельное разрешение на код. Эти команды проверяют подготовку и план, а не выполняют реализацию.</p>${renderHandoffCommands(handoffKind)}${renderedMessageExample}${handoffKind === 'store' ? `<p><strong>Дальше — практикум.</strong> <a href="d1-delivery.html">шаг\u00a07\u00a0«Практикум разработки»</a>: код, независимая проверка, приёмка разработчиком и аналитиком, слияние в main форков и архив.</p>` : ''}<p>Только после разрешения разработчик выполняет план, проверяет весь накопительный контракт и запускает сервис. Зелёные проверки исходной основы не означают, что новые функции уже готовы.</p>${afterImplementationCommands}<p>Откройте адрес из терминала и проверьте согласованные сценарии в браузере. При несовпадении ветки, root или SHA остановитесь; не сбрасывайте чужие правки.</p>${archiveNote}<p><a href="d1-delivery.html">шаг\u00a07\u00a0«Практикум разработки»</a> · <a href="${developerHandoffUrl}">Подробные команды передачи разработчику</a></p></div>`;
   return id === '0' ||
     id === '0a' ||
     id === '1' ||

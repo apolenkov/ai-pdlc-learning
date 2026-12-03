@@ -46,6 +46,76 @@ const translateTagAttributes = (tag: string, dictionary: TranslationDictionary):
   return open + result + close;
 };
 
+type HtmlTranslationState = {
+  protectedDepth: number;
+  translatablePreDepth: number;
+  translatableInlineDepth: number;
+};
+
+const translateTextToken = (
+  token: string,
+  dictionary: TranslationDictionary,
+  state: HtmlTranslationState,
+): string => {
+  if (state.protectedDepth > 0) return token;
+  const result = findTranslation(token, dictionary);
+  if (result === undefined) return token;
+  const leading = /^\s*/u.exec(token)?.[0] ?? '';
+  const trailing = /\s*$/u.exec(token)?.[0] ?? '';
+  return leading + escapeText(result) + trailing;
+};
+
+const closeProtectedTag = (name: string, token: string, state: HtmlTranslationState): string => {
+  if (name === 'pre' && state.translatablePreDepth > 0) state.translatablePreDepth -= 1;
+  else if (name === 'code' && state.translatableInlineDepth > 0) state.translatableInlineDepth -= 1;
+  else if (
+    PROTECTED_ELEMENTS.has(name) &&
+    state.protectedDepth > 0 &&
+    state.translatablePreDepth === 0 &&
+    state.translatableInlineDepth === 0
+  )
+    state.protectedDepth -= 1;
+  return token;
+};
+
+const openProtectedTag = (name: string, token: string, state: HtmlTranslationState): string => {
+  const markedPre = name === 'pre' && /\bdata-i18n-pre=["'](?:prompt|template)["']/iu.test(token);
+  const markedInline = name === 'code' && /\bdata-i18n-inline=["']prompt["']/iu.test(token);
+  if (markedPre) state.translatablePreDepth += 1;
+  else if (markedInline && state.translatablePreDepth === 0) state.translatableInlineDepth += 1;
+  else if (state.translatablePreDepth === 0 && state.translatableInlineDepth === 0) {
+    state.protectedDepth += 1;
+  }
+  return token;
+};
+
+const translateTagToken = (
+  token: string,
+  dictionary: TranslationDictionary,
+  state: HtmlTranslationState,
+): string => {
+  const name = /^<\/?([A-Za-z][\w:-]*)/u.exec(token)?.[1]?.toLowerCase();
+  if (!name) return token;
+  if (/^<\//u.test(token)) return closeProtectedTag(name, token, state);
+  if (PROTECTED_ELEMENTS.has(name)) return openProtectedTag(name, token, state);
+  return state.protectedDepth > 0 &&
+    state.translatablePreDepth === 0 &&
+    state.translatableInlineDepth === 0
+    ? token
+    : translateTagAttributes(token, dictionary);
+};
+
+const translateHtmlToken = (
+  token: string,
+  dictionary: TranslationDictionary,
+  state: HtmlTranslationState,
+): string => {
+  if (token.startsWith('<!--') || token.startsWith('<!')) return token;
+  return token.startsWith('<')
+    ? translateTagToken(token, dictionary, state)
+    : translateTextToken(token, dictionary, state);
+};
+
 /** Translate visible text runs and safe presentation attributes in HTML. */
 export const translateHtml = (
   html: string,
@@ -54,31 +124,28 @@ export const translateHtml = (
 ): string => {
   if (locale === 'ru' || Object.keys(dictionary).length === 0) return html;
 
-  let protectedDepth = 0;
-  return html.replace(/<!--[\s\S]*?-->|<![^>]*>|<[^>]*>|[^<]+/gu, (token) => {
-    if (token.startsWith('<!--') || token.startsWith('<!')) return token;
-    if (!token.startsWith('<')) {
-      if (protectedDepth > 0) return token;
-      const result = findTranslation(token, dictionary);
-      if (result === undefined) return token;
-      const leading = /^\s*/u.exec(token)?.[0] ?? '';
-      const trailing = /\s*$/u.exec(token)?.[0] ?? '';
-      return leading + escapeText(result) + trailing;
-    }
+  const translatedMarkedPre = html.replace(
+    /(<pre\b(?=[^>]*\bdata-i18n-pre=["'](?:prompt|template)["'])[^>]*>)([\s\S]*?)(<\/pre\s*>)/giu,
+    (whole, opening: string, body: string, closing: string) => {
+      const code = /^(<code\b[^>]*>)([\s\S]*?)(<\/code\s*>)$/iu.exec(body);
+      const sourceText = code?.[2] ?? body;
+      const targetText = findTranslation(sourceText, dictionary);
+      if (targetText === undefined || targetText === sourceText) return whole;
+      const translatedBody = code
+        ? `${code[1]}${escapeText(targetText)}${code[3]}`
+        : escapeText(targetText);
+      return `${opening}${translatedBody}${closing}`;
+    },
+  );
 
-    const name = /^<\/?([A-Za-z][\w:-]*)/u.exec(token)?.[1]?.toLowerCase();
-    if (!name) return token;
-    const closing = /^<\//u.test(token);
-    if (closing) {
-      if (PROTECTED_ELEMENTS.has(name) && protectedDepth > 0) protectedDepth -= 1;
-      return token;
-    }
-    if (PROTECTED_ELEMENTS.has(name)) {
-      protectedDepth += 1;
-      return token;
-    }
-    return protectedDepth > 0 ? token : translateTagAttributes(token, dictionary);
-  });
+  const state: HtmlTranslationState = {
+    protectedDepth: 0,
+    translatablePreDepth: 0,
+    translatableInlineDepth: 0,
+  };
+  return translatedMarkedPre.replace(/<!--[\s\S]*?-->|<![^>]*>|<[^>]*>|[^<]+/gu, (token) =>
+    translateHtmlToken(token, dictionary, state),
+  );
 };
 
 /** Load and combine checked-in page dictionaries. */

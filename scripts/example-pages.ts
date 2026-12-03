@@ -148,7 +148,14 @@ export const renderExamplePage = (
     markdownName,
     locale,
   );
-  const body = parsedBody.replace(/<pre>/gu, '<pre tabindex="0">');
+  const focusableBody = parsedBody.replace(/<pre>/gu, '<pre tabindex="0">');
+  const body =
+    markdownPath === 'examples/credit-calculator-intents/intent-template.md'
+      ? focusableBody.replace(
+          '<pre tabindex="0"><code class="language-markdown">',
+          '<pre tabindex="0" data-i18n-pre="template"><code class="language-markdown">',
+        )
+      : focusableBody;
   const name = escapeHtml(markdownName);
   const h1 = /<h1\b[^>]*>[\s\S]*?<\/h1>/u.exec(body)?.[0];
   let article = h1 ? body.replace(h1, '') : body;

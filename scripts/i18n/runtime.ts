@@ -63,7 +63,12 @@ const translateDynamicText = (
   dictionary: TranslationDictionary,
 ): string | undefined => {
   const copyCommand = /^Скопировать: ([\s\S]*)$/u.exec(value);
-  if (copyCommand) return `Copy: ${copyCommand[1]}`;
+  if (copyCommand) {
+    const copyLabel = findTranslation('Скопировать', dictionary);
+    const translatedLabel = findTranslation(copyCommand[1]!, dictionary);
+    if (copyLabel === undefined) return undefined;
+    return `${copyLabel}: ${translatedLabel ?? copyCommand[1]}`;
+  }
   const pageTitle = /^(.*?)( · AI PDLC Learning)$/u.exec(value.trim());
   if (pageTitle) {
     const normalizedTitle = normalizeTranslationText(pageTitle[1]!);
@@ -89,7 +94,12 @@ const translateTextNode = (
   state: TranslationState,
 ): void => {
   const parent = node.parentElement;
-  if (!parent || parent.closest([...PROTECTED_ELEMENTS].join(','))) return;
+  if (!parent) return;
+  const translatableLiteral = parent.closest(
+    'pre[data-i18n-pre="prompt"], pre[data-i18n-pre="template"], code[data-i18n-inline="prompt"]',
+  );
+  const protectedAncestor = parent.closest([...PROTECTED_ELEMENTS].join(','));
+  if (protectedAncestor && !translatableLiteral) return;
   if (state.text.get(node) === node.data) return;
   const translation =
     findTranslation(node.data, dictionary) ?? state.translateDynamicText?.(node.data);
@@ -135,7 +145,11 @@ const translateNode = (
     translateTextNode(node, dictionary, state);
     return;
   }
-  if (!(node instanceof Element) || node.closest([...PROTECTED_ELEMENTS].join(','))) return;
+  if (!(node instanceof Element)) return;
+  const translatableLiteral = node.closest(
+    'pre[data-i18n-pre="prompt"], pre[data-i18n-pre="template"], code[data-i18n-inline="prompt"]',
+  );
+  if (node.closest([...PROTECTED_ELEMENTS].join(',')) && !translatableLiteral) return;
   translateElementAttributes(node, dictionary, state);
   const walker = node.ownerDocument.createTreeWalker(
     node,
@@ -146,7 +160,10 @@ const translateNode = (
     if (descendant instanceof Text) translateTextNode(descendant, dictionary, state);
     else if (
       descendant instanceof Element &&
-      !descendant.closest([...PROTECTED_ELEMENTS].join(','))
+      (!descendant.closest([...PROTECTED_ELEMENTS].join(',')) ||
+        descendant.matches(
+          'pre[data-i18n-pre="prompt"], pre[data-i18n-pre="template"], code[data-i18n-inline="prompt"]',
+        ))
     )
       translateElementAttributes(descendant, dictionary, state);
   }
@@ -180,13 +197,16 @@ export const installRuntimeTranslation = (
       if (record.type === 'characterData' && record.target instanceof Text)
         translateTextNode(record.target, translations, state);
       for (const node of record.addedNodes) translateNode(node, translations, state);
-      if (record.type === 'attributes' && record.target instanceof Element)
-        translateElementAttributes(record.target, translations, state);
+      if (record.type === 'attributes' && record.target instanceof Element) {
+        if (record.attributeName === 'data-i18n-pre' || record.attributeName === 'data-i18n-inline')
+          translateNode(record.target, translations, state);
+        else translateElementAttributes(record.target, translations, state);
+      }
     }
   });
   observer.observe(target, {
     attributes: true,
-    attributeFilter: [...TRANSLATABLE_ATTRIBUTES, 'value'],
+    attributeFilter: [...TRANSLATABLE_ATTRIBUTES, 'value', 'data-i18n-pre', 'data-i18n-inline'],
     characterData: true,
     childList: true,
     subtree: true,

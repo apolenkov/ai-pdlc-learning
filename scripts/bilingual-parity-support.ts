@@ -397,7 +397,7 @@ const extractTerms = (source: string): string[] => {
 
 const termInTarget = (term: string, target: string): boolean => {
   if (term === 'confluence atlassian') return /\batlassian\s+confluence\b/iu.test(target);
-  const stem = escapeRegExp(term).replace(/\\ /gu, '\\s+');
+  const stem = escapeRegExp(term).replace(/ /gu, '\\s+');
   if (term.endsWith('+')) return new RegExp(`(?<![\\p{L}\\p{N}_])${stem}`, 'iu').test(target);
   const pattern = new RegExp(`(?<![\\p{L}\\p{N}_])${stem}(?:s|es)?(?![\\p{L}\\p{N}_])`, 'iu');
   return pattern.test(target);

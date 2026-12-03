@@ -16,7 +16,7 @@ const money = new Intl.NumberFormat('ru-RU', {
   maximumFractionDigits: 0,
 });
 
-function calculator(missingSelector?: string) {
+function calculator(missingSelector?: string, locale = 'ru') {
   const element = (value = '') => ({
     value,
     textContent: '',
@@ -70,6 +70,7 @@ function calculator(missingSelector?: string) {
   };
   runInNewContext(source, {
     document: {
+      documentElement: { lang: locale },
       querySelector: (selector: string) =>
         selector === missingSelector ? null : elements[selector],
     },
@@ -117,6 +118,25 @@ await test('public submit keeps ordinary, zero-rate and tiny positive-rate payme
   }
   app.calculate(3_000_000, 16, 240);
   assert.equal(app.output.textContent, money.format(41_738));
+});
+
+await test('public submit formats English ruble amounts with comma groups and a trailing symbol', () => {
+  const app = calculator(undefined, 'en');
+  app.calculate(120_000, 0, 12);
+  assert.equal(app.output.textContent, '10,000 ₽');
+  assert.equal(app.summaries[0]?.textContent, '120,000 ₽');
+  assert.equal(app.summaries[1]?.textContent, '0%');
+  assert.equal(app.summaries[2]?.textContent, '12 months');
+
+  app.calculate(3_000_000, 16.25, 240);
+  assert.equal(app.output.textContent, '42,301 ₽');
+  assert.equal(app.summaries[0]?.textContent, '3,000,000 ₽');
+  assert.equal(app.summaries[1]?.textContent, '16.25%');
+  assert.equal(app.summaries[2]?.textContent, '240 months');
+
+  app.calculate(-1, 0, 12);
+  assert.equal(app.error.textContent, 'Check the values you entered');
+  assert.equal(app.output.textContent, '42,301 ₽');
 });
 
 await test('public submit avoids intermediate overflow for a representable large payment', () => {

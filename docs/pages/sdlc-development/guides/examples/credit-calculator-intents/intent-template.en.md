@@ -4,27 +4,27 @@ Use this template for the analysis course. Save the completed file as
 `intents/clear-calculation-result.md` in your analysis exercises folder. Do not rewrite the accepted Intent from the “Intent and Plan” course. Write success measures as scenarios with an input and expected outcome. Effect measurement, a Change Plan, and risks are included only in the [extended template](../intent-plan/intent-template.md) for the “Intent and Plan” course.
 
 ```markdown
-# Замысел: <какой результат нужен человеку>
+# Intent: <outcome the person needs>
 
-Инициатор: <кто подтвердит проблему и ответы>
-Владелец решения: <кто принимает замысел>
-Состояние: черновик
-Источник: <ссылка на обращение и подтверждённые ответы>
+Initiator: <who can confirm the problem and answers>
+Decision owner: <who accepts the Intent>
+Status: draft
+Source: <link to the request and confirmed answers>
 
-## Проблема
-Кто сталкивается с проблемой, что происходит сейчас и чем это мешает?
+## Problem
+Who experiences the problem, what happens now, and how does it get in their way?
 
-## Результат
-Что человек сможет сделать после изменения?
+## Result
+What will the person be able to do after the change?
 
-## Границы
-Что входит в изменение, какие системы и поведение остаются как есть?
+## Boundaries
+What is included in the change? Which systems and behavior stay as they are?
 
-## Признаки успеха
-Какие наблюдаемые сценарии подтвердят результат? Укажите вход и ожидаемый итог.
+## Success Criteria
+Which observable scenarios will confirm the outcome? State the input and expected result.
 
-## Открытые вопросы
-Какие ответы не подтверждены источником и у кого их уточнить?
+## Open Questions
+Which answers have not been confirmed by the source, and whom should you ask?
 ```
 
 Check each statement against the [request and answers](request-and-answers.md), then compare it with the [worked example](intents/clear-calculation-result.md). Leave unknowns as questions instead of turning them into your own decisions.

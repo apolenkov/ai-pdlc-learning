@@ -11,7 +11,7 @@ A fictional request about a credit calculator and the initiator’s answers. Use
 | Analyst question | Confirmed answer |
 |---|---|
 | What should happen to the old result after an error? | Remove it. Show “—” and a message by the invalid field. |
-| What does “start over” mean? | Restore 3 000 000 ₽, 16%, and 240 months. Clear errors and the result. Do not run the calculation automatically. |
+| What does “start over” mean? | Restore 3,000,000 ₽, 16%, and 240 months. Clear errors and the result. Do not run the calculation automatically. |
 | What should another reset do? | Keep the form in the same initial state. |
 | How are months and years related? | Two years means 24 months. Use the same term for the calculation. |
 | Should values be stored or sent to the bank system? | No. This request changes the screen only. |

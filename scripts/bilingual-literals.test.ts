@@ -20,6 +20,109 @@ import {
 } from './bilingual-literals.ts';
 
 const guideRoot = resolve(process.cwd(), 'docs/pages/sdlc-development/guides');
+const translatedTemplatePreAllowlist = new Map<string, ReadonlyMap<number, 'template' | 'prompt'>>([
+  ['guides/examples/credit-calculator-intents/intent-template.html', new Map([[0, 'template']])],
+  ['guides/p4-metarepository.html', new Map([[21, 'template']])],
+  [
+    'guides/s1-git.html',
+    new Map([
+      [11, 'prompt'],
+      [29, 'prompt'],
+    ]),
+  ],
+  [
+    'guides/s2-review.html',
+    new Map([
+      [0, 'template'],
+      [7, 'template'],
+      [25, 'prompt'],
+      [26, 'template'],
+      [45, 'template'],
+      [47, 'template'],
+      [48, 'prompt'],
+      [58, 'prompt'],
+    ]),
+  ],
+  [
+    'guides/s3-openspec.html',
+    new Map([
+      [17, 'template'],
+      [75, 'template'],
+      [81, 'template'],
+      [84, 'prompt'],
+      [96, 'prompt'],
+    ]),
+  ],
+  [
+    'guides/s4a-new.html',
+    new Map([
+      [2, 'prompt'],
+      [5, 'prompt'],
+      [12, 'prompt'],
+    ]),
+  ],
+  [
+    'guides/s4b-legacy.html',
+    new Map([
+      [2, 'prompt'],
+      [10, 'prompt'],
+    ]),
+  ],
+  ['guides/i4-accept.html', new Map([[21, 'template']])],
+  [
+    'guides/d1-delivery.html',
+    new Map([
+      [9, 'prompt'],
+      [10, 'prompt'],
+    ]),
+  ],
+  [
+    'guides/s4-product.html',
+    new Map([
+      [13, 'prompt'],
+      [17, 'prompt'],
+      [18, 'template'],
+      [19, 'prompt'],
+      [20, 'prompt'],
+      [21, 'prompt'],
+      [22, 'prompt'],
+      [23, 'prompt'],
+      [24, 'prompt'],
+      [34, 'prompt'],
+      [35, 'template'],
+      [52, 'prompt'],
+    ]),
+  ],
+  [
+    'corporate-resources.html',
+    new Map([
+      [0, 'template'],
+      [1, 'template'],
+    ]),
+  ],
+]);
+const translatedInlinePromptAllowlist = new Map<string, ReadonlyMap<number, ReadonlySet<string>>>([
+  [
+    'corporate-resources.html',
+    new Map(
+      [43, 49].map((ordinal) => [
+        ordinal,
+        new Set(['Ответь ровно: подключение работает', 'Reply exactly: connection works']),
+      ]),
+    ),
+  ],
+]);
+
+const markAllowedPreNodes = (
+  nodes: readonly LiteralNode[],
+  allowed: ReadonlyMap<number, 'template' | 'prompt'>,
+): LiteralNode[] => {
+  let preOrdinal = 0;
+  return nodes.map((node) => {
+    const marker = node.tag === 'pre' ? allowed.get(preOrdinal++) : undefined;
+    return marker ? { ...node, marker } : node;
+  });
+};
 const numericFacts = (value: string): { dates: string[]; digits: string[] } => {
   let remaining = value.replace(/(?<![\p{L}\p{N}_])на первом шаге(?![\p{L}\p{N}_])/giu, 'step 1');
   const dates: string[] = [];
@@ -36,10 +139,28 @@ const numericFacts = (value: string): { dates: string[]; digits: string[] } => {
       return ' ';
     });
   }
+  const numberPattern =
+    /(?<![\p{L}\p{N}_])[-−]?(?:\d{1,3}(?:[ \u00a0\u202f,]\d{3})+|\d+)(?:[.,]\d+)?(?![\p{L}\p{N}_])/gu;
+  const digits = [...remaining.matchAll(numberPattern)].map((match) => normalizeNumber(match[0]));
   return {
     dates,
-    digits: [...remaining.matchAll(/\d+/gu)].map((match) => match[0]),
+    digits,
   };
+};
+
+const normalizeNumber = (value: string): string => {
+  const sign = value.startsWith('-') || value.startsWith('−') ? '-' : '';
+  const unsigned = value.replace(/^[-−]/u, '').replace(/[ \u00a0\u202f]/gu, '');
+  const lastComma = unsigned.lastIndexOf(',');
+  const lastDot = unsigned.lastIndexOf('.');
+  const decimalIndex = Math.max(lastComma, lastDot);
+  const decimalMark = decimalIndex < 0 ? '' : unsigned[decimalIndex]!;
+  const decimalDigits = decimalIndex < 0 ? 0 : unsigned.length - decimalIndex - 1;
+  const isGroupedInteger = decimalDigits === 3 && /[,.]/u.test(unsigned);
+  if (!decimalMark || isGroupedInteger) return sign + unsigned.replace(/[,.]/gu, '');
+  const integer = unsigned.slice(0, decimalIndex).replace(/[,.]/gu, '');
+  const fraction = unsigned.slice(decimalIndex + 1);
+  return `${sign}${integer}.${fraction}`;
 };
 const contentType = (filename: string): string =>
   ({ '.css': 'text/css', '.html': 'text/html', '.js': 'text/javascript', '.svg': 'image/svg+xml' })[
@@ -70,6 +191,21 @@ const sortedMarkdownParts = async (directory: string): Promise<string[]> =>
     .filter((name) => name.endsWith('.md'))
     .sort()
     .map((name) => resolve(guideRoot, directory, name));
+
+const htmlTextForNumbers = (html: string): string =>
+  html
+    .replace(/<br\b[^>]*>|<\/(?:p|div|li|tr|td|th|h[1-6]|dt|dd|section|article)\s*>/giu, ' ')
+    .replace(/<[^>]*>/gu, '')
+    .replace(/&nbsp;|&#160;/giu, ' ');
+
+const downloadablePreBody = (markdown: string, ordinal: number): string => {
+  const pre = extractMarkdownLiteralRuns(markdown).filter((node) => node.tag === 'pre')[ordinal];
+  assert.ok(pre, `download contains pre block ${ordinal}`);
+  return pre.text
+    .replace(/^```[^\n]*\n/u, '')
+    .replace(/\n```\s*$/u, '')
+    .trimEnd();
+};
 
 await test('authored English Markdown preserves source code and artifact identifiers', async () => {
   const pairs = await Promise.all(
@@ -107,10 +243,24 @@ await test('authored English Markdown preserves source code and artifact identif
       numericFacts(russian),
       `${sourcePath}: numeric values must be preserved (date order and decimal separators may differ)`,
     );
+    const route =
+      sourcePath === 'metarepository.md'
+        ? 'guides/p4-metarepository.html'
+        : sourcePath.replace(/^examples\//u, 'guides/examples/').replace(/\.md$/u, '.html');
+    const allowedPreText = translatedTemplatePreAllowlist.get(route);
+    const markdownLiteralMismatches = compareLiteralNodes(
+      allowedPreText
+        ? markAllowedPreNodes(extractMarkdownLiteralRuns(english), allowedPreText)
+        : extractMarkdownLiteralRuns(english),
+      allowedPreText
+        ? markAllowedPreNodes(extractMarkdownLiteralRuns(russian), allowedPreText)
+        : extractMarkdownLiteralRuns(russian),
+      allowedPreText ? { allowedPreText } : undefined,
+    );
     assert.deepEqual(
-      extractMarkdownLiteralRuns(english),
-      extractMarkdownLiteralRuns(russian),
-      `${sourcePath}: fenced code, inline code, and HTML code must be byte-identical`,
+      markdownLiteralMismatches,
+      [],
+      `${sourcePath}: code and non-allowlisted pre content must be byte-identical`,
     );
     assert.deepEqual(
       extractMarkdownArtifactIdentifiers(english).sort(),
@@ -124,8 +274,8 @@ await test('authored English Markdown preserves source code and artifact identif
     readFile(resolve(guideRoot, 'examples/legacy-calculator/confluence-page.en.html'), 'utf8'),
   ]);
   assert.deepEqual(
-    numericFacts(englishHtml.replace(/<[^>]*>/gu, ' ')),
-    numericFacts(russianHtml.replace(/<[^>]*>/gu, ' ')),
+    numericFacts(htmlTextForNumbers(englishHtml)),
+    numericFacts(htmlTextForNumbers(russianHtml)),
     'confluence-page.en.html: numeric values must be preserved',
   );
 });
@@ -155,6 +305,64 @@ await test('numeric checks preserve the order of prose values', () => {
   assert.notDeepEqual(
     numericFacts('The input was 42 and the result was 25.'),
     numericFacts('The input was 25 and the result was 42.'),
+  );
+});
+
+await test('pre translation exceptions preserve executable content and stay opt-in', () => {
+  const source: LiteralNode[] = [
+    { tag: 'pre', marker: 'template', text: 'Prompt text\n`intent.md`\n' },
+    { tag: 'pre', text: 'git status --short\n' },
+  ];
+  const translated: LiteralNode[] = [
+    { tag: 'pre', marker: 'template', text: 'Prompt in English\n`intent.md`\n' },
+    { tag: 'pre', text: 'git status --porcelain\n' },
+  ];
+  assert.deepEqual(
+    compareLiteralNodes(translated, source, {
+      allowedPreText: new Map([[0, 'template']]),
+    }),
+    [{ index: 1, english: translated[1], russian: source[1] }],
+    'only the selected human template can vary; executable pre text remains exact',
+  );
+  assert.notDeepEqual(compareLiteralNodes(translated, source), []);
+  assert.notDeepEqual(
+    compareLiteralNodes(source, source, { allowedPreText: new Map([[0, 'template']]) }),
+    [],
+    'an allowlisted block must contain translated text, not only a marker',
+  );
+  const changedCommand: LiteralNode[] = [
+    { tag: 'pre', marker: 'template', text: 'Prompt in English\n`git status --porcelain`\n' },
+    source[1]!,
+  ];
+  assert.notDeepEqual(
+    compareLiteralNodes(changedCommand, source, {
+      allowedPreText: new Map([[0, 'template']]),
+    }),
+    [],
+    'a translated template cannot change a command inside its allowed pre',
+  );
+  const sourcePrompt: LiteralNode[] = [
+    { tag: 'code', marker: 'prompt', text: 'Ответь ровно: подключение работает' },
+  ];
+  const translatedPrompt: LiteralNode[] = [
+    { tag: 'code', marker: 'prompt', text: 'Reply exactly: connection works' },
+  ];
+  const promptAllowance = new Map([
+    [0, new Set(['Ответь ровно: подключение работает', 'Reply exactly: connection works'])],
+  ]);
+  assert.deepEqual(
+    compareLiteralNodes(translatedPrompt, sourcePrompt, {
+      allowedInlinePromptText: promptAllowance,
+    }),
+    [],
+  );
+  assert.notDeepEqual(
+    compareLiteralNodes(
+      [{ tag: 'code', marker: 'prompt', text: 'Run `git status`' }],
+      sourcePrompt,
+      { allowedInlinePromptText: promptAllowance },
+    ),
+    [],
   );
 });
 
@@ -204,16 +412,50 @@ await test('the built DOM preserves code and pre text across all 43 EN/RU route 
           ),
       );
       localeNodes.push(
-        await page.$$eval('code,pre', (elements) =>
+        await page.$$eval('pre,code:not(pre code)', (elements) =>
           elements.map((element) => {
             const tag: 'code' | 'pre' = element.tagName.toLowerCase() === 'code' ? 'code' : 'pre';
-            return { tag, text: element.textContent ?? '' };
+            const marker = element.getAttribute(
+              tag === 'pre' ? 'data-i18n-pre' : 'data-i18n-inline',
+            );
+            return { tag, text: element.textContent ?? '', ...(marker ? { marker } : {}) };
           }),
         ),
       );
     }
-    const mismatches = compareLiteralNodes(localeNodes[0]!, localeNodes[1]!);
-    if (mismatches.length) failures.push({ route, mismatches: mismatches.slice(0, 8) });
+    if (route === 'guides/p4-metarepository.html') {
+      const englishMarkdown = await readFile(join(output, 'en/guides/metarepository.md'), 'utf8');
+      const russianMarkdown = await readFile(join(output, 'ru/guides/metarepository.md'), 'utf8');
+      assert.equal(
+        localeNodes[0]!.filter((node) => node.tag === 'pre')[21]?.text.trimEnd(),
+        downloadablePreBody(englishMarkdown, 21),
+        'the rendered EN task-contract pre matches the downloaded Markdown content',
+      );
+      assert.equal(
+        localeNodes[1]!.filter((node) => node.tag === 'pre')[21]?.text.trimEnd(),
+        downloadablePreBody(russianMarkdown, 21),
+        'the rendered RU task-contract pre matches the downloaded Markdown content',
+      );
+    }
+    const allowedPreText = translatedTemplatePreAllowlist.get(route);
+    const allowedInlinePromptText = translatedInlinePromptAllowlist.get(route);
+    const mismatches = compareLiteralNodes(localeNodes[0]!, localeNodes[1]!, {
+      rejectUnexpectedMarkers: true,
+      ...(allowedPreText && { allowedPreText }),
+      ...(allowedInlinePromptText && { allowedInlinePromptText }),
+    });
+    if (mismatches.length)
+      failures.push({
+        route,
+        mismatches: mismatches.slice(0, 8).map((mismatch) => ({
+          ...mismatch,
+          preOrdinal:
+            mismatch.english?.tag === 'pre'
+              ? localeNodes[0]!.slice(0, mismatch.index + 1).filter((node) => node.tag === 'pre')
+                  .length - 1
+              : undefined,
+        })),
+      });
   }
   assert.deepEqual(failures, [], JSON.stringify(failures, null, 2));
 });

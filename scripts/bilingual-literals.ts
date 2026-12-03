@@ -1,12 +1,22 @@
 export type LiteralNode = Readonly<{
   tag: 'code' | 'pre';
   text: string;
+  marker?: string;
 }>;
 
 export type LiteralMismatch = Readonly<{
   index: number;
   english: LiteralNode | undefined;
   russian: LiteralNode | undefined;
+}>;
+
+export type LiteralCompareOptions = Readonly<{
+  /** Ordinals among `pre` nodes and their required policy marker. */
+  allowedPreText?: ReadonlyMap<number, 'template' | 'prompt'>;
+  /** Ordinals among `code` nodes and the only allowed bilingual prompt text values. */
+  allowedInlinePromptText?: ReadonlyMap<number, ReadonlySet<string>>;
+  /** Treat any marked node outside the route-scoped allowlist as a mismatch. */
+  rejectUnexpectedMarkers?: boolean;
 }>;
 
 const artifactPatterns = [
@@ -23,16 +33,88 @@ export const extractMarkdownArtifactIdentifiers = (markdown: string): string[] =
 export const compareLiteralNodes = (
   english: readonly LiteralNode[],
   russian: readonly LiteralNode[],
+  options: LiteralCompareOptions = {},
 ): LiteralMismatch[] => {
   const mismatches: LiteralMismatch[] = [];
+  let preOrdinal = 0;
+  let codeOrdinal = 0;
   for (let index = 0; index < Math.max(english.length, russian.length); index += 1) {
     const englishNode = english[index];
     const russianNode = russian[index];
-    if (englishNode?.tag !== russianNode?.tag || englishNode?.text !== russianNode?.text)
+    if (!literalPairMatches(englishNode, russianNode, preOrdinal, codeOrdinal, options))
       mismatches.push({ index, english: englishNode, russian: russianNode });
+    if (englishNode?.tag === 'pre' || russianNode?.tag === 'pre') preOrdinal += 1;
+    if (englishNode?.tag === 'code' || russianNode?.tag === 'code') codeOrdinal += 1;
   }
   return mismatches;
 };
+
+const literalPairMatches = (
+  english: LiteralNode | undefined,
+  russian: LiteralNode | undefined,
+  preOrdinal: number,
+  codeOrdinal: number,
+  options: LiteralCompareOptions,
+): boolean => {
+  if (!english || !russian || english.tag !== russian.tag) return false;
+  if (!markerPolicyMatches(english, russian, preOrdinal, codeOrdinal, options)) return false;
+  if (english.tag === 'pre') {
+    const marker = options.allowedPreText?.get(preOrdinal);
+    if (marker !== undefined)
+      return (
+        english.marker === marker &&
+        russian.marker === marker &&
+        english.text !== russian.text &&
+        protectedPreLiteralsMatch(english.text, russian.text)
+      );
+  }
+  if (english.tag === 'code') {
+    const allowedText = options.allowedInlinePromptText?.get(codeOrdinal);
+    if (allowedText !== undefined)
+      return (
+        english.marker === 'prompt' &&
+        russian.marker === 'prompt' &&
+        english.text !== russian.text &&
+        allowedText.has(english.text) &&
+        allowedText.has(russian.text)
+      );
+  }
+  return english.text === russian.text && english.marker === russian.marker;
+};
+
+const markerPolicyMatches = (
+  english: LiteralNode,
+  russian: LiteralNode,
+  preOrdinal: number,
+  codeOrdinal: number,
+  options: LiteralCompareOptions,
+): boolean => {
+  if (!options.rejectUnexpectedMarkers || (!english.marker && !russian.marker)) return true;
+  const expectedMarker =
+    english.tag === 'pre'
+      ? options.allowedPreText?.get(preOrdinal)
+      : options.allowedInlinePromptText?.has(codeOrdinal)
+        ? 'prompt'
+        : undefined;
+  return (
+    expectedMarker !== undefined &&
+    english.marker === expectedMarker &&
+    russian.marker === expectedMarker
+  );
+};
+
+const protectedPreLiteralsMatch = (english: string, russian: string): boolean => {
+  const englishMarkdownLiterals = extractMarkdownLiteralRuns(unwrapMarkdownFence(english));
+  const russianMarkdownLiterals = extractMarkdownLiteralRuns(unwrapMarkdownFence(russian));
+  return (
+    JSON.stringify(englishMarkdownLiterals) === JSON.stringify(russianMarkdownLiterals) &&
+    JSON.stringify(extractMarkdownArtifactIdentifiers(english)) ===
+      JSON.stringify(extractMarkdownArtifactIdentifiers(russian))
+  );
+};
+
+const unwrapMarkdownFence = (text: string): string =>
+  /^\s*(`{3,}|~{3,})[^\n]*\n([\s\S]*?)\n\1\s*$/u.exec(text)?.[2] ?? text;
 
 /** Extract fenced blocks, inline code spans, and literal HTML code elements from Markdown. */
 export const extractMarkdownLiteralRuns = (markdown: string): LiteralNode[] => {

@@ -1,16 +1,24 @@
-const makeFormatters = (locale: string) => ({
-  money: new Intl.NumberFormat(locale, {
+const makeFormatters = (locale: string) => {
+  const integerMoney = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
+  const currencyMoney = new Intl.NumberFormat(locale, {
     style: 'currency',
     currency: 'RUB',
     maximumFractionDigits: 0,
-  }),
-  number: new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }),
-  rateNumber: new Intl.NumberFormat(locale, { maximumSignificantDigits: 17 }),
-  tinyRateNumber: new Intl.NumberFormat(locale, {
-    notation: 'scientific',
-    maximumSignificantDigits: 17,
-  }),
-});
+  });
+  return {
+    money: {
+      format(value: number) {
+        return locale === 'en-US' ? `${integerMoney.format(value)} ₽` : currencyMoney.format(value);
+      },
+    },
+    number: new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }),
+    rateNumber: new Intl.NumberFormat(locale, { maximumSignificantDigits: 17 }),
+    tinyRateNumber: new Intl.NumberFormat(locale, {
+      notation: 'scientific',
+      maximumSignificantDigits: 17,
+    }),
+  };
+};
 
 (() => {
   const form = document.querySelector<HTMLFormElement>('#calculator');

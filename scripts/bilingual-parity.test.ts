@@ -38,6 +38,14 @@ await test('English technical names, paths, and commands retain their source spe
       (issue) => issue.reason === 'technical-term',
     ),
   );
+  assert.deepEqual(
+    checkTranslationPair(
+      'fixture',
+      'Комплект:\n    Git Bash\n    Node.js',
+      'Package:\n    Git Bash\n    Node.js',
+    ),
+    [],
+  );
 
   assert.ok(
     checkTranslationPair('fixture', 'Merge Request (MR)', 'Merge Request (MR)').length === 0,
