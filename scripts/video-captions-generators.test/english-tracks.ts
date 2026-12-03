@@ -3,6 +3,7 @@ import { execFile } from 'node:child_process';
 import { cp, mkdir, readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { promisify } from 'node:util';
+import { readLandingVideoManifest } from '../landing-video.ts';
 import { readVideoManifest, verifyVideoAsset } from '../video-manifest.ts';
 
 const exec = promisify(execFile);
@@ -136,6 +137,9 @@ export const checkEnglishTracks = async (temporary: string): Promise<void> => {
     .split('\n')
     .filter((path) => path !== '' && path !== 'video/landing-route/video-manifest.json');
   const localizedVariants = new Set<string>();
+  const landingCaptions = (await readLandingVideoManifest()).localized?.en.captions.file;
+  if (landingCaptions && landingCaptions !== 'landing-route.en.vtt')
+    localizedVariants.add(join('video/landing-route', landingCaptions));
   for (const manifest of manifests) {
     const variant = await checkLocalizedTimingVariant(manifest);
     if (variant) localizedVariants.add(variant);
