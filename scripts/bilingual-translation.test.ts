@@ -123,3 +123,86 @@ await test('every page dictionary loads independently and pilot selections merge
     'a page dictionary overrides shared-ui wording when both define the same key',
   );
 });
+
+await test('course terminology preserves the team name and distinguishes GitHub PR from GitLab MR', () => {
+  const teamSource = 'Команда развития процессов AI PDLC';
+  const teamEnglish = 'AI PDLC Process Development Team';
+  const mergeRequestSource = 'Запрос на слияние (Merge Request, MR)';
+  const mergeRequestEnglish = 'Merge request (MR)';
+  const mergeRequestDescriptionSource =
+    'Предложение влить правки из одной ветки в другую (в GitHub — Pull Request). В запросе люди проверяют разницу, оставляют замечания и комментарии; запрос с требованиями одобряет владелец продукта; запрос с кодом принимает техлид после ревью.';
+
+  type Terminology = {
+    roles: ReturnType<typeof loadEnglishDictionary>;
+    glossary: ReturnType<typeof loadEnglishDictionary>;
+  };
+  const assertCourseTerminology = ({ roles, glossary }: Terminology): void => {
+    assert.equal(
+      roles[teamSource],
+      teamEnglish,
+      'the process team name has its approved English form',
+    );
+    assert.equal(
+      glossary[mergeRequestSource],
+      mergeRequestEnglish,
+      'the GitLab term remains Merge Request (MR)',
+    );
+    assert.match(
+      glossary[mergeRequestDescriptionSource] ?? '',
+      /\bpull request\b[^.]*\bin GitHub\b/iu,
+      'the glossary identifies GitHub’s term as Pull Request',
+    );
+  };
+
+  const real: Terminology = {
+    roles: loadEnglishDictionary(['reference-roles']),
+    glossary: loadEnglishDictionary(['reference-glossary']),
+  };
+  assertCourseTerminology(real);
+  assert.equal(
+    translateHtml(`<p>${teamSource}</p>`, 'en', real.roles),
+    `<p>${teamEnglish}</p>`,
+    'the real course renderer applies the approved team-name pair',
+  );
+  assert.equal(
+    translateHtml(`<dt>${mergeRequestSource}</dt>`, 'en', real.glossary),
+    `<dt>${mergeRequestEnglish}</dt>`,
+    'the real course renderer applies the Merge Request pair',
+  );
+  assert.match(
+    translateHtml(`<p>${mergeRequestDescriptionSource}</p>`, 'en', real.glossary),
+    /\bpull request\b[^.]*\bin GitHub\b/iu,
+    'the rendered glossary keeps the GitHub Pull Request distinction',
+  );
+
+  const wrongTeam = { ...real, roles: { ...real.roles, [teamSource]: 'AI PDLC Team' } };
+  const conflatedLabel = {
+    ...real,
+    glossary: { ...real.glossary, [mergeRequestSource]: 'Pull Request (PR)' },
+  };
+  const conflatedDescription = {
+    ...real,
+    glossary: {
+      ...real.glossary,
+      [mergeRequestDescriptionSource]: real.glossary[mergeRequestDescriptionSource]!.replace(
+        /pull request/iu,
+        'merge request',
+      ),
+    },
+  };
+  assert.throws(
+    () => assertCourseTerminology(wrongTeam),
+    /approved English form/u,
+    'the negative control rejects a different process-team name',
+  );
+  assert.throws(
+    () => assertCourseTerminology(conflatedLabel),
+    /GitLab term remains Merge Request/u,
+    'the negative control rejects substituting Pull Request (PR) for the GitLab term',
+  );
+  assert.throws(
+    () => assertCourseTerminology(conflatedDescription),
+    /glossary identifies GitHub’s term as Pull Request/u,
+    'the negative control rejects conflating the GitHub term with Merge Request',
+  );
+});
