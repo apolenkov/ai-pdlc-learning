@@ -23,7 +23,15 @@ type ScreenCue = Omit<Cue, 'text'> & {
   source: string;
   ru: string;
 };
-type Edits = { screen: ScreenCue[]; pairs?: Record<string, { ru: string; en: string }> };
+const TRANSLATED_LANGUAGES = ['en', 'he'] as const;
+type TranslatedLanguage = (typeof TRANSLATED_LANGUAGES)[number];
+type SpeechEdit = { before: string; text: string };
+type SpeechEdits = Record<string, Partial<Record<TranslatedLanguage, SpeechEdit>>>;
+type Edits = {
+  screen: ScreenCue[];
+  pairs: Record<string, { ru: string; en: string }>;
+  speech: SpeechEdits;
+};
 type Edition = Record<CaptionLanguage, { file: string; bytes: Buffer }>;
 export type CaptionPins = Record<string, Record<CaptionLanguage, LocalizedCaptionAsset>>;
 
@@ -56,10 +64,10 @@ function readEdits(value: unknown): Edits {
     );
     return { id, start, end, source, ru, en, he };
   });
-  if (value.pairs === undefined) return { screen };
-  assert.ok(isRecord(value.pairs), 'Invalid speech pairs');
+  const pairRows: unknown = value.pairs ?? {};
+  assert.ok(isRecord(pairRows), 'Invalid speech pairs');
   const pairs = Object.fromEntries(
-    Object.entries(value.pairs).map(([start, pair]) => {
+    Object.entries(pairRows).map(([start, pair]) => {
       assert.ok(
         isRecord(pair) && typeof pair.ru === 'string' && typeof pair.en === 'string',
         'Invalid speech pair',
@@ -67,7 +75,29 @@ function readEdits(value: unknown): Edits {
       return [start, { ru: pair.ru, en: pair.en }];
     }),
   );
-  return { screen, pairs };
+  const speechRows: unknown = value.speech ?? {};
+  assert.ok(isRecord(speechRows), 'Invalid speech edits');
+  const speech: SpeechEdits = Object.fromEntries(
+    Object.entries(speechRows).map(([id, row]) => {
+      assert.ok(isRecord(row) && Object.keys(row).length > 0, `Invalid speech edit ${id}`);
+      const alternatives = Object.entries(row).map(([language, edit]) => {
+        assert.ok(
+          (language === 'en' || language === 'he') &&
+            isRecord(edit) &&
+            typeof edit.before === 'string' &&
+            normalize(edit.before) &&
+            typeof edit.text === 'string' &&
+            edit.text.split('\n').every((line) => line.trim()) &&
+            !/[\r<>]/u.test(edit.text) &&
+            !edit.text.includes('-->'),
+          `Invalid speech edit ${id}/${language}`,
+        );
+        return [language, { before: edit.before, text: edit.text }];
+      });
+      return [id, Object.fromEntries(alternatives)];
+    }),
+  );
+  return { screen, pairs, speech };
 }
 
 export function parseSpeech(contents: string, name: string): Cue[] {
@@ -85,6 +115,16 @@ export function parseSpeech(contents: string, name: string): Cue[] {
       text: lines.slice(index + 1).join('\n'),
     };
   });
+}
+
+export function parseEditionSpeech(contents: string, name: string): Cue[] {
+  return parseSpeech(
+    contents
+      .split(/\r?\n\s*\r?\n/u)
+      .filter((block) => !block.startsWith('screen-'))
+      .join('\n\n'),
+    name,
+  );
 }
 
 const checkSpeech = (cues: Cue[], duration: number, name: string) => {
@@ -141,6 +181,30 @@ const rightToLeft = (text: string): string =>
     })
     .join('\n');
 
+function applySpeechEdits(
+  ru: Cue[],
+  tracks: Record<TranslatedLanguage, Cue[]>,
+  edits: SpeechEdits,
+  slug: string,
+): void {
+  const indices = new Map(ru.map((cue, index) => [`speech-${cue.start}`, index]));
+  for (const [id, alternatives] of Object.entries(edits)) {
+    const index = indices.get(id);
+    assert.ok(index !== undefined, `${slug}: unknown speech edit ${id}`);
+    for (const language of TRANSLATED_LANGUAGES) {
+      const edit = alternatives[language];
+      if (!edit) continue;
+      const cue: Cue = tracks[language][index]!;
+      assert.equal(
+        normalize(cue.text),
+        normalize(edit.before),
+        `${slug}: source changed for speech edit ${id}/${language}`,
+      );
+      tracks[language][index] = { ...cue, text: edit.text };
+    }
+  }
+}
+
 function render(
   speech: Cue[],
   screens: ScreenCue[],
@@ -170,12 +234,13 @@ function render(
       ids.add(id);
       previousEnd = end;
       const text: string = `${language === 'en' ? 'On screen: ' : 'על המסך: '}${screen[language]}`;
+      const lines = text.split('\n');
       assert.ok(
         screen[language].trim() &&
-          text.split('\n').length <= 2 &&
-          !text.includes('\n\n') &&
+          lines.length <= 2 &&
+          lines.every((line) => line.trim() && (language !== 'en' || [...line].length <= 42)) &&
           [...text].length * 1000 <= 20 * (end - start),
-        `Screen cue too fast or empty: ${id}`,
+        `Invalid screen caption layout or speed for ${id}/${language}`,
       );
       const overlaps = speech.some((cue) => start < cue.end && end > cue.start);
       rows.push({ start, end, text, id: `screen-${id}`, timing: overlaps ? ' line:8%' : '' });
@@ -270,10 +335,11 @@ export async function buildCaptionEdition(
     });
     speech = {
       ru: times.map((time, i) => ({ ...time, text: ru[i]!.text })),
-      en: dub,
+      en: times,
       he: times.map((time, i) => ({ ...time, text: he[i]!.text })),
     };
   }
+  applySpeechEdits(ru, speech, edits.speech, slug);
   const edition = (language: CaptionLanguage) => ({
     file: `${slug}.${dubbed ? 'en' : 'ru'}-audio.${language}.vtt`,
     bytes: render(speech[language], edits.screen, language, duration),

@@ -2,7 +2,13 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 
-import { parseSpeech, readCaptionPins, type Cue } from './caption-delivery.ts';
+import {
+  buildCaptionEdition,
+  parseEditionSpeech,
+  parseSpeech,
+  readCaptionPins,
+  type Cue,
+} from './caption-delivery.ts';
 import { publishedVideos } from './landing-video.ts';
 import { readVideoManifest, sha256, verifyVideoAsset } from './video-manifest.ts';
 
@@ -160,7 +166,16 @@ for (const { manifest } of publishedVideos()) {
     const source = await readFile(resolve(folder, dub.captions.file));
     verifyVideoAsset(source, dub.captions);
     en = parseSpeech(source.toString(), dub.captions.file);
-    assert.equal(en.length, ru.length, film);
+    const edition = await buildCaptionEdition(root, manifest, dub.video);
+    for (const { file, bytes } of Object.values(edition)) {
+      const output = parseEditionSpeech(bytes.toString(), file);
+      const timing = (cues: Cue[]) => cues.map(({ start, end }) => [start, end]);
+      assert.deepEqual(
+        timing(output),
+        timing(en),
+        `${film}: ${file} differs from pinned cue times`,
+      );
+    }
   }
   const sample = (cues: Cue[], language: 'ru' | 'en') =>
     cues

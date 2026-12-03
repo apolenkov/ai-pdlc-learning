@@ -179,7 +179,7 @@ const landingFigure = (
         }
       : locale === 'he'
         ? {
-            aria: `סיור בדף הבית של הקורס, ${minutes} דקות ו־${seconds} שניות`,
+            aria: `סיור בדף הבית של הקורס, ${minutes === 1 ? 'דקה' : `${minutes} דקות`} ו־${seconds === 1 ? 'שנייה' : `${seconds} שניות`}`,
             captions: 'כתוביות בעברית',
             chapters: 'פרקים',
             description: 'סיור בדף הבית: מפת PDLC, הקורסים וחומרי העזר',

@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { test } from 'node:test';
+
+import { buildCaptionEdition } from './caption-delivery.ts';
+import { publishedVideos } from './landing-video.ts';
+import { readVideoManifest } from './video-manifest.ts';
 
 /** Все дорожки субтитров: каждая .vtt/.srt в подкаталогах video/ + дорожки плеера в assets гайдов. */
 const FILM_ROOT = 'video';
@@ -10,20 +14,28 @@ const SITE_VIDEO = 'docs/pages/sdlc-development/guides/assets/video';
 const GAP = 0.02;
 const TIME = /(\d{1,2}):(\d{2}):(\d{2})[.,](\d{3})\s*-->\s*(\d{1,2}):(\d{2}):(\d{2})[.,](\d{3})/u;
 
-type Cue = { start: number; end: number; line: number };
+type Cue = { start: number; end: number; line: number; screen: boolean; upper: boolean };
 
 const seconds = (parts: (string | undefined)[]): number =>
   Number(parts[0]) * 3600 + Number(parts[1]) * 60 + Number(parts[2]) + Number(parts[3]) / 1000;
 
 /** Тайминги реплик дорожки (VTT или SRT); line — номер строки с таймингом, для сообщения об ошибке. */
-const cuesOf = (track: string): Cue[] =>
-  track.split('\n').flatMap((text, index) => {
+const cuesOf = (track: string): Cue[] => {
+  const lines = track.split('\n');
+  return lines.flatMap((text, index) => {
     const found = TIME.exec(text);
     if (!found) return [];
     return [
-      { start: seconds(found.slice(1, 5)), end: seconds(found.slice(5, 9)), line: index + 1 },
+      {
+        start: seconds(found.slice(1, 5)),
+        end: seconds(found.slice(5, 9)),
+        line: index + 1,
+        screen: lines[index - 1]?.startsWith('screen-') ?? false,
+        upper: /\sline:8%\s*$/u.test(text),
+      },
     ];
   });
+};
 
 /** Соседние реплики, у которых следующая начинается раньше конца предыдущей. */
 const overlapped = (cues: Cue[]): { previous: Cue; next: Cue }[] =>
@@ -101,4 +113,48 @@ await test('перекрывающаяся пара ловится (негати
     [],
     'после зажима до «начало следующей − 0,02» перекрытия нет',
   );
+});
+
+function rejectedOverlaps(cues: Cue[]): { previous: Cue; next: Cue }[] {
+  return cues.flatMap((next, index) =>
+    cues
+      .slice(0, index)
+      .filter((previous) => previous.end > next.start)
+      .filter(
+        (previous) =>
+          previous.screen === next.screen ||
+          (previous.screen ? !previous.upper || next.upper : previous.upper || !next.upper),
+      )
+      .map((previous) => ({ previous, next })),
+  );
+}
+
+await test('published captions overlap only when a screen cue is above a speech cue', async () => {
+  const root = resolve(import.meta.dirname, '..');
+  let screenCues = 0;
+  for (const { manifest } of publishedVideos()) {
+    const film = await readVideoManifest(root, { manifest });
+    for (const mp4 of [film, film.localized?.en?.video]) {
+      if (!mp4) continue;
+      const edition = await buildCaptionEdition(root, manifest, mp4);
+      for (const { file, bytes } of Object.values(edition)) {
+        const cues = cuesOf(bytes.toString());
+        screenCues += cues.filter((cue) => cue.screen).length;
+        assert.deepEqual(outOfOrder(cues), [], file);
+        assert.deepEqual(rejectedOverlaps(cues), [], file);
+      }
+    }
+  }
+  assert.ok(screenCues > 0, 'at least one screen cue is published');
+});
+
+await test('screen and speech require separate positions and a third cue is rejected', () => {
+  const track =
+    'WEBVTT\n\n00:00:00.000 --> 00:00:04.000\nSpeech\n\nscreen-heading\n00:00:01.000 --> 00:00:03.000 line:8%\nOn screen: heading\n';
+  assert.deepEqual(rejectedOverlaps(cuesOf(track)), []);
+  assert.equal(rejectedOverlaps(cuesOf(track.replace(' line:8%', ''))).length, 1);
+  for (const id of ['screen-subheading\n', '']) {
+    const extra = `\n${id}00:00:02.000 --> 00:00:03.000${id ? ' line:8%' : ''}\nThird cue\n`;
+    assert.equal(rejectedOverlaps(cuesOf(track + extra)).length, 1);
+  }
 });
