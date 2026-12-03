@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { test } from 'node:test';
+import { normalizeTranslationText } from './i18n/core.ts';
 import { compareCaptionQuantities } from './hebrew-vtt-quantities.ts';
 import { GUIDE_VIDEOS } from './guide-video.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
@@ -8,6 +9,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const text = (file: string) => readFile(file, 'utf8');
+
+const protectedBlocks = (html: string): string[] =>
+  (html.match(/<(pre|code)\b[^>]*>[\s\S]*?<\/\1>/giu) ?? []).map((block) => {
+    // The renderer marks learner-authored prose that is intended for copying.
+    const marker =
+      /^<(?:pre\b[^>]*\sdata-i18n-pre="(?:prompt|template)"|code\b[^>]*\sdata-i18n-inline="prompt")/u;
+    if (!marker.test(block)) return block;
+    return block.replace(/(>)[^<>]+(?=<)/gu, '$1');
+  });
 
 const isChapter = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value) && 'title' in value;
@@ -42,7 +52,7 @@ const protectedPhrases = (source: string): string[] => {
 const literalIdentifiers = (source: string): string[] =>
   [
     ...source.matchAll(
-      /`([^`]+)`|(?:граница-[бв]|другая-граница|черновик\.txt|(?:без|с)-git|ФТ-\d+|Проверка Pull|Первая версия intent)/gu,
+      /`([^`]+)`|(?:граница-[бв]|другая-граница|черновик\.txt|(?:без|с)-git|ФТ-\d+|Проверка Pull|Первая версия intent|<[А-ЯЁ0-9]+(?:_[А-ЯЁ0-9]+)+>)/gu,
     ),
   ].map(([match, code]) => code ?? match);
 
@@ -54,10 +64,12 @@ const numbers = (value: string): string[] =>
     .sort();
 
 const missingTerms = (source: string, translated: string): string[] => {
+  // Catalog keys collapse whitespace, while copyable translations retain their line breaks.
+  const normalized = normalizeTranslationText(translated);
   const terms = [...protectedPhrases(source), ...literalIdentifiers(source)];
   const missing = [...new Set(terms)].filter((term) => {
     const expected = source.split(term).length - 1;
-    return translated.split(term).length - 1 < expected;
+    return normalized.split(term).length - 1 < expected;
   });
   if (
     /^Скопировать: (?:git|openspec|npm|cd|printf|mkdir|node|touch|if|New-Item|cat)\b/u.test(source)
@@ -188,11 +200,26 @@ await test('the normal build serves Hebrew at each content route with reciprocal
     assert.match(he, /hreflang="ru"/u, page);
     assert.match(he, /<title>[^<]*[א-ת][^<]*<\/title>/u, page);
     assert.match(he, /property="og:locale" content="he_IL"/u, page);
-    assert.deepEqual(
-      he.match(/<(pre|code)\b[^>]*>[\s\S]*?<\/\1>/giu),
-      ru.match(/<(pre|code)\b[^>]*>[\s\S]*?<\/\1>/giu),
-      page,
-    );
+    assert.deepEqual(protectedBlocks(he), protectedBlocks(ru), page);
   }
   assert.ok(contentPages > 0);
+  for (const folder of ['credit-calculator-intents', 'intent-plan']) {
+    const path = join('guides/examples', folder);
+    const page = await text(join(output, 'he', path, 'intent-template.html'));
+    assert.match(page, /href="intent-template\.md" download/u, path);
+    assert.equal(
+      await text(join(output, 'he', path, 'intent-template.md')),
+      await text(join('docs/pages/sdlc-development', path, 'intent-template.he.md')),
+      path,
+    );
+  }
+  const corporate = await text(join(output, 'he/corporate-resources.html'));
+  const prompts = [
+    ...corporate.matchAll(/<code\b[^>]*data-i18n-inline="prompt"[^>]*>([^<]+)<\/code>/gu),
+  ];
+  assert.deepEqual(
+    prompts.map(([, prompt]) => prompt),
+    ['/openspec הצג את מצב השינוי', 'ענו בדיוק: החיבור עובד', 'ענו בדיוק: החיבור עובד'],
+  );
+  assert.match(corporate, /["״]החיבור עובד["״]/u);
 });

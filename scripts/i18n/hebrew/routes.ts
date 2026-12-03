@@ -7,6 +7,7 @@ import type { SiteEntry } from '../../bilingual-routes.ts';
 import { SUPPORTED_LOCALES } from '../../bilingual-locales.ts';
 import { addLanguageSwitch } from '../../bilingual-ui.ts';
 import { hasHebrewPage, hebrewDictionary } from './catalogs.ts';
+import { hebrewIntentTemplateEntries } from './intent-templates.ts';
 
 export const hebrewRuntimePath = 'he/hebrew-runtime.js';
 export const hebrewStylePath = 'he/hebrew.css';
@@ -54,8 +55,11 @@ export const addHebrewRoutes = async (
   bilingualEntries: SiteEntry[],
   originals: readonly SiteEntry[],
   root: string,
+  placeHtml: (html: string, relativeHome: string) => string,
 ): Promise<SiteEntry[]> => {
-  const byPath = new Map(bilingualEntries.map((entry) => [entry.path, entry]));
+  const { sourcePages, downloads } = await hebrewIntentTemplateEntries(root, placeHtml);
+  const templates = new Map(sourcePages.map(({ path, content }) => [path, content]));
+  const byPath = new Map([...bilingualEntries, ...downloads].map((entry) => [entry.path, entry]));
   for (const entry of originals) {
     const path = entry.path;
     if (!path.endsWith('.html') || !hasHebrewPage(path, root)) continue;
@@ -64,7 +68,9 @@ export const addHebrewRoutes = async (
       en && 'content' in en && !/<meta\s+http-equiv="refresh"/iu.test(en.content);
     const choices = SUPPORTED_LOCALES.filter(({ code }) => code !== 'en' || englishAvailable);
     const home = '../'.repeat(path.split('/').length - 1);
-    const source = 'content' in entry ? entry.content : await readFile(entry.from, 'utf8');
+    const source =
+      templates.get(path) ??
+      ('content' in entry ? entry.content : await readFile(entry.from, 'utf8'));
     const pageEntries = hebrewPageEntries(source, path, root, (page) =>
       addLanguageSwitch(page, path, 'he', home, false, home, choices),
     );

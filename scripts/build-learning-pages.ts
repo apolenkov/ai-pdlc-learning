@@ -430,7 +430,7 @@ export const planLearningSite = async (): Promise<SiteEntry[]> => {
   write('favicon.ico', FAVICON);
   if (courseNavigationRow() !== 'public') return entries;
   const bilingual = await addBilingualRoutes(entries, ROOT, englishSources, englishAssets);
-  return addHebrewRoutes(bilingual, entries, ROOT);
+  return addHebrewRoutes(bilingual, entries, ROOT, placeHtml);
 };
 
 /** Build the whole course site into `outputDir`. Sources are only read, never written. */

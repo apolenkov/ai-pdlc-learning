@@ -5,6 +5,10 @@ html[lang='he'] :is(pre, code, kbd, samp, textarea, .terminal, .terminal-block) 
 html[lang='he'] :is(pre, textarea, .terminal, .terminal-block) {
   text-align: left;
 }
+html[lang='he'] :is(pre[data-i18n-pre], pre[data-i18n-pre] > code, code[data-i18n-inline='prompt']) {
+  direction: rtl;
+  text-align: right;
+}
 html[lang='he'] code {
   overflow-wrap: anywhere;
 }
