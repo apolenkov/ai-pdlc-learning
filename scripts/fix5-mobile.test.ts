@@ -12,7 +12,18 @@ const serve = (
   request: Parameters<typeof serveLearning>[1],
   response: Parameters<typeof serveLearning>[2],
   root: string,
-) => serveLearning(root, request, response);
+) => {
+  const rootedRequest = new Proxy(request, {
+    get: (target, property, receiver): unknown => {
+      if (property === 'url') return target.url?.replace(/^\/ai-pdlc-learning(?=\/|$)/u, '') || '/';
+      return Reflect.get(target, property, receiver);
+    },
+  });
+  return serveLearning(root, rootedRequest, response);
+};
+
+const pageUrl = (port: number, file: string): string =>
+  `http://127.0.0.1:${port}/ai-pdlc-learning/${file}`;
 
 const navigationProblems = (): string[] => {
   const errors: string[] = [];
@@ -22,7 +33,7 @@ const navigationProblems = (): string[] => {
   if (nav.scrollWidth > nav.clientWidth + 1) errors.push('navigation horizontal overflow');
   for (const counter of nav.querySelectorAll<HTMLElement>('.counter'))
     if (!counter.checkVisibility()) errors.push('counter is hidden');
-  const controls = [...nav.querySelectorAll<HTMLElement>('a, button, .counter')]
+  const controls = [...nav.querySelectorAll<HTMLElement>('a, button, summary, .counter')]
     .filter((el) => el.checkVisibility())
     .map((el) => {
       const rect = el.getBoundingClientRect();
@@ -276,7 +287,7 @@ const assertNoviceLinkOpensPreparation = async (page: Page): Promise<void> => {
 const assertExpandedMenu = async (page: Page, file: string, width: number): Promise<void> => {
   assert.equal(
     await page.$$eval(
-      '.site-page-actions a, .site-page-actions button, .site-page-actions .counter',
+      '.site-page-actions a, .site-page-actions button, .site-page-actions summary, .site-page-actions .counter',
       (controls) =>
         controls.every((el) => {
           const box = el.getBoundingClientRect();
@@ -293,8 +304,9 @@ const assertExpandedMenu = async (page: Page, file: string, width: number): Prom
     true,
     `${file} at ${width}: expanded menu exposes every page control`,
   );
+  const homeRoutes = new Set(['index.html', 'en/index.html', 'ru/index.html']);
   await page.focus(
-    file === 'index.html' ? '[data-nav-item="help"]' : '[data-global-nav] .site-catalog-return',
+    homeRoutes.has(file) ? '[data-nav-item="help"]' : '[data-global-nav] .site-catalog-return',
   );
   await page.keyboard.press('Escape');
   assert.deepEqual(
@@ -320,6 +332,32 @@ const lessonFilmAvailability = async (t: TestContext): Promise<Map<string, boole
       await t.test(`${spec.page}: #lesson-video`, { skip: `local film missing: ${file}` });
   }
   return filmPages;
+};
+
+const assertMobileFrame = async (page: Page, file: string, width: number): Promise<void> => {
+  if (width > 480) return;
+  const frame = await page.$eval('.site-topbar', (nav) => {
+    const main = document.querySelector('main');
+    const content = main?.querySelector(':scope > *:not([hidden])') ?? main;
+    return {
+      bottom: nav.getBoundingClientRect().bottom,
+      contentTop: content?.getBoundingClientRect().top,
+      deck: nav.classList.contains('deck-topbar') || nav.classList.contains('site-topbar--deck'),
+    };
+  });
+  const limit = frame.deck ? 64 : 124;
+  assert.ok(
+    frame.bottom <= limit,
+    `${file} at ${width}: resting header ends at ${frame.bottom}px, limit ${limit}px`,
+  );
+  if (!frame.deck) {
+    if (frame.contentTop === undefined)
+      throw new Error(`${file} at ${width}: page has visible main content`);
+    assert.ok(
+      frame.contentTop >= frame.bottom,
+      `${file} at ${width}: content starts at ${frame.contentTop}px under the ${frame.bottom}px header`,
+    );
+  }
 };
 
 await test('built course: navigation geometry and expanded More at all supported widths', async (t) => {
@@ -358,7 +396,7 @@ await test('built course: navigation geometry and expanded More at all supported
       checked++;
       for (const width of [320, 390, 768, 1024, 1440]) {
         await page.setViewport({ width, height: 1000 });
-        await page.goto(`http://127.0.0.1:${address.port}/${file}`, { waitUntil: 'networkidle0' });
+        await page.goto(pageUrl(address.port, file), { waitUntil: 'networkidle0' });
         await page.evaluate(() => document.fonts.ready);
         await assertLessonLayout(page, file, width, filmPages.get(file) === true);
         assert.deepEqual(failures, [], `${file}: CSS/JS must load`);
@@ -367,16 +405,7 @@ await test('built course: navigation geometry and expanded More at all supported
           'fixed',
           file,
         );
-        if (width <= 480) {
-          const bottom = await page.$eval(
-            '.site-topbar',
-            (el) => el.getBoundingClientRect().bottom,
-          );
-          assert.ok(
-            bottom <= 64,
-            `${file} at ${width}: resting header ends at ${bottom}px, limit 64px`,
-          );
-        }
+        await assertMobileFrame(page, file, width);
         for (const expanded of [false, true]) {
           const more = await page.$('.site-nav-more');
           const visible = more && (await more.isVisible());

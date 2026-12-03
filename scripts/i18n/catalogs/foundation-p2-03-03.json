@@ -1,0 +1,17 @@
+{
+  "Отмените последнюю запись новым Commit, не стирая историю. В терминале:": "Undo the last entry with a new Commit, without erasing history. In the terminal:",
+  "Отменить запись новой записью": "Undo an entry with a new entry",
+  "Отправить ветку в GitLab": "Push the branch to GitLab",
+  "Отправка": "Push",
+  "Отправлять новую правку в GitLab, отвечать на замечание и получать принятую версию.": "Push a new change to GitLab, reply to a comment and get the accepted version.",
+  "Отредактируйте файл и просмотрите разницу версий (diff).": "Edit the file and view the difference between versions (diff).",
+  "Оформлять Markdown и проверять его предпросмотр.": "Format Markdown and check its preview.",
+  "Панель Source Control в VS Code: ветка limit-rows с записью «Добавить предел выгрузки» ещё не отправлена, доступна кнопка Publish Branch; в редакторе intent.md с новым пунктом «Выгружается не больше 10 000 строк». Имя автора на снимке заменено на «Ученик».": "The Source Control panel in VS Code: the limit-rows branch with the entry “Add export limit” hasn't been pushed yet, and the Publish Branch button is available. The editor shows intent.md with the new item “No more than 10,000 rows are exported”. The author's name in the screenshot is replaced with “Learner”.",
+  "Папка на компьютере": "Folder on your computer",
+  "Папка с-git содержит intent.md и служебную .git. Commit создаёт версию 1: отдельно показаны текст документа, причина «Первая версия intent» и сведения о версии.": "The with-git folder contains intent.md and the internal .git folder. Commit creates version 1. The document text, the reason “First version of intent” and the version details are shown separately.",
+  "Первая версия": "First version",
+  "Первая версия intent": "First version of intent",
+  "Перед правкой выберите ветку": "Choose a branch before editing",
+  "Перед слиянием выберите main.": "Choose main before merging.",
+  "переименуйте intent.md в": "rename intent.md to"
+}

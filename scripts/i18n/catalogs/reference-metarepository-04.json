@@ -1,0 +1,8 @@
+{
+  "Скопируйте шаблон в описание изменения. Пустое обязательное поле означает, что исполнение ещё не подготовлено. У каждого затронутого репозитория кода свои строки: один общий SHA их не заполняет.": "Copy the template into the change description. An empty required field means the work is not ready to start. Each affected code repository needs its own entry; one shared SHA does not fill them in.",
+  "Условная задача": "Example task",
+  ": пользователь должен выгружать только отфильтрованные строки в CSV. Веб-интерфейс": ": the user needs to export only filtered rows to CSV. The web interface",
+  " запускает выгрузку, сервис": " starts the export, and the service",
+  " фильтрует строки и формирует файл. Изменение одно, а кода — в двух репозиториях, поэтому проверки и слияния у них будут отдельными.": " filters the rows and creates the file. There is one change across two code repositories, so each repository needs its own checks and merge.",
+  " и содержит предложенное изменение и спецификации. Запросы кода идут отдельно в каждый затронутый репозиторий,": " and contains the proposed change and specifications. Submit code requests separately to each affected repository,"
+}

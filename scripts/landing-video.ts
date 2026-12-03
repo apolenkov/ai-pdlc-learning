@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { dirname, relative, resolve } from 'node:path';
 
 import { GUIDE_VIDEOS, pagesWithVideo } from './guide-video.ts';
 import { courseNavigationRow } from './site-navigation-contract.ts';
@@ -17,12 +17,18 @@ export const LANDING_VIDEO = {
   outputDir: 'media/landing-route',
 };
 
+type LocalizedLandingVideo = {
+  video?: Asset & { url: string };
+  captions: Track;
+  chapters: Track;
+};
+
 // Fetch and release verification share this list. Only guide players participate in the course map.
 export const publishedVideos = () => {
   const films = GUIDE_VIDEOS.map(({ page, manifest }) => ({
     page,
     manifest,
-    outputDir: 'guides/assets/video',
+    outputDir: 'media/guides/assets/video',
   }));
   if (courseNavigationRow() === 'public') films.push(LANDING_VIDEO);
   return films;
@@ -31,7 +37,7 @@ export const publishedVideos = () => {
 type Asset = Pick<VideoManifest, 'file' | 'sha256' | 'size'>;
 type TrackKind = 'captions' | 'chapters';
 type Track = Asset & { kind: TrackKind; srclang: string };
-type LandingManifest = VideoManifest & {
+type LandingManifest = Omit<VideoManifest, 'localized'> & {
   duration: number;
   poster: Asset;
   tracks: {
@@ -39,6 +45,7 @@ type LandingManifest = VideoManifest & {
     chapters: Track;
     chaptersJson: Asset;
   };
+  localized?: { en: LocalizedLandingVideo };
 };
 
 function assertRecord(value: unknown): asserts value is Record<string, unknown> {
@@ -78,15 +85,41 @@ export async function readLandingVideoManifest(
   root = resolve(import.meta.dirname, '..'),
 ): Promise<LandingManifest> {
   const manifest = await readVideoManifest(root, LANDING_VIDEO);
-  const fields: Record<string, unknown> = manifest;
+  const { localized: _manifestLocalized, ...baseManifest } = manifest;
+  void _manifestLocalized;
+  const raw: unknown = JSON.parse(await readFile(resolve(root, LANDING_VIDEO.manifest), 'utf8'));
+  assertRecord(raw);
+  const fields = raw;
   const { duration, poster, tracks } = fields;
   assert.ok(
     typeof duration === 'number' && Number.isFinite(duration) && duration > 0,
     'Invalid landing video duration',
   );
   assertRecord(tracks);
+  const localizedSource = fields.localized;
+  let localized: LandingManifest['localized'];
+  if (localizedSource !== undefined) {
+    assertRecord(localizedSource);
+    assertRecord(localizedSource.en);
+    const english = localizedSource.en;
+    const localizedVideo = english.video;
+    let video: LocalizedLandingVideo['video'];
+    if (localizedVideo !== undefined) {
+      assertRecord(localizedVideo);
+      const videoAsset = asset(localizedVideo, /^[^/\\]+\.mp4$/iu);
+      assert.ok(typeof localizedVideo.url === 'string', 'Invalid localized video URL');
+      video = { ...videoAsset, url: localizedVideo.url };
+    }
+    localized = {
+      en: {
+        ...(video ? { video } : {}),
+        captions: track(english.captions, 'captions'),
+        chapters: track(english.chapters, 'chapters'),
+      },
+    };
+  }
   return {
-    ...manifest,
+    ...baseManifest,
     duration,
     poster: asset(poster, /^[^/\\]+\.webp$/iu),
     tracks: {
@@ -94,6 +127,7 @@ export async function readLandingVideoManifest(
       chapters: track(tracks.chapters, 'chapters'),
       chaptersJson: asset(tracks.chaptersJson, /^[^/\\]+\.json$/iu),
     },
+    ...(localized ? { localized } : {}),
   };
 }
 
@@ -102,24 +136,75 @@ const absent = (error: NodeJS.ErrnoException): undefined => {
   throw error;
 };
 
+const landingTracks = (manifest: LandingManifest, locale: 'en' | 'ru') => {
+  if (locale === 'ru')
+    return {
+      video: manifest,
+      captions: manifest.tracks.captions,
+      chapters: manifest.tracks.chapters,
+    };
+  const english = manifest.localized?.en;
+  assert.ok(english, 'English landing video tracks are missing');
+  assert.ok(english.video, 'English landing video audio is missing');
+  return { video: english.video, captions: english.captions, chapters: english.chapters };
+};
+
+const landingFigure = (
+  locale: 'en' | 'ru',
+  video: Asset,
+  poster: Asset,
+  captions: Track,
+  chapters: Track,
+  duration: string,
+  minutes: number,
+  seconds: number,
+  mediaBase: string,
+): string => {
+  const copy =
+    locale === 'en'
+      ? {
+          aria: `Video: one route through the course home page, ${minutes} min ${seconds} sec`,
+          captions: 'English captions',
+          chapters: 'Chapters',
+          description: 'Course home overview: PDLC map, courses, and reference guides',
+        }
+      : {
+          aria: `Видео: один маршрут по главной странице, ${minutes} мин ${seconds} с`,
+          captions: 'Русские субтитры',
+          chapters: 'Главы',
+          description: 'Обзор главной: карта PDLC, курсы и справка',
+        };
+  const url = (file: string): string => `${mediaBase}${encodeURIComponent(file)}`;
+  return `<figure class="hero-media"><video controls preload="metadata" playsinline width="640" height="360" poster="${url(poster.file)}" aria-label="${copy.aria}">
+        <source src="${url(video.file)}" type="video/mp4">
+        <track kind="${captions.kind}" srclang="${captions.srclang}" label="${copy.captions}" src="${url(captions.file)}" default>
+        <track kind="${chapters.kind}" srclang="${chapters.srclang}" label="${copy.chapters}" src="${url(chapters.file)}">
+      </video><figcaption>${copy.description} · ${duration}</figcaption></figure>`;
+};
+
 /** Build from the verified local download. The release URL belongs only to video:fetch. */
 export const addLandingVideo = async (
   outputDir: string,
   root = resolve(import.meta.dirname, '..'),
+  locale: 'en' | 'ru' = 'ru',
+  siteRoot?: string,
 ): Promise<boolean> => {
   if (!pagesWithVideo() || courseNavigationRow() !== 'public') return false;
   const manifest = await readLandingVideoManifest(root).catch(absent);
   if (!manifest) return false;
-  const mp4 = await readFile(resolve(root, GUIDE_VIDEO_DIR, manifest.file)).catch(absent);
-  if (!mp4) return false;
-  verifyVideoAsset(mp4, manifest);
+  const selected = landingTracks(manifest, locale);
+  const videoAsset = selected.video;
+  const mp4 = await readFile(resolve(root, GUIDE_VIDEO_DIR, videoAsset.file)).catch(absent);
+  if (!mp4) {
+    if (locale === 'en') throw new Error(`${videoAsset.file} is missing from the video cache`);
+    return false;
+  }
+  verifyVideoAsset(mp4, videoAsset);
 
   const source = dirname(resolve(root, LANDING_VIDEO.manifest));
-  const {
-    poster,
-    tracks: { captions, chapters },
-  } = manifest;
-  const assets: [string, Buffer][] = [[manifest.file, mp4]];
+  const { poster } = manifest;
+  const { captions, chapters } = selected;
+  const assets: [string, Buffer][] = [[videoAsset.file, mp4]];
   for (const asset of [poster, captions, chapters]) {
     const bytes = await readFile(resolve(source, asset.file));
     verifyVideoAsset(bytes, asset);
@@ -130,14 +215,21 @@ export const addLandingVideo = async (
   const minutes = Math.floor(seconds / 60);
   const remainder = seconds % 60;
   const duration = `${minutes}:${String(remainder).padStart(2, '0')}`;
-  const target = resolve(outputDir, LANDING_VIDEO.outputDir);
-  const url = (file: string): string => `./${LANDING_VIDEO.outputDir}/${encodeURIComponent(file)}`;
-  const figure = `<figure class="hero-media"><video controls preload="metadata" playsinline width="640" height="360" poster="${url(poster.file)}" aria-label="Видео: один маршрут по главной странице, ${minutes} мин ${remainder} с">
-        <source src="${url(manifest.file)}" type="video/mp4">
-        <track kind="${captions.kind}" srclang="${captions.srclang}" label="Русские субтитры" src="${url(captions.file)}" default>
-        <track kind="${chapters.kind}" srclang="${chapters.srclang}" label="Главы" src="${url(chapters.file)}">
-      </video><figcaption>Обзор главной: карта PDLC, курсы и справка · ${duration}</figcaption></figure>`;
+  const target = resolve(siteRoot ?? outputDir, LANDING_VIDEO.outputDir);
   const page = resolve(outputDir, LANDING_VIDEO.page);
+  const relativeMedia = relative(dirname(page), target).replaceAll('\\', '/');
+  const mediaBase = `${relativeMedia.startsWith('.') ? relativeMedia : `./${relativeMedia}`}/`;
+  const figure = landingFigure(
+    locale,
+    videoAsset,
+    poster,
+    captions,
+    chapters,
+    duration,
+    minutes,
+    remainder,
+    mediaBase,
+  );
   const html = await readFile(page, 'utf8');
   const marker = /<!-- landing-film:[\s\S]*?-->/u;
   assert.match(html, marker, 'Missing landing-film marker');

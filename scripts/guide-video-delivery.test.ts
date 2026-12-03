@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 import {
   addGuideVideo,
+  BLOCK_0,
   BLOCK_DELIVERY,
   GUIDE_VIDEO_DIR,
   mediaUrl,
@@ -13,6 +14,80 @@ import {
 } from './guide-video.ts';
 import { guideContent } from './guide-content.ts';
 import { mp4, assertMasterPin } from './guide-video-test-support.ts';
+
+await test('block-0 English pages receive translated captions and chapter titles', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'guide-video-en-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await cp(resolve(GUIDE_VIDEO_DIR), join(root, GUIDE_VIDEO_DIR), {
+    recursive: true,
+    filter: (path) => !path.endsWith('.mp4'),
+  });
+  const filmDir = join(root, 'video/block-0');
+  await mkdir(filmDir, { recursive: true });
+  for (const file of ['block-0.en.vtt', 'block-0.chapters.en.json', 'block-0-poster.jpg'])
+    await cp(resolve('video/block-0', file), join(filmDir, file));
+  await mkdir(join(root, GUIDE_VIDEO_DIR), { recursive: true });
+  await writeFile(join(root, GUIDE_VIDEO_DIR, 'block-0-720p.mp4'), mp4);
+  await writeFile(
+    join(filmDir, 'video-manifest.json'),
+    JSON.stringify({
+      file: 'block-0-720p.mp4',
+      sha256: sha256(mp4),
+      size: mp4.length,
+      url: mediaUrl('block-0-720p.mp4', sha256(mp4)),
+      audio: 'voice-only',
+    }),
+  );
+  const siteRoot = join(root, 'site');
+  const out = join(siteRoot, 'en');
+  await mkdir(join(out, 'guides'), { recursive: true });
+  await writeFile(
+    join(out, 'guides/p1-zachem.html'),
+    '<html lang="en"><head></head><body><main id="guide-content"></main></body></html>',
+  );
+
+  assert.equal(await addGuideVideo(out, root, BLOCK_0, 'en', siteRoot), true);
+  const html = await readFile(join(out, 'guides/p1-zachem.html'), 'utf8');
+  assert.match(
+    html,
+    /data-asset-base="\.\.\/\.\.\/media\/guides\/assets\/video\/" data-vtt="block-0\.en\.vtt" data-aria="Lesson video: why we are changing the process and how analysis works" data-steps="0"/u,
+  );
+  assert.match(html, /"title":"Introduction"/u);
+  assert.doesNotMatch(html, /[\u0400-\u04ff]/u);
+  const englishVtt = await readFile(
+    join(siteRoot, 'media/guides/assets/video/block-0.en.vtt'),
+    'utf8',
+  );
+  assert.ok(
+    (await readFile(join(siteRoot, 'media/guides/assets/video/block-0.chapters.en.json'))).length >
+      0,
+  );
+  const russianVtt = await readFile(resolve('video/block-0/block-0.vtt'), 'utf8');
+  assert.ok(englishVtt.startsWith('WEBVTT\n'));
+  assert.doesNotMatch(englishVtt, /[\u0400-\u04ff]/u);
+  const timestamps = (vtt: string) =>
+    [...vtt.matchAll(/^(\d{2}):(\d{2}):(\d{2}\.\d{3}) --> (\d{2}):(\d{2}):(\d{2}\.\d{3})$/gmu)].map(
+      (match): [number, number] => [
+        Number(match[1]!) * 3600 + Number(match[2]!) * 60 + Number(match[3]!),
+        Number(match[4]!) * 3600 + Number(match[5]!) * 60 + Number(match[6]!),
+      ],
+    );
+  const englishTimes = timestamps(englishVtt);
+  const russianTimes = timestamps(russianVtt);
+  assert.equal(englishTimes.length, russianTimes.length);
+  assert.ok(
+    englishTimes.every((cue, index) => {
+      const previous = englishTimes[index - 1];
+      const previousEnd = previous?.[1];
+      return (
+        cue !== undefined && cue[1] > cue[0] && (previousEnd === undefined || cue[0] >= previousEnd)
+      );
+    }),
+  );
+  assert.ok(
+    (await readFile(join(siteRoot, 'media/guides/assets/video/block-0-720p.mp4'))).equals(mp4),
+  );
+});
 
 /** The Delivery film: tracked manifest, captions, chapters and poster under video/block-delivery/, mp4 under the shared video dir. */
 const deliveryFixture = async (withVideo: boolean) => {

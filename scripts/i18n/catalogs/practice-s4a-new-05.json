@@ -1,0 +1,15 @@
+{
+  "Шаг 6а · Начинаем требования для нового продукта": "Step 6a · Starting requirements for a new product",
+  "Ветви шага 6 — новый и действующий продукт. Вход — пустой репозиторий от организатора и запрос владельца продукта. Выход — окружение метарепозитория и принятое изменение add-monthly-payment с ADDED-требованиями. Модель готовит черновики, независимая модель проверяет источники, люди дают одобрение. Главная спецификация появится после реализации и архива на этапе разработки; дальше вы работаете как на шаге 5 «Контекст продукта».": "Step 6 has two paths: a new product and an existing product. Start with an empty repository supplied by the organizer and the product owner’s request. The outcome is a metarepository environment and an accepted add-monthly-payment change with ADDED requirements. The model drafts the materials, an independent model checks the sources, and people approve the result. The main specification is created after implementation and archiving during the development stage; after that, continue as in step 5 “Product context.”",
+  "Проблема: новый продукт начинался с документа Word или страницы Confluence, а связь требований с будущим кодом появлялась позже. Цель: сразу создать метарепозиторий и записать первое изменение в Markdown и OpenSpec. Git хранит все версии, поэтому история продукта с самого начала доступна людям и модели.": "Problem: a new product started with a Word document or Confluence page, and its requirements were connected to future code only later. Goal: create the metarepository and record the first change in Markdown and OpenSpec from the start. Git keeps every version, so the product history is available to people and the model from day one.",
+  "Окружение и первое изменение для нового продукта": "The environment and first change for a new product",
+  "Архив": "Archive",
+  "Замысел (intent.md)": "Intent (intent.md)",
+  "Главная спецификация": "Main specification",
+  "Разработка": "Development",
+  "шаг 5 «Контекст продукта»": "step 5 “Product context”",
+  "правилу приёмки": "acceptance rule",
+  "Вход «новый проект» в «Требования в контексте продукта»: создайте окружение метарепозитория с моделью, запишите замысел и согласуйте первое изменение с ADDED-требованиями. Код и архив — этап разработки.": "The “new project” path in “Requirements in the product context”: set up the metarepository environment with the model, record the intent, and agree on the first change with ADDED requirements. Code and archiving belong to the development stage.",
+  "← 5 · Контекст продукта": "← 5 · Product context",
+  "7 · Практика разработки по согласованным требованиям →": "7 · Development practice against agreed requirements →"
+}

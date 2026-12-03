@@ -5,7 +5,12 @@ import { join, relative, resolve } from 'node:path';
 import { test } from 'node:test';
 
 import { buildLearningSite } from './build-learning-pages.ts';
-import { EXAMPLE_CAPTIONS, examplePagePath, renderExamplePage } from './example-pages.ts';
+import {
+  EN_EXAMPLE_CAPTIONS,
+  EXAMPLE_CAPTIONS,
+  examplePagePath,
+  renderExamplePage,
+} from './example-pages.ts';
 import { EXAMPLE_MARKDOWN, guideContent } from './guide-content.ts';
 import { renderGuide } from './learner-guide-test-support.ts';
 
@@ -86,21 +91,46 @@ await test('the built site has a page for every example file and no link opens a
   const out = await mkdtemp(join(tmpdir(), 'example-pages-'));
   try {
     await buildLearningSite(out);
-    // Every published example has its own caption, and no caption is left for a removed file (TASK-904).
+    // Every Russian example remains at its locale path, and an English route either serves
+    // its translation or explicitly redirects to the Russian page until one exists.
     assert.deepEqual(Object.keys(EXAMPLE_CAPTIONS).sort(), [...EXAMPLE_MARKDOWN].sort());
     assert.deepEqual(Object.keys(expectedCaptions).sort(), [...EXAMPLE_MARKDOWN].sort());
     for (const [name, caption] of Object.entries(expectedCaptions)) {
-      const page = await readFile(resolve(out, 'guides', examplePagePath(name)), 'utf8');
+      const pagePath = examplePagePath(name);
+      const page = await readFile(resolve(out, 'ru', 'guides', pagePath), 'utf8');
       if (name === 'examples/intent-plan/weak-complete-intent.md') {
         assert.equal(page.match(/так не пишем/giu)?.length, 1);
         assert.equal(page.match(/class="meta-note"/gu)?.length, 1);
         assert.doesNotMatch(page, /<h1>[^<]*учебный пример/iu);
       }
+      assert.match(page, /<html\b[^>]*lang="ru"/u, name);
       assert.match(page, /<meta charset="utf-8">/u, name);
       assert.ok(
         page.includes(`<p class="meta-note">${caption}</p>`),
         `${name}: the page shows its caption`,
       );
+
+      const englishPage = await readFile(resolve(out, 'en', 'guides', pagePath), 'utf8');
+      const target = /<meta http-equiv="refresh" content="0;url=([^"]+)"/u.exec(englishPage)?.[1];
+      if (target) {
+        assert.match(target, new RegExp(`ru/guides/${pagePath.replaceAll('/', '\\/')}`, 'u'), name);
+      } else {
+        assert.match(englishPage, /<html\b[^>]*lang="en"/u, name);
+        const englishCaption = EN_EXAMPLE_CAPTIONS[name];
+        assert.ok(englishCaption, `${name}: an English page needs a translated caption`);
+        assert.ok(
+          englishPage.includes(`<p class="meta-note">${englishCaption}</p>`),
+          `${name}: the English page shows its translated caption`,
+        );
+      }
+      const legacyPage = await readFile(resolve(out, 'guides', pagePath), 'utf8');
+      assert.match(
+        legacyPage,
+        new RegExp(`url=.*ru/guides/${pagePath.replaceAll('/', '\\/')}`, 'u'),
+        `${name}: the previous public page redirects to its Russian version`,
+      );
+      await readFile(resolve(out, 'ru', 'guides', name));
+      await readFile(resolve(out, 'en', 'guides', name));
     }
     const bare: string[] = [];
     for (const file of (await walk(out)).filter((item) => item.endsWith('.html'))) {
@@ -133,6 +163,30 @@ await test('intent header fields render on separate lines', () => {
     html,
     /Инициатор: А<br>\s*Владелец решения: Б<br>\s*Помощник \(аналитик\): Г<br>\s*Состояние: черновик<br>\s*Источник: В\s*продолжение/u,
   );
+});
+
+await test('English intent headers get separate lines and the English table fallback', () => {
+  const header = renderExamplePage(
+    '# Intent\n\nInitiator: A\nDecision owner: B\nAssistant (analyst): C\nStatus: draft\nSource: D\nDate: today\nAcceptance: E\n',
+    'intent-template.md',
+    '../',
+    'Caption',
+    'en',
+  );
+  assert.match(header, /lang="en"/u);
+  assert.match(
+    header,
+    /Initiator: A<br>\s*Decision owner: B<br>\s*Assistant \(analyst\): C<br>\s*Status: draft<br>\s*Source: D<br>\s*Date: today<br>\s*Acceptance: E/u,
+  );
+
+  const table = renderExamplePage(
+    '| A | B |\n| --- | --- |\n| 1 | 2 |\n',
+    'examples/intent-plan/intent-template.md',
+    '../',
+    'Caption',
+    'en',
+  );
+  assert.match(table, /aria-label="Table: horizontal scrolling"/u);
 });
 
 await test('a mermaid block shows its pre-rendered diagram, the source stays under a disclosure', async () => {

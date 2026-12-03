@@ -7,6 +7,7 @@ import {
   copyFile,
   lstat,
   mkdir,
+  readdir,
   readFile,
   realpath,
   rm,
@@ -22,7 +23,7 @@ import {
   readMetarepositoryMarkdown,
 } from './build-metarepository-guide.ts';
 import { renderComparisonTable } from './comparison-table.ts';
-import { examplePagePath, renderExamplePage } from './example-pages.ts';
+import { EN_EXAMPLE_CAPTIONS, examplePagePath, renderExamplePage } from './example-pages.ts';
 import {
   EXAMPLE_MARKDOWN,
   GUIDE_SCRIPTS,
@@ -42,6 +43,8 @@ import {
 } from './site-navigation-contract.ts';
 import { readPageSource } from './page-parts.ts';
 import { addSocialPreview } from './social-preview.ts';
+import { addBilingualRoutes } from './bilingual-routes.ts';
+import { PRIMARY_LOCALE, SOURCE_LOCALE, VIDEO_LOCALES } from './bilingual-locales.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = 'docs/pages/sdlc-development';
@@ -250,6 +253,55 @@ const read = async (path: string): Promise<string> =>
     throw missing(path, error);
   });
 
+const readMetarepositoryEnglishMarkdown = async (): Promise<string> => {
+  const main = await read(resolve(ROOT, GUIDES, 'metarepository.en.md'));
+  const partsDirectory = resolve(ROOT, GUIDES, 'metarepository-en');
+  const parts = (await readdir(partsDirectory)).filter((name) => name.endsWith('.md')).sort();
+  return (
+    main +
+    (await Promise.all(parts.map((name) => read(resolve(partsDirectory, name)))).then((parts) =>
+      parts.join(''),
+    ))
+  );
+};
+
+const addExamplePages = async (
+  englishSources: Map<string, string>,
+  write: (path: string, content: string) => void,
+): Promise<void> => {
+  for (const name of EXAMPLE_MARKDOWN) {
+    const markdownPath = resolve(ROOT, GUIDES, name);
+    const depth = name.split('/').length - 1;
+    const outputPath = 'guides/' + examplePagePath(name);
+    write(
+      outputPath,
+      placeHtml(
+        renderExamplePage(await read(markdownPath), name, '../'.repeat(depth)),
+        '../'.repeat(depth + 1),
+      ),
+    );
+    const englishMarkdownPath = markdownPath.replace(/\.md$/u, '.en.md');
+    const exists = await access(englishMarkdownPath).then(
+      () => true,
+      () => false,
+    );
+    if (!exists) continue;
+    englishSources.set(
+      outputPath,
+      placeHtml(
+        renderExamplePage(
+          await read(englishMarkdownPath),
+          name,
+          '../'.repeat(depth),
+          EN_EXAMPLE_CAPTIONS[name],
+          'en',
+        ),
+        '../'.repeat(depth + 1),
+      ),
+    );
+  }
+};
+
 /** A stub on a previous address: forwards to the current page with the #step anchor kept (meta refresh is the fallback without scripts).
  * `removedLabel` marks the address of a page that left the course (retiredPageRedirects): the link names the home it leads to. */
 /** The stubs of removed pages for a menu row: each leads to the home of that build. */
@@ -285,6 +337,8 @@ const emit = async (outputDir: string, entry: SiteEntry): Promise<void> => {
 /** Reads the course sources and returns every file of the site; nothing is written, so a missing source fails before any output is touched. */
 export const planLearningSite = async (): Promise<SiteEntry[]> => {
   const entries: SiteEntry[] = [];
+  const englishSources = new Map<string, string>();
+  const englishAssets = new Map<string, string>();
   const write = (path: string, content: string): void => {
     entries.push({ path, content });
   };
@@ -303,6 +357,7 @@ export const planLearningSite = async (): Promise<SiteEntry[]> => {
     write('landing.css', await readLandingCss());
     await copy(source('landing.js'), 'landing.js');
     await copy(source('og-cover.png'), 'og-cover.png');
+    await copy(source('og-cover-en.png'), 'og-cover-en.png');
   } else {
     write('index.html', redirectStub('guides/index.html'));
   }
@@ -360,24 +415,20 @@ export const planLearningSite = async (): Promise<SiteEntry[]> => {
   for (const [outputPath, html] of retiredPages(courseNavigationRow())) write(outputPath, html);
   for (const name of [...PUBLIC_GUIDE_BINARY_ASSETS, ...PUBLIC_GUIDE_DOCUMENT_ASSETS])
     if (name === 'metarepository.md')
-      // The download is the concatenation of the split Markdown source, so the served file keeps its text.
+    // The download is the concatenation of the split Markdown source, so the served file keeps its text.
+    {
       write(`guides/${name}`, await readMetarepositoryMarkdown(resolve(ROOT, GUIDES)));
-    else await copy(resolve(ROOT, GUIDES, name), `guides/${name}`);
-  const writeExamplePage = (name: string, markdown: string): void => {
-    const depth = name.split('/').length - 1;
-    write(
-      `guides/${examplePagePath(name)}`,
-      placeHtml(renderExamplePage(markdown, name, '../'.repeat(depth)), '../'.repeat(depth + 1)),
-    );
-  };
-  for (const name of EXAMPLE_MARKDOWN)
-    writeExamplePage(name, await read(resolve(ROOT, GUIDES, name)));
+      englishAssets.set(`guides/${name}`, await readMetarepositoryEnglishMarkdown());
+    } else await copy(resolve(ROOT, GUIDES, name), `guides/${name}`);
+  await addExamplePages(englishSources, write);
   for (const name of GUIDE_SCRIPTS) {
     write(`guides/${name}.js`, await readGuideScriptSource(name));
   }
   write('favicon.svg', FAVICON);
   write('favicon.ico', FAVICON);
-  return entries;
+  return courseNavigationRow() === 'public'
+    ? addBilingualRoutes(entries, ROOT, englishSources, englishAssets)
+    : entries;
 };
 
 /** Build the whole course site into `outputDir`. Sources are only read, never written. */
@@ -393,14 +444,27 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const outputDir = await assertSafeOutputDir(process.env.PAGES_OUTPUT_DIR || 'dist/site');
   await buildLearningSite(outputDir);
   process.stdout.write(`Course site: ${outputDir}\n`);
-  // After the site is built: the films are published with the site only, and only if their mp4 files are present (npm run video:fetch).
-  const { addGuideVideo, GUIDE_VIDEOS } = await import('./guide-video.ts');
-  for (const spec of GUIDE_VIDEOS)
-    process.stdout.write(
-      `Lesson video: ${(await addGuideVideo(outputDir, undefined, spec)) ? `added to ${spec.page}` : `file absent for ${spec.page}, block hidden`}\n`,
-    );
+  const { addGuideVideos } = await import('./guide-video.ts');
   const { addLandingVideo, LANDING_VIDEO } = await import('./landing-video.ts');
-  process.stdout.write(
-    `Landing video: ${(await addLandingVideo(outputDir)) ? `added to ${LANDING_VIDEO.page}` : 'block hidden'}\n`,
-  );
+  if (courseNavigationRow() === 'public') {
+    for (const locale of VIDEO_LOCALES) {
+      const localeOutput = resolve(outputDir, locale);
+      const embedded = await addGuideVideos(localeOutput, undefined, ROOT, locale, outputDir);
+      process.stdout.write(`Lesson videos ${locale}: ${embedded.size} added\n`);
+    }
+    process.stdout.write(
+      `Landing video EN root: ${(await addLandingVideo(outputDir, ROOT, PRIMARY_LOCALE, outputDir)) ? `added to ${LANDING_VIDEO.page}` : 'block hidden'}\n`,
+    );
+    for (const locale of VIDEO_LOCALES) {
+      const localeOutput = resolve(outputDir, locale);
+      const added = await addLandingVideo(localeOutput, ROOT, locale, outputDir);
+      process.stdout.write(`Landing video ${locale}: ${added ? 'added' : 'block hidden'}\n`);
+    }
+  } else {
+    const embedded = await addGuideVideos(outputDir, undefined, ROOT, SOURCE_LOCALE);
+    process.stdout.write(`Lesson videos ru: ${embedded.size} added\n`);
+    process.stdout.write(
+      `Landing video: ${(await addLandingVideo(outputDir, ROOT, SOURCE_LOCALE)) ? `added to ${LANDING_VIDEO.page}` : 'block hidden'}\n`,
+    );
+  }
 }

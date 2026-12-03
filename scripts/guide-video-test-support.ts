@@ -102,6 +102,7 @@ const createVideoStub = () =>
     currentTime: 0,
     src: '',
     paused: true,
+    textTracks: [{ kind: 'subtitles', mode: 'disabled' }],
     play() {
       this.paused = false;
       return Promise.resolve();

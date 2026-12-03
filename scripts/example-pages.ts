@@ -4,8 +4,13 @@ import { escapeHtml, renderSiteNavigation } from './site-navigation-contract.ts'
 
 /** A browser opens a bare .md without a charset and shows mojibake, so every example file gets a readable page next to it. */
 /** An intent header is one field per line; marked would merge the lines into one paragraph, so each field line ending before the next field gets a hard break. */
-const INTENT_HEADER_BREAK =
-  /^((?:Инициатор|Владелец решения|Помощник \(аналитик\)|Состояние|Источник|Дата|Принятие):[^\n]*?)[ ]*\n(?=(?:Инициатор|Владелец решения|Помощник \(аналитик\)|Состояние|Источник|Дата|Принятие):)/gmu;
+const INTENT_HEADER_FIELDS =
+  /(?:Инициатор|Владелец решения|Помощник \(аналитик\)|Состояние|Источник|Дата|Принятие|Initiator|Decision owner|Assistant \(analyst\)|Status|Source|Date|Acceptance)/u
+    .source;
+const INTENT_HEADER_BREAK = new RegExp(
+  `^(${INTENT_HEADER_FIELDS}:[^\\n]*?)[ ]*\\n(?=${INTENT_HEADER_FIELDS}:)`,
+  'gmu',
+);
 
 /** The line under the title of each example page: what the file is and which course step uses it (TASK-904). */
 export const EXAMPLE_CAPTIONS: Readonly<Record<string, string>> = {
@@ -31,20 +36,54 @@ export const EXAMPLE_CAPTIONS: Readonly<Record<string, string>> = {
     'Наблюдения аналитика к шагу 6б «Описываем действующий продукт» курса анализа.',
 };
 
+/** English captions for the translated example pages. */
+export const EN_EXAMPLE_CAPTIONS: Readonly<Record<string, string>> = {
+  'examples/credit-calculator-intents/README.md':
+    'Learning materials for the fictional credit calculator, including requests, templates, and examples.',
+  'examples/credit-calculator-intents/intent-2-credit-limit.md':
+    'A second independent request for step 5, “Product Context,” of the analysis course.',
+  'examples/credit-calculator-intents/intent-template.md':
+    'A short Intent template for the analysis course.',
+  'examples/credit-calculator-intents/intents/clear-calculation-result.md':
+    'An analysis course example refined over steps 1–3.',
+  'examples/credit-calculator-intents/request-and-answers.md':
+    'The source request and initiator answers for the “Intent and Plan” and analysis courses.',
+  'examples/intent-markdown/intent.md':
+    'A sample intent.md file for the “Markdown, Git, and GitLab” preparation.',
+  'examples/intent-plan/intent-template.md':
+    'The Intent template for the “Intent and Plan” course.',
+  'examples/intent-plan/strong-intent.md':
+    'A strong Intent example for the “Intent and Plan” course.',
+  'examples/intent-plan/weak-complete-intent.md':
+    'A complete but weak Intent example for step 4, “Review and Approval.”',
+  'examples/intent-plan/weak-intent.md': 'A weak Intent example that shows what to avoid.',
+  'examples/legacy-calculator/observed-2026.md':
+    'An analyst’s observations from testing the existing calculator screen.',
+};
+
 export const examplePagePath = (markdownPath: string): string =>
   markdownPath.replace(/\.md$/u, '.html');
 
 const relativeMarkdown = /^(?![a-z][a-z0-9+.-]*:|\/|#)([^?#]*\.md)(#.*)?$/iu;
 const defaultRenderer = new Renderer();
 
-/** markdownPath is relative to guides/ and selects the page caption and table layout. */
-export const renderExamplePage = (
+const parseExampleMarkdown = (
   markdown: string,
   markdownPath: string,
-  guideRoot: string,
-  caption = EXAMPLE_CAPTIONS[markdownPath] ?? '',
-): string => {
-  const markdownName = markdownPath.split('/').at(-1)!;
+  markdownName: string,
+  locale: 'ru' | 'en',
+): { body: string; title: string } => {
+  const horizontalScrollLabel =
+    locale === 'en' ? 'horizontal scrolling' : 'прокрутка по горизонтали';
+  const diagramLabel =
+    locale === 'en'
+      ? 'Diagram. Scroll horizontally in a narrow window'
+      : 'Схема с прокруткой при узком окне';
+  const diagramAlt =
+    locale === 'en'
+      ? `Diagram from a Mermaid block in ${markdownName}; source text is below`
+      : `Схема из блока mermaid файла ${markdownName}; исходный текст — ниже`;
+  const diagramSourceLabel = locale === 'en' ? 'Mermaid source' : 'Исходный текст схемы (Mermaid)';
   let title = '';
   let sectionTitle = '';
   let diagrams = 0;
@@ -59,16 +98,16 @@ export const renderExamplePage = (
       },
       table(token) {
         if (!markdownPath.startsWith('examples/intent-plan/')) return false;
-        const label = escapeHtml(sectionTitle || 'Таблица');
+        const label = escapeHtml(sectionTitle || (locale === 'en' ? 'Table' : 'Таблица'));
         const table = defaultRenderer.table.call(this, token);
-        return `<div class="intent-plan-table-scroll" role="region" aria-label="${label}: прокрутка по горизонтали" tabindex="0">\n${table}</div>\n`;
+        return `<div class="intent-plan-table-scroll" role="region" aria-label="${label}: ${horizontalScrollLabel}" tabindex="0">\n${table}</div>\n`;
       },
       // A mermaid block shows its pre-rendered SVG (<name>.mermaid-N.svg next to the file); the source stays readable under a disclosure.
       code({ text, lang }) {
         if (lang !== 'mermaid') return false;
         diagrams += 1;
         const svg = escapeHtml(`${base}.mermaid-${diagrams}.svg`);
-        return `<figure class="meta-diagram" tabindex="0" aria-label="Схема с прокруткой при узком окне"><img src="${svg}" alt="Схема из блока mermaid файла ${escapeHtml(markdownName)}; исходный текст — ниже"></figure>\n<details class="meta-diagram__source"><summary>Исходный текст схемы (Mermaid)</summary><pre><code>${escapeHtml(text)}\n</code></pre></details>\n`;
+        return `<figure class="meta-diagram" tabindex="0" aria-label="${diagramLabel}"><img src="${svg}" alt="${escapeHtml(diagramAlt)}"></figure>\n<details class="meta-diagram__source"><summary>${diagramSourceLabel}</summary><pre><code>${escapeHtml(text)}\n</code></pre></details>\n`;
       },
       // A task item keeps its state checkbox inside the same label as the text: the disabled control then has an accessible name.
       listitem({ tokens, task }) {
@@ -90,9 +129,26 @@ export const renderExamplePage = (
       },
     },
   });
-  const body = parser
-    .parse(markdown.replace(INTENT_HEADER_BREAK, '$1  \n'), { async: false })
-    .replace(/<pre>/gu, '<pre tabindex="0">');
+  const body = parser.parse(markdown.replace(INTENT_HEADER_BREAK, '$1  \n'), { async: false });
+  return { body, title };
+};
+
+/** markdownPath is relative to guides/ and selects the page caption and table layout. */
+export const renderExamplePage = (
+  markdown: string,
+  markdownPath: string,
+  guideRoot: string,
+  caption = EXAMPLE_CAPTIONS[markdownPath] ?? '',
+  locale: 'ru' | 'en' = 'ru',
+): string => {
+  const markdownName = markdownPath.split('/').at(-1)!;
+  const { body: parsedBody, title } = parseExampleMarkdown(
+    markdown,
+    markdownPath,
+    markdownName,
+    locale,
+  );
+  const body = parsedBody.replace(/<pre>/gu, '<pre tabindex="0">');
   const name = escapeHtml(markdownName);
   const h1 = /<h1\b[^>]*>[\s\S]*?<\/h1>/u.exec(body)?.[0];
   let article = h1 ? body.replace(h1, '') : body;
@@ -100,30 +156,35 @@ export const renderExamplePage = (
     const [intro, ...sections] = article.split(/(?=<h2>)/u);
     article = `${intro}<div class="intent-summary-sections">${sections.map((section) => `<section>${section}</section>`).join('')}</div>`;
   }
-  const download = `<a class="meta-download" href="${name}" download aria-label="Скачать .md (${name})" title="Скачать ${name}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>Скачать .md</a>`;
+  const downloadLabel = locale === 'en' ? 'Download' : 'Скачать';
+  const pageType = locale === 'en' ? 'Example' : 'Пример';
+  const actionsLabel = locale === 'en' ? 'Page actions' : 'Действия со страницей';
+  const footerLabel = locale === 'en' ? '← Back to the learning path' : '← К учебному маршруту';
+  const skipLinkLabel = locale === 'en' ? 'Skip to main content' : 'К основному содержанию';
+  const download = `<a class="meta-download" href="${name}" download aria-label="${downloadLabel} .md (${name})" title="${downloadLabel} ${name}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>${downloadLabel} .md</a>`;
   return `<!doctype html>
 <!-- Generated from ${name} by scripts/example-pages.ts. -->
-<html lang="ru" data-atmos data-section="analysis">
+<html lang="${locale}" data-atmos data-section="analysis">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>${escapeHtml(title || markdownName)} · Пример · AI PDLC Learning</title>
+  <title>${escapeHtml(title || markdownName)} · ${pageType} · AI PDLC Learning</title>
   <link rel="stylesheet" data-site-nav-styles href="../site-nav.css">
   <link rel="stylesheet" data-atmos-styles href="../atmosphere.css">
   <link rel="stylesheet" href="${guideRoot}metarepository.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">К основному содержанию</a>
+  <a class="skip-link" href="#main-content">${skipLinkLabel}</a>
   ${renderSiteNavigation({ section: 'sdlc' })}
   <div class="page-shell">
   <main id="main-content" class="meta-shell" tabindex="-1">
     <article class="meta-content meta-content--example">
-${h1 ? `<div class="meta-title">${h1}<nav class="meta-tools" aria-label="Действия со страницей">${download}</nav></div>` : `<nav class="meta-tools" aria-label="Действия со страницей">${download}</nav>`}
+${h1 ? `<div class="meta-title">${h1}<nav class="meta-tools" aria-label="${actionsLabel}">${download}</nav></div>` : `<nav class="meta-tools" aria-label="${actionsLabel}">${download}</nav>`}
     <p class="meta-note">${escapeHtml(caption)}</p>
 ${article}
     </article>
-    <footer class="meta-footer"><a href="${guideRoot}index.html">← К учебному маршруту</a></footer>
+    <footer class="meta-footer"><a href="${guideRoot}index.html">${footerLabel}</a></footer>
   </main>
   </div>
 </body>

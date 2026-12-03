@@ -1,6 +1,21 @@
 import type { Chapter, PlayerElements } from './player-types.ts';
 import { clock, lead, label } from './player-common.ts';
 
+const COPY = {
+  en: {
+    lessonHeading: 'Lesson video',
+    stepHeading: 'Video for this step',
+    trackLabel: 'English',
+    chaptersLabel: 'Video chapters',
+  },
+  ru: {
+    lessonHeading: 'Видео к уроку',
+    stepHeading: 'Ролик к шагу',
+    trackLabel: 'Русский',
+    chaptersLabel: 'Главы видео',
+  },
+} as const;
+
 /** A slot player is one level below the heading it follows (H3 under a section title, H4 under a step title), never deeper than H6. */
 const slotHeadingLevel = (slot: HTMLElement): number => {
   const above = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')].filter(
@@ -18,22 +33,24 @@ export const createVideoSection = (
 ): PlayerElements => {
   const suffix = data.dataset.id ? `-${data.dataset.id}` : '';
   const options = data.dataset;
+  const english = document.documentElement?.lang.toLowerCase().startsWith('en') ?? false;
+  const copy = english ? COPY.en : COPY.ru;
   const section = document.createElement('section');
   section.className = `card card--wide lesson-video${slot ? ' lesson-video--step' : ''}`;
   section.id = `lesson-video${suffix}`;
   section.hidden = true;
   section.setAttribute('aria-labelledby', `lesson-video-title${suffix}`);
   const level = slot ? slotHeadingLevel(slot) : 2;
-  section.innerHTML = `${slot ? `<h${level} id="lesson-video-title${suffix}">Ролик к шагу</h${level}>` : '<details class="lesson-video__disclosure"><summary id="lesson-video-title">Видео к уроку</summary>'}
+  section.innerHTML = `${slot ? `<h${level} id="lesson-video-title${suffix}">${copy.stepHeading}</h${level}>` : `<details class="lesson-video__disclosure"><summary id="lesson-video-title">${copy.lessonHeading}</summary>`}
     <div class="lesson-video__layout">
       <div class="lesson-video__stage">
         <div class="lesson-video__frame">
         <video controls preload="metadata" playsinline${options.poster ? ` poster="${new URL(options.poster, base).href}"` : ''} aria-label="${options.aria ?? 'Видео к уроку: Markdown, Git и GitLab с нуля'}" aria-keyshortcuts="n p c" tabindex="0">
-          <track kind="subtitles" srclang="ru" label="Русский" src="${new URL(options.vtt ?? 'block-0a.vtt', base).href}">
+          <track kind="subtitles" srclang="${english ? 'en' : 'ru'}" label="${copy.trackLabel}" src="${new URL(options.vtt ?? 'block-0a.vtt', base).href}" default>
         </video>
         </div>
       </div>
-      <nav class="lesson-video__chapters" aria-label="Главы видео"><ol>${chapters
+      <nav class="lesson-video__chapters" aria-label="${copy.chaptersLabel}"><ol>${chapters
         .map(
           (chapter, index) =>
             `<li><button type="button" data-chapter="${index}"><span class="lesson-video__time">${clock(lead(chapter))}</span><span>${label(chapter, stepMode)}</span></button></li>`,
@@ -42,7 +59,7 @@ export const createVideoSection = (
     </div>${slot ? '' : '</details>'}`;
   // A course overview is not a step film: the builder may pass its own heading for a slot player.
   const heading = slot ? section.querySelector<HTMLHeadingElement>(`h${level}`) : null;
-  if (heading) heading.textContent = options.playerTitle ?? 'Ролик к шагу';
+  if (heading) heading.textContent = options.playerTitle ?? copy.stepHeading;
   const credit = document.querySelector<HTMLTemplateElement>(
     `#guide-video-credit${suffix}`,
   )?.content;
