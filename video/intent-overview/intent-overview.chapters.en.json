@@ -1,0 +1,52 @@
+[
+  {
+    "n": 0,
+    "title": "Course",
+    "step": null,
+    "chapter": "Course",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 8.6
+  },
+  {
+    "n": 1,
+    "title": "Steps",
+    "step": null,
+    "chapter": "Steps",
+    "start": 8.6,
+    "titleStart": 8.6,
+    "speechStart": 8.6,
+    "end": 15.5
+  },
+  {
+    "n": 2,
+    "title": "Intent",
+    "step": null,
+    "chapter": "Intent",
+    "start": 15.5,
+    "titleStart": 15.5,
+    "speechStart": 15.5,
+    "end": 23.5
+  },
+  {
+    "n": 3,
+    "title": "Approval",
+    "step": null,
+    "chapter": "Approval",
+    "start": 23.5,
+    "titleStart": 23.5,
+    "speechStart": 23.5,
+    "end": 31.6
+  },
+  {
+    "n": 4,
+    "title": "Where to start",
+    "step": null,
+    "chapter": "Where to start",
+    "start": 31.6,
+    "titleStart": 31.6,
+    "speechStart": 31.6,
+    "end": 40.9
+  }
+]

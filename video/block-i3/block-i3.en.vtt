@@ -1,0 +1,203 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.120
+Watch “Boundaries and questions” first.
+
+00:00:03.140 --> 00:00:08.188
+The record is almost complete: problem,
+impact, boundaries, open questions.
+
+00:00:08.208 --> 00:00:11.178
+But the outcome sounds like one big job.
+
+00:00:11.198 --> 00:00:14.828
+This video breaks the outcome down
+into independent changes:
+
+00:00:14.848 --> 00:00:18.062
+each with its own outcome
+and done criterion.
+
+00:00:18.082 --> 00:00:21.400
+No dates: deadlines come
+from analysis, not the Intent.
+
+00:00:21.420 --> 00:00:23.067
+Let's start with the definition.
+
+00:00:23.087 --> 00:00:26.075
+The definition is short:
+what the outcome consists of
+
+00:00:26.095 --> 00:00:28.609
+— independent changes, each with an outcome,
+
+00:00:28.629 --> 00:00:32.123
+a role, a dependency and
+a done criterion.
+
+00:00:33.300 --> 00:00:36.315
+A change plan is a list
+of independent changes
+
+00:00:36.335 --> 00:00:38.075
+that make up the outcome.
+
+00:00:38.095 --> 00:00:43.019
+Each change has five fields: what
+changes, what outcome a person sees,
+
+00:00:43.039 --> 00:00:46.721
+who does it, what it depends on,
+and when we consider it done.
+
+00:00:46.741 --> 00:00:51.694
+The plan makes no calendar promises: deadlines
+come from the analysis stage, not the Intent.
+
+00:00:51.714 --> 00:00:56.534
+These are product changes — what changes
+for a person, not technical tasks.
+
+00:00:56.554 --> 00:00:59.371
+The product owner writes it,
+the analyst helps,
+
+00:00:59.391 --> 00:01:01.838
+and the tech lead comments on the plan's feasibility.
+
+00:01:01.858 --> 00:01:05.784
+Each line of the plan is a future
+separate analysis change:
+
+00:01:05.804 --> 00:01:08.104
+analysis takes it as its own change and
+
+00:01:08.124 --> 00:01:11.203
+refers to this item and the
+revision of the accepted record.
+
+00:01:11.223 --> 00:01:14.695
+The urge to write a date is a signal
+to hand the date back to the owner:
+
+00:01:14.715 --> 00:01:17.143
+the plan holds the scope and order.
+
+00:01:18.800 --> 00:01:21.594
+The calculator Intent yields three changes.
+
+00:01:21.614 --> 00:01:26.374
+First: input error — after invalid
+input, the old payment disappears,
+
+00:01:26.394 --> 00:01:30.884
+a dash replaces the result,
+and the invalid field shows a message.
+
+00:01:30.904 --> 00:01:35.245
+The client sees the calculation didn't run
+and knows which field to fix.
+
+00:01:35.265 --> 00:01:40.011
+Second: form reset — the form returns
+to the initial values from the request:
+
+00:01:40.030 --> 00:01:41.131
+three million rubles,
+
+00:01:41.151 --> 00:01:45.090
+sixteen percent, two hundred
+forty months, errors are cleared,
+
+00:01:45.110 --> 00:01:48.535
+the result becomes a dash,
+and the calculation doesn't run on its own.
+
+00:01:48.555 --> 00:01:52.880
+Third: term in years — two years
+means twenty-four months,
+
+00:01:52.899 --> 00:01:55.193
+and the calculation uses the same term.
+
+00:01:55.213 --> 00:01:58.027
+In meaning, the changes
+are independent of each other.
+
+00:01:58.047 --> 00:02:02.707
+The order — input error first,
+then reset, then term in years —
+
+00:02:02.727 --> 00:02:06.255
+was set by the owner's decision:
+it's a condition of the training example.
+
+00:02:06.275 --> 00:02:12.227
+The rows have IDs:
+change-1, change-2, change-3.
+
+00:02:12.247 --> 00:02:16.528
+Each row is based on a support request
+or a confirmed answer.
+
+00:02:18.200 --> 00:02:21.488
+A risk is an event that
+keeps us from achieving the effect,
+
+00:02:21.508 --> 00:02:25.159
+with a fallback: what
+we do if the risk happens.
+
+00:02:25.179 --> 00:02:29.371
+First risk: customers don't understand
+the message for an invalid field
+
+00:02:29.391 --> 00:02:34.295
+— we refine the text with support; who to ask
+is already named in the open questions.
+
+00:02:34.315 --> 00:02:37.311
+Second: a term entered in years is understood differently
+
+00:02:37.331 --> 00:02:40.668
+from months — the product owner
+confirms the decision.
+
+00:02:40.688 --> 00:02:43.566
+Third: the effect isn't confirmed by March
+
+00:02:43.586 --> 00:02:46.423
+— we use the measurement method
+from the success criteria:
+
+00:02:46.443 --> 00:02:50.209
+42 requests a week today, the target is 25.
+
+00:02:50.229 --> 00:02:52.348
+Both numbers are training values.
+
+00:02:52.368 --> 00:02:56.821
+Each risk has a fallback
+and a link to a document section.
+
+00:02:58.500 --> 00:03:02.766
+The change plan and risks are filled in:
+three changes with IDs,
+
+00:03:02.786 --> 00:03:05.496
+each with a result and a done criterion.
+
+00:03:05.516 --> 00:03:07.431
+Check the document against the guide's checklist:
+
+00:03:07.451 --> 00:03:11.622
+every row is based on a source,
+dependencies are stated honestly.
+
+00:03:11.642 --> 00:03:15.094
+The document is complete, but not yet
+reviewed or approved.
+
+00:03:15.114 --> 00:03:17.894
+Next: "Review and approval".

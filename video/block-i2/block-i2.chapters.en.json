@@ -1,0 +1,52 @@
+[
+  {
+    "n": 0,
+    "title": "Introduction",
+    "step": null,
+    "chapter": "Introduction",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 27.2
+  },
+  {
+    "n": 1,
+    "title": "Who is affected and what stays unchanged",
+    "step": null,
+    "chapter": "Who is affected and what stays unchanged",
+    "start": 27.2,
+    "titleStart": 27.2,
+    "speechStart": 27.2,
+    "end": 74
+  },
+  {
+    "n": 2,
+    "title": "Open questions with recipient, source and deadline",
+    "step": null,
+    "chapter": "Open questions with recipient, source and deadline",
+    "start": 74,
+    "titleStart": 74,
+    "speechStart": 74,
+    "end": 117.6
+  },
+  {
+    "n": 3,
+    "title": "Header and two checks",
+    "step": null,
+    "chapter": "Header and two checks",
+    "start": 117.6,
+    "titleStart": 117.6,
+    "speechStart": 117.6,
+    "end": 159.3
+  },
+  {
+    "n": 4,
+    "title": "Steps 1–2 document is ready",
+    "step": null,
+    "chapter": "Steps 1–2 document is ready",
+    "start": 159.3,
+    "titleStart": 159.3,
+    "speechStart": 159.3,
+    "end": 181
+  }
+]

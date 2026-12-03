@@ -1,0 +1,62 @@
+[
+  {
+    "n": 0,
+    "title": "Introduction",
+    "step": null,
+    "chapter": "Introduction",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 69
+  },
+  {
+    "n": 1,
+    "title": "Why this picture matters",
+    "step": 1,
+    "chapter": "Why this picture matters",
+    "start": 69,
+    "titleStart": 69,
+    "speechStart": 69,
+    "end": 91.7
+  },
+  {
+    "n": 2,
+    "title": "A day in the team’s roles",
+    "step": 2,
+    "chapter": "A day in the team’s roles",
+    "start": 91.7,
+    "titleStart": 91.7,
+    "speechStart": 91.7,
+    "end": 129.5
+  },
+  {
+    "n": 3,
+    "title": "One repository or several",
+    "step": 3,
+    "chapter": "One repository or several",
+    "start": 129.5,
+    "titleStart": 129.5,
+    "speechStart": 129.5,
+    "end": 164.9
+  },
+  {
+    "n": 4,
+    "title": "Configure GitLab",
+    "step": 4,
+    "chapter": "Configure GitLab",
+    "start": 164.9,
+    "titleStart": 164.9,
+    "speechStart": 164.9,
+    "end": 210.4
+  },
+  {
+    "n": 5,
+    "title": "Three stages, four requests",
+    "step": 5,
+    "chapter": "Three stages, four requests",
+    "start": 210.4,
+    "titleStart": 210.4,
+    "speechStart": 210.4,
+    "end": 247.4
+  }
+]

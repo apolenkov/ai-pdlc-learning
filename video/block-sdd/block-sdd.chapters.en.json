@@ -1,0 +1,62 @@
+[
+  {
+    "n": 0,
+    "title": "Introduction",
+    "step": null,
+    "chapter": "Introduction",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 67.1
+  },
+  {
+    "n": 1,
+    "title": "Spec before code",
+    "step": null,
+    "chapter": "Spec before code",
+    "start": 67.1,
+    "titleStart": 67.1,
+    "speechStart": 67.1,
+    "end": 106.5
+  },
+  {
+    "n": 2,
+    "title": "Where requirements live",
+    "step": null,
+    "chapter": "Where requirements live",
+    "start": 106.5,
+    "titleStart": 106.5,
+    "speechStart": 106.5,
+    "end": 138.8
+  },
+  {
+    "n": 3,
+    "title": "Analysis standard",
+    "step": null,
+    "chapter": "Analysis standard",
+    "start": 138.8,
+    "titleStart": 138.8,
+    "speechStart": 138.8,
+    "end": 160.4
+  },
+  {
+    "n": 4,
+    "title": "Three levels",
+    "step": null,
+    "chapter": "Three levels",
+    "start": 160.4,
+    "titleStart": 160.4,
+    "speechStart": 160.4,
+    "end": 191.5
+  },
+  {
+    "n": 5,
+    "title": "Where we're heading",
+    "step": null,
+    "chapter": "Where we're heading",
+    "start": 191.5,
+    "titleStart": 191.5,
+    "speechStart": 191.5,
+    "end": 218.8
+  }
+]

@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.701
+Watch “Change plan” first.
+
+00:00:02.721 --> 00:00:06.076
+The draft record is complete:
+all sections are filled in.
+
+00:00:06.096 --> 00:00:08.606
+But a complete document isn't yet an accepted one.
+
+00:00:08.626 --> 00:00:13.246
+This video shows two checks,
+one approval and a handoff record.
+
+00:00:13.266 --> 00:00:16.753
+After that, the record becomes
+the input to the analysis course.
+
+00:00:16.773 --> 00:00:22.131
+The difference is simple: an automated check
+sees form, a human sees meaning.
+
+00:00:22.151 --> 00:00:24.351
+Let's start with how the checks differ.
+
+00:00:25.600 --> 00:00:28.829
+The first check is structure:
+all sections are present,
+
+00:00:28.849 --> 00:00:33.028
+measurement fields are filled in,
+plan row IDs are in place.
+
+00:00:33.048 --> 00:00:37.173
+A linter runs it: an automated
+check of the document's form.
+
+00:00:37.193 --> 00:00:41.004
+The second check is meaning:
+the problem is stated without a solution,
+
+00:00:41.024 --> 00:00:46.299
+boundaries and effect are verifiable, the effect
+is given as a number or a measurement method.
+
+00:00:46.319 --> 00:00:51.108
+No baseline value? Record the measurement
+method, who's responsible and the deadline.
+
+00:00:51.128 --> 00:00:55.129
+A reviewer runs it: a person
+who reads the document.
+
+00:00:55.149 --> 00:00:57.272
+A linter can't see meaning: a complete
+
+00:00:57.292 --> 00:01:01.432
+but weak document passes the structure check
+and the reviewer sends it back.
+
+00:01:01.452 --> 00:01:05.933
+The author fixes structure; meaning
+goes back to the product owner.
+
+00:01:07.600 --> 00:01:09.704
+Let's look at a weak but complete example.
+
+00:01:09.724 --> 00:01:13.458
+Header, all sections, measurement
+fields, IDs:
+
+00:01:13.478 --> 00:01:16.781
+everything's in place, so the automated
+check lets it through.
+
+00:01:16.801 --> 00:01:19.947
+The meaning is weak: the problem
+contains a ready-made solution,
+
+00:01:19.967 --> 00:01:22.545
+a “Clear” button; the effect is a formality,
+
+00:01:22.565 --> 00:01:27.298
+button convenience with no measurable number
+or deadline; the boundaries are vague.
+
+00:01:27.318 --> 00:01:32.830
+Three meaning errors: a solution in the problem,
+an unmeasurable effect, vague boundaries.
+
+00:01:32.850 --> 00:01:37.472
+The reviewer returns the document to the owner:
+rewrite the problem without a solution,
+
+00:01:37.492 --> 00:01:41.230
+state the effect as a number with a deadline
+or as a measurement method.
+
+00:01:41.250 --> 00:01:44.527
+Compare it with the strong example:
+the problem has no solution,
+
+00:01:44.547 --> 00:01:46.827
+the effect has a number and a check date.
+
+00:01:46.846 --> 00:01:51.239
+If the weak example seems acceptable,
+read the problem aloud again.
+
+00:01:52.900 --> 00:01:54.557
+Here's how acceptance works.
+
+00:01:54.723 --> 00:01:58.303
+The entry lives in a separate branch —
+a copy of the document for edits.
+
+00:01:58.323 --> 00:02:02.833
+The author opens a merge request —
+asking to merge the branch into the shared version.
+
+00:02:02.853 --> 00:02:05.239
+The tech lead comments on whether the plan is feasible,
+
+00:02:05.259 --> 00:02:08.016
+the analyst — on whether the document
+is enough for analysis.
+
+00:02:08.036 --> 00:02:10.828
+We resolve comments
+with edits in the same branch.
+
+00:02:10.848 --> 00:02:14.033
+Then the product owner
+records a single approval,
+
+00:02:14.053 --> 00:02:16.072
+and the status becomes “accepted”.
+
+00:02:16.092 --> 00:02:20.408
+The word “accepted” isn't enough: the handoff
+to analysis is a separate entry.
+
+00:02:20.428 --> 00:02:23.350
+It states who accepted
+the document for work,
+
+00:02:23.370 --> 00:02:26.143
+where the decision is — a link to the merge request,
+
+00:02:26.163 --> 00:02:30.231
+and which revision the approval
+applies to — a commit hash or tag.
+
+00:02:30.251 --> 00:02:34.667
+Every analysis change references
+its plan item and revision.
+
+00:02:34.687 --> 00:02:39.880
+There are no copies: one document,
+its history kept in the shared version history.
+
+00:02:39.900 --> 00:02:43.304
+Changing the meaning after
+approval goes through the owner;
+
+00:02:43.324 --> 00:02:47.805
+a new need is a new owner entry,
+not an edit to someone else's line.
+
+00:02:49.000 --> 00:02:52.621
+The entry is accepted: checks
+passed, comments resolved,
+
+00:02:52.641 --> 00:02:55.961
+one approval recorded,
+and the handoff includes the revision.
+
+00:02:55.981 --> 00:03:00.189
+Completing the course means reaching level three,
+“In the repository with approval”:
+
+00:03:00.210 --> 00:03:04.806
+the effect is measurable or a way to measure it
+is named, and the plan lines are in place.
+
+00:03:04.826 --> 00:03:08.798
+The Observation stage will verify the effect;
+the course doesn't guarantee it.
+
+00:03:08.818 --> 00:03:11.069
+Next: the analysis course.
