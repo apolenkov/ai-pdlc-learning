@@ -249,13 +249,6 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
   .site-current::before { display: none; }
 }
 
-/* Language switch + counter + both arrows need about 420px next to the
-   identity links; below that the previous arrow gives way (swipe and the
-   overview still go back). */
-@media (max-width: 439px) {
-  .deck-topbar[data-expanded="false"] #previous { display: none; }
-}
-
 @media (max-width: 640px) {
   html:has(.deck-topbar.site-topbar .site-page-actions .site-catalog-return) {
     --site-nav-reserve: 64px !important;
@@ -290,6 +283,24 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
   .deck-topbar.site-topbar[data-expanded="false"]:has(.site-page-actions .site-catalog-return) .counter {
     min-width: 3.25rem;
     padding-inline: 4px;
+  }
+}
+
+/* Keep the language switch and both slide arrows in the compact deck row. */
+@media (max-width: 439px) {
+  .deck-topbar[data-expanded="false"]:has(.language-switch) :is(#previous, #next) {
+    padding-inline: 8px;
+  }
+  .deck-topbar[data-expanded="false"]:has(.language-switch) .language-switch summary {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+}
+
+/* At the narrowest bilingual widths, Previous remains in the More menu. */
+@media (max-width: 389px) {
+  .deck-topbar[data-expanded="false"]:has(.language-switch) #previous {
+    display: none;
   }
 }
 

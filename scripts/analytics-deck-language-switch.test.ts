@@ -7,21 +7,7 @@ import puppeteer, { type Page } from 'puppeteer-core';
 
 import { buildLearningSite } from './build-learning-pages.ts';
 import { findChrome } from './find-chrome.ts';
-import { serve as serveLearning } from './preview-pages.ts';
-
-const serve = (
-  request: Parameters<typeof serveLearning>[1],
-  response: Parameters<typeof serveLearning>[2],
-  root: string,
-) => {
-  const rootedRequest = new Proxy(request, {
-    get: (target, property, receiver): unknown => {
-      if (property === 'url') return target.url?.replace(/^\/ai-pdlc-learning(?=\/|$)/u, '') || '/';
-      return Reflect.get(target, property, receiver);
-    },
-  });
-  return serveLearning(root, rootedRequest, response);
-};
+import { serve } from './preview-pages.ts';
 
 const assertMenuLinkHit = async (page: Page, locale: 'en' | 'ru'): Promise<void> => {
   await page.click('.language-switch summary');
@@ -85,12 +71,41 @@ const coveredTopbarControls = (page: Page): Promise<string[]> =>
         }),
   );
 
-await test('analytics deck language menu lower target is hit-testable and navigates EN ↔ RU at 375px', async (t) => {
+const assertPreviousSlideClick = async (page: Page): Promise<void> => {
+  await page.click('#next');
+  await page.waitForFunction(() => document.querySelector('#counter')?.textContent === '02 / 07');
+  const previous = await page.$eval('#previous', (button) => {
+    const rect = button.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const hit = document.elementFromPoint(x, y);
+    return { x, y, visible: rect.width > 0 && rect.height > 0, hit: button.contains(hit) };
+  });
+  assert.equal(previous.visible, true, 'Previous must be visible before opening More');
+  assert.equal(previous.hit, true, 'Previous must receive a pointer hit at its center');
+  await page.mouse.click(previous.x, previous.y);
+  await page.waitForFunction(() => document.querySelector('#counter')?.textContent === '01 / 07');
+  assert.equal(
+    await page.$eval('.site-nav-more', (button) => button.getAttribute('aria-expanded')),
+    'false',
+  );
+};
+
+await test('analytics deck mobile navigation', async (t) => {
   const cache = resolve('.cache');
   await mkdir(cache, { recursive: true });
   const output = await mkdtemp(resolve(cache, 'analytics-deck-language-switch-'));
   t.after(() => rm(output, { recursive: true, force: true }));
-  await buildLearningSite(output);
+  const previousNavigation = process.env.COURSE_NAV;
+  try {
+    process.env.COURSE_NAV = 'public';
+    await buildLearningSite(resolve(output, 'ai-pdlc-learning'));
+    process.env.COURSE_NAV = 'customdev';
+    await buildLearningSite(resolve(output, 'customdev'));
+  } finally {
+    if (previousNavigation === undefined) delete process.env.COURSE_NAV;
+    else process.env.COURSE_NAV = previousNavigation;
+  }
 
   const browser = await puppeteer.launch({
     executablePath: await findChrome(),
@@ -98,7 +113,7 @@ await test('analytics deck language menu lower target is hit-testable and naviga
     args: process.env.CI === 'true' ? ['--no-sandbox'] : [],
   });
   const server = createServer((request, response) => {
-    void serve(request, response, output).catch(() => response.writeHead(500).end());
+    void serve(output, request, response).catch(() => response.writeHead(500).end());
   });
   await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
   const address = server.address();
@@ -106,22 +121,47 @@ await test('analytics deck language menu lower target is hit-testable and naviga
 
   try {
     const page = await browser.newPage();
-    await page.setViewport({ width: 375, height: 812 });
-    await page.goto(
-      `http://127.0.0.1:${address.port}/ai-pdlc-learning/en/analytics-process-sdd.html`,
-      { waitUntil: 'load' },
+    const origin = `http://127.0.0.1:${address.port}`;
+    await t.test(
+      'language menu targets are hit-testable and navigate EN ↔ RU at 375px',
+      async () => {
+        await page.setViewport({ width: 375, height: 812 });
+        await page.goto(`${origin}/ai-pdlc-learning/en/analytics-process-sdd.html`, {
+          waitUntil: 'load',
+        });
+        await page.waitForFunction(() => document.documentElement.lang === 'en');
+        await assertMenuLinkHit(page, 'en');
+        await assertMenuLinkHit(page, 'ru');
+      },
     );
-    await page.waitForFunction(() => document.documentElement.lang === 'en');
-    await assertMenuLinkHit(page, 'en');
-    await assertMenuLinkHit(page, 'ru');
-    for (const width of [390, 414, 430])
-      for (const locale of ['en', 'ru']) {
-        await page.setViewport({ width, height: 844 });
-        await page.goto(
-          `http://127.0.0.1:${address.port}/ai-pdlc-learning/${locale}/analytics-process-sdd.html`,
-          { waitUntil: 'load' },
+
+    await t.test('Language and More do not overlap in either locale', async () => {
+      for (const width of [390, 414, 430, 439])
+        for (const locale of ['en', 'ru']) {
+          await page.setViewport({ width, height: 844 });
+          await page.goto(`${origin}/ai-pdlc-learning/${locale}/analytics-process-sdd.html`, {
+            waitUntil: 'load',
+          });
+          assert.deepEqual(
+            await coveredTopbarControls(page),
+            [],
+            `${locale} top bar at ${width}px`,
+          );
+        }
+    });
+
+    for (const width of [390, 439])
+      for (const variant of ['ru', 'en', 'customdev']) {
+        await t.test(
+          `Previous is clickable with More closed in ${variant} at ${width}px`,
+          async () => {
+            const route = variant === 'customdev' ? variant : `ai-pdlc-learning/${variant}`;
+            await page.setViewport({ width, height: 844 });
+            await page.goto(`${origin}/${route}/analytics-process-sdd.html`, { waitUntil: 'load' });
+            assert.equal(Boolean(await page.$('.language-switch')), variant !== 'customdev');
+            await assertPreviousSlideClick(page);
+          },
         );
-        assert.deepEqual(await coveredTopbarControls(page), [], `${locale} top bar at ${width}px`);
       }
     await page.close();
   } finally {
