@@ -7,7 +7,7 @@ import { basename, dirname, resolve } from 'node:path';
 import { test } from 'node:test';
 import { parse } from 'yaml';
 
-import { GUIDE_VIDEOS, localizedTrackPaths, mapKey } from './guide-video.ts';
+import { GUIDE_VIDEOS, localizedTrackPaths, mapKey, readVideoManifest } from './guide-video.ts';
 import { LANDING_VIDEO } from './landing-video.ts';
 
 const workflowRuns = async (): Promise<string[]> => {
@@ -46,7 +46,11 @@ const writeJson = async (path: string, value: unknown): Promise<void> => {
   await writeFile(path, `${JSON.stringify(value, null, 2)}\n`);
 };
 
-const fixtureVideo = (manifest: Record<string, unknown>, file: string, bytes: Buffer) => {
+const fixtureVideo = (
+  manifest: Record<string, unknown>,
+  file: string,
+  bytes: Buffer,
+): Record<string, unknown> => {
   const video = {
     file,
     size: bytes.length,
@@ -57,6 +61,44 @@ const fixtureVideo = (manifest: Record<string, unknown>, file: string, bytes: Bu
   const englishVideo = recordField(english, 'video');
   if (english && englishVideo) english.video = { ...englishVideo, ...video };
   return { ...manifest, ...video };
+};
+
+const fixtureEnglishVariant = async (
+  manifest: Record<string, unknown>,
+  index: number,
+  spec: (typeof GUIDE_VIDEOS)[number],
+  root: string,
+  englishBytes: Buffer,
+): Promise<Record<string, unknown> | undefined> => {
+  const localized = recordField(manifest, 'localized') ?? {};
+  const englishManifest = recordField(localized, 'en') ?? {};
+  const sourceVideo = recordField(englishManifest, 'video');
+  const englishVideo =
+    sourceVideo || index === 0
+      ? {
+          ...(sourceVideo ?? {}),
+          file: `guide-${index}-en.mp4`,
+          size: englishBytes.length,
+          sha256: digest(englishBytes),
+          url: `https://example.test/guide-${index}-en.mp4`,
+        }
+      : undefined;
+  if (englishVideo) englishManifest.video = englishVideo;
+  if (index === 0) {
+    const captionFile = 'guide-0-dub.en.vtt';
+    const captionBytes = Buffer.from('WEBVTT\n\n00:00:00.200 --> 00:00:02.100\nEN dub cue.\n');
+    const captionPath = resolve(root, dirname(spec.manifest), captionFile);
+    await mkdir(dirname(captionPath), { recursive: true });
+    await writeFile(captionPath, captionBytes);
+    englishManifest.captions = {
+      file: captionFile,
+      size: captionBytes.length,
+      sha256: digest(captionBytes),
+    };
+  }
+  localized.en = englishManifest;
+  manifest.localized = localized;
+  return englishVideo;
 };
 
 const scriptConfig = (
@@ -92,23 +134,14 @@ const createGuideFixture = async (
     const baseFile = `guide-${index}.mp4`;
     const baseBytes = Buffer.from(`synthetic guide media ${index}`);
     const manifest = fixtureVideo(sourceManifest, baseFile, baseBytes);
-    const english = recordField(recordField(manifest, 'localized'), 'en');
-    const sourceEnglishVideo = recordField(english, 'video');
     const englishBytes = Buffer.from(`synthetic English guide media ${index}`);
-    if (english && sourceEnglishVideo)
-      english.video = {
-        ...sourceEnglishVideo,
-        file: `guide-${index}-en.mp4`,
-        size: englishBytes.length,
-        sha256: digest(englishBytes),
-        url: `https://example.test/guide-${index}-en.mp4`,
-      };
-    const englishVideo = recordField(english, 'video');
+    const englishVideo = await fixtureEnglishVariant(manifest, index, spec, root, englishBytes);
     const mediaFiles = [
       { asset: manifest, bytes: baseBytes },
-      ...(isRecord(englishVideo) ? [{ asset: englishVideo, bytes: englishBytes }] : []),
+      ...(englishVideo ? [{ asset: englishVideo, bytes: englishBytes }] : []),
     ];
     await writeJson(resolve(root, spec.manifest), manifest);
+    const fixtureManifest = await readVideoManifest(root, spec);
     for (const { asset, bytes } of mediaFiles) {
       const name = stringValue(asset.file);
       const output = resolve(guideMedia, name);
@@ -117,16 +150,19 @@ const createGuideFixture = async (
     }
 
     for (const locale of ['en', 'ru'] as const) {
-      const tracks = localizedTrackPaths(spec, locale);
+      const tracks = localizedTrackPaths(spec, locale, fixtureManifest);
       for (const sourceTrack of [tracks.vtt, tracks.chapters]) {
-        const sourcePath = resolve(sourceRoot, sourceTrack);
+        const sourcePath =
+          index === 0 && locale === 'en' && sourceTrack.endsWith('guide-0-dub.en.vtt')
+            ? resolve(root, sourceTrack)
+            : resolve(sourceRoot, sourceTrack);
         const fixturePath = resolve(root, sourceTrack);
         await mkdir(dirname(fixturePath), { recursive: true });
         const bytes = await readFile(sourcePath);
         await writeFile(fixturePath, bytes);
         await writeFile(resolve(guideMedia, basename(sourceTrack)), bytes);
       }
-      const localeManifest = locale === 'en' && isRecord(englishVideo) ? englishVideo : manifest;
+      const localeManifest = locale === 'en' && englishVideo ? englishVideo : manifest;
       const pageKey = `${locale}/${spec.page}`;
       const configs = pageConfigs.get(pageKey) ?? [];
       configs.push(
@@ -286,13 +322,14 @@ await test('Pages verifies localized tracks against manifests in one shared medi
   assert.match(truncated.stderr, /size differs/u);
   await writeFile(firstOutput, originalVideo);
 
-  const firstTracks = localizedTrackPaths(first, 'en');
+  const firstManifest = await readVideoManifest(root, first);
+  const firstTracks = localizedTrackPaths(first, 'en', firstManifest);
   const firstTrackOutput = resolve(guideMedia, basename(firstTracks.vtt));
   const originalTrack = await readFile(firstTrackOutput);
-  await writeFile(firstTrackOutput, 'WEBVTT\n\ncorrupt track\n');
+  await writeFile(firstTrackOutput, Buffer.alloc(originalTrack.length));
   const badTrack = run();
   assert.notEqual(badTrack.status, 0);
-  assert.match(badTrack.stderr, /differs from/u);
+  assert.match(badTrack.stderr, /SHA256 differs from/u);
   await writeFile(firstTrackOutput, originalTrack);
   assert.equal(run().status, 0);
 });

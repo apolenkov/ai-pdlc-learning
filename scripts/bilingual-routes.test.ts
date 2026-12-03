@@ -188,8 +188,11 @@ await test('untranslated English routes use the Russian fallback', async () => {
 });
 
 await test('shared language switch preserves the current query and fragment', () => {
-  assert.match(languageSwitchScript, /next\.search=location\.search/u);
-  assert.match(languageSwitchScript, /next\.hash=location\.hash/u);
+  assert.match(languageSwitchScript, /destination\.search\s*=\s*location\.search/u);
+  assert.match(languageSwitchScript, /destination\.hash\s*=\s*location\.hash/u);
+  assert.match(languageSwitchScript, /addEventListener\('hashchange',\s*syncLanguageLinks\)/u);
+  assert.match(languageSwitchScript, /addEventListener\('popstate',\s*syncLanguageLinks\)/u);
+  assert.match(languageSwitchScript, /menu\.addEventListener\('toggle',\s*syncLanguageLinks\)/u);
   assert.match(languageSwitchScript, /\.language-switch a/u);
 });
 

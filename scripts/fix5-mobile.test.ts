@@ -107,6 +107,7 @@ const pairedSteps: Record<string, number[]> = {
 };
 
 const assertListingEdges = async (page: Page, file: string, width: number): Promise<void> => {
+  const sourceRoute = file.replace(/^(?:en|ru)\//u, '');
   for (const number of pairedSteps[file] ?? []) {
     const step = `#step-${String(number).padStart(2, '0')} .step-instructions`;
     const bounds = await page.$eval(step, (instructions) => {
@@ -125,7 +126,7 @@ const assertListingEdges = async (page: Page, file: string, width: number): Prom
     const example = bounds.examples[0];
     const label = `B12: ${file} ${step} at ${width}px`;
     assert.ok(first && example, `${label}: commands and example must exist`);
-    if (file === 'guides/i4-accept.html' && number === 3) {
+    if (sourceRoute === 'guides/i4-accept.html' && number === 3) {
       // Item 11 pushes the branch (one listing); item 12 opens the MR in GitLab and has no Git command.
       const item = (n: number) => `${step} > .step-actions > li:nth-child(${n})`;
       const listing = await page.$eval(`${item(11)} > .terminal-copy > pre`, (el) => {
@@ -152,7 +153,7 @@ const assertListingEdges = async (page: Page, file: string, width: number): Prom
       );
     }
   }
-  if (file === 'guides/p2-git.html') {
+  if (sourceRoute === 'guides/p2-git.html') {
     // Found by title: the Git guide was renumbered to 14 sections, the example must not depend on it.
     const soloStep = await page.$$eval(
       '[id^="step-"]',
@@ -192,7 +193,8 @@ const assertLessonLayout = async (
   width: number,
   expectsFilm: boolean,
 ): Promise<void> => {
-  if (file === 'guides/examples/intent-plan/strong-intent.html' && width === 390) {
+  const sourceRoute = file.replace(/^(?:en|ru)\//u, '');
+  if (sourceRoute === 'guides/examples/intent-plan/strong-intent.html' && width === 390) {
     const bounds = await page.$eval('[role="region"][aria-label^="План изменений"]', (wrapper) => {
       const id = wrapper.querySelector('table tbody tr:first-child td:first-child')!;
       const range = document.createRange();
@@ -218,7 +220,7 @@ const assertLessonLayout = async (
     assert.equal(bounds.fragments, 1, 'B22: the identifier stays on one line');
     assert.ok(bounds.textWidth > 0 && bounds.cellWidth + 0.5 >= bounds.textWidth);
   }
-  if (file === 'guides/p1-zachem.html' && [390, 1440].includes(width)) {
+  if (sourceRoute === 'guides/p1-zachem.html' && [390, 1440].includes(width)) {
     const diagram = await page.$eval('svg[aria-labelledby~="intro-9-title"]', (svg) => ({
       width: svg.getBoundingClientRect().width,
       viewport: svg.parentElement!.clientWidth,
@@ -236,8 +238,7 @@ const assertLessonLayout = async (
   }
   if (width === 1440) {
     await page.setViewport({ width, height: 900 });
-    if (expectsFilm || (await page.$('#guide-video-chapters')))
-      await page.waitForSelector('.lesson-goal > #lesson-video:not([hidden])');
+    if (expectsFilm) await page.waitForSelector('.lesson-goal > #lesson-video:not([hidden])');
     if (await page.$('body[data-stage] main.grid#guide-content')) {
       const top = await page.$eval(
         '#work-steps .step-list > li:first-child',
@@ -250,7 +251,7 @@ const assertLessonLayout = async (
     }
     await page.setViewport({ width, height: 1000 });
   }
-  if (file === 'guides/p4-metarepository.html' && [390, 1440].includes(width)) {
+  if (sourceRoute === 'guides/p4-metarepository.html' && [390, 1440].includes(width)) {
     const tableWidth = width === 1440 ? 1280 : 390;
     await page.setViewport({ width: tableWidth, height: 900 });
     const cells = await page.$$eval('.meta-table tbody td', (nodes) =>
@@ -327,7 +328,7 @@ const lessonFilmAvailability = async (t: TestContext): Promise<Map<string, boole
     if (spec.extra) continue;
     const { file } = await readVideoManifest(undefined, spec);
     const available = localFilms.has(file);
-    filmPages.set(spec.page, available);
+    for (const locale of ['en', 'ru']) filmPages.set(`${locale}/${spec.page}`, available);
     if (!available)
       await t.test(`${spec.page}: #lesson-video`, { skip: `local film missing: ${file}` });
   }
@@ -338,7 +339,11 @@ const assertMobileFrame = async (page: Page, file: string, width: number): Promi
   if (width > 480) return;
   const frame = await page.$eval('.site-topbar', (nav) => {
     const main = document.querySelector('main');
-    const content = main?.querySelector(':scope > *:not([hidden])') ?? main;
+    const content =
+      [...(main?.children ?? [])].find(
+        (child) =>
+          child.getClientRects().length > 0 && getComputedStyle(child).visibility !== 'hidden',
+      ) ?? main;
     return {
       bottom: nav.getBoundingClientRect().bottom,
       contentTop: content?.getBoundingClientRect().top,
@@ -366,7 +371,8 @@ await test('built course: navigation geometry and expanded More at all supported
   t.after(() => rm(output, { recursive: true, force: true }));
   await buildLearningSite(output);
   const filmPages = await lessonFilmAvailability(t);
-  await addGuideVideos(output, true);
+  for (const locale of ['en', 'ru'] as const)
+    await addGuideVideos(resolve(output, locale), true, undefined, locale, output);
 
   // CI runs Chromium inside the runner container as root. Find/launch before opening the server.
   const browser = await puppeteer.launch({
@@ -394,10 +400,13 @@ await test('built course: navigation geometry and expanded More at all supported
       const html = await readFile(resolve(output, file), 'utf8');
       if (!filmPages.has(file) && !html.includes('data-global-nav')) continue;
       checked++;
+      await page.goto(pageUrl(address.port, file), { waitUntil: 'networkidle0' });
+      await page.evaluate(() => document.fonts.ready);
       for (const width of [320, 390, 768, 1024, 1440]) {
         await page.setViewport({ width, height: 1000 });
-        await page.goto(pageUrl(address.port, file), { waitUntil: 'networkidle0' });
-        await page.evaluate(() => document.fonts.ready);
+        await page.evaluate(
+          () => new Promise((done) => requestAnimationFrame(() => done(undefined))),
+        );
         await assertLessonLayout(page, file, width, filmPages.get(file) === true);
         assert.deepEqual(failures, [], `${file}: CSS/JS must load`);
         assert.equal(
@@ -430,7 +439,7 @@ await test('built course: navigation geometry and expanded More at all supported
           geometryFailures.push(
             ...problems.map((problem) => `${file} at ${width}, expanded=${expanded}: ${problem}`),
           );
-          if (!expanded && file === 'analytics-process-sdd.html') {
+          if (!expanded && file.replace(/^(?:en|ru)\//u, '') === 'analytics-process-sdd.html') {
             await page.click('#next');
             geometryFailures.push(
               ...(await page.evaluate(navigationProblems)).map(
@@ -441,7 +450,8 @@ await test('built course: navigation geometry and expanded More at all supported
           if (expanded) await assertExpandedMenu(page, file, width);
         }
       }
-      if (file === 'guides/p2-git.html') await assertNoviceLinkOpensPreparation(page);
+      if (file.replace(/^(?:en|ru)\//u, '') === 'guides/p2-git.html')
+        await assertNoviceLinkOpensPreparation(page);
     }
     assert.deepEqual(geometryFailures, []);
     assert.ok(checked > 0, 'built pages with shared navigation must be checked');

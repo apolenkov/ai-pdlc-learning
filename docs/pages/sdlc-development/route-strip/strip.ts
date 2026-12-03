@@ -232,6 +232,7 @@ const bindSticky = (
   sentinel.className = `course-route-sentinel${onMap ? ' course-route-sentinel--map' : ''}`;
   sentinel.setAttribute('aria-hidden', 'true');
   const introduction = doc.getElementById('course-introduction-title');
+  const deferredMapStrip = onMap && !!introduction;
   if (onMap && introduction) introduction.before(sentinel);
   else nav.before(sentinel);
   let stuck = false;
@@ -251,18 +252,17 @@ const bindSticky = (
     strip.hidden = hidden;
     if (hidden) strip.classList.toggle('is-stuck', stuck);
     root.style.setProperty('--route-height', `${height}px`);
+    if (!deferredMapStrip)
+      root.style.setProperty('--site-nav-reserve', `${origin + height + 24}px`);
     place();
   };
   const align = (): void => {
     origin = nav.offsetTop + nav.offsetHeight;
     root.style.setProperty('--route-origin-top', `${origin}px`);
-    // The map keeps the site reserve: the strip appears later, so it must not move the page.
-    if (!onMap)
-      root.style.setProperty('--site-nav-reserve', `${origin + strip.offsetHeight + 24}px`);
     place();
     measure();
   };
-  strip.hidden = onMap && !!introduction;
+  strip.hidden = deferredMapStrip;
   align();
   new ResizeObserver(align).observe(nav);
   new ResizeObserver(measure).observe(strip);
