@@ -79,7 +79,10 @@ const missingTerms = (source: string, translated: string): string[] => {
     translated.replace(/([א-ת\p{Script=Cyrillic}])[-־](?=[A-Za-z.@])/gu, '$1'),
   );
   if (sourceTerms.sort().join('|') !== targetTerms.sort().join('|')) missing.push('Latin tokens');
-  if (/В терминале/iu.test(source) && !/טרמינל|מסוף/u.test(translated)) missing.push('terminal');
+  const sourceTerminals = source.match(/терминал/giu) ?? [];
+  const translatedTerminals = translated.match(/טרמינל|מסוף|קונסולה/gu) ?? [];
+  if (/В терминале/iu.test(source) && translatedTerminals.length === 0) missing.push('terminal');
+  if (translatedTerminals.length > sourceTerminals.length) missing.push('extra terminal label');
   if (numbers(source).join('|') !== numbers(translated).join('|')) missing.push('numbers');
   const rubles = source.match(/₽|рубл[а-яё]*|руб\./giu) ?? [];
   const hebrewRubles = translated.match(/₽|רובל(?:ים)?/gu) ?? [];
