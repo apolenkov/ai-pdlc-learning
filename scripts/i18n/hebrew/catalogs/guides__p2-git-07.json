@@ -75,7 +75,7 @@
   "Перед слиянием выберите main.": "לפני ההשחלה, בחרו את ה-main.",
   "Повторите тот же пример: .env содержит только вымышленное TOKEN=пример; node_modules/ исключается заранее. В PowerShell создайте файлы в редакторе; команды printf ниже — для macOS, Linux и Git Bash.": "חזרו על הדוגמה: הקובץ .env מכיל רק ערך מזויף: TOKEN=דוגמה; תיקיית node_modules/ מוסתרת מראש. ב-PowerShell, צרו קבצים בעורך; הפקודות printf למטה מיועדות למערכות macOS, Linux ו-Git Bash.",
   "Повторная проверка → Merge": "בדיקה חוזרת → Merge",
-  "Подготовка 2 · Markdown, Git, GitLab — вы смотрите": "הכנה ל-2, Markdown, Git, GitLab – אתם צופים",
+  "Подготовка 2 · Markdown, Git, GitLab — вы смотрите": "הכנה 2 · Markdown, Git, GitLab — אתם כאן",
   "Подготовка · Markdown, Git и совместная работа в GitLab с нуля": "הכנה · Markdown, ‏Git ועבודה משותפת ב־GitLab למתחילים",
   "Подготовка · Markdown, Git и совместная работа в GitLab с нуля · AI PDLC Learning": "הכנה · Markdown, ‏Git ועבודה משותפת ב־GitLab למתחילים · AI PDLC Learning",
   "Подготовка · Что такое SDD и OpenSpec →": "הכנה · מה זה SDD ו-OpenSpec →",
