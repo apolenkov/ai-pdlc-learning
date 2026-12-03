@@ -1,0 +1,250 @@
+WEBVTT
+
+00:00:00.025 --> 00:00:02.480
+This lesson is about product context.
+
+00:00:02.505 --> 00:00:06.338
+You will agree on a change in the product’s shared repository,
+
+00:00:06.363 --> 00:00:08.864
+where several people work on it at the same time.
+
+00:00:09.600 --> 00:00:12.744
+Before this, watch “How the Product Team Works.”
+
+00:00:13.236 --> 00:00:16.013
+The bank has set amount limits for the calculator:
+
+00:00:16.038 --> 00:00:20.191
+at least 10,000 rubles and no more than 100 million.
+
+00:00:20.216 --> 00:00:24.967
+But the old scenarios treat 101 rubles as valid.
+
+00:00:24.992 --> 00:00:28.939
+Add the limit, and the expectations will conflict with one another,
+
+00:00:28.964 --> 00:00:32.314
+and the person writing the code will be the first to notice.
+
+00:00:32.339 --> 00:00:36.562
+We will show how to agree on this change in the product’s shared repository,
+
+00:00:36.587 --> 00:00:39.387
+with people reviewing it before any code is changed.
+
+00:00:39.412 --> 00:00:42.074
+Before, you edited your own training folder.
+
+00:00:42.099 --> 00:00:46.390
+Now you work in the product metarepository, a shared folder in Git,
+
+00:00:46.415 --> 00:00:50.247
+with requests, requirements, and rules for the model.
+
+00:00:50.272 --> 00:00:55.482
+The model drafts, an independent review finds gaps, and people make the decisions.
+
+00:00:55.507 --> 00:00:56.975
+There is no code here.
+
+00:00:57.000 --> 00:01:00.007
+The outcome is an approved change to the amount limit.
+
+00:01:00.032 --> 00:01:02.946
+Start with the map: where everything lives.
+
+00:01:02.971 --> 00:01:06.000
+Intent is recorded in intents; the way
+
+00:01:06.025 --> 00:01:09.789
+the product works now is in the main specification;
+
+00:01:09.814 --> 00:01:14.771
+no one edits it by hand. New changes go in separate change folders.
+
+00:01:14.796 --> 00:01:19.362
+The input here is Intent 2, “Amount Limit from the Bank System.”
+
+00:01:19.387 --> 00:01:23.197
+Because this connects to a bank, an architect must be involved.
+
+00:01:23.222 --> 00:01:27.835
+The coordinator has prepared the base and sent a six-field task card.
+
+00:01:27.860 --> 00:01:32.885
+Fork it, copy it into VS Code, and select the assigned branch.
+
+00:01:32.910 --> 00:01:36.903
+The main branch is protected. Work only in the assigned branch.
+
+00:01:36.928 --> 00:01:41.105
+If the version does not match the card, stop and tell the coordinator.
+
+00:01:42.200 --> 00:01:45.275
+The environment setup runs one project skill.
+
+00:01:45.328 --> 00:01:48.793
+Paste the entire card and wait for the report.
+
+00:01:48.818 --> 00:01:51.618
+Continue only if the store has been checked,
+
+00:01:51.643 --> 00:01:55.292
+both setup checks succeeded, and the versions match the card.
+
+00:01:55.317 --> 00:01:58.920
+Then create a requirements branch from the assigned base.
+
+00:02:00.600 --> 00:02:02.711
+You have a personal task in Jira.
+
+00:02:02.896 --> 00:02:07.279
+Do not put the amount range in it. That belongs in the requirements file,
+
+00:02:07.304 --> 00:02:10.953
+while the task contains only a link to the file and the setup report.
+
+00:02:12.100 --> 00:02:16.483
+First ask the model to compare the files without changing anything:
+
+00:02:16.508 --> 00:02:19.308
+which expectations conflict with the new minimum.
+
+00:02:19.333 --> 00:02:21.949
+Next, it asks questions.
+
+00:02:21.974 --> 00:02:23.557
+Are the limits inclusive?
+
+00:02:23.582 --> 00:02:25.395
+Are fractional amounts allowed?
+
+00:02:25.420 --> 00:02:29.804
+An error clears the payment, total amount, and overpayment.
+
+00:02:29.829 --> 00:02:33.982
+The two expectations for 101 rubles are replaced with new ones:
+
+00:02:34.007 --> 00:02:37.885
+10,001 rubles, 0 percent, two months
+
+00:02:37.910 --> 00:02:42.661
+means a payment of 5,001, a total of 10,001,
+
+00:02:42.686 --> 00:02:47.298
+and zero overpayment. The final payment is rounded so the total adds up.
+
+00:02:47.323 --> 00:02:50.926
+You make the decision. It is not final until you confirm it.
+
+00:02:50.951 --> 00:02:56.482
+Now the model creates the amount-limit change: a proposal,
+
+00:02:56.507 --> 00:03:01.028
+requirements, a description of the solution design, and tasks.
+
+00:03:01.053 --> 00:03:02.521
+Read every line.
+
+00:03:02.546 --> 00:03:08.834
+The change depends on all current expectations and replaces only those that are confirmed.
+
+00:03:08.859 --> 00:03:11.430
+Do not start implementation or archiving.
+
+00:03:11.455 --> 00:03:14.874
+A fresh review task with no draft history only
+
+00:03:14.899 --> 00:03:18.387
+reads the files and reports findings with line references.
+
+00:03:18.412 --> 00:03:21.763
+You accept or reject each finding and give a reason.
+
+00:03:21.788 --> 00:03:26.653
+“The second expectation was not replaced” is correct. Accept the finding.
+
+00:03:26.678 --> 00:03:29.523
+“What will the customer see if the bank does not respond?”
+
+00:03:29.548 --> 00:03:31.705
+That is a question for the product owner.
+
+00:03:31.730 --> 00:03:34.760
+A model review does not count as human approval.
+
+00:03:34.785 --> 00:03:38.158
+Reviewer comments and one product-owner approval are required:
+
+00:03:38.183 --> 00:03:40.845
+The product owner says, “This is what
+
+00:03:40.870 --> 00:03:46.699
+I asked for.” The analyst, who did not author the request, checks meaning and completeness.
+
+00:03:46.724 --> 00:03:48.835
+The tech lead checks feasibility.
+
+00:03:48.860 --> 00:03:53.427
+An architect joins when certain triggers apply or when there is a dispute;
+
+00:03:53.452 --> 00:03:56.137
+here the trigger is the connection to the bank system.
+
+00:03:56.162 --> 00:03:59.650
+In this example, the product owner also owns the decision:
+
+00:03:59.675 --> 00:04:01.488
+only the product owner can approve it.
+
+00:04:01.513 --> 00:04:06.585
+The tech lead merges into the main branch. In this training route, you merge your fork.
+
+00:04:06.610 --> 00:04:12.140
+GitLab Free does not enforce approval itself. The merge-request template records the rule.
+
+00:04:12.165 --> 00:04:14.391
+Before saving, the model runs three
+
+00:04:14.416 --> 00:04:16.918
+checks and shows the exit code for each.
+
+00:04:16.943 --> 00:04:21.280
+In Source Control, select only the change folder and the traceability table,
+
+00:04:21.305 --> 00:04:25.137
+push the branch and create a merge request within your fork
+
+00:04:25.162 --> 00:04:28.306
+into the assigned base, not the main branch.
+
+00:04:28.331 --> 00:04:32.600
+Collect approval on the latest version. After edits, collect it again.
+
+00:04:32.625 --> 00:04:36.618
+In Jira, leave a link to the request and the scenario counts,
+
+00:04:36.643 --> 00:04:39.305
+and state “implementation was not performed.”
+
+00:04:39.330 --> 00:04:41.831
+The developer gets one message with five fields.
+
+00:04:41.856 --> 00:04:46.492
+You agreed on the amount-limit change: the fork, prepared environment,
+
+00:04:46.517 --> 00:04:50.464
+model questions, independent review, and human approval.
+
+00:04:50.489 --> 00:04:55.744
+The analysis output is the approved change, confirmed by the merged request.
+
+00:04:55.769 --> 00:04:57.169
+No code has changed yet.
+
+00:04:57.194 --> 00:05:03.780
+After Step 5, choose paths 6a and 6b: new product and existing product.
+
+00:05:03.805 --> 00:05:04.700
+You can take both.
