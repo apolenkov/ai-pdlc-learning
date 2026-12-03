@@ -29,6 +29,22 @@ const COPY = {
   },
 } as const;
 
+const renderSubtitleTracks = (
+  options: DOMStringMap,
+  locale: keyof typeof COPY,
+  base: URL,
+): string => {
+  const files = { ru: options.vttRu, en: options.vttEn, he: options.vttHe };
+  const languages: (keyof typeof COPY)[] =
+    files.ru && files.en && files.he ? (['ru', 'en', 'he'] as const) : [locale];
+  return languages
+    .map(
+      (language) =>
+        `<track kind="subtitles" srclang="${language}" label="${COPY[language].trackLabel}" src="${new URL(files[language] ?? options.vtt ?? 'block-0a.vtt', base).href}"${language === locale ? ' default' : ''}>`,
+    )
+    .join('');
+};
+
 /** A slot player is one level below the heading it follows (H3 under a section title, H4 under a step title), never deeper than H6. */
 const slotHeadingLevel = (slot: HTMLElement): number => {
   const above = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')].filter(
@@ -69,8 +85,8 @@ export const createVideoSection = (
     <div class="lesson-video__layout">
       <div class="lesson-video__stage">
         <div class="lesson-video__frame">
-        <video controls preload="metadata" playsinline${options.poster ? ` poster="${new URL(options.poster, base).href}"` : ''} aria-label="${aria}" aria-keyshortcuts="n p c" tabindex="0">
-          <track kind="subtitles" srclang="${locale}" label="${copy.trackLabel}" src="${new URL(options.vtt ?? 'block-0a.vtt', base).href}" default>
+        <video controls preload="metadata" playsinline${options.poster ? ` poster="${new URL(options.poster, base).href}"` : ''} aria-label="${aria}" aria-keyshortcuts="n p c" tabindex="0" dir="${hebrew ? 'rtl' : 'ltr'}">
+          ${renderSubtitleTracks(options, locale, base)}
         </video>
         </div>
       </div>

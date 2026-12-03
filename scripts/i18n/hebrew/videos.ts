@@ -1,9 +1,8 @@
-import assert from 'node:assert/strict';
-import { copyFile, readFile, writeFile } from 'node:fs/promises';
-import { basename, dirname, resolve } from 'node:path';
+import { readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 
 import { addGuideVideo, GUIDE_VIDEOS, pagesWithVideo } from '../../guide-video.ts';
-import { addLandingVideo, LANDING_VIDEO, readLandingVideoManifest } from '../../landing-video.ts';
+import { addLandingVideo } from '../../landing-video.ts';
 import { translateHtml } from '../html.ts';
 import { findTranslation } from '../core.ts';
 import { hebrewDictionary } from './catalogs.ts';
@@ -39,33 +38,5 @@ export const addHebrewMedia = async (site: string, root: string): Promise<void> 
     }
   }
 
-  if (!(await addLandingVideo(output, root, 'ru', site))) return;
-  const film = await readLandingVideoManifest(root);
-  const trackRoot = dirname(resolve(root, LANDING_VIDEO.manifest));
-  const media = resolve(site, LANDING_VIDEO.outputDir);
-  const homepage = resolve(output, LANDING_VIDEO.page);
-  let html = await readFile(homepage, 'utf8');
-  for (const track of [film.tracks.captions, film.tracks.chapters]) {
-    const translated = hebrewTrack(track.file);
-    await copyFile(resolve(trackRoot, translated), resolve(media, basename(translated)));
-    const label = track.kind === 'captions' ? 'כתוביות בעברית' : 'פרקים';
-    const withTrack = html.replace(/<track\b[^>]*>/giu, (tag) => {
-      if (!tag.includes(`kind="${track.kind}"`) || !tag.includes('/' + track.file + '"'))
-        return tag;
-      return tag
-        .replace('srclang="ru"', 'srclang="he"')
-        .replace(/label="[^"]*"/u, `label="${label}"`)
-        .replace('/' + track.file + '"', '/' + translated + '"');
-    });
-    assert.notEqual(withTrack, html, 'Missing landing track: ' + track.file);
-    html = withTrack;
-  }
-  const labelPattern = /Видео: один маршрут по главной странице, (\d+) мин (\d+) с/gu;
-  const sourceCaption = 'Обзор главной: карта PDLC, курсы и справка';
-  assert.match(html, labelPattern, 'Missing landing video label');
-  assert.ok(html.includes(sourceCaption), 'Missing landing video caption');
-  html = html
-    .replace(labelPattern, 'סיור בדף הבית של הקורס, $1 דקות ו־$2 שניות')
-    .replaceAll(sourceCaption, 'סיור בדף הבית: מפת PDLC, הקורסים וחומרי העזר');
-  await writeFile(homepage, html);
+  await addLandingVideo(output, root, 'he', site);
 };

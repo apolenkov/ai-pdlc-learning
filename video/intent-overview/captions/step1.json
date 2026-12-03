@@ -1,0 +1,13 @@
+{
+  "screen": [
+    {
+      "id": "course-title",
+      "start": 0,
+      "end": 2100,
+      "source": "film/compositions/scene-01.html:15",
+      "ru": "Намерение и план",
+      "en": "Intent and plan",
+      "he": "הכוונה ותוכנית"
+    }
+  ]
+}

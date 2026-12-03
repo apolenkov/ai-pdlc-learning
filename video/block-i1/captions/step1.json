@@ -1,0 +1,13 @@
+{
+  "screen": [
+    {
+      "id": "poster-title",
+      "start": 0,
+      "end": 1800,
+      "source": "film/compositions/scene-00.html:45",
+      "ru": "Проблема и эффект",
+      "en": "Problem and outcome",
+      "he": "הבעיה והתוצאה"
+    }
+  ]
+}

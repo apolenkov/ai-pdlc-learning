@@ -1,0 +1,13 @@
+{
+  "screen": [
+    {
+      "id": "poster-title",
+      "start": 0,
+      "end": 2571,
+      "source": "film/compositions/scene-00.html:53",
+      "ru": "Проверка и одобрение",
+      "en": "Review and approval",
+      "he": "בדיקה ואישור"
+    }
+  ]
+}

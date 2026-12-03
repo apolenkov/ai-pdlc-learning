@@ -1,0 +1,13 @@
+{
+  "screen": [
+    {
+      "id": "current-lesson",
+      "start": 1500,
+      "end": 5500,
+      "source": "film/compositions/scene-0m.html:24",
+      "ru": "Проверяем и согласуем",
+      "en": "Review and agree on requirements",
+      "he": "בודקים ומסכימים על הדרישות"
+    }
+  ]
+}

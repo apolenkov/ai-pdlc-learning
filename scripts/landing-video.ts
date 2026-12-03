@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, relative, resolve } from 'node:path';
+import { build } from 'esbuild';
+
+import {
+  CAPTION_LANGUAGES,
+  publishCaptionEdition,
+  type CaptionFiles,
+  type CaptionLanguage,
+} from './caption-delivery.ts';
 
 import { GUIDE_VIDEOS, pagesWithVideo } from './guide-video.ts';
 import { courseNavigationRow } from './site-navigation-contract.ts';
@@ -136,8 +144,8 @@ const absent = (error: NodeJS.ErrnoException): undefined => {
   throw error;
 };
 
-const landingTracks = (manifest: LandingManifest, locale: 'en' | 'ru') => {
-  if (locale === 'ru')
+const landingTracks = (manifest: LandingManifest, locale: CaptionLanguage) => {
+  if (locale !== 'en')
     return {
       video: manifest,
       captions: manifest.tracks.captions,
@@ -150,7 +158,7 @@ const landingTracks = (manifest: LandingManifest, locale: 'en' | 'ru') => {
 };
 
 const landingFigure = (
-  locale: 'en' | 'ru',
+  locale: CaptionLanguage,
   video: Asset,
   poster: Asset,
   captions: Track,
@@ -159,6 +167,7 @@ const landingFigure = (
   minutes: number,
   seconds: number,
   mediaBase: string,
+  edition?: CaptionFiles,
 ): string => {
   const copy =
     locale === 'en'
@@ -168,25 +177,39 @@ const landingFigure = (
           chapters: 'Chapters',
           description: 'Course home overview: PDLC map, courses, and reference guides',
         }
-      : {
-          aria: `Видео: один маршрут по главной странице, ${minutes} мин ${seconds} с`,
-          captions: 'Русские субтитры',
-          chapters: 'Главы',
-          description: 'Обзор главной: карта PDLC, курсы и справка',
-        };
+      : locale === 'he'
+        ? {
+            aria: `סיור בדף הבית של הקורס, ${minutes} דקות ו־${seconds} שניות`,
+            captions: 'כתוביות בעברית',
+            chapters: 'פרקים',
+            description: 'סיור בדף הבית: מפת PDLC, הקורסים וחומרי העזר',
+          }
+        : {
+            aria: `Видео: один маршрут по главной странице, ${minutes} мин ${seconds} с`,
+            captions: 'Русские субтитры',
+            chapters: 'Главы',
+            description: 'Обзор главной: карта PDLC, курсы и справка',
+          };
   const url = (file: string): string => `${mediaBase}${encodeURIComponent(file)}`;
-  return `<figure class="hero-media"><video controls preload="metadata" playsinline width="640" height="360" poster="${url(poster.file)}" aria-label="${copy.aria}">
+  const labels = { ru: 'Русский', en: 'English', he: 'עברית' };
+  const trackMarkup = edition
+    ? CAPTION_LANGUAGES.map(
+        (language) =>
+          `<track kind="subtitles" srclang="${language}" label="${labels[language]}" src="${url(edition[language])}"${language === locale ? ' default' : ''}>`,
+      ).join('\n        ')
+    : `<track kind="${captions.kind}" srclang="${captions.srclang}" label="${copy.captions}" src="${url(captions.file)}" default>`;
+  return `<figure class="hero-media"><video controls preload="metadata" playsinline width="640" height="360" poster="${url(poster.file)}" ${edition ? `dir="${locale === 'he' ? 'rtl' : 'ltr'}" ` : ''}aria-label="${copy.aria}">
         <source src="${url(video.file)}" type="video/mp4">
-        <track kind="${captions.kind}" srclang="${captions.srclang}" label="${copy.captions}" src="${url(captions.file)}" default>
+        ${trackMarkup}
         <track kind="${chapters.kind}" srclang="${chapters.srclang}" label="${copy.chapters}" src="${url(chapters.file)}">
-      </video><figcaption>${copy.description} · ${duration}</figcaption></figure>`;
+      </video><figcaption>${copy.description} · ${duration}</figcaption></figure>${edition ? `<script src="${url('landing-captions.js')}" defer></script>` : ''}`;
 };
 
 /** Build from the verified local download. The release URL belongs only to video:fetch. */
 export const addLandingVideo = async (
   outputDir: string,
   root = resolve(import.meta.dirname, '..'),
-  locale: 'en' | 'ru' = 'ru',
+  locale: CaptionLanguage = 'ru',
   siteRoot?: string,
 ): Promise<boolean> => {
   if (!pagesWithVideo() || courseNavigationRow() !== 'public') return false;
@@ -219,22 +242,40 @@ export const addLandingVideo = async (
   const page = resolve(outputDir, LANDING_VIDEO.page);
   const relativeMedia = relative(dirname(page), target).replaceAll('\\', '/');
   const mediaBase = `${relativeMedia.startsWith('.') ? relativeMedia : `./${relativeMedia}`}/`;
+  await mkdir(target, { recursive: true });
+  for (const [file, bytes] of assets) await writeFile(resolve(target, file), bytes);
+  const hebrewTrack = async (track: Track): Promise<Track> => {
+    const file = track.file.replace(/\.vtt$/u, '.he.vtt');
+    const bytes = await readFile(resolve(source, file));
+    await writeFile(resolve(target, file), bytes);
+    return { ...track, file, srclang: 'he' };
+  };
+  const edition = await publishCaptionEdition(root, LANDING_VIDEO.manifest, videoAsset, target);
+  if (edition) {
+    const runtime = resolve(import.meta.dirname, '..', GUIDE_VIDEO_DIR, 'landing-captions.ts');
+    const bundle = await build({
+      entryPoints: [runtime],
+      bundle: true,
+      target: 'es2022',
+      write: false,
+    });
+    await writeFile(resolve(target, 'landing-captions.js'), bundle.outputFiles[0]!.text);
+  }
   const figure = landingFigure(
     locale,
     videoAsset,
     poster,
-    captions,
-    chapters,
+    locale === 'he' && !edition ? await hebrewTrack(captions) : captions,
+    locale === 'he' ? await hebrewTrack(chapters) : chapters,
     duration,
     minutes,
     remainder,
     mediaBase,
+    edition,
   );
   const html = await readFile(page, 'utf8');
   const marker = /<!-- landing-film:[\s\S]*?-->/u;
   assert.match(html, marker, 'Missing landing-film marker');
-  await mkdir(target, { recursive: true });
-  for (const [file, bytes] of assets) await writeFile(resolve(target, file), bytes);
   await writeFile(
     page,
     html.replace(marker, () => figure),

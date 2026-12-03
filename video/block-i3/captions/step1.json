@@ -1,0 +1,13 @@
+{
+  "screen": [
+    {
+      "id": "poster-title",
+      "start": 0,
+      "end": 2990,
+      "source": "film/compositions/scene-00.html:57",
+      "ru": "План изменений",
+      "en": "Change plan",
+      "he": "תוכנית השינויים"
+    }
+  ]
+}

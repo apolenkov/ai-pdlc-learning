@@ -2,6 +2,7 @@
 // only when the mp4 exists and passes the file, captions, label and mode as data-* of #guide-video-chapters.
 // Everything video-specific lives in this directory (see README, section "Видео block-0a").
 
+import { bindCaptionDirection } from './caption-direction.ts';
 import { readChapters } from './chapters.ts';
 import { createVideoSection } from './player-markup.ts';
 import { createPlayback } from './player-playback.ts';
@@ -29,6 +30,7 @@ const mount = (data: HTMLElement): void => {
   else (slot ?? anchor).append(section);
   const { current, play, refresh } = createPlayback(elements, chapters);
   bindVideoKeys(video, chapters, current, play);
+  if (options.vttRu) bindCaptionDirection(video);
   const reveal = (): void => {
     if (!section.hidden) return;
     section.hidden = false;
@@ -38,10 +40,12 @@ const mount = (data: HTMLElement): void => {
   video.addEventListener(
     'loadedmetadata',
     () => {
-      const defaultSubtitle = Array.from(video.textTracks ?? []).find(
-        (track) => track.kind === 'subtitles',
-      );
-      if (defaultSubtitle?.mode === 'disabled') defaultSubtitle.mode = 'showing';
+      if (!options.vttRu) {
+        const defaultSubtitle = Array.from(video.textTracks ?? []).find(
+          (track) => track.kind === 'subtitles',
+        );
+        if (defaultSubtitle?.mode === 'disabled') defaultSubtitle.mode = 'showing';
+      }
       reveal();
     },
     { once: true },

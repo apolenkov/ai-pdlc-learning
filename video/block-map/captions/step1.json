@@ -1,0 +1,22 @@
+{
+  "screen": [
+    {
+      "id": "course-title",
+      "start": 2300,
+      "end": 6700,
+      "source": "film/compositions/scene-0m.html:13",
+      "ru": "Учебный маршрут анализа CustomDev",
+      "en": "CustomDev Analysis Learning Path",
+      "he": "מסלול הלימוד לניתוח של CustomDev"
+    },
+    {
+      "id": "development-route",
+      "start": 12700,
+      "end": 16600,
+      "source": "film/compositions/scene-0m.html:17",
+      "ru": "Разработка",
+      "en": "Development",
+      "he": "פיתוח"
+    }
+  ]
+}

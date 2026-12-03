@@ -1,0 +1,22 @@
+{
+  "screen": [
+    {
+      "id": "prerequisites",
+      "start": 400,
+      "end": 4400,
+      "source": "film/compositions/scene-0m.html:46",
+      "ru": "Подготовка — если ещё не работали с Markdown, Git и SDD",
+      "en": "New to Markdown, Git or SDD?",
+      "he": "חדש לכם Markdown, Git או SDD?"
+    },
+    {
+      "id": "branch-result",
+      "start": 4400,
+      "end": 7000,
+      "source": "film/compositions/scene-0m.html:24",
+      "ru": "Первая версия требований в вашей ветке",
+      "en": "First requirements in your branch",
+      "he": "גרסה ראשונה של הדרישות בענף שלך"
+    }
+  ]
+}

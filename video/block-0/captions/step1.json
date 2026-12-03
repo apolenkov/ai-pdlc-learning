@@ -1,0 +1,13 @@
+{
+  "screen": [
+    {
+      "id": "current-lesson",
+      "start": 1400,
+      "end": 5400,
+      "source": "film/compositions/scene-0m.html:24",
+      "ru": "Зачем меняем процесс",
+      "en": "Why we change the process",
+      "he": "למה משנים את התהליך"
+    }
+  ]
+}
