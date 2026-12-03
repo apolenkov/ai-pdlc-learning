@@ -148,8 +148,8 @@
     },
     "he": {
       "file": "block-r4.ru-audio.he.vtt",
-      "size": 9068,
-      "sha256": "095c1abfb61027b813cfa4050ad18f3a5e51b1f46df8188fe65e8e02510d16e9"
+      "size": 9072,
+      "sha256": "c62a909f25e06aad637c427b9c6f8f02a0d35f2a42749364a0145b67065874e5"
     }
   },
   "676eaea408a378d69ba09c352e1f3c80db153be92122bf2fd0cba554ed9cac50": {
@@ -165,8 +165,8 @@
     },
     "he": {
       "file": "block-r4.en-audio.he.vtt",
-      "size": 9068,
-      "sha256": "0c632fd233ec40969a208861ef3192e1e9cd8c28d64505a023fa1a7237da667e"
+      "size": 9072,
+      "sha256": "d0ee0760b85b62d226f83b921e733c8a08d27982776ba90457384ed86376f728"
     }
   },
   "096293fa7b92f711ab6bf69739989026b0b7401bf5f1e328e7879588b8767773": {
@@ -216,8 +216,8 @@
     },
     "he": {
       "file": "block-r4new.ru-audio.he.vtt",
-      "size": 8102,
-      "sha256": "37c76abf9ff3ce1040c8380e9c1e7e714af5dd5b09f8473f7727aa1df1f7a5a7"
+      "size": 8080,
+      "sha256": "153bb97dec244947a61615f65d8306cffbd14792d12169a0b3fbc6a0f17a2f76"
     }
   },
   "7127840831e19b6f1e88428bb32b670940566dfb48246760dd5981e9be6f7fd6": {
@@ -233,8 +233,8 @@
     },
     "he": {
       "file": "block-r4new.en-audio.he.vtt",
-      "size": 8102,
-      "sha256": "688095403e4ede06e53f2b2ad1fe32f8c8814c26ecb3b01c3db2e7bfec1f2e4d"
+      "size": 8080,
+      "sha256": "e6bca08dbdb9e529ff727996943b1daedb441b1e4323d43725712fe5b5464095"
     }
   },
   "6eae5dfc100967e63190f60c42ed1a72446cc42cd92bbdc4041c2e4761c8a3ba": {
@@ -250,8 +250,8 @@
     },
     "he": {
       "file": "block-r4legacy.ru-audio.he.vtt",
-      "size": 9119,
-      "sha256": "b0304b70aaba231e142ebdb39bfe15fb9afb9b0c4ebeab3d4f02f60220a73533"
+      "size": 9108,
+      "sha256": "fe9a0dd4fb4c963bd30cd1938edd7a808ace64e7ed3fa71127dca3bb68927d6c"
     }
   },
   "1f953acdda050e11f859767f0946741adfdf0bbc1560defe6314b97cf0b5ed89": {
@@ -267,8 +267,8 @@
     },
     "he": {
       "file": "block-r4legacy.en-audio.he.vtt",
-      "size": 9119,
-      "sha256": "75eafa16d5181a329fca443b4e5cb79dd4ee070608fcbab66c782a32e8c0bf46"
+      "size": 9108,
+      "sha256": "88f68011c05cd1a4353de3d1f2bbf7a1c70b0ee9b067fbaa7c05b06783ac6a36"
     }
   },
   "fb31b1e163a82e4a0d47fe67ad7cf5cd2d84501f358da6e6fb19dd6b97238824": {
@@ -284,8 +284,8 @@
     },
     "he": {
       "file": "block-r3.ru-audio.he.vtt",
-      "size": 9488,
-      "sha256": "2865827dd781693611135f89c9e93a455c42885683c332409a3841feceeb8e39"
+      "size": 9476,
+      "sha256": "d0b0f47bab147459124f8933f573e2d30ec74426f33fd92bd1ea34ffaaab79f1"
     }
   },
   "ae0901180a054345840ee0c85c6f8156b8ade28d6fdb224249efa4f6d1f319e3": {
@@ -301,8 +301,8 @@
     },
     "he": {
       "file": "block-r3.en-audio.he.vtt",
-      "size": 9488,
-      "sha256": "3c3ce54411c37b0b8ce36da97aa0911c6f37d5fbb5448d54c211db9006889fdd"
+      "size": 9476,
+      "sha256": "f3b45c1f6c425453dfda6d08395cf6422e6f97f63109fb141d2f560bfbda0cc9"
     }
   },
   "31e7e7563658b254ab478e6be8049a0c9fed487bae9fce3a7c06566982c5fdd8": {
@@ -318,8 +318,8 @@
     },
     "he": {
       "file": "block-team.ru-audio.he.vtt",
-      "size": 8305,
-      "sha256": "16bbd2387f2512a997f7c543cfddf992ee9c7f86c02752545883cbed8f233d3d"
+      "size": 8279,
+      "sha256": "cc5fa44a46b92d56aad44322680b6b32d558c159698f3dffc1e1ab28a244302d"
     }
   },
   "6d7a307f1f5c86702c8cbeb87b89598c2f7134f57a05e7637078817c0dc09faa": {
@@ -522,8 +522,8 @@
     },
     "he": {
       "file": "block-dark-factory.ru-audio.he.vtt",
-      "size": 4938,
-      "sha256": "88037a40d00b2104e2cac7272ff70d2dd2b1078547fef072954b1bdd0a78ff4f"
+      "size": 4937,
+      "sha256": "bb925e89b840326524b7a8b7fd491789fb2f12c235269456d9da9338b60adf84"
     }
   },
   "aa275e4cc216990d1f4ed2c5c438666f75a7b9bbd1982fcec7c3837266734abc": {
@@ -539,8 +539,8 @@
     },
     "he": {
       "file": "block-dark-factory.en-audio.he.vtt",
-      "size": 4938,
-      "sha256": "7084896a6d9c30ce4c1fa0f945913d6aa70a8f3eb18b77319f9b2ef57d6c418b"
+      "size": 4937,
+      "sha256": "7c5e9a6c15c719e6dae8febfcce750b347dd81e9e5277df88b4286e79e46fc9d"
     }
   },
   "563d14082c1d3348d08465eeb904e49d397a148a7a853193cc9168633f2cb1ed": {
