@@ -5,6 +5,22 @@
   "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/7b2e852df98f-block-0-720p.mp4",
   "version": "7b2e852df98f",
   "audio": "voice-only",
+  "localized": {
+    "en": {
+      "video": {
+        "file": "b37b234a2cf5-block-0.deepgram.en.mp4",
+        "sha256": "b37b234a2cf485c943f5bc21689686798b1cd1a9e530cd6c1162b1a0860700ad",
+        "size": 11700240,
+        "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/b37b234a2cf5-block-0.deepgram.en.mp4",
+        "audio": "voice-only"
+      },
+      "captions": {
+        "file": "block-0.deepgram.en.vtt",
+        "sha256": "688ef2d2c9719637799c868928236727e30af06fa2bb8767838502a4f8f512a9",
+        "size": 9344
+      }
+    }
+  },
   "master": {
     "file": "block-0-1080p.mp4",
     "sha256": "236be1916beaf5ebe300b46045af187f999daec0356b7d188b323bab5b2d85c1",
