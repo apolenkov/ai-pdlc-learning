@@ -18,7 +18,7 @@ const mount = (data: HTMLElement): void => {
   if (!chapters) return;
   const options = data.dataset;
   const stepMode = options.steps !== '0'; // chapters are the page steps ("Смотреть шаг") or free-standing parts
-  const base = new URL('assets/video/', document.baseURI);
+  const base = new URL(options.assetBase ?? 'assets/video/', document.baseURI);
   const fileUrl = new URL(options.file ?? 'block-0a.mp4', base).href;
   const elements = createVideoSection(data, chapters, slot, base, stepMode);
   const { section, video, disclosure } = elements;
@@ -35,7 +35,17 @@ const mount = (data: HTMLElement): void => {
     if (stepMode) addStepControls(chapters, stepMode, play);
     refresh();
   };
-  video.addEventListener('loadedmetadata', reveal, { once: true });
+  video.addEventListener(
+    'loadedmetadata',
+    () => {
+      const defaultSubtitle = Array.from(video.textTracks ?? []).find(
+        (track) => track.kind === 'subtitles',
+      );
+      if (defaultSubtitle?.mode === 'disabled') defaultSubtitle.mode = 'showing';
+      reveal();
+    },
+    { once: true },
+  );
   // Карта курса и урок ведут на саму секцию (#lesson-video, #lesson-video-dark):
   // страница, открытая с таким hash, должна упираться в видимый блок, а не в скрытый.
   const openLinkedFilm = (): void => {

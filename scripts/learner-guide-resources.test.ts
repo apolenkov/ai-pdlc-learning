@@ -60,7 +60,7 @@ const assertKiloDefault = (kiloSetup: string) => {
     'the resource must name the project skills directory',
   );
   assert.match(kiloSetup, /<code>\/opsx:propose<\/code>[^.]*<code>openspec-propose<\/code>/u);
-  assert.match(kiloSetup, /<code>\/openspec [^<]+<\/code>/u);
+  assert.match(kiloSetup, /<code(?: data-i18n-inline="prompt")?>\/openspec [^<]+<\/code>/u);
   assert.ok(kiloSetup.includes('<code>$openspec</code>'));
   assert.doesNotMatch(
     kiloSetup,

@@ -1,0 +1,82 @@
+[
+  {
+    "n": 0,
+    "title": "Introduction",
+    "step": null,
+    "chapter": "Introduction",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 66.4
+  },
+  {
+    "n": 1,
+    "title": "Input",
+    "step": 1,
+    "chapter": "Input",
+    "start": 66.4,
+    "titleStart": 66.4,
+    "speechStart": 66.4,
+    "end": 94.4
+  },
+  {
+    "n": 2,
+    "title": "Model draft",
+    "step": 2,
+    "chapter": "Model draft",
+    "start": 94.4,
+    "titleStart": 94.4,
+    "speechStart": 94.4,
+    "end": 109.1
+  },
+  {
+    "n": 3,
+    "title": "Five questions",
+    "step": 3,
+    "chapter": "Five questions",
+    "start": 109.1,
+    "titleStart": 109.1,
+    "speechStart": 109.1,
+    "end": 150.8
+  },
+  {
+    "n": 4,
+    "title": "Save and submit",
+    "step": 4,
+    "chapter": "Save and submit",
+    "start": 150.8,
+    "titleStart": 150.8,
+    "speechStart": 150.8,
+    "end": 167
+  },
+  {
+    "n": 5,
+    "title": "Merge request",
+    "step": 5,
+    "chapter": "Merge request",
+    "start": 167,
+    "titleStart": 167,
+    "speechStart": 167,
+    "end": 196.4
+  },
+  {
+    "n": 6,
+    "title": "Comments and approval",
+    "step": 6,
+    "chapter": "Comments and approval",
+    "start": 196.4,
+    "titleStart": 196.4,
+    "speechStart": 196.4,
+    "end": 245.2
+  },
+  {
+    "n": 7,
+    "title": "Accepting the version",
+    "step": 7,
+    "chapter": "Accepting the version",
+    "start": 245.2,
+    "titleStart": 245.2,
+    "speechStart": 245.2,
+    "end": 261.4
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "n": 0,
+    "title": "Introduction",
+    "step": null,
+    "chapter": "Introduction",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 70.5
+  },
+  {
+    "n": 1,
+    "title": "Inputs and preconditions",
+    "step": 1,
+    "chapter": "Inputs and preconditions",
+    "start": 70.5,
+    "titleStart": 70.5,
+    "speechStart": 70.5,
+    "end": 92.2
+  },
+  {
+    "n": 2,
+    "title": "Preparation",
+    "step": 2,
+    "chapter": "Preparation",
+    "start": 92.2,
+    "titleStart": 92.2,
+    "speechStart": 92.2,
+    "end": 123
+  },
+  {
+    "n": 3,
+    "title": "The model writes code",
+    "step": 3,
+    "chapter": "The model writes code",
+    "start": 123,
+    "titleStart": 123,
+    "speechStart": 123,
+    "end": 143.9
+  },
+  {
+    "n": 4,
+    "title": "Independent model review",
+    "step": 4,
+    "chapter": "Independent model review",
+    "start": 143.9,
+    "titleStart": 143.9,
+    "speechStart": 143.9,
+    "end": 168.4
+  },
+  {
+    "n": 5,
+    "title": "Human review",
+    "step": 5,
+    "chapter": "Human review",
+    "start": 168.4,
+    "titleStart": 168.4,
+    "speechStart": 168.4,
+    "end": 208
+  },
+  {
+    "n": 6,
+    "title": "Save and merge",
+    "step": 6,
+    "chapter": "Save and merge",
+    "start": 208,
+    "titleStart": 208,
+    "speechStart": 208,
+    "end": 241.9
+  },
+  {
+    "n": 7,
+    "title": "Archive",
+    "step": 7,
+    "chapter": "Archive",
+    "start": 241.9,
+    "titleStart": 241.9,
+    "speechStart": 241.9,
+    "end": 266.8
+  }
+]

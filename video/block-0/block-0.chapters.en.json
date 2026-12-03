@@ -1,0 +1,102 @@
+[
+  {
+    "n": 0,
+    "title": "Introduction",
+    "step": null,
+    "chapter": "Introduction",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 117.6
+  },
+  {
+    "n": 1,
+    "title": "The handoff problem",
+    "step": null,
+    "chapter": "The handoff problem",
+    "start": 117.6,
+    "titleStart": 117.6,
+    "speechStart": 117.6,
+    "end": 146.9
+  },
+  {
+    "n": 2,
+    "title": "Clarifying the request",
+    "step": null,
+    "chapter": "Clarifying the request",
+    "start": 146.9,
+    "titleStart": 146.9,
+    "speechStart": 146.9,
+    "end": 179.4
+  },
+  {
+    "n": 3,
+    "title": "Recording intent",
+    "step": null,
+    "chapter": "Recording intent",
+    "start": 179.4,
+    "titleStart": 179.4,
+    "speechStart": 179.4,
+    "end": 230.6
+  },
+  {
+    "n": 4,
+    "title": "Describing behavior",
+    "step": null,
+    "chapter": "Describing behavior",
+    "start": 230.6,
+    "titleStart": 230.6,
+    "speechStart": 230.6,
+    "end": 259.2
+  },
+  {
+    "n": 5,
+    "title": "Reviewing requirements",
+    "step": null,
+    "chapter": "Reviewing requirements",
+    "start": 259.2,
+    "titleStart": 259.2,
+    "speechStart": 259.2,
+    "end": 293.6
+  },
+  {
+    "n": 6,
+    "title": "Approving and handing over",
+    "step": null,
+    "chapter": "Approving and handing over",
+    "start": 293.6,
+    "titleStart": 293.6,
+    "speechStart": 293.6,
+    "end": 325.8
+  },
+  {
+    "n": 7,
+    "title": "Versions and sources",
+    "step": null,
+    "chapter": "Versions and sources",
+    "start": 325.8,
+    "titleStart": 325.8,
+    "speechStart": 325.8,
+    "end": 348.4
+  },
+  {
+    "n": 8,
+    "title": "Model assistance",
+    "step": null,
+    "chapter": "Model assistance",
+    "start": 348.4,
+    "titleStart": 348.4,
+    "speechStart": 348.4,
+    "end": 369.8
+  },
+  {
+    "n": 9,
+    "title": "What comes next",
+    "step": null,
+    "chapter": "What comes next",
+    "start": 369.8,
+    "titleStart": 369.8,
+    "speechStart": 369.8,
+    "end": 386.2
+  }
+]

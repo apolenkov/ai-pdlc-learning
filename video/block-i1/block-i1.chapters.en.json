@@ -1,0 +1,62 @@
+[
+  {
+    "n": 0,
+    "title": "Introduction",
+    "step": null,
+    "chapter": "Introduction",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 24.8
+  },
+  {
+    "n": 1,
+    "title": "Three questions before starting",
+    "step": null,
+    "chapter": "Three questions before starting",
+    "start": 24.8,
+    "titleStart": 24.8,
+    "speechStart": 24.8,
+    "end": 53.2
+  },
+  {
+    "n": 2,
+    "title": "What's wrong with the email",
+    "step": null,
+    "chapter": "What's wrong with the email",
+    "start": 53.2,
+    "titleStart": 53.2,
+    "speechStart": 53.2,
+    "end": 84.5
+  },
+  {
+    "n": 3,
+    "title": "Problem and effect, with a number",
+    "step": null,
+    "chapter": "Problem and effect, with a number",
+    "start": 84.5,
+    "titleStart": 84.5,
+    "speechStart": 84.5,
+    "end": 137.9
+  },
+  {
+    "n": 4,
+    "title": "Who writes and who approves",
+    "step": null,
+    "chapter": "Who writes and who approves",
+    "start": 137.9,
+    "titleStart": 137.9,
+    "speechStart": 137.9,
+    "end": 173.1
+  },
+  {
+    "n": 5,
+    "title": "The start is ready",
+    "step": null,
+    "chapter": "The start is ready",
+    "start": 173.1,
+    "titleStart": 173.1,
+    "speechStart": 173.1,
+    "end": 193.7
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "n": 0,
+    "title": "Introduction",
+    "step": null,
+    "chapter": "Introduction",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 59.9
+  },
+  {
+    "n": 1,
+    "title": "Product metarepository map",
+    "step": 1,
+    "chapter": "Product metarepository map",
+    "start": 59.9,
+    "titleStart": 59.9,
+    "speechStart": 59.9,
+    "end": 82
+  },
+  {
+    "n": 2,
+    "title": "Fork and assigned branch",
+    "step": 2,
+    "chapter": "Fork and assigned branch",
+    "start": 82,
+    "titleStart": 82,
+    "speechStart": 82,
+    "end": 102.2
+  },
+  {
+    "n": 3,
+    "title": "Setup and your branch",
+    "step": 3,
+    "chapter": "Setup and your branch",
+    "start": 102.2,
+    "titleStart": 102.2,
+    "speechStart": 102.2,
+    "end": 120.6
+  },
+  {
+    "n": 4,
+    "title": "Jira task",
+    "step": 4,
+    "chapter": "Jira task",
+    "start": 120.6,
+    "titleStart": 120.6,
+    "speechStart": 120.6,
+    "end": 132.1
+  },
+  {
+    "n": 5,
+    "title": "Questions for the model",
+    "step": 5,
+    "chapter": "Questions for the model",
+    "start": 132.1,
+    "titleStart": 132.1,
+    "speechStart": 132.1,
+    "end": 168
+  },
+  {
+    "n": 6,
+    "title": "The change",
+    "step": 6,
+    "chapter": "The change",
+    "start": 168,
+    "titleStart": 168,
+    "speechStart": 168,
+    "end": 187.5
+  },
+  {
+    "n": 7,
+    "title": "Review and approval",
+    "step": 7,
+    "chapter": "Review and approval",
+    "start": 187.5,
+    "titleStart": 187.5,
+    "speechStart": 187.5,
+    "end": 247.9
+  },
+  {
+    "n": 8,
+    "title": "Save and hand off",
+    "step": 8,
+    "chapter": "Save and hand off",
+    "start": 247.9,
+    "titleStart": 247.9,
+    "speechStart": 247.9,
+    "end": 280.1
+  }
+]

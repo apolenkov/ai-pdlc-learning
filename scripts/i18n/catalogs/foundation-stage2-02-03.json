@@ -1,0 +1,11 @@
+{
+  "Прочитает specification.md и разницу существующего запроса из ветки шага 2 курса в ветку шага 1 курса, проверит восемь сценариев и предложит адресные исправления в режиме Ask.": "It will read specification.md and the diff of the existing request from the course step 2 branch into the course step 1 branch, check the eight scenarios, and suggest targeted fixes in Ask mode.",
+  "Пустой вывод — ошибок формата нет; при сообщениях сначала исправьте их и повторите выбор файлов.": "Empty output means there are no format errors. If messages appear, fix the errors first, then stage the files again.",
+  "Пять вопросов для проверки черновика": "Five questions for checking the draft",
+  "Пять ошибок учебного черновика": "Five errors in the practice draft",
+  "Пять сценариев и правило ошибки": "Five scenarios and the error rule",
+  "Работайте в разрешённой корпоративной системе Git. В основном маршруте продолжайте в той же рабочей копии: она уже связана с вашим форком на сервере. Общую main не меняйте.": "Work in the approved corporate Git system. On the main route, continue in the same working copy, which is already linked to your fork on the server. Do not change the shared main.",
+  "Результат шага 2 курса сохранён отдельной проверенной версией и опубликован в личной ветке вашего форка.": "The course step 2 result is committed as a separate reviewed version and published to a personal branch in your fork.",
+  "Решение → design.md рядом": "Decision → design.md alongside",
+  "с адресом своего форка. Либо из папки учебных проектов В терминале:": "with your fork's URL. Or, from the practice projects folder, in the terminal:"
+}

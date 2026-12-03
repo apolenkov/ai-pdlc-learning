@@ -1,0 +1,12 @@
+{
+  "Вход — intent.md после шагов 1–2: проблема, эффект, границы, вопросы. Выход — заполнены разделы «План изменений» и «Риски»: результат разложен на самостоятельные изменения с идентификаторами change-1…, у каждого заданы результат, роль, зависимость и признак готовности, названы риски с запасным ходом.": "Input: intent.md after steps 1–2: problem, effect, boundaries, questions. Output: the \"Change plan\" and \"Risks\" sections are filled in: the outcome is broken down into independent changes with the identifiers change-1…, each with an outcome, a role, a dependency and a done criterion, and the risks are named, each with a fallback.",
+  "Намерение и план · Шаг 3 · План изменений": "Intent and plan · Step 3 · Change plan",
+  "Намерение и план · Шаг 4 · Проверка и одобрение →": "Intent and plan · Step 4 · Review and approval →",
+  "Начать с шага 3 ↓": "Start with step 3 ↓",
+  "План изменений с идентификаторами, риски с запасным ходом": "Change plan with identifiers, risks with a fallback",
+  "Риски": "Risks",
+  "Скачать .md · Шаблон intent": "Download .md · Intent template",
+  "Шаблон intent": "Intent template",
+  "нужен только браузер.": "only a browser is needed.",
+  "← Намерение и план · Шаг 2 · Границы и вопросы": "← Intent and plan · Step 2 · Scope and questions"
+}

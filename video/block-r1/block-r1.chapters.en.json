@@ -1,0 +1,82 @@
+[
+  {
+    "n": 0,
+    "title": "Introduction",
+    "step": null,
+    "chapter": "Introduction",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 66.4
+  },
+  {
+    "n": 1,
+    "title": "Intent",
+    "step": 1,
+    "chapter": "Intent",
+    "start": 66.4,
+    "titleStart": 66.4,
+    "speechStart": 66.4,
+    "end": 96.5
+  },
+  {
+    "n": 2,
+    "title": "Spec template",
+    "step": 2,
+    "chapter": "Spec template",
+    "start": 96.5,
+    "titleStart": 96.5,
+    "speechStart": 96.5,
+    "end": 130.7
+  },
+  {
+    "n": 3,
+    "title": "Your own branch",
+    "step": 3,
+    "chapter": "Your own branch",
+    "start": 130.7,
+    "titleStart": 130.7,
+    "speechStart": 130.7,
+    "end": 150.8
+  },
+  {
+    "n": 4,
+    "title": "Rule and scenario",
+    "step": 4,
+    "chapter": "Rule and scenario",
+    "start": 150.8,
+    "titleStart": 150.8,
+    "speechStart": 150.8,
+    "end": 193.4
+  },
+  {
+    "n": 5,
+    "title": "The model and you",
+    "step": 5,
+    "chapter": "The model and you",
+    "start": 193.4,
+    "titleStart": 193.4,
+    "speechStart": 193.4,
+    "end": 215.6
+  },
+  {
+    "n": 6,
+    "title": "Check against the reference",
+    "step": 6,
+    "chapter": "Check against the reference",
+    "start": 215.6,
+    "titleStart": 215.6,
+    "speechStart": 215.6,
+    "end": 242.3
+  },
+  {
+    "n": 7,
+    "title": "Save and push",
+    "step": 7,
+    "chapter": "Save and push",
+    "start": 242.3,
+    "titleStart": 242.3,
+    "speechStart": 242.3,
+    "end": 264.5
+  }
+]

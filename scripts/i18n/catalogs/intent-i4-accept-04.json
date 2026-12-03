@@ -1,0 +1,17 @@
+{
+  "1 · Требования в Git →": "1 · Requirements in Git →",
+  "Вход — intent.md с заполненными разделами.": "Input: intent.md with the sections filled in.",
+  "Две проверки: структура и смысл": "Two checks: structure and meaning",
+  "Запрос на слияние (Merge Request, MR)": "Merge Request (MR)",
+  "Комментарии": "Comments",
+  "Начать с шага 4 ↓": "Start with step 4 ↓",
+  "Одобрение": "Approval",
+  "Откроется в новой вкладке": "Opens in a new tab",
+  "Передача": "Handoff",
+  "Принятый intent.md с ревизией и записью передачи в анализ": "An accepted intent.md with a revision and a record of the handoff to analysis",
+  "владелец продукта": "product owner",
+  "и": "and",
+  "подтверждение владельца продукта на последней версии; комментарии проверяющих одобрением не считаются.": "confirmation from the product owner on the latest version; reviewer comments do not count as approval.",
+  "продукта": "product",
+  "← Намерение и план · Шаг 3 · План изменений": "← Intent and plan · Step 3 · Change plan"
+}

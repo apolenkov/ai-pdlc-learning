@@ -50,3 +50,8 @@ video/_shared/music/*.flac
 video/_shared/music/*.ogg
 video/_shared/music/*.m4a
 video/_shared/music/*.aac
+
+# Local English voice renders and MP4 release artifacts.
+/video/*/*.en.mp4
+/video/*/film/assets/vo-en/*.mp3
+/video/*/film/renders/en/

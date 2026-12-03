@@ -37,7 +37,7 @@ await test('preparation guide four ships from Markdown with adjacent steps and t
     assert.ok(entry && 'content' in entry, `published page: ${path}`);
     return entry.content;
   };
-  const guide = page('guides/p4-metarepository.html');
+  const guide = page('ru/guides/p4-metarepository.html');
   assert.match(guide, /<body data-stage="metarepo">/u);
   const hero = guide.match(/<header class="hero">([^]*?)<\/header>/u)![1]!;
   const start = hero.match(/<a class="hero-start" href="#([^"]+)">Начать ↓<\/a>/u)![1]!;
@@ -58,15 +58,29 @@ await test('preparation guide four ships from Markdown with adjacent steps and t
   );
   // TASK-904: p1 and p2 lost their extra link past the next preparation; the course map and p3's footer lead here.
   for (const name of ['index', 'p3-sdd'])
-    assert.match(page(`guides/${name}.html`), /href="p4-metarepository.html"/u);
+    assert.match(page(`ru/guides/${name}.html`), /href="p4-metarepository.html"/u);
   for (const name of ['p1-zachem', 'p2-git', 'p3-sdd'])
     assert.doesNotMatch(
-      page(`guides/${name}.html`),
+      page(`ru/guides/${name}.html`),
       /meta-preparation/u,
       `${name}: transitions live only in the footer, no separate preparation link above it`,
     );
-  assert.match(
-    page('guides/metarepository.html'),
-    /location.replace\("p4-metarepository.html" \+ location.hash\)/u,
+  const legacyAlias = page('guides/metarepository.html');
+  const legacyTarget = /http-equiv="refresh" content="0;url=([^"]+)"/u.exec(legacyAlias)?.[1];
+  assert.ok(legacyTarget, 'the legacy root address redirects');
+  assert.equal(
+    new URL(legacyTarget, 'https://apolenkov.github.io/ai-pdlc-learning/guides/metarepository.html')
+      .pathname,
+    '/ai-pdlc-learning/ru/guides/p4-metarepository.html',
+  );
+  const russianAlias = page('ru/guides/metarepository.html');
+  const russianTarget = /http-equiv="refresh" content="0;url=([^"]+)"/u.exec(russianAlias)?.[1];
+  assert.ok(russianTarget, 'the old Russian alias still redirects');
+  assert.equal(
+    new URL(
+      russianTarget,
+      'https://apolenkov.github.io/ai-pdlc-learning/ru/guides/metarepository.html',
+    ).pathname,
+    '/ai-pdlc-learning/ru/guides/p4-metarepository.html',
   );
 });

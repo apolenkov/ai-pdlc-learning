@@ -249,14 +249,79 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
   .site-current::before { display: none; }
 }
 
+@media (max-width: 640px) {
+  html:has(.deck-topbar.site-topbar .site-page-actions .site-catalog-return) {
+    --site-nav-reserve: 64px !important;
+  }
+  /* Language-switch mobile styles normally put the switch and deck controls
+     on separate rows. Keep the collapsed deck header on one row so the
+     counter is not painted below the clipped navigation frame. */
+  .deck-topbar.site-topbar[data-expanded="false"]:has(.site-page-actions .site-catalog-return) {
+    display: flex;
+    flex-flow: row nowrap !important;
+    align-items: center;
+    gap: 4px;
+    top: 2px !important;
+    height: 60px !important;
+    min-height: 60px !important;
+    overflow: visible;
+  }
+  .deck-topbar.site-topbar[data-expanded="false"]:has(.site-page-actions .site-catalog-return) .site-topbar__identity {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    overflow: visible;
+  }
+  .deck-topbar.site-topbar[data-expanded="false"]:has(.site-page-actions .site-catalog-return) .site-page-actions {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0;
+    gap: 4px;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+  }
+  .deck-topbar.site-topbar[data-expanded="false"]:has(.site-page-actions .site-catalog-return) .counter {
+    min-width: 3.25rem;
+    padding-inline: 4px;
+  }
+}
+
+/* Keep the language switch and both slide arrows in the compact deck row. */
+@media (max-width: 439px) {
+  .deck-topbar[data-expanded="false"]:has(.language-switch) :is(#previous, #next) {
+    padding-inline: 8px;
+  }
+  .deck-topbar[data-expanded="false"]:has(.language-switch) .language-switch summary {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+}
+
+/* At the narrowest bilingual widths, Previous remains in the More menu. */
 @media (max-width: 389px) {
-  .deck-topbar[data-expanded="false"] #previous { display: none; }
+  .deck-topbar[data-expanded="false"]:has(.language-switch) #previous {
+    display: none;
+  }
 }
 
 @media (max-width: 360px) {
-  /* Keep room for the counter and Next beside the global navigation at 320px. */
   .deck-topbar .site-page-actions { gap: 4px; }
-  .deck-topbar .counter { min-width: 3.25rem; }
+  .deck-topbar.site-topbar[data-expanded="false"] .site-topbar__identity { gap: 3px; }
+  .deck-topbar.site-topbar[data-expanded="false"] .site-home,
+  .deck-topbar.site-topbar[data-expanded="false"] .site-nav-more {
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+  .deck-topbar.site-topbar[data-expanded="false"] .site-page-actions { gap: 4px; }
+  .deck-topbar.site-topbar[data-expanded="false"] .language-switch summary {
+    padding: .3rem .4rem;
+    font-size: 11px;
+  }
+  .deck-topbar.site-topbar[data-expanded="false"] .counter {
+    min-width: 3rem;
+    padding-inline: 2px;
+  }
+  .deck-topbar.site-topbar[data-expanded="false"] #next { padding-inline: 5px; }
 }
 
 @media (max-width: 430px) {

@@ -1,0 +1,271 @@
+WEBVTT
+
+00:00:00.025 --> 00:00:02.761
+Topic: a change in OpenSpec.
+
+00:00:02.786 --> 00:00:05.594
+You'll be able to write up a change the way your team does it.
+
+00:00:07.525 --> 00:00:11.182
+First, watch “Reviewing and agreeing on requirements.”
+
+00:00:11.232 --> 00:00:15.944
+The course folder holds the accepted result: a single spec file.
+
+00:00:15.969 --> 00:00:18.571
+While there are few changes, that's enough.
+
+00:00:18.596 --> 00:00:20.284
+But add a term in years
+
+00:00:20.309 --> 00:00:24.317
+and in a long file you can no longer tell accepted from new, or from what
+
+00:00:24.342 --> 00:00:25.842
+still needs to be done.
+
+00:00:25.867 --> 00:00:29.759
+We'll show how to split a change by file purpose: the proposal,
+
+00:00:29.784 --> 00:00:34.800
+the requirements delta, and the task plan, without losing anything in the move.
+
+00:00:34.825 --> 00:00:36.832
+This is manual work:
+
+00:00:36.857 --> 00:00:41.181
+the analyst reads the OpenSpec prompts and writes the requirements and plan themselves.
+
+00:00:41.206 --> 00:00:42.544
+Don't use the model.
+
+00:00:42.569 --> 00:00:45.699
+The output is an accepted change with no code:
+
+00:00:45.724 --> 00:00:50.000
+eight scenarios from the previous result plus the term in years.
+
+00:00:50.025 --> 00:00:52.054
+Start with the input:
+
+00:00:52.079 --> 00:00:54.860
+the same Intent and the accepted result
+
+00:00:54.885 --> 00:00:57.530
+of “Reviewing and agreeing on requirements.”
+
+00:00:57.555 --> 00:00:59.538
+Don't create a new Intent.
+
+00:00:59.563 --> 00:01:02.801
+Open your issue in Jira: it will link to the change.
+
+00:01:02.826 --> 00:01:07.887
+In VS Code, make sure you're on the accepted branch and the change list is empty,
+
+00:01:07.912 --> 00:01:12.449
+then create your own branch from it: it will inherit everything accepted.
+
+00:01:12.474 --> 00:01:16.600
+No need to clone the course sample: your document is already in this folder.
+
+00:01:16.625 --> 00:01:21.521
+In the instructions file, replace only the rules section for the current stage:
+
+00:01:21.546 --> 00:01:26.370
+planning documents are allowed; code, implementation, and archive are not.
+
+00:01:26.395 --> 00:01:29.491
+Update the stage section in the repository description.
+
+00:01:29.516 --> 00:01:33.044
+Then one command creates the OpenSpec structure:
+
+00:01:33.069 --> 00:01:35.805
+the settings and a folder for the main specs.
+
+00:01:35.830 --> 00:01:41.134
+The model instructions are already in the repository; the command doesn't create them.
+
+00:01:41.525 --> 00:01:43.654
+A change is created exactly once.
+
+00:01:44.565 --> 00:01:48.189
+From here, commands only prompt you; you write the content.
+
+00:01:48.623 --> 00:01:51.571
+First, the proposal: the goal,
+
+00:01:51.596 --> 00:01:55.466
+the scope, and how the Intent, merged MR and branch connect.
+
+00:01:55.491 --> 00:01:59.013
+Then the requirements delta and the task plan.
+
+00:01:59.038 --> 00:02:02.969
+A solution design file is needed only when certain signs apply;
+
+00:02:02.994 --> 00:02:06.700
+none apply here, so we record the reason in the proposal.
+
+00:02:06.725 --> 00:02:09.543
+The main specs are still empty,
+
+00:02:09.568 --> 00:02:12.813
+so everything goes into the added requirements section:
+
+00:02:12.838 --> 00:02:15.336
+eight scenarios from the previous result
+
+00:02:15.361 --> 00:02:17.795
+and a new requirement for the term in years.
+
+00:02:17.820 --> 00:02:21.151
+Each behavior is a when–then scenario,
+
+00:02:21.176 --> 00:02:24.079
+next to an unfinished task and a way to verify it.
+
+00:02:24.104 --> 00:02:28.823
+Recount the total: seven requirements, twenty-three scenarios
+
+00:02:28.848 --> 00:02:32.242
+— eight of them carried over — and twelve open tasks.
+
+00:02:32.267 --> 00:02:37.434
+The buttons change the term by half a year, but manual entry allows a quarter year,
+
+00:02:37.459 --> 00:02:40.170
+while one tenth is rejected without rounding.
+
+00:02:40.195 --> 00:02:44.700
+A passing format check doesn't prove completeness: count from the files.
+
+00:02:44.725 --> 00:02:48.733
+The migration table links each scenario to a new requirement,
+
+00:02:48.860 --> 00:02:50.828
+a task and a future check.
+
+00:02:50.989 --> 00:02:53.053
+All eight are mapped
+
+00:02:53.078 --> 00:02:56.054
+— run strict validation, and only
+
+00:02:56.079 --> 00:02:58.695
+after that delete the old spec file:
+
+00:02:58.720 --> 00:03:02.128
+its version stays in the accepted branch and in history.
+
+00:03:02.153 --> 00:03:06.137
+If even one scenario is unmapped, don't delete the file.
+
+00:03:06.162 --> 00:03:09.090
+Now the only editable source is OpenSpec.
+
+00:03:10.825 --> 00:03:14.569
+In Source Control, select only the changes you need:
+
+00:03:14.594 --> 00:03:19.442
+the stage rules, description, migration table and OpenSpec folder.
+
+00:03:19.467 --> 00:03:22.923
+Don't add code, caches or keys:
+
+00:03:22.948 --> 00:03:25.636
+once pushed, secrets stay in the history.
+
+00:03:25.661 --> 00:03:28.229
+Read the diff for each file,
+
+00:03:28.254 --> 00:03:31.518
+run the strict check again and save a single version.
+
+00:03:31.543 --> 00:03:33.919
+All twelve tasks stay open.
+
+00:03:34.825 --> 00:03:37.167
+Push the branch and open a merge request
+
+00:03:37.192 --> 00:03:40.399
+from this stage's branch into the previous stage's branch,
+
+00:03:40.705 --> 00:03:44.693
+not into the shared main; both branches are in your fork.
+
+00:03:44.718 --> 00:03:48.853
+You need reviewer comments and one approval from the product owner.
+
+00:03:48.878 --> 00:03:52.064
+Product owner: “this is what I asked for”,
+
+00:03:52.089 --> 00:03:56.541
+analyst: meaning and completeness, tech lead: feasibility.
+
+00:03:56.566 --> 00:03:58.296
+The product owner in our example
+
+00:03:58.321 --> 00:04:01.676
+— is the decision owner: their approval is not acceptance.
+
+00:04:01.701 --> 00:04:03.959
+The architect joins when there are signs
+
+00:04:03.984 --> 00:04:06.284
+— data, links to other systems,
+
+00:04:06.309 --> 00:04:10.887
+security, speed — or in a dispute, and settles it.
+
+00:04:10.912 --> 00:04:13.803
+Approval and comments — on the latest version;
+
+00:04:13.828 --> 00:04:15.916
+after edits, get them again.
+
+00:04:15.941 --> 00:04:18.600
+The model and the format check don't replace people.
+
+00:04:18.625 --> 00:04:22.393
+In the Jira task, leave a link to the merged request,
+
+00:04:22.418 --> 00:04:27.122
+and in the table, record the branch, the empty change list and the approval.
+
+00:04:27.147 --> 00:04:30.795
+For the organizer: the repository, the request link,
+
+00:04:30.820 --> 00:04:34.876
+the main specs, all active changes and the transfer table.
+
+00:04:34.901 --> 00:04:37.277
+No implementation was done.
+
+00:04:37.302 --> 00:04:39.870
+If you like, an optional exercise:
+
+00:04:39.895 --> 00:04:42.223
+the model prepares one more change,
+
+00:04:42.248 --> 00:04:45.296
+payment totals, and you check the files.
+
+00:04:45.325 --> 00:04:48.133
+You split the change by file purpose,
+
+00:04:48.180 --> 00:04:50.844
+moved eight scenarios without loss,
+
+00:04:50.869 --> 00:04:54.517
+added the term in years and got comments and approval from people.
+
+00:04:54.656 --> 00:04:58.040
+The code didn't change; tasks stay open.
+
+00:04:58.065 --> 00:05:01.353
+Next: “How the product team works”:
+
+00:05:01.378 --> 00:05:05.074
+how different people read and accept a change.

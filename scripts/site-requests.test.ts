@@ -77,6 +77,8 @@ await test('links, local files, lesson samples and the media release are not out
   const allowed: [string, string][] = [
     ['a.html', `<a href="${OUT}">ссылка</a>`],
     ['a.html', `<link rel="canonical" href="${OUT}">`],
+    ['a.html', `<img src="/ai-pdlc-learning/en/favicon.svg">`],
+    ['a.html', `<img src="https://apolenkov.github.io/ai-pdlc-learning/en/favicon.svg">`],
     [
       'guides/a.html',
       `<img src="assets/a.png" srcset="assets/a-600.webp 600w, ../favicon.svg 1200w">`,

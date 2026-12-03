@@ -52,17 +52,24 @@ export const fetchGuideVideo = async (
   let work: string | undefined;
   try {
     const manifest = await readVideoManifest(root, spec);
-    const target = resolve(root, GUIDE_VIDEO_DIR, manifest.file);
-    if ((await matches(target, manifest.sha256)) && (await stat(target)).size === manifest.size)
-      return 'present';
-    work = await mkdtemp(resolve(dirname(target), '.video-'));
-    const part = resolve(work, 'video.part');
-    await downloadFile(manifest.url, part);
-    const size = (await stat(part)).size;
-    if (size !== manifest.size || (await hashOf(part)) !== manifest.sha256)
-      throw new Error(`downloaded file does not match the manifest (${size} bytes)`);
-    await rename(part, target);
-    return 'fetched';
+    const assets = [manifest];
+    const englishVideo = manifest.localized?.en?.video;
+    if (englishVideo) assets.push(englishVideo);
+    let fetched = false;
+    for (const [index, asset] of assets.entries()) {
+      const target = resolve(root, GUIDE_VIDEO_DIR, asset.file);
+      if ((await matches(target, asset.sha256)) && (await stat(target)).size === asset.size)
+        continue;
+      fetched = true;
+      work ??= await mkdtemp(resolve(dirname(target), '.video-'));
+      const part = resolve(work, `${index}.part`);
+      await downloadFile(asset.url, part);
+      const size = (await stat(part)).size;
+      if (size !== asset.size || (await hashOf(part)) !== asset.sha256)
+        throw new Error(`downloaded file does not match the manifest (${size} bytes)`);
+      await rename(part, target);
+    }
+    return fetched ? 'fetched' : 'present';
   } catch (error) {
     process.stderr.write(
       `fetch-guide-video: skipped, lesson video not available (${String(error instanceof Error ? error.message : error).replace(/[\r\n]+/gu, ' ')})\n`,

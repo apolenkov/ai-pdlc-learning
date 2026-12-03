@@ -38,6 +38,30 @@
       "size": 959
     }
   },
+  "localized": {
+    "en": {
+      "video": {
+        "file": "landing-route.deepgram.en.mp4",
+        "sha256": "4903607f8916b59f6c281a5c400cf083b17050046d266ed68060be17411f06c6",
+        "size": 2660044,
+        "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/4903607f-landing-route.deepgram.en.mp4"
+      },
+      "captions": {
+        "file": "landing-route.deepgram.en.vtt",
+        "sha256": "c85ec79fb15b7319ae8cc50e12e32f82f6ec9916e07fed1146ab10923180005b",
+        "size": 1526,
+        "kind": "captions",
+        "srclang": "en"
+      },
+      "chapters": {
+        "file": "landing-route.chapters.en.vtt",
+        "sha256": "655f71fec82f50f358b92e5d11f5dd06ef31d360216c3684075c6f2529e30dff",
+        "size": 232,
+        "kind": "chapters",
+        "srclang": "en"
+      }
+    }
+  },
   "duration": 70.6,
   "captions": 17,
   "chapters": 5,

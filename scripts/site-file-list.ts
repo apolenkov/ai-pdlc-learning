@@ -7,6 +7,12 @@ import {
   PUBLIC_GUIDE_DOCUMENT_ASSETS,
 } from './guide-content.ts';
 import { pageOutputPaths, pageRedirects } from './pages-route-manifest.ts';
+import {
+  bilingualStaticFiles,
+  SUPPORTED_LOCALES,
+  translationScriptFiles,
+} from './bilingual-routes.ts';
+import { resolve } from 'node:path';
 
 /** Static files the build copies next to the pages; the guide assets are added by the lists in `SITE_FILE_LIST`. */
 const runtimeAssets = [
@@ -18,6 +24,10 @@ const runtimeAssets = [
   'favicon.ico',
   'favicon.svg',
   'og-cover.png',
+  'og-cover-en.png',
+  'language-switch.css',
+  'language-switch.js',
+  'runtime-translator.js',
   'corporate-resources.css',
   'harness-levels.css',
   'stage-maturity.css',
@@ -42,7 +52,7 @@ const runtimeAssets = [
 ] as const;
 
 /** Every file of the built site except the stubs of the retired pages: the build test compares the output with it. */
-export const SITE_FILE_LIST = [
+const rootSiteFiles = [
   ...pageOutputPaths,
   ...pageRedirects.map(({ outputPath }) => outputPath),
   ...runtimeAssets,
@@ -50,4 +60,15 @@ export const SITE_FILE_LIST = [
   ...PUBLIC_GUIDE_BINARY_ASSETS.map((asset) => `guides/${asset}`),
   ...PUBLIC_GUIDE_DOCUMENT_ASSETS.map((asset) => `guides/${asset}`),
   ...EXAMPLE_MARKDOWN.map((asset) => `guides/${examplePagePath(asset)}`),
+] as const;
+
+/** Published files include a complete asset mirror for each locale. Retired route stubs are asserted separately. */
+export const SITE_FILE_LIST = [
+  ...rootSiteFiles,
+  ...bilingualStaticFiles(rootSiteFiles),
+  ...translationScriptFiles(resolve(import.meta.dirname, '..')),
+  ...SUPPORTED_LOCALES.flatMap(({ code }) => [
+    `${code}/environment-scales.html`,
+    `${code}/environment-contours.html`,
+  ]),
 ] as const;

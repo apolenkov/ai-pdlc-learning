@@ -1,0 +1,9 @@
+{
+  "Вход — исходное обращение и ответы на вопросы.": "Input: the original request and the answers to the questions.",
+  "Намерение и план · Шаг 1 · Проблема и эффект": "Intent and plan · Step 1 · Problem and impact",
+  "Намерение и план · Шаг 2 · Границы и вопросы →": "Intent and plan · Step 2 · Scope and open questions →",
+  "Начать с шага 1 ↓": "Start with step 1 ↓",
+  "Проблема": "Problem",
+  "Проблема словами пользователя, эффект с числом и сроком проверки": "The problem in the user's words, and the impact with a number and a date to check it by",
+  "← Подготовка · Мета‑репозиторий": "← Preparation · Meta‑repository"
+}

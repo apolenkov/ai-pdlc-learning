@@ -1,0 +1,52 @@
+[
+  {
+    "n": 0,
+    "title": "Introduction",
+    "step": null,
+    "chapter": "Introduction",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 25.6
+  },
+  {
+    "n": 1,
+    "title": "Two checks: structure and meaning",
+    "step": null,
+    "chapter": "Two checks: structure and meaning",
+    "start": 25.6,
+    "titleStart": 25.6,
+    "speechStart": 25.6,
+    "end": 67.6
+  },
+  {
+    "n": 2,
+    "title": "Complete but weak",
+    "step": null,
+    "chapter": "Complete but weak",
+    "start": 67.6,
+    "titleStart": 67.6,
+    "speechStart": 67.6,
+    "end": 112.9
+  },
+  {
+    "n": 3,
+    "title": "Comments, approval and handoff",
+    "step": null,
+    "chapter": "Comments, approval and handoff",
+    "start": 112.9,
+    "titleStart": 112.9,
+    "speechStart": 112.9,
+    "end": 169
+  },
+  {
+    "n": 4,
+    "title": "What you can do now and what's next",
+    "step": null,
+    "chapter": "What you can do now and what's next",
+    "start": 169,
+    "titleStart": 169,
+    "speechStart": 169,
+    "end": 192.3
+  }
+]

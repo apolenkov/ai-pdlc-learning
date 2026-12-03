@@ -1,0 +1,20 @@
+{
+  "Delete source branch: снять флажок": "Delete source branch: uncheck",
+  "docs: описать сброс формы": "docs: describe form reset",
+  "Git и редактор Markdown доступны; для основного маршрута открыта та же рабочая копия шага 1 «Требования в Git».": "Git and a Markdown editor are available. For the main route, the same step 1 “Requirements in Git” working copy is open.",
+  "Git, SSO и корпоративный форк": "Git, SSO and a corporate fork",
+  "GitLab · ai-pdlc-learning-stage-1 · Запрос на слияние !1": "GitLab · ai-pdlc-learning-stage-1 · Merge Request !1",
+  "GitLab: проверка": "GitLab: review",
+  "Jira · вход следующего блока": "Jira · input for the next block",
+  "Jira для задачи и обсуждения": "Jira for the task and discussion",
+  "Kilo в VS Code": "Kilo in VS Code",
+  "Merge — принять правки в своём форке": "Merge — accept the changes in your fork",
+  "Merge requests → New merge request. Исходная ветка (Source) — новая личная ветка шага 2 курса; целевая ветка (Target; base в учебном примере) — предыдущая личная ветка шага 1 курса в том же форке. Замените вымышленные значения на свои.": "Merge requests → New merge request. The source branch (Source) is your new personal course step 2 branch. The target branch (Target; base in the training example) is your previous personal course step 1 branch in the same fork. Replace the fictional values with your own.",
+  "Publish Branch / Push → ваш форк": "Publish Branch / Push → your fork",
+  "Source — новая ветка шага 2 курса. Target — ваша предыдущая личная ветка шага 1 курса.": "Source is the new course step 2 branch. Target is your previous personal course step 1 branch.",
+  "Source Control: правок нет": "Source Control: no changes",
+  "specification.md: сброс": "specification.md: reset",
+  "stage-2-reset · правок нет": "stage-2-reset · no changes",
+  "VS Code показывает сравнение версий specification.md: добавлены правило сброса и начало блока сценариев; остальные сценарии ниже видимой области.": "VS Code shows a diff of specification.md: the reset rule and the start of the scenarios block are added; the remaining scenarios are below the visible area.",
+  "VS Code Source Control: в Staged Changes только specification.md, в Changes — ноль файлов; открыт сравнительный просмотр добавленного правила сброса и сценариев.": "VS Code Source Control: only specification.md is in Staged Changes and Changes has zero files; a diff view of the added reset rule and scenarios is open."
+}

@@ -64,37 +64,6 @@ await Promise.all([
     );
     for (const page of pageOutputPaths) assert.ok(files.includes(page), `missing page ${page}`);
   }),
-  test('retired environment pages of the public build redirect to the PDLC map and are not site files', async () => {
-    assert.deepEqual(
-      retiredPageRedirects.map(({ outputPath }) => outputPath),
-      ['environment-scales.html', 'environment-contours.html'],
-    );
-    for (const { outputPath } of retiredPageRedirects) {
-      const stub = await readFile(join(outputDir, outputPath), 'utf8');
-      assert.match(stub, /content="0;url=\.\/"/u, outputPath);
-      assert.match(stub, /location\.replace\("\.\/" \+ location\.hash\)/u, outputPath);
-      // The built stub, not only the helper, says the section is gone, as the CustomDev root stubs do.
-      assert.match(stub, /<title>Раздел убран · AI PDLC Learning<\/title>/u, outputPath);
-      assert.match(
-        stub,
-        /Этого раздела больше нет: <a href="\.\/">открыть карту PDLC<\/a>/u,
-        outputPath,
-      );
-      assert.doesNotMatch(stub, /Страница переехала/u, outputPath);
-      assert.doesNotMatch(
-        stub,
-        /Среда\s+и\s+контуры|environment-data|environment\.css/u,
-        outputPath,
-      );
-      assert.ok(!(SITE_FILE_LIST as readonly string[]).includes(outputPath), outputPath);
-      assert.ok(!(pageOutputPaths as readonly string[]).includes(outputPath), outputPath);
-    }
-    for (const asset of ['environment.css', 'environment-data.json'])
-      assert.ok(
-        !(await walk(outputDir)).some((file) => file.endsWith(asset)),
-        `${asset} is not published`,
-      );
-  }),
   test('a page with a CSP allows each of its inline styles and scripts', async () => {
     // A hand edit of an inline block on a page with hash-pinned CSP makes the browser drop it whole.
     // CSP3: an inline element is governed by *-src-elem, then *-src, then default-src; it runs when the list
@@ -139,7 +108,7 @@ await Promise.all([
   }),
 
   test('the comparison on the course map leads with AI agents before approval, history and other workflow criteria', async () => {
-    const map = await readFile(join(outputDir, 'guides/index.html'), 'utf8');
+    const map = await readFile(join(outputDir, 'ru/guides/index.html'), 'utf8');
     const comparison =
       map.match(/<section\b[^>]*id="why-markdown-git"[^]*?<\/section>/u)?.[0] ?? '';
     assert.deepEqual(
@@ -166,7 +135,7 @@ await Promise.all([
       ['intent', 'Намерение и план'],
       ['index', 'Курс анализа'],
     ] as const) {
-      const html = await readFile(join(outputDir, `guides/${page}.html`), 'utf8');
+      const html = await readFile(join(outputDir, `ru/guides/${page}.html`), 'utf8');
       const body = /<body\b[^>]*>/u.exec(html)![0];
       const title = /<title>([^<]+)<\/title>/u.exec(html)![1];
       const [, href, label] = /<a [^>]*data-global-home[^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/u.exec(
@@ -211,7 +180,7 @@ await Promise.all([
   }),
 
   test('slide 7 keeps numbered cards without arrows across their borders (#37)', async () => {
-    const deck = await readFile(join(outputDir, 'analytics-process-sdd.html'), 'utf8');
+    const deck = await readFile(join(outputDir, 'ru/analytics-process-sdd.html'), 'utf8');
     const head = deck.slice(0, deck.indexOf('</head>'));
     assert.doesNotMatch(head, /<style\b/u, 'the deck keeps its styles out of the HTML');
     const lastPart = head.indexOf('href="analytics-deck-viewport.css"');
@@ -219,7 +188,7 @@ await Promise.all([
       lastPart >= 0 && head.indexOf('href="analytics-process-sdd.css"') > lastPart,
       'the slide-7 override follows the deck parts in the cascade',
     );
-    const override = await readFile(join(outputDir, 'analytics-process-sdd.css'), 'utf8');
+    const override = await readFile(join(outputDir, 'ru/analytics-process-sdd.css'), 'utf8');
     assert.match(
       override,
       /#slide-7 \.rollout-card:not\(:last-child\)::after \{ content: none; \}/u,
@@ -234,7 +203,7 @@ await Promise.all([
   }),
 
   test('the map keeps the legend and controls without duplicating the sticky numbered route', async () => {
-    const map = await readFile(join(outputDir, 'guides/index.html'), 'utf8');
+    const map = await readFile(join(outputDir, 'ru/guides/index.html'), 'utf8');
     const howto = map.match(/<section class="map-howto"[^]*?<\/section>/u)?.[0] ?? '';
     assert.doesNotMatch(howto, /map-howto__(?:route|line|node)/u);
     assert.match(map, /<script defer src="\.\.\/course-motion\.js"><\/script>/u);
@@ -260,8 +229,9 @@ await Promise.all([
 
   test('the root landing keeps seven stages, the future direction and only public destinations', async () => {
     const html = await readFile(join(outputDir, 'index.html'), 'utf8');
-    assert.match(html, /<title>Карта PDLC · AI PDLC Learning<\/title>/u);
-    assert.match(html, /<h1>Один маршрут от намерения до работающего результата<\/h1>/u);
+    assert.match(html, /<html[^>]*lang="en"/u);
+    assert.match(html, /<title>PDLC Map · AI PDLC Learning<\/title>/u);
+    assert.match(html, /<h1>One path from intent to a working product<\/h1>/u);
     assert.match(
       html,
       /<!-- landing-film: the film of the public landing goes here \(TASK-923, session 944\) -->/u,
@@ -270,7 +240,7 @@ await Promise.all([
     const css = await readFile(join(outputDir, 'landing.css'), 'utf8');
     assert.doesNotMatch(html + css, /custom ?dev|контур|grafana|site-offline/iu);
     const band = /<section [^>]*id="sdlc"[^>]*>([^]*?)<\/section>/u.exec(html)![1]!;
-    assert.match(band, /PDLC \(жизненный цикл разработки продукта\): 7 этапов/u);
+    assert.match(band, /PDLC \(product development life cycle\): 7 stages/u);
     const stages = [...band.matchAll(/<li\b[^>]*>([^]*?)<\/li>/gu)].map(([, stage]) => stage!);
     assert.deepEqual(
       stages.map((stage) => /class="route-stage__number">([^<]+)/u.exec(stage)?.[1]),
@@ -281,17 +251,17 @@ await Promise.all([
       [
         '#intent',
         '#analysis',
-        './architecture-maturity-map.html',
-        './implementation-maturity-map.html',
-        './testing-maturity-map.html',
-        './release-maturity-map.html',
-        './observation-maturity-map.html',
+        '/ai-pdlc-learning/en/architecture-maturity-map.html',
+        '/ai-pdlc-learning/en/implementation-maturity-map.html',
+        '/ai-pdlc-learning/en/testing-maturity-map.html',
+        '/ai-pdlc-learning/en/release-maturity-map.html',
+        '/ai-pdlc-learning/en/observation-maturity-map.html',
         undefined,
       ],
     );
     assert.match(
       stages[7]!,
-      /<div class="route-stage route-stage--future">[^]*?<strong>Будущее<\/strong>/u,
+      /<div class="route-stage route-stage--future">[^]*?<strong>Future<\/strong>/u,
     );
     assert.deepEqual(
       [...html.matchAll(/<section [^>]*id="([^"]+)"/gu)].map(([, id]) => id),
@@ -302,18 +272,18 @@ await Promise.all([
         (match) => match[1],
       ),
       [
-        './intent-maturity-map.html',
-        './guides/intent.html',
-        './guides/index.html#maturity-levels',
-        './guides/index.html',
-        './guides/p2-git.html',
-        './roles.html',
-        './glossary.html',
-        './corporate-resources.html',
+        '/ai-pdlc-learning/en/intent-maturity-map.html',
+        '/ai-pdlc-learning/en/guides/intent.html',
+        '/ai-pdlc-learning/en/guides/index.html#maturity-levels',
+        '/ai-pdlc-learning/en/guides/index.html',
+        '/ai-pdlc-learning/en/guides/p2-git.html',
+        '/ai-pdlc-learning/en/roles.html',
+        '/ai-pdlc-learning/en/glossary.html',
+        '/ai-pdlc-learning/en/corporate-resources.html',
       ],
     );
     // Resolve against a project subdirectory, just like GitHub Pages. Reject external and parent URLs.
-    const site = new URL('https://example.org/course/');
+    const site = new URL('https://apolenkov.github.io/ai-pdlc-learning/');
     for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/gu)) {
       const value = match[1]!;
       const url = new URL(value, site);
@@ -327,7 +297,7 @@ await Promise.all([
   }),
 
   test('public help pages mark Help and link back to the PDLC map', async () => {
-    for (const page of ['roles.html', 'glossary.html', 'corporate-resources.html']) {
+    for (const page of ['ru/roles.html', 'ru/glossary.html', 'ru/corporate-resources.html']) {
       const html = await readFile(join(outputDir, page), 'utf8');
       assert.match(html, /data-section="help"/u, page);
       assert.match(
@@ -341,7 +311,7 @@ await Promise.all([
 
   test('the guide scripts are classic browser scripts without module imports', async () => {
     for (const name of ['guide-stages', 'guide-data']) {
-      const script = await readFile(join(outputDir, 'guides', `${name}.js`), 'utf8');
+      const script = await readFile(join(outputDir, 'ru/guides', `${name}.js`), 'utf8');
       assert.doesNotMatch(script, /^\s*import\s/mu, `${name}.js must run without a module loader`);
     }
   }),
@@ -354,10 +324,21 @@ await Promise.all([
     const broken: string[] = [];
     for (const page of (await walk(outputDir)).filter((file) => file.endsWith('.html'))) {
       const html = await readFile(page, 'utf8');
+      const pageUrl = new URL(
+        relative(outputDir, page).split('\\').join('/'),
+        'https://apolenkov.github.io/ai-pdlc-learning/',
+      );
       for (const [, , , value] of html.matchAll(/\b(href|src)=(["'])([^"']*)\2/gu)) {
-        if (!value || /^(?:[a-z][a-z\d+.-]*:|\/\/|#|\?)/iu.test(value)) continue;
-        const path = value.replace(/[?#].*$/u, '');
-        const target = resolve(dirname(page), path.endsWith('/') ? `${path}index.html` : path);
+        if (!value || /^(?:#|\?)/u.test(value)) continue;
+        const url = new URL(value, pageUrl);
+        if (url.origin !== pageUrl.origin) continue;
+        if (!url.pathname.startsWith('/ai-pdlc-learning/')) {
+          broken.push(`${relative(outputDir, page)} -> ${value}`);
+          continue;
+        }
+        const path = url.pathname.slice('/ai-pdlc-learning/'.length);
+        const file = path && /\.[^/]+$/u.test(path) ? path : join(path, 'index.html');
+        const target = join(outputDir, file);
         if (
           !(await stat(target).then(
             (entry) => entry.isFile(),

@@ -1,0 +1,92 @@
+[
+  {
+    "n": 0,
+    "title": "Problem → goal",
+    "step": null,
+    "chapter": "Problem → goal",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 50
+  },
+  {
+    "n": 1,
+    "title": "Inputs and branch",
+    "step": 1,
+    "chapter": "Inputs and branch",
+    "start": 50,
+    "titleStart": 50,
+    "speechStart": 50,
+    "end": 76.6
+  },
+  {
+    "n": 2,
+    "title": "Rules and OpenSpec",
+    "step": 2,
+    "chapter": "Rules and OpenSpec",
+    "start": 76.6,
+    "titleStart": 76.6,
+    "speechStart": 76.6,
+    "end": 101.5
+  },
+  {
+    "n": 3,
+    "title": "Change folder",
+    "step": 3,
+    "chapter": "Change folder",
+    "start": 101.5,
+    "titleStart": 101.5,
+    "speechStart": 101.5,
+    "end": 126.7
+  },
+  {
+    "n": 4,
+    "title": "Cumulative requirements",
+    "step": 4,
+    "chapter": "Cumulative requirements",
+    "start": 126.7,
+    "titleStart": 126.7,
+    "speechStart": 126.7,
+    "end": 164.7
+  },
+  {
+    "n": 5,
+    "title": "Transfer check",
+    "step": 5,
+    "chapter": "Transfer check",
+    "start": 164.7,
+    "titleStart": 164.7,
+    "speechStart": 164.7,
+    "end": 190.8
+  },
+  {
+    "n": 6,
+    "title": "Saving a version",
+    "step": 6,
+    "chapter": "Saving a version",
+    "start": 190.8,
+    "titleStart": 190.8,
+    "speechStart": 190.8,
+    "end": 214.8
+  },
+  {
+    "n": 7,
+    "title": "Request and approval",
+    "step": 7,
+    "chapter": "Request and approval",
+    "start": 214.8,
+    "titleStart": 214.8,
+    "speechStart": 214.8,
+    "end": 258.6
+  },
+  {
+    "n": 8,
+    "title": "Handoff to “Product context”",
+    "step": 8,
+    "chapter": "Handoff to “Product context”",
+    "start": 258.6,
+    "titleStart": 258.6,
+    "speechStart": 258.6,
+    "end": 285.3
+  }
+]

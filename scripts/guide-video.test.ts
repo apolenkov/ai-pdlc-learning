@@ -83,6 +83,16 @@ await test('with the mp4 the player, styles, subtitles and chapters are added to
     await readFile(join(out, 'guides/assets/video/guide-video.js'), 'utf8'),
     /\btype Chapter\b/u,
   );
+  assert.match(
+    await readFile(join(out, 'guides/assets/video/guide-video.js'), 'utf8'),
+    /kind="subtitles"[\s\S]*?default/u,
+    'the selected language subtitle track is enabled by default',
+  );
+  assert.match(
+    await readFile(join(out, 'guides/assets/video/guide-video.js'), 'utf8'),
+    /defaultSubtitle\.mode = ["']showing["']/u,
+    'the default subtitles are restored when media metadata loads',
+  );
 });
 
 await test('a file that differs from the manifest fails the build', async (t) => {
@@ -162,6 +172,7 @@ await test('the main player is in the lesson goal without file links or a duplic
     assert.equal(app.links.length, 0, 'the film link waits for metadata');
     app.video.dispatchEvent(new Event('loadedmetadata'));
     assert.equal(section.hidden, false);
+    assert.equal(app.video.textTracks[0]!.mode, 'showing', 'subtitles turn on by default');
     assert.equal(app.controls.length, 1, 'production controls are inserted after the step heading');
     assert.match(app.controls[0]!.innerHTML, /<button[^>]*data-watch[^>]*>Смотреть шаг<\/button>/u);
     assert.match(

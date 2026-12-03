@@ -12,5 +12,21 @@
     "lost": "утерян до сдачи Mac 25.11.2026: файла нет ни на Диске, ни локально; пин сохранён"
   },
   "duration": 40.9,
-  "note": "TASK-671: звук только из голоса (озвучка без музыки и SFX), видео побайтно прежнее, AAC-LC 48 кГц моно, около −16 LUFS; мастер 1080p — прежний микс (вне этапа)"
+  "note": "TASK-671: звук только из голоса (озвучка без музыки и SFX), видео побайтно прежнее, AAC-LC 48 кГц моно, около −16 LUFS; мастер 1080p — прежний микс (вне этапа)",
+  "localized": {
+    "en": {
+      "video": {
+        "file": "9fd2c64b3db8-intent-overview.deepgram.en.mp4",
+        "sha256": "9fd2c64b3db85cef052741ca18a2dafadcd1fdf3c6cb729c3eb881b2169c4025",
+        "size": 1206113,
+        "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/9fd2c64b3db8-intent-overview.deepgram.en.mp4",
+        "audio": "voice-only"
+      },
+      "captions": {
+        "file": "intent-overview.deepgram.en.vtt",
+        "sha256": "66e6bc26fe79977ff9c96fb56333a379948447f18d24641914cbaa4edee292c0",
+        "size": 1019
+      }
+    }
+  }
 }

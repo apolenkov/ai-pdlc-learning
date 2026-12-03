@@ -1,0 +1,62 @@
+[
+  {
+    "n": 0,
+    "title": "Introduction",
+    "step": null,
+    "chapter": "Introduction",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 24.8
+  },
+  {
+    "n": 1,
+    "title": "Reading the map",
+    "step": 1,
+    "chapter": "Reading the map",
+    "start": 24.8,
+    "titleStart": 24.8,
+    "speechStart": 26.8,
+    "end": 47
+  },
+  {
+    "n": 2,
+    "title": "Where to start",
+    "step": 2,
+    "chapter": "Where to start",
+    "start": 47,
+    "titleStart": 47,
+    "speechStart": 49,
+    "end": 60.4
+  },
+  {
+    "n": 3,
+    "title": "Choosing a route",
+    "step": 3,
+    "chapter": "Choosing a route",
+    "start": 60.4,
+    "titleStart": 60.4,
+    "speechStart": 62.4,
+    "end": 74.5
+  },
+  {
+    "n": 4,
+    "title": "Returning to the map",
+    "step": 4,
+    "chapter": "Returning to the map",
+    "start": 74.5,
+    "titleStart": 74.5,
+    "speechStart": 76.5,
+    "end": 86.6
+  },
+  {
+    "n": 5,
+    "title": "At your own pace",
+    "step": 5,
+    "chapter": "At your own pace",
+    "start": 86.6,
+    "titleStart": 86.6,
+    "speechStart": 88.6,
+    "end": 107.5
+  }
+]

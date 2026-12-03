@@ -1,0 +1,402 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.980
+This preparation section explains
+why we are changing the process.
+
+00:00:04.000 --> 00:00:08.750
+Learn how to manage requirements
+with change history and peer review.
+
+00:00:09.900 --> 00:00:13.116
+Asked for one thing, got another?
+Sound familiar?
+
+00:00:13.136 --> 00:00:17.453
+We will show how to preserve the request
+and hand over reviewed requirements.
+
+00:00:17.473 --> 00:00:19.408
+First, the worst case.
+
+00:00:19.428 --> 00:00:23.501
+Many projects already keep requirements
+in Confluence and review them
+
+00:00:23.521 --> 00:00:24.960
+which is a good foundation.
+
+00:00:24.980 --> 00:00:27.318
+But this course starts with the worst case:
+
+00:00:27.338 --> 00:00:32.617
+requirements may live in Word or Google Docs,
+while decisions get lost in chats and email.
+
+00:00:32.637 --> 00:00:36.347
+Without a shared template, an analyst
+may not think the task through,
+
+00:00:36.367 --> 00:00:38.331
+and the developer has to fill in the gaps.
+
+00:00:38.351 --> 00:00:42.031
+Without required review, an error
+can reach development.
+
+00:00:42.052 --> 00:00:47.179
+When documents live apart from code,
+specifications are written without seeing it.
+
+00:00:47.199 --> 00:00:51.696
+Without a saved, approved decision,
+people have to reconstruct it from memory,
+
+00:00:51.716 --> 00:00:55.010
+and the specification may be wrong.
+
+00:00:56.200 --> 00:00:58.744
+So we move to a shared process.
+
+00:00:58.764 --> 00:01:00.220
+Here is how it works.
+
+00:01:00.240 --> 00:01:03.819
+First, record the intent:
+what is needed and why.
+
+00:01:03.839 --> 00:01:06.926
+In this course, it is in intent.md.
+
+00:01:06.946 --> 00:01:09.766
+Turn the intent into verifiable requirements.
+
+00:01:09.786 --> 00:01:12.850
+One template helps everyone
+read the intent the same way,
+
+00:01:12.870 --> 00:01:16.855
+and shared questions reveal gaps
+and help verify the answers.
+
+00:01:16.875 --> 00:01:19.627
+Markdown is plain text with formatting.
+
+00:01:19.647 --> 00:01:22.706
+Git stores versions and lets you compare changes.
+
+00:01:22.726 --> 00:01:27.148
+Requirements live in a repository
+and are linked to the code.
+
+00:01:27.168 --> 00:01:30.238
+Shared files are available to people
+and to a connected model
+
+00:01:30.258 --> 00:01:34.032
+an artificial intelligence program.
+A person checks the result.
+
+00:01:34.052 --> 00:01:38.531
+We are building a process where
+people and AI work with documents.
+
+00:01:38.551 --> 00:01:40.944
+So we manage documents like code.
+
+00:01:40.964 --> 00:01:45.006
+At first, work gets slower.
+That is a step back in speed.
+
+00:01:45.026 --> 00:01:49.177
+Later, requirements, history, and context
+can be reused,
+
+00:01:49.197 --> 00:01:50.602
+and work speeds up.
+
+00:01:50.622 --> 00:01:56.363
+Even an urgent change starts with a request.
+Complete the specification right after.
+
+00:01:57.630 --> 00:01:59.370
+Let us look at one improvement.
+
+00:01:59.520 --> 00:02:03.850
+A user calculates a loan payment,
+then enters an invalid term.
+
+00:02:03.920 --> 00:02:08.260
+The calculator shows an error,
+but the previous amount stays on screen,
+
+00:02:08.280 --> 00:02:10.650
+and could be mistaken for the new result.
+
+00:02:10.740 --> 00:02:14.100
+The request was brief:
+“Clear the old payment on error.”
+
+00:02:14.120 --> 00:02:17.680
+What to show instead of the number
+and where to explain the error
+
+00:02:17.700 --> 00:02:22.270
+were left in messages.
+The next person sees only the first sentence.
+
+00:02:22.360 --> 00:02:25.050
+First, clarify what should change.
+
+00:02:26.930 --> 00:02:29.480
+First ask the person who noticed the problem,
+
+00:02:29.500 --> 00:02:32.830
+the requester. Without their answers,
+we would only be guessing.
+
+00:02:32.860 --> 00:02:34.670
+The analyst asks questions.
+
+00:02:34.820 --> 00:02:38.150
+What should happen to the old result
+when an error occurs?
+
+00:02:38.260 --> 00:02:41.920
+Show a message next to the invalid field,
+
+00:02:41.940 --> 00:02:44.410
+and replace the previous payment with a dash.
+
+00:02:44.520 --> 00:02:45.780
+What does “start over” mean?
+
+00:02:45.800 --> 00:02:48.190
+Restore the original values.
+
+00:02:48.260 --> 00:02:52.040
+Record the answer beside the request
+and say where it came from.
+
+00:02:52.060 --> 00:02:57.270
+If there is no answer, it stays an open question.
+An assumption cannot replace it.
+
+00:02:59.400 --> 00:03:03.843
+Record why the improvement is needed
+in a short intent document.
+
+00:03:03.863 --> 00:03:07.315
+In this course, it is in intent.md.
+
+00:03:07.335 --> 00:03:11.831
+Our example has five parts:
+problem, outcome, boundaries,
+
+00:03:11.851 --> 00:03:16.082
+success measures, and open questions.
+The source is listed at the top.
+
+00:03:16.102 --> 00:03:19.907
+Problem: the old amount may look
+like the result of a new calculation.
+
+00:03:19.927 --> 00:03:23.930
+Outcome: an error makes clear
+that no new calculation was completed.
+
+00:03:23.950 --> 00:03:28.723
+Boundaries: change input validation
+and result display, not the formula.
+
+00:03:28.743 --> 00:03:33.448
+Success: an invalid term shows an error,
+not the old amount.
+
+00:03:33.468 --> 00:03:37.151
+No open questions remain.
+The requester answered them all.
+
+00:03:37.171 --> 00:03:39.789
+The source, the requester’s answer,
+is listed at the top.
+
+00:03:39.809 --> 00:03:44.728
+The requester answers questions.
+The product owner approves the intent.
+
+00:03:44.788 --> 00:03:49.228
+Intent answers “why.”
+Now describe “how.”
+
+00:03:50.770 --> 00:03:55.180
+To verify the change, describe
+the expected behavior as requirements.
+
+00:03:55.200 --> 00:04:00.050
+Specific examples of inputs and outcomes
+are called scenarios.
+
+00:04:00.080 --> 00:04:01.570
+Here are two of the four.
+
+00:04:01.620 --> 00:04:05.390
+With a valid term, the calculator
+shows the calculated payment.
+
+00:04:05.460 --> 00:04:10.840
+With an invalid term, it shows a message
+by the field and a dash for the amount.
+
+00:04:10.860 --> 00:04:14.470
+“Make it clearer” is a wish,
+not a rule.
+
+00:04:14.520 --> 00:04:17.090
+Colleagues decide if these scenarios suffice.
+
+00:04:19.200 --> 00:04:21.830
+Colleagues review requirements:
+the tech lead,
+
+00:04:21.850 --> 00:04:24.743
+the team’s lead developer,
+and another analyst.
+
+00:04:24.763 --> 00:04:29.761
+This review finds what the author misses
+and helps the team learn.
+
+00:04:29.781 --> 00:04:33.581
+The draft has four scenarios,
+but misses this case:
+
+00:04:33.601 --> 00:04:36.731
+enter an invalid term
+after a successful calculation.
+
+00:04:36.781 --> 00:04:39.271
+The reviewer asks about that case.
+
+00:04:39.361 --> 00:04:41.461
+The analyst adds a fifth scenario:
+
+00:04:41.481 --> 00:04:45.751
+the old number disappears
+and cannot look like a new result.
+
+00:04:45.801 --> 00:04:49.114
+The comment goes into the document,
+not back into chat.
+
+00:04:49.134 --> 00:04:51.571
+Now the requirements can be approved.
+
+00:04:53.600 --> 00:04:56.595
+After revisions, choose a specific version.
+
+00:04:56.615 --> 00:04:59.823
+In our example, the product owner approves it:
+
+00:04:59.843 --> 00:05:03.342
+compare it with the intent:
+“This is what I asked for.”
+
+00:05:03.362 --> 00:05:06.113
+The analyst is responsible
+for meaning and completeness.
+
+00:05:06.133 --> 00:05:08.754
+The tech lead assesses feasibility.
+
+00:05:08.774 --> 00:05:11.901
+Bring in an architect
+if data is affected,
+
+00:05:11.921 --> 00:05:15.093
+or integrations, security, or performance.
+
+00:05:15.113 --> 00:05:17.771
+The team decides the approval order.
+
+00:05:17.791 --> 00:05:20.905
+The approved version is the analysis outcome;
+
+00:05:20.925 --> 00:05:24.599
+share its link along with open questions.
+
+00:05:25.880 --> 00:05:29.100
+Everyone should be able to find
+the approved version, not just its author,
+
+00:05:29.120 --> 00:05:31.750
+so documents are stored in Git.
+
+00:05:31.800 --> 00:05:36.190
+Git keeps every file version,
+showing what changed and why.
+
+00:05:36.300 --> 00:05:41.030
+After clarification, version two appears,
+while version one stays in history.
+
+00:05:41.160 --> 00:05:46.370
+A Jira issue tracks status and discussion.
+A link connects it to the document.
+
+00:05:48.460 --> 00:05:51.590
+A model can help draft from sources.
+
+00:05:51.640 --> 00:05:53.910
+But it may invent details.
+
+00:05:54.040 --> 00:05:57.270
+For example, it suggests
+“add insurance to the payment.”
+
+00:05:57.320 --> 00:05:58.810
+That is not in the request.
+
+00:05:58.860 --> 00:06:01.100
+A person compares the draft with its source,
+
+00:06:01.120 --> 00:06:04.190
+spots the difference
+and leaves the question open.
+
+00:06:04.240 --> 00:06:07.690
+The model helps.
+A person decides and checks.
+
+00:06:09.860 --> 00:06:13.150
+To reinforce this, try it with your request.
+
+00:06:13.172 --> 00:06:17.515
+Learn Markdown and Git, then SDD
+and OpenSpec,
+
+00:06:17.535 --> 00:06:20.123
+then move on to requirements and review.
+
+00:06:20.143 --> 00:06:24.697
+If you know Markdown, Git, and SDD,
+go straight to the first step.
+
+00:06:26.230 --> 00:06:29.990
+You saw how a request becomes
+verifiable requirements.
+
+00:06:30.060 --> 00:06:33.860
+Try the first step: take a request
+and record the intent
+
+00:06:33.880 --> 00:06:38.630
+problem, outcome, boundaries,
+success measures, and open questions.
+
+00:06:38.760 --> 00:06:42.070
+You will need Markdown and Git
+to work this way.
+
+00:06:42.120 --> 00:06:43.790
+The next video covers them.

@@ -8,22 +8,24 @@ export const renderExample = (
   example: GuideExample | undefined,
   labelElement: 'strong' | 'h4' = 'strong',
   collapsible = true,
+  i18nPre?: 'prompt' | 'template',
 ) => {
   if (!example) return '';
   const lines = example.content.split('\n');
   const long = collapsible && lines.length > PREVIEW_LINES;
   const toolbar = `<div class="example-toolbar"><${labelElement}>${escapeHtml(example.label)}</${labelElement}><button type="button" class="copy-example" aria-label="Скопировать: ${escapeHtml(example.label)}">Скопировать</button></div>`;
   // The preview carries no <code>, so the copy button keeps copying the whole block.
-  const code = `<pre tabindex="0"><code>${escapeHtml(example.content)}</code></pre>`;
+  const marker = i18nPre ? ` data-i18n-pre="${i18nPre}"` : '';
+  const code = `<pre tabindex="0"${marker}><code>${escapeHtml(example.content)}</code></pre>`;
   const body = long
-    ? `<pre class="example-preview" aria-hidden="true">${escapeHtml(`${lines.slice(0, PREVIEW_LINES).join('\n')}\n…`)}</pre><details class="example-details"><summary>Показать полностью · ${lines.length}\u00a0${pluralRu(lines.length, 'строка', 'строки', 'строк')}</summary>${code}</details>`
+    ? `<pre class="example-preview" aria-hidden="true"${marker}>${escapeHtml(`${lines.slice(0, PREVIEW_LINES).join('\n')}\n…`)}</pre><details class="example-details"><summary>Показать полностью · ${lines.length}\u00a0${pluralRu(lines.length, 'строка', 'строки', 'строк')}</summary>${code}</details>`
     : code;
   return `<div class="step-example${long ? ' step-example--long' : ''}">${toolbar}${body}<span class="copy-status" role="status" aria-live="polite"></span></div>`;
 };
 export const renderExamples = (item: LearnerStep) =>
   [item.example, ...(item.examples ?? [])]
     .filter(Boolean)
-    .map((example) => renderExample(example))
+    .map((example) => renderExample(example, 'strong', true, example?.i18nPre))
     .join('');
 export const renderPlatformActions = (platformActions: LearnerStep['platformActions']) =>
   platformActions
@@ -39,7 +41,7 @@ export const renderAdvanced = (item: LearnerStep) => {
 export const renderModel = (item: LearnerStep) => {
   if (!item.model) return '';
   const { prompt, does, check } = item.model;
-  return `<details class="step-model"><summary>${modelIcon}С моделью</summary><div class="step-model__body">${renderExample({ label: 'Что написать модели', content: prompt }, 'h4', false)}<h4>Что она сделает</h4><p>${does}</p><h4>Что проверяете вы</h4>${list(check)}</div></details>`;
+  return `<details class="step-model"><summary>${modelIcon}С моделью</summary><div class="step-model__body">${renderExample({ label: 'Что написать модели', content: prompt }, 'h4', false, 'prompt')}<h4>Что она сделает</h4><p>${does}</p><h4>Что проверяете вы</h4>${list(check)}</div></details>`;
 };
 export const renderTrouble = (item: LearnerStep) => {
   const at = item.trouble.indexOf('<details');

@@ -1,0 +1,82 @@
+[
+  {
+    "n": 0,
+    "title": "Introduction",
+    "step": null,
+    "chapter": "Introduction",
+    "start": 0,
+    "titleStart": 0,
+    "speechStart": 0,
+    "end": 30.4
+  },
+  {
+    "n": 1,
+    "title": "What is a dark factory?",
+    "step": null,
+    "chapter": "What is a dark factory?",
+    "start": 30.4,
+    "titleStart": 30.4,
+    "speechStart": 30.4,
+    "end": 53.3
+  },
+  {
+    "n": 2,
+    "title": "Where work comes from",
+    "step": null,
+    "chapter": "Where work comes from",
+    "start": 53.3,
+    "titleStart": 53.3,
+    "speechStart": 53.3,
+    "end": 76.7
+  },
+  {
+    "n": 3,
+    "title": "Agents work overnight",
+    "step": null,
+    "chapter": "Agents work overnight",
+    "start": 76.7,
+    "titleStart": 76.7,
+    "speechStart": 76.7,
+    "end": 94.2
+  },
+  {
+    "n": 4,
+    "title": "People decide in the morning",
+    "step": null,
+    "chapter": "People decide in the morning",
+    "start": 94.2,
+    "titleStart": 94.2,
+    "speechStart": 94.2,
+    "end": 116.3
+  },
+  {
+    "n": 5,
+    "title": "Self-improvement loop",
+    "step": null,
+    "chapter": "Self-improvement loop",
+    "start": 116.3,
+    "titleStart": 116.3,
+    "speechStart": 116.3,
+    "end": 128.6
+  },
+  {
+    "n": 6,
+    "title": "An honest look at workload",
+    "step": null,
+    "chapter": "An honest look at workload",
+    "start": 128.6,
+    "titleStart": 128.6,
+    "speechStart": 128.6,
+    "end": 144.2
+  },
+  {
+    "n": 7,
+    "title": "People remain involved",
+    "step": null,
+    "chapter": "People remain involved",
+    "start": 144.2,
+    "titleStart": 144.2,
+    "speechStart": 144.2,
+    "end": 174.3
+  }
+]

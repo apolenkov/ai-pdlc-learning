@@ -5,6 +5,7 @@ import { join, relative } from 'node:path';
 
 export const MEDIA_RELEASE =
   'https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/';
+const PUBLIC_SITE_ROOT = 'https://apolenkov.github.io/ai-pdlc-learning/';
 
 const SCHEME_SLASHES = /^(?:[a-z][a-z\d+.-]*:)?\/\//iu;
 /* Not a file the browser fetches from a place: inline data, in-page anchors, a value that starts with a run-time
@@ -24,12 +25,21 @@ const leaves = (raw: string, base?: string): boolean => {
   if (!url || INERT.test(url)) return false;
   if (SCHEME_SLASHES.test(url)) {
     try {
-      return !new URL(url.startsWith('//') ? `https:${url}` : url).href.startsWith(MEDIA_RELEASE);
+      const resolved = new URL(url.startsWith('//') ? `https:${url}` : url);
+      return !(
+        resolved.href.startsWith(MEDIA_RELEASE) || resolved.href.startsWith(PUBLIC_SITE_ROOT)
+      );
     } catch {
       return true;
     }
   }
-  if (url.startsWith('/')) return true;
+  if (url.startsWith('/')) {
+    try {
+      return !new URL(url, PUBLIC_SITE_ROOT).href.startsWith(PUBLIC_SITE_ROOT);
+    } catch {
+      return true;
+    }
+  }
   if (base === undefined || /^[a-z][a-z\d+.-]*:/iu.test(url)) return false;
   // The browser's own resolution: it also reads «%2e%2e» and «\» as a parent segment.
   try {
