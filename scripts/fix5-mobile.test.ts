@@ -152,15 +152,22 @@ const lessonFilmAvailability = async (t: TestContext): Promise<Map<string, boole
   const filmPages = new Map<string, boolean>();
   for (const spec of GUIDE_VIDEOS) {
     if (spec.extra) continue;
-    const { file } = await readVideoManifest(undefined, spec);
-    const available = localFilms.has(file);
-    for (const locale of SUPPORTED_LOCALES)
-      filmPages.set(
-        `${locale.code}/${spec.page}`,
-        available && 'videoLocale' in locale && Boolean(locale.videoLocale),
-      );
-    if (!available)
-      await t.test(`${spec.page}: #lesson-video`, { skip: `local film missing: ${file}` });
+    const manifest = await readVideoManifest(undefined, spec);
+    const missing = new Set<string>();
+    for (const locale of SUPPORTED_LOCALES) {
+      const audioLocale = 'videoLocale' in locale ? locale.videoLocale : undefined;
+      const file =
+        audioLocale === 'en'
+          ? (manifest.localized?.en?.video?.file ?? manifest.file)
+          : manifest.file;
+      const available = Boolean(audioLocale) && localFilms.has(file);
+      filmPages.set(`${locale.code}/${spec.page}`, available);
+      if (audioLocale && !available) missing.add(file);
+    }
+    for (const file of missing)
+      await t.test(`${spec.page}: #lesson-video (${file})`, {
+        skip: `local film missing: ${file}`,
+      });
   }
   return filmPages;
 };
