@@ -15,7 +15,7 @@ The Credit department asks the calculator to show results only for amounts the b
 
 ## Outcome
 
-The calculator gets its boundaries from the bank system: a minimum of 10 000 ₽ and a maximum of 100 000 000 ₽. Amounts within the boundaries are calculated as before. An amount outside the boundaries is an error, and a dash replaces every result, however many there are. The boundaries are not entered manually. The calculator gets them from the bank system.
+The calculator gets its boundaries from the bank system: a minimum of 10,000 ₽ and a maximum of 100,000,000 ₽. Amounts within the boundaries are calculated as before. An amount outside the boundaries is an error, and a dash replaces every result, however many there are. The boundaries are not entered manually. The calculator gets them from the bank system.
 
 ## Boundaries
 
@@ -25,7 +25,7 @@ Do not change the limits themselves. The bank sets them in its system. Do not ch
 
 Checks for the future implementation:
 
-- 10 001 ₽, 0%, 2 months: a calculation is shown, with a payment of 5 001 ₽.
+- 10,001 ₽, 0%, 2 months: a calculation is shown, with a payment of 5,001 ₽.
 - 101 ₽: an error and a dash are shown.
 - The bank system’s limit changes: after an agreed refresh, the calculator applies the new value without changing the formula.
 

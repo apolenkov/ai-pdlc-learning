@@ -70,6 +70,7 @@ export const steps: LearnerStep[] = [
       label: 'Пара веток запроса на слияние',
       content:
         'source (исходная ветка): course/your_login/stage-2-reset\nbase (целевая ветка): course/your_login/stage-1-error-result\nОжидаемая разница (diff): добавления шага 2 поверх опубликованного шага 1.',
+      i18nPre: 'template',
     },
     mockup: {
       kind: 'gitlab-new-mr',

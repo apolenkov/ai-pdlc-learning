@@ -1,4 +1,4 @@
-# Intent Template for the “Intent and Plan” Course
+# intent.md Template for the “Intent and Plan” Course
 
 This template extends the analysis course template. It keeps the same header and sections, adds measurement fields under “Success Measures,” and adds “Change Plan” and “Risks.” The Product owner writes and accepts the document. The analyst helps and opens the MR from their own account.
 

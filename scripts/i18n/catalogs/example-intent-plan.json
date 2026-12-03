@@ -37,7 +37,7 @@
   "Команда разработки": "Development team",
   "Нет": "None",
   "После расчёта замена срока на 1,5 месяца убирает старый платёж, показывает сообщение и «—»": "After a calculation, changing the term to 1.5 months removes the stale payment, shows a message, and displays “—”",
-  "Сброс формы к исходным значениям из обращения: 3 000 000 ₽, 16%, 240 месяцев; ошибки и результат убираются, расчёт сам не запускается": "Reset the form to the initial values from the request: 3 000 000 ₽, 16%, 240 months; clear errors and results without starting a calculation",
+  "Сброс формы к исходным значениям из обращения: 3 000 000 ₽, 16%, 240 месяцев; ошибки и результат убираются, расчёт сам не запускается": "Reset the form to the initial values from the request: 3,000,000 ₽, 16%, 240 months; clear errors and results without starting a calculation",
   "Клиент возвращает форму к исходным значениям и начинает заново": "The customer can restore the initial values and start over",
   "Нет; порядок после change-1 — решение владельца (условие учебного примера)": "None; the product owner decides whether this follows change-1 (learning example condition)",
   "Сброс после расчёта и после ошибки возвращает исходные значения; повторный сброс сохраняет состояние": "Resetting after a calculation or an error restores the initial values; resetting again preserves the state",

@@ -40,6 +40,7 @@ await test('English runtime translates initial and later UI while preserving com
   await page.evaluate(() => {
     window.courseEnglishDictionary = {
       'Read the next step': 'Continue to the next step',
+      Скопировать: 'Copy',
       'Open example': 'Open the example',
       'Example diagram': 'English diagram',
       'npm test': 'run the tests',
@@ -106,6 +107,34 @@ await test('English runtime translates initial and later UI while preserving com
 
   assert.equal(await page.$eval('#command', (node) => node.textContent), 'npm test');
   assert.equal(await page.$eval('#command code', (node) => node.textContent), 'npm test');
+});
+
+await test('English runtime translates a dynamic copy label through the page dictionary', async (t) => {
+  const bundle = await build({
+    absWorkingDir: process.cwd(),
+    entryPoints: ['scripts/i18n/runtime-entry.ts'],
+    bundle: true,
+    platform: 'browser',
+    format: 'iife',
+    write: false,
+  });
+  const browser = await puppeteer.launch({ executablePath: await findChrome(), headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.setContent(
+    '<html lang="en"><body><button id="copy" aria-label="Скопировать: Label from the dictionary">Copy</button></body></html>',
+  );
+  await page.evaluate(() => {
+    window.courseEnglishDictionary = {
+      Скопировать: 'Copy',
+      'Label from the dictionary': 'Translated label',
+    };
+  });
+  await page.addScriptTag({ content: bundle.outputFiles[0]!.text });
+  assert.equal(
+    await page.$eval('#copy', (node) => node.getAttribute('aria-label')),
+    'Copy: Translated label',
+  );
 });
 
 await test('runtime accepts another locale without running English rules on Russian pages', async (t) => {
@@ -179,4 +208,35 @@ await test('runtime accepts another locale without running English rules on Russ
       'Время хранится только в этом браузере и никуда не отправляется; считается, пока вкладка на экране.',
     'English-only generated text rules do not run for other locales',
   );
+});
+
+await test('English runtime translates a marked prompt whose text a page enhancement split', async (t) => {
+  const bundle = await build({
+    absWorkingDir: process.cwd(),
+    entryPoints: ['scripts/i18n/runtime-entry.ts'],
+    bundle: true,
+    platform: 'browser',
+    format: 'iife',
+    write: false,
+  });
+  const browser = await puppeteer.launch({ executablePath: await findChrome(), headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  // The site wraps "--" in a nobr span, so the prompt arrives as several text nodes.
+  await page.setContent(
+    '<html lang="en"><body><pre id="prompt" data-i18n-pre="prompt"><code>Сравни git diff main...HEAD <span class="nobr-flag">--</span> spec.md и остановись.</code></pre><p id="after">Готово</p></body></html>',
+  );
+  await page.evaluate(() => {
+    window.courseEnglishDictionary = {
+      'Сравни git diff main...HEAD -- spec.md и остановись.':
+        'Compare git diff main...HEAD -- spec.md and stop.',
+      Готово: 'Done',
+    };
+  });
+  await page.addScriptTag({ content: bundle.outputFiles[0]!.text });
+  assert.equal(
+    await page.$eval('#prompt', (node) => node.textContent),
+    'Compare git diff main...HEAD -- spec.md and stop.',
+  );
+  assert.equal(await page.$eval('#after', (node) => node.textContent), 'Done');
 });

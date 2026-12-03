@@ -139,8 +139,7 @@ records a single approval,
 and the status becomes “accepted”.
 
 00:02:16.092 --> 00:02:20.408
-The word “accepted” isn't enough: the handoff
-to analysis is a separate entry.
+One word, “accepted”, is not enough: the handoff to analysis needs a separate entry.
 
 00:02:20.428 --> 00:02:23.350
 It states who accepted

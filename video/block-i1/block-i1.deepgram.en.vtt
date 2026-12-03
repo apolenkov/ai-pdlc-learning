@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00:00.025 --> 00:00:02.750
+An email arrives: “Add a ‘Clear’ button.”
+
+00:00:03.004 --> 00:00:05.795
+No effect is named, no boundaries are named.
+
+00:00:05.820 --> 00:00:10.018
+A month later, the argument starts: “We didn't ask for this.”
+
+00:00:10.043 --> 00:00:14.197
+By the end of this video, you'll replace such an email with an Intent record:
+
+00:00:14.222 --> 00:00:19.036
+the problem in the user's words, the effect with a number and a check date, and boundaries.
+
+00:00:19.061 --> 00:00:21.830
+The record lives in the shared version history
+
+00:00:21.855 --> 00:00:24.800
+next to the code and reads the same to people and models.
+
+00:00:24.825 --> 00:00:28.510
+An Intent record answers three questions before work starts:
+
+00:00:28.535 --> 00:00:33.633
+what the person's problem is, what effect we expect, what we leave alone.
+
+00:00:33.658 --> 00:00:36.108
+The email asks for a ready-made solution.
+
+00:00:36.133 --> 00:00:40.414
+The record captures the problem and effect, and leaves the solution to the team.
+
+00:00:40.439 --> 00:00:46.309
+Shared version history remembers who changed the document, when, and which version was accepted.
+
+00:00:46.334 --> 00:00:49.843
+By the end of this video, you'll fill in the start of the record:
+
+00:00:49.868 --> 00:00:53.200
+the problem, the outcome, and signs of success.
+
+00:00:53.225 --> 00:00:56.698
+Let's look at the calculator request and the answers to questions.
+
+00:00:56.723 --> 00:01:00.425
+The email contains a ready-made solution: a “Clear” button.
+
+00:01:00.450 --> 00:01:03.671
+It doesn't answer three questions: whose problem this is,
+
+00:01:03.696 --> 00:01:07.170
+what will change for the person, and how we'll check the result.
+
+00:01:07.195 --> 00:01:10.256
+The effect has no number, and no boundaries are named.
+
+00:01:10.281 --> 00:01:12.840
+Everyone reads such an email their own way.
+
+00:01:12.865 --> 00:01:17.755
+So an argument a month later is almost inevitable: everyone remembers it differently.
+
+00:01:17.780 --> 00:01:20.225
+Find the ready-made solution in the email,
+
+00:01:20.250 --> 00:01:24.500
+the missing effect and the missing boundaries: that's the guide's first task.
+
+00:01:24.525 --> 00:01:26.084
+Let's open the Intent record.
+
+00:01:26.340 --> 00:01:28.592
+The problem is stated in the user's words:
+
+00:01:28.617 --> 00:01:33.077
+after invalid input, the customer sees the old payment and gets confused.
+
+00:01:33.102 --> 00:01:35.289
+We don't include the solution in the problem.
+
+00:01:35.314 --> 00:01:39.081
+Outcome: the customer sees that the calculation didn't run
+
+00:01:39.106 --> 00:01:40.990
+and understands which field to fix.
+
+00:01:41.015 --> 00:01:44.674
+The effect has a number: 42 requests a week today,
+
+00:01:44.699 --> 00:01:48.185
+the target is 25 requests a week by March.
+
+00:01:48.210 --> 00:01:51.913
+Both numbers are training values; they're made up.
+
+00:01:51.938 --> 00:01:55.337
+The number has a review deadline and a measurement method:
+
+00:01:55.362 --> 00:01:57.874
+where the number comes from and who checks it on time.
+
+00:01:57.899 --> 00:02:00.627
+No number? Record the measurement method,
+
+00:02:00.652 --> 00:02:03.835
+the owner and the deadline, instead of inventing a value.
+
+00:02:03.860 --> 00:02:06.609
+A critical gap becomes a condition for approval
+
+00:02:06.634 --> 00:02:09.384
+or a reason to return the document to the product owner.
+
+00:02:09.409 --> 00:02:12.917
+The second weak option: “Add a ‘term in years’ field”
+
+00:02:12.942 --> 00:02:17.900
+— rewrite it yourself by the same rule: problem, number with a deadline, boundary.
+
+00:02:17.925 --> 00:02:20.538
+The product owner writes the record and approves it,
+
+00:02:21.190 --> 00:02:25.687
+because whoever owns the product knows the effect and the boundaries.
+
+00:02:25.712 --> 00:02:31.809
+The analyst helps: asks questions, clarifies boundaries, checks measurability.
+
+00:02:31.834 --> 00:02:37.531
+Separate help from decisions: the analyst or an agent prepares questions and drafts,
+
+00:02:37.556 --> 00:02:40.005
+the product owner confirms the meaning.
+
+00:02:40.030 --> 00:02:41.960
+The agent makes no decisions.
+
+00:02:41.985 --> 00:02:45.093
+Without the owner, the meaning loses its author,
+
+00:02:45.118 --> 00:02:48.225
+so only the owner can confirm changes to the meaning.
+
+00:02:48.250 --> 00:02:53.100
+Remember the order: the owner writes, the analyst helps, one approval.
+
+00:02:53.125 --> 00:02:57.301
+The start of the record is ready: the problem without a solution,
+
+00:02:57.326 --> 00:03:00.902
+the result and the effect with a number and a review deadline.
+
+00:03:00.927 --> 00:03:04.695
+Keep these three sections in your record and check them against the guide's list.
+
+00:03:04.720 --> 00:03:09.928
+But the boundaries aren't named yet: who the change affects and what we leave alone.
+
+00:03:09.953 --> 00:03:12.881
+Next: “Boundaries and questions”.

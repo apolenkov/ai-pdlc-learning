@@ -34,11 +34,12 @@ const printScript = `<script>
   </script>`;
 
 const addCopyButtons = (content: string): string =>
-  content.replace(
-    /<pre>([\s\S]*?)<\/pre>/gu,
-    (_pre, code: string) =>
-      `<div class="terminal-copy"><div class="example-toolbar"><button type="button" class="copy-example">Скопировать</button></div><pre tabindex="0">${code}</pre><span class="copy-status" role="status" aria-live="polite"></span></div>`,
-  );
+  content.replace(/<pre>([\s\S]*?)<\/pre>/gu, (_pre, code: string) => {
+    const marker = code.startsWith('<code class="language-markdown"># EXP-001:')
+      ? ' data-i18n-pre="template"'
+      : '';
+    return `<div class="terminal-copy"><div class="example-toolbar"><button type="button" class="copy-example">Скопировать</button></div><pre tabindex="0"${marker}>${code}</pre><span class="copy-status" role="status" aria-live="polite"></span></div>`;
+  });
 
 /** The tracked Markdown is the only content source; raw HTML diagrams are intentional. */
 export const renderMetarepositoryGuide = (markdown: string): string => {

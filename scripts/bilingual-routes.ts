@@ -59,6 +59,7 @@ const CATALOGS_BY_PAGE: Readonly<Record<string, readonly string[]>> = {
     'top-corporate-04',
     'top-corporate-05',
     'top-corporate-06',
+    'top-corporate-copy',
     'shared-ui',
   ],
   'analytics-process-sdd.html': ['top-deck-01', 'top-deck-02', 'top-deck-03', 'shared-ui'],

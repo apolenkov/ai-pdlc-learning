@@ -44,12 +44,14 @@ export const steps: LearnerStep[] = [
     ],
     example: {
       label: 'Сообщение модели перед сохранением версии',
+      i18nPre: 'prompt',
       content:
         'В текущем requirements root проверь limit-credit-amount: strict OpenSpec validation с явным Store id sdd-credit-calculator-product-meta, проверку проекта и чистоту diff. Покажи отдельно команду, exit code и результат каждой проверки. При ошибке остановись; ничего не коммить, не отправляй, код и Apply не запускай.',
     },
     examples: [
       {
         label: 'Поля запроса на слияние',
+        i18nPre: 'template',
         content:
           'source: course/<LOGIN>/stage-4-amount-limits\nbase: <IMPORT_BASE_BRANCH>\nслияние в общую main: нет\nПеренос в код (Apply): не выполнялся',
       },

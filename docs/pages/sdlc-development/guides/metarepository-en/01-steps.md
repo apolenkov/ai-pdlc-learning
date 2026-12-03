@@ -63,21 +63,21 @@ Repeat for the second affected repository, using its own branch, path, and SHA. 
 Copy the template into the change description. An empty required field means the work is not ready to start. Each affected code repository needs its own entry; one shared SHA does not fill them in.
 
 ```markdown
-# EXP-001: <наблюдаемый результат>
+# EXP-001: <observable outcome>
 
-Продукт: a
-Исходный запрос: <ссылка на задачу трекера>
-Владелец результата и ревьюер: <роли и согласованные участники>
-Store требований: <адрес product-specs, полный SHA коммита с утверждёнными требованиями>
-Контекст метарепозитория: <коммит>
-Репозиторий кода web и исходный SHA: <адрес, полный SHA>
-Репозиторий кода api и исходный SHA: <адрес, полный SHA>
-Рабочая ветка и каталог: <для каждого затронутого репозитория: ветка, абсолютный путь>
-Разрешено: <операции, каталоги, команды>
-Приёмка: <проверяемые примеры и источник ожиданий по каждому репозиторию>
-Пределы и остановка: <время, расходы, повторы, эскалация>
-Результат: <по каждому репозиторию: MR, проверенный SHA, ссылки на проверки>
-Выпуск: <по каждому сервису: версия и доказательство либо «ещё не выполнен»>
+Product: a
+Source request: <link to the tracker task>
+Outcome owner and reviewer: <roles and agreed participants>
+Requirements Store: <address of product-specs, full SHA of the approved requirements commit>
+Metarepository context: <commit>
+Code repository web and starting SHA: <address, full SHA>
+Code repository api and starting SHA: <address, full SHA>
+Working branch and directory: <for each affected repository: branch, absolute path>
+Allowed: <operations, directories, commands>
+Acceptance: <verifiable examples and source of expectations for each repository>
+Limits and stop conditions: <time, costs, retries, escalation>
+Outcome: <for each repository: MR, verified SHA, links to checks>
+Release: <for each service: version and evidence, or “not released yet”>
 ```
 
 ## Step 4. Prepare the change in OpenSpec {#change-example}

@@ -12,6 +12,30 @@ import { publishedTextProblems } from './published-text.ts';
 import { outsideRequests } from './site-requests.ts';
 import { GUIDE_VIDEO_DIR, sha256, verifyVideoAsset } from './video-manifest.ts';
 
+const landingVttCues = (source: string): { start: number; end: number; text: string }[] =>
+  source
+    .trim()
+    .split(/\r?\n\s*\r?\n/u)
+    .slice(1)
+    .map((block) => {
+      const lines = block.split(/\r?\n/u);
+      const timing = lines.find((line) => line.includes('-->'));
+      assert.ok(timing, 'landing cue has a timestamp');
+      const [start, end] = timing.split(' --> ').map((time) => {
+        const [hours, minutes, seconds] = time.split(':');
+        return Number(hours) * 3600 + Number(minutes) * 60 + Number(seconds);
+      });
+      assert.ok(start !== undefined && end !== undefined);
+      return {
+        start,
+        end,
+        text: lines
+          .slice(lines.indexOf(timing) + 1)
+          .join(' ')
+          .trim(),
+      };
+    });
+
 await test('the landing manifest pins the tracked poster, captions and chapter files', async () => {
   const root = resolve(import.meta.dirname, '..');
   const source = dirname(join(root, LANDING_VIDEO.manifest));
@@ -25,6 +49,40 @@ await test('the landing manifest pins the tracked poster, captions and chapter f
     localized!.en.chapters,
   ])
     verifyVideoAsset(await readFile(join(source, asset.file)), asset);
+  assert.equal(localized!.en.video?.file, 'landing-route.deepgram.en.mp4');
+  assert.equal(localized!.en.captions.file, 'landing-route.deepgram.en.vtt');
+  const baselineCues = landingVttCues(await readFile(join(source, 'landing-route.en.vtt'), 'utf8'));
+  const deepgramCues = landingVttCues(
+    await readFile(join(source, localized!.en.captions.file), 'utf8'),
+  );
+  assert.equal(
+    deepgramCues.length,
+    17,
+    'Deepgram landing subtitles map to the 17 synthesized cue slots',
+  );
+  assert.deepEqual(
+    deepgramCues.map((cue) => cue.text),
+    baselineCues.map((cue) => cue.text),
+    'Deepgram track keeps the approved EN cue text',
+  );
+  for (const [index, cue] of deepgramCues.entries()) {
+    const baseline = baselineCues[index];
+    assert.ok(baseline);
+    assert.equal(
+      cue.start,
+      baseline.start,
+      `landing cue ${index + 1} keeps its composed start slot`,
+    );
+    assert.ok(cue.end > cue.start, `landing cue ${index + 1} has positive duration`);
+    assert.ok(cue.end <= 70.6, `landing cue ${index + 1} ends within the video`);
+    if (index < 16)
+      assert.equal(cue.end, baseline.end, `landing cue ${index + 1} keeps its slot end`);
+  }
+  assert.equal(
+    deepgramCues.at(-1)?.end,
+    70.228,
+    'cue 17 ends when its 3.408-second composed speech ends (66.820 + 3.408), before 0.372 seconds of trailing silence',
+  );
   const chapters = await readFile(join(source, tracks.chapters.file), 'utf8');
   assert.deepEqual(
     chapters
@@ -69,7 +127,11 @@ async function writeFixture(root: string) {
     },
     localized: {
       en: {
-        captions: { ...describe('overview.en.vtt', captionsEn), kind: 'captions', srclang: 'en' },
+        captions: {
+          ...describe('overview.deepgram.en.vtt', captionsEn),
+          kind: 'captions',
+          srclang: 'en',
+        },
         chapters: { ...describe('sections.en.vtt', chaptersEn), kind: 'chapters', srclang: 'en' },
         video: {
           ...describe('overview.en.mp4', mp4En),
@@ -107,7 +169,7 @@ async function assertEnglishOutput(
   assert.ok(figure);
   assert.match(
     figure,
-    /label="English captions" src="\.\/media\/landing-route\/overview\.en\.vtt" default/u,
+    /label="English captions" src="\.\/media\/landing-route\/overview\.deepgram\.en\.vtt" default/u,
   );
   assert.match(figure, /srclang="en"/u);
   assert.match(figure, /Course home overview/u);

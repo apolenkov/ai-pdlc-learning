@@ -26,11 +26,11 @@ The customer sees that no calculation was performed, understands which field to 
 
 - Do not change the formula, fees, insurance, early repayment, or payment schedule.
 - Do not connect to other bank systems. Their limits belong to a separate future request.
-- Use the agreed initial values for reset: 3 000 000 ₽, 16%, and 240 months. Reset clears errors and the result. It does not start a new calculation automatically.
+- Use the agreed initial values for reset: 3,000,000 ₽, 16%, and 240 months. Reset clears errors and the result. It does not start a new calculation automatically.
 
 ## Success Measures
 
-- After calculating 120 000 ₽, 0%, and 12 months, the result is 10 000 ₽. If the term is changed to 1.5 months, the old payment disappears, a message appears by the term field, and “—” replaces the result.
+- After calculating 120,000 ₽, 0%, and 12 months, the result is 10,000 ₽. If the term is changed to 1.5 months, the old payment disappears, a message appears by the term field, and “—” replaces the result.
 - After a calculation or an error, reset restores the initial values, clears errors, and leaves “—”. Resetting again preserves this state.
 - Two years and 24 months produce the same calculation term.
 

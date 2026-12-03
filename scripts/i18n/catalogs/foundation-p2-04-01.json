@@ -25,7 +25,7 @@
   "После решения в браузере в вашей копии на компьютере ещё прежняя история.": "After you resolve it in the browser, your copy on the computer still has the old history.",
   "После слияния: main": "After merge: main",
   "После совместной части тот же MR слит, а main на компьютере содержит пункт о пределе в 10 000 строк. Если часть в GitLab не выполнялась, отметьте только результат шагов на компьютере.": "After the shared part, the same MR is merged and main on your computer contains the 10,000-row limit item. If you skipped the GitLab part, check off only the result of the computer steps.",
-  "После шагов 1–7 в истории четыре Commit; черновик.txt существует на компьютере вне Git.": "After steps 1–7, the history has four Commits; черновик.txt exists on the computer outside Git.",
+  "После шагов 1–7 в истории четыре Commit; черновик.txt существует на компьютере вне Git.": "After steps 1–7, the history contains four Commit entries; черновик.txt exists on the computer outside Git.",
   "После шагов на компьютере в main при пустом результате кнопка выгрузки неактивна; первый текст доступен в истории.": "After the computer steps, main says the export button is disabled when the result is empty; the first text is available in the history.",
   "После Commit выберите там же main — вернётся прежний текст.": "After the Commit, select main in the same place — the previous text comes back.",
   "После Commit новой границы переключение на main возвращает прежний текст. Это две ветки, а не две копии intent.md.": "After the Commit of the new boundary, switching to main brings back the previous text. These are two branches, not two copies of intent.md.",

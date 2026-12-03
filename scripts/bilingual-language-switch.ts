@@ -38,6 +38,10 @@ export const LANGUAGE_SWITCH_CSS = `
   z-index: 2147483647 !important;
 }
 .site-topbar:has(.language-switch[open]) .site-topbar__identity { overflow: visible; }
+.site-page-actions:has(.language-switch[open]) {
+  contain: none !important;
+  overflow: visible !important;
+}
 .catalog-frame:has(.language-switch[open]),
 .shell:has(.language-switch[open]),
 .site-frame:has(.language-switch[open]) { z-index: 2147483647 !important; }

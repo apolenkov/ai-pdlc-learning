@@ -29,6 +29,7 @@ export const steps: LearnerStep[] = [
       label: 'Описание Jira',
       content:
         'Вход: ветка course/your_login/stage-1-error-result в моём форке — личной копии репозитория на сервере.\nЦель: сохранить пять сценариев шага 1 и добавить сброс формы.\nРезультат: запрос шага 2 → ветка шага 1 (в GitLab — Merge Request, MR). Одобрение дают люди после меня, модель его не ставит и не запрашивает.\nОдна ссылка на изменение: сначала ветка шага 1, затем запрос шага 2.',
+      i18nPre: 'template',
     },
     figure: {
       html: '<figure class="course-figure course-figure--wide"><svg viewBox="0 0 1200 132" role="img" aria-labelledby="r2-input-title r2-input-desc"><title id="r2-input-title">Замысел → проверка изменения</title><desc id="r2-input-desc">Сброс формы — следующая часть того же замысла. Требования проверяют в\u00a0версии шага 2, задача связывает статус и\u00a0результат.</desc><g><rect x="12" y="18" width="280.5" height="96" rx="12" fill="#fffdf8" stroke="#216650"/><text x="24" y="48" class="course-figure__title" style="font-size:18px">Замысел</text><text x="24" y="78" class="course-figure__small">смысл сброса</text></g><path d="M295.5 64h12m-5-5 5 5-5 5" stroke="#216650" fill="none"/><g><rect x="310.5" y="18" width="280.5" height="96" rx="12" fill="#fffdf8" stroke="#216650"/><text x="322.5" y="48" class="course-figure__title" style="font-size:18px">Шаг 1</text><text x="322.5" y="78" class="course-figure__small">принятые сценарии</text></g><path d="M594 64h12m-5-5 5 5-5 5" stroke="#216650" fill="none"/><g><rect x="609" y="18" width="280.5" height="96" rx="12" fill="#fffdf8" stroke="#216650"/><text x="621" y="48" class="course-figure__title" style="font-size:18px">Шаг 2</text><text x="621" y="78" class="course-figure__small">проверенный черновик</text></g><path d="M892.5 64h12m-5-5 5 5-5 5" stroke="#216650" fill="none"/><g><rect x="907.5" y="18" width="280.5" height="96" rx="12" fill="#fffdf8" stroke="#216650"/><text x="919.5" y="48" class="course-figure__title" style="font-size:18px">Ревью</text><text x="919.5" y="78" class="course-figure__small">согласование версии</text></g></svg><figcaption>Сброс формы — следующая часть того же замысла. Требования проверяют в\u00a0версии шага 2 курса, задача связывает статус и\u00a0результат.</figcaption></figure>',
@@ -54,6 +55,7 @@ export const steps: LearnerStep[] = [
       label: 'Ожидаемое состояние перед созданием ветки',
       content:
         'папка: ai-pdlc-learning-stage-1\nтекущая ветка: course/your_login/stage-1-error-result\nновая ветка: course/your_login/stage-2-reset\nизменений в Source Control нет',
+      i18nPre: 'template',
     },
     screenshots: [
       {

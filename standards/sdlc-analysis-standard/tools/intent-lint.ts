@@ -2,9 +2,8 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-// Структурная проверка intent.md этапа «Намерение и план».
-// Смысл не проверяется: структура ≠ смысл; рецензент проверяет,
-// что описана проблема, а не решение.
+// Structural checks only: the linter does not assess whether a section describes
+// a problem, rather than a solution. Reviewers check meaning.
 
 export type IntentLintMode = 'analysis' | 'stage1';
 
@@ -13,28 +12,138 @@ export interface IntentViolation {
   readonly message: string;
 }
 
-const headerFields = ['Инициатор', 'Владелец решения', 'Состояние', 'Источник'] as const;
-const assistantField = 'Помощник (аналитик)';
-const analysisSections = [
-  'Проблема',
-  'Результат',
-  'Границы',
-  'Признаки успеха',
-  'Открытые вопросы',
-] as const;
-const measurementFields = [
-  'Метрика',
-  'До',
-  'Цель',
-  'Срок проверки',
-  'Способ измерения',
-  'Ответственный',
-] as const;
-const planSection = 'План изменений';
-const risksSection = 'Риски';
+interface SectionLabels {
+  readonly problem: string;
+  readonly outcome: string;
+  readonly boundaries: string;
+  readonly success: string;
+  readonly questions: string;
+  readonly plan: string;
+  readonly risks: string;
+}
+
+interface IntentMessages {
+  readonly headerMissing: (field: string) => string;
+  readonly placeholderField: (field: string) => string;
+  readonly placeholderSection: (section: string) => string;
+  readonly placeholderPlanRow: (id: string) => string;
+  readonly sectionMissing: (section: string) => string;
+  readonly measurementMissing: (section: string, field: string) => string;
+  readonly undefinedReason: (field: string, undefinedTerm: string) => string;
+  readonly planMissing: (section: string) => string;
+  readonly planRowShort: () => string;
+  readonly planId: (id: string) => string;
+  readonly duplicateId: (id: string) => string;
+  readonly emptyCell: (id: string) => string;
+  readonly mixedLanguage: () => string;
+  readonly summary: (count: number, mode: IntentLintMode) => string;
+  readonly success: (mode: IntentLintMode) => string;
+}
+
+interface LanguageRules {
+  readonly headerFields: readonly string[];
+  readonly assistantField: string;
+  readonly sections: SectionLabels;
+  readonly measurementFields: readonly string[];
+  readonly undefinedPattern: RegExp;
+  readonly undefinedTerm: string;
+  readonly reasonPattern: RegExp;
+  readonly messages: IntentMessages;
+}
+
+const LANGUAGE_RULES = {
+  ru: {
+    headerFields: ['Инициатор', 'Владелец решения', 'Состояние', 'Источник'],
+    assistantField: 'Помощник (аналитик)',
+    sections: {
+      problem: 'Проблема',
+      outcome: 'Результат',
+      boundaries: 'Границы',
+      success: 'Признаки успеха',
+      questions: 'Открытые вопросы',
+      plan: 'План изменений',
+      risks: 'Риски',
+    },
+    measurementFields: [
+      'Метрика',
+      'До',
+      'Цель',
+      'Срок проверки',
+      'Способ измерения',
+      'Ответственный',
+    ],
+    undefinedPattern: /не\s+определ[её]н[оаы]?/iu,
+    undefinedTerm: 'не определено',
+    reasonPattern: /[-—:][\s\S]*\S/u,
+    messages: {
+      headerMissing: (field) => `Шапка без поля «${field}» или поле пустое.`,
+      placeholderField: (field) => `Поле «${field}» содержит заглушку <…>.`,
+      placeholderSection: (section) => `Раздел «${section}» содержит заглушку <…>.`,
+      placeholderPlanRow: (id) => `Строка «${id}» содержит заглушку <…>.`,
+      sectionMissing: (section) => `Раздел «${section}» отсутствует или пустой.`,
+      measurementMissing: (section, field) => `«${section}» без поля «${field}» или поле пустое.`,
+      undefinedReason: (field, term) =>
+        `Поле «${field}»: «${term}» допустимо только с причиной после тире или двоеточия.`,
+      planMissing: (section) => `Раздел «${section}» без таблицы изменений.`,
+      planRowShort: () => 'Строка «Плана изменений» короче шести ячеек.',
+      planId: (id) => `Идентификатор «${id}» не вида change-N.`,
+      duplicateId: (id) => `Идентификатор «${id}» повторяется.`,
+      emptyCell: (id) => `Строка «${id}» содержит пустую ячейку.`,
+      mixedLanguage: () => 'В шаблоне намерения смешаны языки.',
+      summary: (count, mode) => `intent lint: ${count} нарушений (режим ${mode})`,
+      success: (mode) => `intent lint passed (режим ${mode})`,
+    },
+  },
+  en: {
+    headerFields: ['Initiator', 'Decision owner', 'Status', 'Source'],
+    assistantField: 'Assistant (analyst)',
+    sections: {
+      problem: 'Problem',
+      outcome: 'Outcome',
+      boundaries: 'Boundaries',
+      success: 'Success Measures',
+      questions: 'Open Questions',
+      plan: 'Change Plan',
+      risks: 'Risks',
+    },
+    measurementFields: [
+      'Metric',
+      'Baseline',
+      'Target',
+      'Review date',
+      'Measurement method',
+      'Owner',
+    ],
+    undefinedPattern: /\bnot\s+determined\b/iu,
+    undefinedTerm: 'not determined',
+    reasonPattern: /[-—:;][\s\S]*\S/u,
+    messages: {
+      headerMissing: (field) => `Header is missing field "${field}" or it is empty.`,
+      placeholderField: (field) => `Field "${field}" contains a placeholder <…>.`,
+      placeholderSection: (section) => `Section "${section}" contains a placeholder <…>.`,
+      placeholderPlanRow: (id) => `Change Plan row "${id}" contains a placeholder <…>.`,
+      sectionMissing: (section) => `Section "${section}" is missing or empty.`,
+      measurementMissing: (section, field) =>
+        `"${section}" is missing field "${field}" or it is empty.`,
+      undefinedReason: (field, term) =>
+        `Field "${field}": "${term}" is allowed only with a reason after a dash, colon, or semicolon.`,
+      planMissing: (section) => `Section "${section}" has no change table.`,
+      planRowShort: () => 'A "Change Plan" row has fewer than six cells.',
+      planId: (id) => `Identifier "${id}" must use the form change-N.`,
+      duplicateId: (id) => `Identifier "${id}" is repeated.`,
+      emptyCell: (id) => `The "${id}" row contains an empty cell.`,
+      mixedLanguage: () => 'Intent template mixes language markers.',
+      summary: (count, mode) => `intent lint: ${count} violations (mode ${mode})`,
+      success: (mode) => `intent lint passed (mode ${mode})`,
+    },
+  },
+} satisfies Record<string, LanguageRules>;
+
+export type IntentLanguage = keyof typeof LANGUAGE_RULES;
+
+const rulesFor = (language: IntentLanguage): LanguageRules => LANGUAGE_RULES[language];
 
 const placeholderPattern = /<[^<>\n]*>/u;
-const undefinedPattern = /не\s+определ[её]н[оаы]?/iu;
 const changeIdPattern = /^change-\d+$/u;
 
 interface Section {
@@ -42,15 +151,15 @@ interface Section {
   readonly body: string;
 }
 
-const escapeRegExp = (value: string): string =>
-  value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
+const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
 
 const parseSections = (markdown: string): Section[] => {
   const pattern = /^##\s+(.+?)\s*$/gmu;
   const matches = [...markdown.matchAll(pattern)];
   return matches.map((match, index) => {
     const start = (match.index ?? 0) + match[0].length;
-    const next = index + 1 < matches.length ? (matches[index + 1]?.index ?? markdown.length) : markdown.length;
+    const next =
+      index + 1 < matches.length ? (matches[index + 1]?.index ?? markdown.length) : markdown.length;
     return { title: match[1]?.trim() ?? '', body: markdown.slice(start, next) };
   });
 };
@@ -69,127 +178,196 @@ const fieldValue = (text: string, field: string): string | undefined => {
 };
 
 const splitRow = (line: string): string[] => {
-  const cells = line.trim().split('|').map((cell) => cell.trim());
+  const cells = line
+    .trim()
+    .split('|')
+    .map((cell) => cell.trim());
   if (cells[0] === '') cells.shift();
   if (cells[cells.length - 1] === '') cells.pop();
   return cells;
 };
 
-const lintHeader = (header: string, violations: IntentViolation[]): void => {
-  for (const field of headerFields) {
+const allSectionLabels = (rules: LanguageRules): string[] => Object.values(rules.sections);
+
+const startsField = (text: string, field: string): boolean =>
+  new RegExp(`^\\s*(?:(?:>\\s*)|(?:[-+*]\\s+))*${escapeRegExp(field)}\\s*:`, 'mu').test(text);
+
+const hasLanguageMarkers = (rules: LanguageRules, header: string, sections: Section[]): boolean =>
+  [...rules.headerFields, rules.assistantField].some((field) => startsField(header, field)) ||
+  allSectionLabels(rules).some((name) => findSection(sections, name) !== undefined);
+
+const selectLanguage = (
+  markdown: string,
+  sections: Section[],
+): { readonly language?: LanguageRules; readonly mixed: boolean } => {
+  const firstSection = markdown.search(/^##\s+.+?$/mu);
+  const header = firstSection === -1 ? markdown : markdown.slice(0, firstSection);
+  const detected = Object.values(LANGUAGE_RULES).filter((rules) =>
+    hasLanguageMarkers(rules, header, sections),
+  );
+  if (detected.length > 1) return { mixed: true };
+  return { language: detected[0] ?? rulesFor('ru'), mixed: false };
+};
+
+const lintHeader = (header: string, rules: LanguageRules, violations: IntentViolation[]): void => {
+  const { messages } = rules;
+  for (const field of rules.headerFields) {
     const value = fieldValue(header, field);
     if (value === undefined || value === '') {
-      violations.push({ rule: 'header-field', message: `Шапка без поля «${field}» или поле пустое.` });
+      violations.push({ rule: 'header-field', message: messages.headerMissing(field) });
     } else if (placeholderPattern.test(value)) {
-      violations.push({ rule: 'placeholder', message: `Поле «${field}» содержит заглушку <…>.` });
+      violations.push({ rule: 'placeholder', message: messages.placeholderField(field) });
     }
   }
-  const assistant = fieldValue(header, assistantField);
+  const assistant = fieldValue(header, rules.assistantField);
   if (assistant !== undefined && placeholderPattern.test(assistant)) {
-    violations.push({ rule: 'placeholder', message: `Поле «${assistantField}» содержит заглушку <…>.` });
+    violations.push({
+      rule: 'placeholder',
+      message: messages.placeholderField(rules.assistantField),
+    });
   }
 };
 
 const lintSections = (
   sections: Section[],
   names: readonly string[],
+  rules: LanguageRules,
   violations: IntentViolation[],
 ): Map<string, Section> => {
   const found = new Map<string, Section>();
   for (const name of names) {
     const section = findSection(sections, name);
     if (section === undefined || section.body.trim() === '') {
-      violations.push({ rule: 'empty-section', message: `Раздел «${name}» отсутствует или пустой.` });
+      violations.push({ rule: 'empty-section', message: rules.messages.sectionMissing(name) });
     } else {
       found.set(name, section);
       if (placeholderPattern.test(section.body)) {
-        violations.push({ rule: 'placeholder', message: `Раздел «${name}» содержит заглушку <…>.` });
+        violations.push({ rule: 'placeholder', message: rules.messages.placeholderSection(name) });
       }
     }
   }
   return found;
 };
 
-const hasReason = (value: string): boolean => {
+const hasReason = (value: string, undefinedPattern: RegExp, reasonPattern: RegExp): boolean => {
   const match = undefinedPattern.exec(value);
   if (match === null || match.index === undefined) return true;
-  return /[-—:][\s\S]*\S/u.test(value.slice(match.index + match[0].length));
+  return reasonPattern.test(value.slice(match.index + match[0].length));
 };
 
-const lintMeasurements = (body: string, violations: IntentViolation[]): void => {
-  for (const field of measurementFields) {
+const lintMeasurements = (
+  body: string,
+  rules: LanguageRules,
+  violations: IntentViolation[],
+): void => {
+  for (const field of rules.measurementFields) {
     const value = fieldValue(body, field);
     if (value === undefined || value === '') {
-      violations.push({ rule: 'measurement-field', message: `«Признаки успеха» без поля «${field}» или поле пустое.` });
+      violations.push({
+        rule: 'measurement-field',
+        message: rules.messages.measurementMissing(rules.sections.success, field),
+      });
     } else if (placeholderPattern.test(value)) {
-      violations.push({ rule: 'placeholder', message: `Поле «${field}» содержит заглушку <…>.` });
-    } else if (!hasReason(value)) {
+      violations.push({ rule: 'placeholder', message: rules.messages.placeholderField(field) });
+    } else if (!hasReason(value, rules.undefinedPattern, rules.reasonPattern)) {
       violations.push({
         rule: 'undefined-without-reason',
-        message: `Поле «${field}»: «не определено» допустимо только с причиной после тире или двоеточия.`,
+        message: rules.messages.undefinedReason(field, rules.undefinedTerm),
       });
     }
   }
 };
 
-const lintPlanTable = (body: string, violations: IntentViolation[]): void => {
+const lintPlanTable = (body: string, rules: LanguageRules, violations: IntentViolation[]): void => {
   const lines = body.split('\n').filter((line) => line.trim().startsWith('|'));
   if (lines.length < 3) {
-    violations.push({ rule: 'plan-table', message: 'Раздел «План изменений» без таблицы изменений.' });
+    violations.push({
+      rule: 'plan-table',
+      message: rules.messages.planMissing(rules.sections.plan),
+    });
     return;
   }
-  const rows = lines.slice(2).map(splitRow).filter((cells) => cells.length > 0);
+  const rows = lines
+    .slice(2)
+    .map(splitRow)
+    .filter((cells) => cells.length > 0);
   if (rows.length === 0) {
-    violations.push({ rule: 'plan-table', message: 'Раздел «План изменений» без таблицы изменений.' });
+    violations.push({
+      rule: 'plan-table',
+      message: rules.messages.planMissing(rules.sections.plan),
+    });
     return;
   }
   const seen = new Set<string>();
   for (const cells of rows) {
     if (cells.length < 6) {
-      violations.push({ rule: 'plan-table', message: 'Строка «Плана изменений» короче шести ячеек.' });
+      violations.push({ rule: 'plan-table', message: rules.messages.planRowShort() });
       continue;
     }
     const id = cells[0] ?? '';
     if (!changeIdPattern.test(id)) {
-      violations.push({ rule: 'plan-id', message: `Идентификатор «${id}» не вида change-N.` });
+      violations.push({ rule: 'plan-id', message: rules.messages.planId(id) });
     } else if (seen.has(id)) {
-      violations.push({ rule: 'duplicate-change-id', message: `Идентификатор «${id}» повторяется.` });
+      violations.push({ rule: 'duplicate-change-id', message: rules.messages.duplicateId(id) });
     } else {
       seen.add(id);
     }
     for (const cell of cells) {
       if (cell === '') {
-        violations.push({ rule: 'empty-plan-cell', message: `Строка «${id}» содержит пустую ячейку.` });
+        violations.push({ rule: 'empty-plan-cell', message: rules.messages.emptyCell(id) });
         break;
       }
       if (placeholderPattern.test(cell)) {
-        violations.push({ rule: 'placeholder', message: `Строка «${id}» содержит заглушку <…>.` });
+        violations.push({ rule: 'placeholder', message: rules.messages.placeholderPlanRow(id) });
         break;
       }
     }
   }
 };
 
-export const lintIntent = (markdown: string, mode: IntentLintMode = 'stage1'): IntentViolation[] => {
+export const lintIntent = (
+  markdown: string,
+  mode: IntentLintMode = 'stage1',
+): IntentViolation[] => {
   const violations: IntentViolation[] = [];
   const sections = parseSections(markdown);
+  const selected = selectLanguage(markdown, sections);
+  if (selected.mixed) {
+    return [{ rule: 'mixed-language', message: rulesFor('en').messages.mixedLanguage() }];
+  }
+  const rules = selected.language!;
+  const labels = rules.sections;
   const firstSection = markdown.search(/^##\s+.+?$/mu);
-  lintHeader(firstSection === -1 ? markdown : markdown.slice(0, firstSection), violations);
-  const found = lintSections(sections, analysisSections, violations);
+  lintHeader(firstSection === -1 ? markdown : markdown.slice(0, firstSection), rules, violations);
+  const found = lintSections(
+    sections,
+    [labels.problem, labels.outcome, labels.boundaries, labels.success, labels.questions],
+    rules,
+    violations,
+  );
   if (mode === 'stage1') {
-    const success = found.get('Признаки успеха');
-    if (success !== undefined) lintMeasurements(success.body, violations);
-    const plan = findSection(sections, planSection);
+    const success = found.get(labels.success);
+    if (success !== undefined) lintMeasurements(success.body, rules, violations);
+    const plan = findSection(sections, labels.plan);
     if (plan === undefined || plan.body.trim() === '') {
-      violations.push({ rule: 'empty-section', message: `Раздел «${planSection}» отсутствует или пустой.` });
+      violations.push({
+        rule: 'empty-section',
+        message: rules.messages.sectionMissing(labels.plan),
+      });
     } else {
-      lintPlanTable(plan.body, violations);
+      lintPlanTable(plan.body, rules, violations);
     }
-    const risks = findSection(sections, risksSection);
+    const risks = findSection(sections, labels.risks);
     if (risks === undefined || risks.body.trim() === '') {
-      violations.push({ rule: 'empty-section', message: `Раздел «${risksSection}» отсутствует или пустой.` });
+      violations.push({
+        rule: 'empty-section',
+        message: rules.messages.sectionMissing(labels.risks),
+      });
     } else if (placeholderPattern.test(risks.body)) {
-      violations.push({ rule: 'placeholder', message: `Раздел «${risksSection}» содержит заглушку <…>.` });
+      violations.push({
+        rule: 'placeholder',
+        message: rules.messages.placeholderSection(labels.risks),
+      });
     }
   }
   return violations;
@@ -217,14 +395,16 @@ if (invokedPath === import.meta.url) {
   }
   const mode = parseMode(process.argv.slice(2));
   const markdown = await readFile(resolve(file), 'utf8');
+  const selection = selectLanguage(markdown, parseSections(markdown));
+  const messages = selection.mixed ? rulesFor('en').messages : selection.language!.messages;
   const violations = lintIntent(markdown, mode);
   if (violations.length > 0) {
     for (const violation of violations) {
       process.stderr.write(`- [${violation.rule}] ${violation.message}\n`);
     }
-    process.stderr.write(`intent lint: ${violations.length} нарушений (режим ${mode})\n`);
+    process.stderr.write(`${messages.summary(violations.length, mode)}\n`);
     process.exitCode = 1;
   } else {
-    process.stdout.write(`intent lint passed (режим ${mode})\n`);
+    process.stdout.write(`${messages.success(mode)}\n`);
   }
 }

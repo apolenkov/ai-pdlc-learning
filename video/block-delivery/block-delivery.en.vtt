@@ -202,7 +202,7 @@ the task stays open and goes back to the original task.
 People must approve before merging.
 
 00:03:28.000 --> 00:03:33.027
-Code and requirements are in separate repositories, so there are two results.
+Code and requirements are in two separate repositories, so there are two results.
 
 00:03:33.047 --> 00:03:37.089
 Save separate versions for code and tests, and for task statuses.

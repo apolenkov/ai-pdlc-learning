@@ -12,5 +12,21 @@
     "lost": "утерян до сдачи Mac 25.11.2026: файла нет ни на Диске, ни локально; пин сохранён"
   },
   "duration": 174.3,
-  "note": "TASK-671: звук только из голоса (озвучка без музыки и SFX), видео побайтно прежнее, AAC-LC 48 кГц моно, около −16 LUFS; мастер 1080p — прежний микс (вне этапа)"
+  "note": "TASK-671: звук только из голоса (озвучка без музыки и SFX), видео побайтно прежнее, AAC-LC 48 кГц моно, около −16 LUFS; мастер 1080p — прежний микс (вне этапа)",
+  "localized": {
+    "en": {
+      "video": {
+        "file": "aa275e4cc216-block-dark-factory.deepgram.en.mp4",
+        "sha256": "aa275e4cc216990d1f4ed2c5c438666f75a7b9bbd1982fcec7c3837266734abc",
+        "size": 5079962,
+        "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/aa275e4cc216-block-dark-factory.deepgram.en.mp4",
+        "audio": "voice-only"
+      },
+      "captions": {
+        "file": "block-dark-factory.deepgram.en.vtt",
+        "sha256": "34d02eb51cf6f033e973cccecf660cca4abd7c9b34d3ac9b40f2cca62bf14f08",
+        "size": 3795
+      }
+    }
+  }
 }

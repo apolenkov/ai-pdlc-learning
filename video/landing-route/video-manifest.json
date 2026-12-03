@@ -41,14 +41,14 @@
   "localized": {
     "en": {
       "video": {
-        "file": "landing-route.en.mp4",
-        "sha256": "6380253124a3893173e55568fe4c82dedc36bd973dc857af7ff135bed7e6c540",
-        "size": 2688943,
-        "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/63802531-landing-route.en.mp4"
+        "file": "landing-route.deepgram.en.mp4",
+        "sha256": "4903607f8916b59f6c281a5c400cf083b17050046d266ed68060be17411f06c6",
+        "size": 2660044,
+        "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/4903607f-landing-route.deepgram.en.mp4"
       },
       "captions": {
-        "file": "landing-route.en.vtt",
-        "sha256": "6aa562cd7891af3118c5496053601963202d9342586e77427f06bb1abaad3142",
+        "file": "landing-route.deepgram.en.vtt",
+        "sha256": "c85ec79fb15b7319ae8cc50e12e32f82f6ec9916e07fed1146ab10923180005b",
         "size": 1526,
         "kind": "captions",
         "srclang": "en"

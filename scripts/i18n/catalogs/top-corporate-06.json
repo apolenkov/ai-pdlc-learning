@@ -28,7 +28,7 @@
   "либо": "or",
   "официальной инструкцией провайдера": "the provider's official instructions",
   "официальной инструкции по моделям": "official model instructions",
-  "Форма подключения провайдера в OpenCode Web. После ввода адреса и ключа из «Корпоративных ресурсов» отправьте «Ответь ровно: подключение работает» — модель должна ответить этой фразой.": "OpenCode Web provider setup form. After entering the URL and key from “Corporate resources,” send “Reply exactly: the connection works” — the model should respond with that phrase.",
+  "Форма подключения провайдера в OpenCode Web. После ввода адреса и ключа из «Корпоративных ресурсов» отправьте «Ответь ровно: подключение работает» — модель должна ответить этой фразой.": "OpenCode Web provider setup form. After entering the URL and key from “Company Resources,” send “Reply exactly: connection works” — the model should respond with that exact phrase.",
   "официальную страницу": "official page",
   "официальную инструкцию": "official instructions",
   "страницу загрузки VS Code": "VS Code download page",

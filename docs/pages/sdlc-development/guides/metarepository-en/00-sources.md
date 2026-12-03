@@ -39,7 +39,7 @@ api/                           # репозиторий кода
 └── …
 ```
 
-This is a flat layout for one product. Each code repository has its own address, branches, tests, CI, and SHA. `products/<p>/` holds context and links only; do not create a Store there. `openspec store setup` cannot run inside another Git repository, and the product Store is a separate repository. The names `product.yaml` and `services.lock.yaml`, along with their fields and update rules, follow this course convention. Repositories are linked through pointers, references, and standard Git operations. OpenSpec does not move or copy directories between repositories.
+This is a flat layout for one product. Each code repository has its own address, branches, tests, CI, and SHA. `products/<p>/` holds context and links only; do not create a Store there. `openspec store setup` cannot run inside another Git repository, and the product Store is a separate repository named `<продукт>-specs`. The names `product.yaml` and `services.lock.yaml`, along with their fields and update rules, follow this course convention. Repositories are linked through pointers, references, and standard Git operations. OpenSpec does not move or copy directories between repositories.
 
 ## README.md, AGENTS.md, and CONTEXT.md {#readme-agents}
 

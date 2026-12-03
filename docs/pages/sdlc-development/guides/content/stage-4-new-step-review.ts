@@ -23,6 +23,7 @@ export const steps: LearnerStep[] = [
       label: 'Независимая проверка · новая задача Kilo',
       content:
         'Сверь каждое ADDED-требование и сценарий в openspec/changes/add-monthly-payment/specs/credit-calculator/spec.md с intents/intent-0-monthly-payment.md и ответами владельца продукта в openspec/changes/add-monthly-payment/proposal.md.\nНайди требования без источника и вопросы без ответа. Проверь, что задачи реализации в tasks.md открыты.\nНичего не правь. Замечания — с файлом и строкой; по каждому объясни, какой источник отсутствует или чему противоречит текст.',
+      i18nPre: 'prompt',
     },
     gitNote: 'Для одобрения и слияния в GitLab команда Git не нужна.',
     result:

@@ -1,4 +1,8 @@
-export type GuideExample = { label: string; content: string };
+export type GuideExample = {
+  label: string;
+  content: string;
+  i18nPre?: 'prompt' | 'template';
+};
 export type LearnerScreenshot = {
   src: string;
   width: number;
