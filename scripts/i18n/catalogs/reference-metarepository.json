@@ -1,5 +1,5 @@
 {
-  "Находите контекст продукта, проверенный SHA и связи между требованиями и кодом.": "Find the product context, verified SHAs, and links between requirements and code.",
+  "Находите контекст продукта, проверенный SHA и связи между требованиями и кодом.": "Find the product context, a verified SHA, and links between requirements and code.",
   "Подготовка · Мета‑репозиторий продукта · AI PDLC Learning": "Preparation · Product metarepository · AI PDLC Learning",
   "К основному содержанию": "Skip to main content",
   "Основная навигация PDLC": "Main PDLC navigation",
@@ -74,7 +74,7 @@
   "читают одни specs; второй копии нет.": "read the same specs. There is no second copy.",
   "Один продукт, два репозитория кода и один Store. Метарепозиторий даёт контекст и ссылки. OpenSpec сам не делает clone, pull и push.": "One product, two code repositories, and one Store. The metarepository provides context and links. OpenSpec does not run clone, pull, or push for you.",
   "Связи показывают передачу контекста и прослеживаемость: у": "The links show context handoffs and traceability. The",
-  "свои ревизии, MR и evidence.": "repositories each have their own revisions, MRs, and evidence.",
+  "свои ревизии, MR и evidence.": "each have their own revisions, MR, and evidence.",
   "Store нужен, когда требования общие для нескольких репозиториев кода. С одним репозиторием кода он не нужен: достаточно папки": "Use Store when requirements are shared across multiple code repositories. With a single code repository, it is unnecessary. The",
   "в самом репозитории — так OpenSpec работает по умолчанию.": "directory in the repository is enough. That is OpenSpec's default mode.",
   "По договорённости курса Store создают один на продукт и один раз. В репозитории кода остаётся одна строка": "By course convention, create one Store per product. Each code repository keeps one",
@@ -102,7 +102,7 @@
   "Проверьте строку": "Check the line",
   ". Флаг": ". The flag",
   "сохраняет навыки в рабочей копии. Без него на новой установке навыки попадут в домашнюю папку.": "keeps the skills in the checkout. Without it, a new installation places them in the home directory.",
-  "Откройте MR в репозиторий кода с": "Open a merge request in the code repository with",
+  "Откройте MR в репозиторий кода с": "Open an MR in the code repository with",
   ", каталогом": ", the directory",
   "и содержимым": "and the contents of",
   ". Там CLI создаёт ссылки на навыки, а если ссылки запрещены, копии. Проверьте, что": ". The CLI creates links to the skills there, or copies them if links are disabled. Check that each",
@@ -112,10 +112,10 @@
   ". Набор навыков задаёт профиль на вашей машине. Сверьте с командой, какие навыки CLI добавит, обновит и удалит, в том числе глобально. Если в плане есть заметка": ". The skill set is determined by your machine's profile. Review with the team which skills the CLI will add, update, and remove, including globally. If the plan includes the note",
   ", посмотрите и план очистки:": ", review the cleanup plan too:",
   "Если список соответствует плану, выполните": "If the list matches the plan, run",
-  ", проверьте изменения в Git и откройте отдельный MR. Если CLI спросит о переносе или удалении файлов, которых не было в списке, откажитесь и сначала сверьте их с командой.": ", inspect the changes in Git, and open a separate merge request. If the CLI asks to move or delete files that were not listed, decline and check with the team first.",
+  ", проверьте изменения в Git и откройте отдельный MR. Если CLI спросит о переносе или удалении файлов, которых не было в списке, откажитесь и сначала сверьте их с командой.": ", inspect the changes in Git, and open a separate MR. If the CLI asks to move or delete files that were not listed, decline and check with the team first.",
   "Если после": "If, after",
   "CLI перечислил команды": "the CLI lists",
   "версии 1.x внутри репозитория, они отличаются от сгенерированных и могут содержать правки команды. Перенесите нужные инструкции в навык и только потом удалите эти файлы в том же MR. Файлы, о которых CLI пишет": "version 1.x commands inside the repository, they differ from the generated files and may contain team changes. Move any needed instructions into a skill before deleting these files in the same MR. Files the CLI describes as",
-  ", в MR не входят: перед удалением проверьте, не нужны ли они в других проектах.": "are not part of the merge request. Before deleting them, check whether other projects need them.",
+  ", в MR не входят: перед удалением проверьте, не нужны ли они в других проектах.": ", are not part of the MR. Before deleting them, check whether other projects need them.",
   "Создайте первое изменение из репозитория кода.": "Create the first change from the code repository."
 }

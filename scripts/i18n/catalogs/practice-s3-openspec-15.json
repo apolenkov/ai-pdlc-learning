@@ -17,7 +17,7 @@
   "Личная ветка": "Personal branch",
   "Дополнительно": "More details",
   "Реальный кадр после openspec init": "Actual screenshot after openspec init",
-  "none на демо-ветке course/demo/stage-3-reset-years: маркер 1 — .agents/skills с маршрутизатором openspec и тремя навыками планирования, они уже входили в рабочую копию; маркер 2 — созданный командой корень openspec с открытым config.yaml. Обновление AGENTS.md и README.md кадром не подтверждается — проверьте в своей рабочей копии.": "On the course/demo/stage-3-reset-years demo branch: marker 1 is .agents/skills with the OpenSpec router and three planning skills, already included in the working copy; marker 2 is the openspec root created by the team, with config.yaml open. The screenshot does not confirm updates to AGENTS.md or README.md; check those in your own working copy.",
+  "none на демо-ветке course/demo/stage-3-reset-years: маркер 1 — .agents/skills с маршрутизатором openspec и тремя навыками планирования, они уже входили в рабочую копию; маркер 2 — созданный командой корень openspec с открытым config.yaml. Обновление AGENTS.md и README.md кадром не подтверждается — проверьте в своей рабочей копии.": "none on the course/demo/stage-3-reset-years demo branch: marker 1 is .agents/skills with the OpenSpec router and three planning skills, already included in the working copy; marker 2 is the openspec root created by the team, with config.yaml open. The screenshot does not confirm updates to AGENTS.md or README.md; check them in your own working copy.",
   "Папка изменения": "Change folder",
   "Одобрение людей": "Human approval",
   "Архив": "Archive",

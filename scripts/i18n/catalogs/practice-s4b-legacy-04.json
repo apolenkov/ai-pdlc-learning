@@ -22,7 +22,7 @@
   "У расчёта, проверки ввода и экрана разные требования. Имена компонентов одинаковы в изменении и в будущей главной спецификации; разбиение выбирает команда.": "The calculation, input validation and screen have different requirements. Component names are the same in the change and in the future main spec; the team chooses the breakdown.",
   "Убедитесь вместе с организатором, что после архива baseline появились": "Together with the facilitator, confirm that archiving the baseline created",
   "Убедитесь, что расхождения и ссылки на источники записаны в": "Make sure the discrepancies and source references are recorded in",
-  "ФТ-2: 1 000 000 ₽, 12%, 36 месяцев": "FR-2: 1,000,000 ₽, 12%, 36 months",
+  "ФТ-2: 1 000 000 ₽, 12%, 36 месяцев": "ФТ-2: 1,000,000 ₽, 12%, 36 months",
   "ФТ-5: целое число от 12 до 240 месяцев": "FR-5: a whole number from 12 to 240 months",
   "ФТ-6: расчёт не выполняется, результат очищается, выводится сообщение": "FR-6: no calculation is performed, the result is cleared, a message is shown",
   "ФТ-7: минимальная и максимальная сумма не ограничиваются": "FR-7: the minimum and maximum amounts are not restricted",

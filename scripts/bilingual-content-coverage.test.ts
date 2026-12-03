@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import test from 'node:test';
 
 import puppeteer from 'puppeteer-core';
+import type { Page } from 'puppeteer-core';
 
 import { findChrome } from './find-chrome.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
@@ -74,6 +75,86 @@ const pageHref = (locale: 'en' | 'ru', route: string): string =>
   route === 'index.html' && locale === 'en'
     ? `${publicOrigin}${projectBase}`
     : `${publicOrigin}${projectBase}${locale}/${route === 'index.html' ? '' : route}`;
+
+const openStablePage = async (page: Page, url: string): Promise<void> => {
+  await page.goto(url, { waitUntil: 'domcontentloaded' });
+  await page.waitForNetworkIdle({ idleTime: 100, timeout: 5_000 });
+  await page.evaluate(
+    () =>
+      new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
+  );
+};
+
+const missingLiteralTokens = async (page: Page, tokens: string[]): Promise<string[]> =>
+  page.evaluate(
+    (expected) =>
+      expected.filter((token) => !document.documentElement.textContent?.includes(token)),
+    tokens,
+  );
+
+const literalTokensForRoute = (route: string): string[] =>
+  route === 'guides/p2-git.html'
+    ? [
+        'intent-1.md',
+        'с-git',
+        'без-git',
+        'черновик.txt',
+        'другая-граница',
+        'TOKEN=пример',
+        'граница-б',
+        'граница-в',
+        'получено',
+      ]
+    : route === 'guides/s4b-legacy.html'
+      ? ['ФТ-2']
+      : [];
+
+type CoverageScan = Readonly<{
+  text: string[];
+  attributes: string[];
+  missingLiteralTokens: string[];
+}>;
+
+const scanEnglishPage = async (page: Page, literalTokens: string[]): Promise<CoverageScan> =>
+  page.evaluate(
+    ({ attributeNames, tokens }) => {
+      const withoutKnownLiterals = (value: string): string => {
+        let result = value;
+        for (const token of tokens) result = result.replaceAll(token, '');
+        return result;
+      };
+      const text: string[] = [];
+      const hasUntranslated = (value: string): boolean =>
+        /[\u0400-\u04ff]/u.test(withoutKnownLiterals(value));
+      if (hasUntranslated(document.title)) text.push('document.title=' + document.title);
+      const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
+      let node: Node | null;
+      while ((node = walker.nextNode())) {
+        const parent = node.parentElement;
+        if (
+          parent &&
+          !parent.closest('code,pre,script,style,textarea,a[lang="ru"]') &&
+          hasUntranslated(node.textContent ?? '')
+        )
+          text.push((node.textContent ?? '').trim());
+      }
+      const attributes: string[] = [];
+      for (const element of document.documentElement.querySelectorAll('*')) {
+        if (element.closest('code,pre,script,style,textarea')) continue;
+        for (const name of attributeNames) {
+          const value = element.getAttribute(name);
+          const spokenText =
+            name === 'aria-label' ? value?.replace(/^Copy:\s+[\s\S]*$/u, 'Copy: command') : value;
+          if (spokenText && hasUntranslated(spokenText)) attributes.push(name + '=' + spokenText);
+        }
+      }
+      const missingLiteralTokens = tokens.filter(
+        (token) => !document.documentElement.textContent?.includes(token),
+      );
+      return { text, attributes, missingLiteralTokens };
+    },
+    { attributeNames: translatableAttributes, tokens: literalTokens },
+  );
 
 const checkLocaleRoute = async (
   output: string,
@@ -192,59 +273,27 @@ await test('every English-translated route renders without untranslated Russian 
   );
 
   for (const route of routes) {
-    await page.goto(origin + '/en/' + route, { waitUntil: 'domcontentloaded' });
-    const literalTokens =
-      route === 'guides/p2-git.html'
-        ? [
-            'с-git',
-            'черновик.txt',
-            'другая-граница',
-            'TOKEN=пример',
-            'граница-б',
-            'граница-в',
-            'получено',
-          ]
-        : [];
-    const result = await page.evaluate(
-      ({ attributeNames, literalTokens }) => {
-        const withoutKnownLiterals = (value: string): string => {
-          let result = value;
-          for (const token of literalTokens) result = result.replaceAll(token, '');
-          return result;
-        };
-        const text: string[] = [];
-        if (/[\u0400-\u04ff]/u.test(withoutKnownLiterals(document.title)))
-          text.push('document.title=' + document.title);
-        const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
-        let node: Node | null;
-        while ((node = walker.nextNode())) {
-          const parent = node.parentElement;
-          if (
-            parent &&
-            !parent.closest('code,pre,script,style,textarea,a[lang="ru"]') &&
-            /[\u0400-\u04ff]/u.test(withoutKnownLiterals(node.textContent ?? ''))
-          )
-            text.push((node.textContent ?? '').trim());
-        }
-        const attributes: string[] = [];
-        for (const element of document.documentElement.querySelectorAll('*')) {
-          if (element.closest('code,pre,script,style,textarea')) continue;
-          for (const name of attributeNames) {
-            const value = element.getAttribute(name);
-            const spokenText =
-              name === 'aria-label' ? value?.replace(/^Copy:\s+[\s\S]*$/u, 'Copy: command') : value;
-            if (spokenText && /[\u0400-\u04ff]/u.test(withoutKnownLiterals(spokenText)))
-              attributes.push(name + '=' + spokenText);
-          }
-        }
-        return { text, attributes };
-      },
-      { attributeNames: translatableAttributes, literalTokens },
-    );
-    if (result.text.length || result.attributes.length)
+    await openStablePage(page, origin + '/en/' + route);
+    const literalTokens = literalTokensForRoute(route);
+    const result = await scanEnglishPage(page, literalTokens);
+    const missingRussianLiteralTokens: string[] = [];
+    if (literalTokens.length) {
+      await openStablePage(page, origin + '/ru/' + route);
+      missingRussianLiteralTokens.push(...(await missingLiteralTokens(page, literalTokens)));
+    }
+    if (
+      result.text.length ||
+      result.attributes.length ||
+      result.missingLiteralTokens.length ||
+      missingRussianLiteralTokens.length
+    )
       failures.push({
         route,
-        text: result.text.slice(0, 12),
+        text: [
+          ...result.text.slice(0, 12),
+          ...result.missingLiteralTokens.map((token) => `missing EN literal ${token}`),
+          ...missingRussianLiteralTokens.map((token) => `missing RU literal ${token}`),
+        ],
         attributes: result.attributes.slice(0, 12),
       });
   }

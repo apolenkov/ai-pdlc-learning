@@ -27,7 +27,7 @@
   "Ожидается имя вашей ветки stage-4-amount-limits без строк файлов. Если есть изменения, передачу остановите.": "Expected: your branch name stage-4-amount-limits with no file lines. If there are changes, stop the handoff.",
   "Ожидается пустой вывод и код завершения 0.": "Expected: empty output and exit code 0.",
   "Ожидается пустой вывод; при ошибке исправьте причину и повторите выбор файлов.": "Expected: empty output; on error, fix the cause and select the files again.",
-  "Ожидается сороказначный номер": "Expected: a 40-character ID",
+  "Ожидается сороказначный номер": "Expected: a forty-character SHA",
   "Ожидается только строка": "Expected: only the line",
   "Ожидается успешная проверка проекта, код завершения 0.": "Expected: a successful project check, exit code 0.",
   "Ожидаются": "Expected",

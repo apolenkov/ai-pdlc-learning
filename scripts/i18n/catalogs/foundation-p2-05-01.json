@@ -47,7 +47,7 @@
   "Текущая ветка — main; ваша рабочая ветка сохранена.": "The current branch is main; your working branch is kept.",
   "Текущая ветка — main; уже слитая другая-граница для нового запроса не подходит.": "The current branch is main; другая-граница is already merged and cannot be used for a new request.",
   "Текущая ветка называется main": "The current branch is called main",
-  "Текущая папка содержит с-git.": "The current folder contains с-git.",
+  "Текущая папка содержит с-git.": "The current folder contains “с-git”.",
   "Теперь команды относятся ко второй копии; строка в intent.md пока отсутствует.": "Commands now apply to the second copy; the line is not in intent.md yet.",
   "терминал VS Code в папке проекта": "VS Code terminal in the project folder",
   "терминал VS Code в папке проекта, ветка main": "VS Code terminal in the project folder, branch main",
@@ -106,7 +106,7 @@
   "черновик.txt не добавлен": "черновик.txt is not added",
   "Четыре записи; main и другая-граница на одной версии.": "Four commits; main and другая-граница are on the same version.",
   "Что увидите": "What you will see",
-  "Шаблоны .gitignore для стеков и IDE": ".gitignore templates for stacks and IDEs",
+  "Шаблоны .gitignore для стеков и IDE": ".gitignore templates for technology stacks and IDE configurations",
   "Шпаргалка команд курса": "Course command cheat sheet",
   "Шпаргалка: все команды курса": "Cheat sheet: all course commands"
 }

@@ -43,5 +43,5 @@
   "Увидите приглашение терминала в папке требований.": "You will see the terminal prompt in the requirements folder.",
   "Увидите пустой вывод, если замечаний нет.": "You will see empty output if there are no findings.",
   "Увидите сообщение о переключении на выданную ветку.": "You will see a message about switching to the assigned branch.",
-  "Увидите сороказначный номер версии; сравните его с": "You will see a 40-character version number. Compare it with"
+  "Увидите сороказначный номер версии; сравните его с": "You will see a forty-character SHA; compare it with"
 }

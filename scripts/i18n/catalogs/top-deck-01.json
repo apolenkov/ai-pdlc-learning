@@ -42,7 +42,7 @@
   "SDLC сохраняет семь этапов; меняется управленческий фокус — к спецификации и ревью.": "SDLC still has seven stages. Management focus shifts toward specifications and reviews.",
   "концепция": "Concept",
   "Разработка, управляемая спецификацией": "Specification-Driven Development",
-  "(Specification-Driven Development, SDD)": "(SDD)",
+  "(Specification-Driven Development, SDD)": "(Specification-Driven Development, SDD)",
   "Спецификация — проверяемый план до генерации кода: цель, границы, сценарии и условия готовности. Результаты проверок могут потребовать скорректировать спецификацию.": "A specification is a verifiable plan prepared before code generation. It defines the goal, boundaries, scenarios, and completion criteria. Verification results may require changes to the specification.",
   "Specification-Driven Development": "Specification-Driven Development",
   "— сначала формулируем,": "— first define",

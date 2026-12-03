@@ -40,7 +40,7 @@
   "Следующее сообщение · только после разрешения": "Next message · only after approval",
   "Согласовать код и требования по точным версиям.": "Align the code and requirements by exact versions.",
   "Сохранение и слияние": "Commit and merge",
-  "Ссылки на MR кода и задач и отдельный MR архива в main личных форков, полные SHA и фактические доказательства проверок. Практикум не входит в приёмку курса анализа.": "Links to the code and task MRs and a separate archive MR into main of the personal forks, full SHAs, and actual evidence from the checks. The workshop is not part of the analysis course acceptance.",
+  "Ссылки на MR кода и задач и отдельный MR архива в main личных форков, полные SHA и фактические доказательства проверок. Практикум не входит в приёмку курса анализа.": "Links to the code and task MRs and a separate archive MR in the main branches of the personal forks, full SHA values, and actual evidence of the checks. The workshop is not part of analysis course acceptance.",
   "Статусы выполнения задач подтверждают люди после проверки; предложения модели не являются одобрением или приёмкой.": "People confirm task completion statuses after verification; the model's suggestions are not approval or acceptance.",
   "Статусы задач в tasks.md подтверждены проверками и слиты в main форка требований?": "Are the task statuses in tasks.md confirmed by checks and merged into main of the requirements fork?",
   "Техлид — принимает MR.": "Tech lead — accepts the MR."

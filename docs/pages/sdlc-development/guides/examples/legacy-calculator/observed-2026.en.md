@@ -18,9 +18,9 @@ The screen has three fields labelled “Loan amount, ₽,” “Annual rate, %,�
 
 - 120 000 ₽, 0%, 1 month → 120 000 ₽, no message.
 - 120 000 ₽, 0%, 361 months → 332 ₽, no message.
-- 120 000 ₽, 0%, 1.5 months → the message “Check the entered values”; no new payment.
+- 120 000 ₽, 0%, “1,5” in the term field → the message “Check the entered values”; no new payment.
 
-In the tested cases, terms of 1 and 361 months were accepted, while the fractional term of 1.5 months was rejected. These examples do not prove that every whole-number term is allowed. More checks or confirmation from the code are needed to establish the full range.
+In the tested cases, terms of 1 and 361 months were accepted, while the fractional term entered as “1,5” was rejected. These examples do not prove that every whole-number term is allowed. More checks or confirmation from the code are needed to establish the full range.
 
 The following test snippet from the learning reference was also provided for analysis:
 
@@ -39,11 +39,11 @@ Together with the observations, the snippet confirms the validator rule: the num
 - 5 000 000 000 ₽, 0%, 100 months → 50 000 000 ₽, no message.
 - 10 001 ₽, 0%, 2 months → 5 001 ₽, no message.
 
-The minimum and maximum amount are not checked. The screen shows no kopecks. A payment of 5 000.5 ₽ for 10 001 ₽ over 2 months is shown as 5 001 ₽.
+The minimum and maximum amount are not checked. The screen shows no kopecks. For a loan of 10 001 ₽ over 2 months, the calculated payment is 5 000.5 ₽ and the screen shows 5 001 ₽.
 
 ## 4. What Happens on an Error
 
-The screen showed a payment of 10 000 ₽ (120 000 ₽, 0%, 12 months). I changed the term to 1.5 months and clicked “Calculate”:
+The screen showed a payment of 10 000 ₽ (120 000 ₽, 0%, 12 months). I entered “1,5” in the term field and clicked “Calculate”:
 
 - A message appeared: “Check the entered values.”
 - The message did not say which field to correct.
