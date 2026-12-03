@@ -14,7 +14,7 @@
   "Три изменения калькулятора": "Three calculator changes",
   "Заполните план и готовьтесь к проверке": "Fill in the plan and get ready for review",
   "План изменений — перечень самостоятельных изменений, из которых состоит результат: у каждого названы результат для человека, роль исполнителя, зависимость и признак готовности. Календарных обещаний в плане нет: план фиксирует состав и порядок изменений. Это продуктовые изменения (что меняется для человека), а не технические задачи реализации (как писать код). Каждая строка плана станет отдельным изменением OpenSpec на этапе «Анализ требований».": "A change plan is a list of the standalone changes that make up the result. Each change names the outcome for a person, the role of whoever does the work, a dependency and a done criterion. The plan makes no calendar commitments. It records which changes there are and in what order. These are product changes (what changes for a person), not technical implementation tasks (how to write the code). Each line of the plan will become a separate OpenSpec change at the “Requirements Analysis” stage.",
-  "Прочитайте результат из": "Read the result from",
+  "Прочитайте результат из": "Read the Outcome from",
   "шага 1 курса «Проблема и эффект»": "step 1 of the “Problem and Impact” course",
   "и спросите: из каких самостоятельных изменений он состоит.": "and ask which standalone changes it consists of.",
   "Запишите каждое изменение строкой: изменение, результат, роль, зависимость, признак готовности.": "Write each change as one line: change, outcome, role, dependency, done criterion.",

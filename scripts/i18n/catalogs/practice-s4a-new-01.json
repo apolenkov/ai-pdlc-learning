@@ -18,7 +18,7 @@
   ". Разница переносится в главную спецификацию": ". The delta is applied to the main spec",
   ". Создайте форк — личную копию на сервере — и скопируйте его на компьютер по": ". Create a fork — your personal copy on the server — and clone it to your computer following",
   ": что это за продукт и с чего начать. Техлид утверждает": ": what the product is and where to start. The tech lead approves",
-  ": шапка с автором, владельцем решения, состоянием и источником, затем проблема, результат, границы, признаки успеха, открытые вопросы).": ": a header with the author, decision owner, status, and source, followed by problem, outcome, scope, success criteria, and open questions).",
+  ": шапка с автором, владельцем решения, состоянием и источником, затем проблема, результат, границы, признаки успеха, открытые вопросы).": ": a header with the author, decision owner, status, and source, followed by Problem, Outcome, Boundaries, Success Measures, and Open Questions).",
   "; вместо": "; instead of",
   "; модель не решает сама. В первом изменении": "; the model does not decide on its own. In the first change",
   "; при ошибках — файл и номер правила.": "; on errors, the file and rule number.",

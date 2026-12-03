@@ -118,8 +118,8 @@ await test('every page dictionary loads independently and pilot selections merge
     assert.ok(Object.keys(loadEnglishDictionary(selected)).length > 0, selected.join(', '));
 
   assert.equal(
-    loadEnglishDictionary(['shared-ui', 'example-intent-plan'])['Признаки успеха'],
-    'Success Measures',
+    loadEnglishDictionary(['shared-ui', 'example-intent-plan'])['План изменений'],
+    'Change Plan',
     'a page dictionary overrides shared-ui wording when both define the same key',
   );
 });

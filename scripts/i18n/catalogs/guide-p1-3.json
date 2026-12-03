@@ -124,6 +124,6 @@
   "При ошибке старый результат очищается": "On error, the previous result is cleared",
   "Признаки": "Signs",
   "Признаки в шаге: затронуты данные, связи с другими системами, безопасность или производительность, либо есть неразрешённый спор.": "Signs in a step: it affects data, connections to other systems, security or performance, or there is an unresolved disagreement.",
-  "Признаки успеха": "Success criteria",
-  "Признаки успеха проверяемы: есть число, сообщение или состояние, которое можно увидеть?": "Can the success criteria be checked: is there a number, message or state you can see?"
+  "Признаки успеха": "Success Measures",
+  "Признаки успеха проверяемы: есть число, сообщение или состояние, которое можно увидеть?": "Can the success measures be checked: is there a number, message or state you can see?"
 }

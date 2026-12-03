@@ -20,7 +20,7 @@
   "того же форка. Во вкладках Commits и Changes сверьте последнюю версию и файлы. Результат — открытый MR с проверенными документами.": "of the same fork. In the Commits and Changes tabs, check the latest version and files. Result: an open MR with reviewed documents.",
   "только README.md": "only README.md",
   "указывает на ваш форк, а Source Control (Управление версиями) не содержит несохранённых правок.": "points to your fork, and Source Control has no uncommitted changes.",
-  "что нужно и зачем, по шаблону: шапка (инициатор, владелец решения, состояние, источник) и пять частей — проблема, результат, границы, признаки успеха, открытые вопросы.": "what is needed and why, using the template: a header (initiator, decision owner, status, source) and five parts — problem, outcome, scope, success criteria, open questions.",
+  "что нужно и зачем, по шаблону: шапка (инициатор, владелец решения, состояние, источник) и пять частей — проблема, результат, границы, признаки успеха, открытые вопросы.": "what is needed and why, using the template: a header (initiator, decision owner, status, source) and five parts — Problem, Outcome, Boundaries, Success Measures, and Open Questions.",
   "шаблон замысла": "intent template",
   "шаг 5 «Контекст продукта» · следующий запрос →": "step 5 “Product Context” · next request →",
   "шаг 7 «Практикум разработки»": "step 7 “Development Workshop”",
