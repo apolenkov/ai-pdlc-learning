@@ -6,6 +6,7 @@ import test from 'node:test';
 
 import { buildLearningSite } from './build-learning-pages.ts';
 import { compareLiteralNodes, extractMarkdownLiteralRuns } from './bilingual-literals.ts';
+import { lintIntent } from '../standards/sdlc-analysis-standard/tools/intent-lint.ts';
 
 const guideRoot = resolve(process.cwd(), 'docs/pages/sdlc-development/guides');
 const sortedMarkdownParts = async (directory: string): Promise<string[]> =>
@@ -42,9 +43,9 @@ await test('the authored analysis template translates its downloadable pre while
     'Status: draft',
     'Source:',
     '## Problem',
-    '## Result',
+    '## Outcome',
     '## Boundaries',
-    '## Success Criteria',
+    '## Success Measures',
     '## Open Questions',
   ])
     assert.ok(englishPre[0]?.text.includes(heading), `translated analysis template has ${heading}`);
@@ -137,4 +138,17 @@ await test('the metarepository task-contract template translates only its number
     ),
     [],
   );
+});
+
+await test('a filled English analysis template passes intent-lint in analysis mode', async () => {
+  const authored = await readFile(
+    resolve(guideRoot, 'examples/credit-calculator-intents/intent-template.en.md'),
+    'utf8',
+  );
+  const template = extractMarkdownLiteralRuns(authored).find((node) => node.tag === 'pre');
+  assert.ok(template);
+  const body = /^\s*`{3,}[^\n]*\n([\s\S]*?)\n`{3,}\s*$/u.exec(template.text)?.[1] ?? template.text;
+  const filled = body.replace(/<[^>\n]+>/gu, 'Filled by the learner');
+  assert.doesNotMatch(filled, /</u);
+  assert.deepEqual(lintIntent(filled, 'analysis'), []);
 });

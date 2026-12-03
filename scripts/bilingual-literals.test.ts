@@ -46,6 +46,7 @@ const translatedTemplatePreAllowlist = new Map<string, ReadonlyMap<number, 'temp
   [
     'guides/s3-openspec.html',
     new Map([
+      [0, 'template'],
       [17, 'template'],
       [75, 'template'],
       [81, 'template'],
@@ -109,7 +110,22 @@ const translatedInlinePromptAllowlist = new Map<string, ReadonlyMap<number, Read
         ordinal,
         new Set(['Ответь ровно: подключение работает', 'Reply exactly: connection works']),
       ]),
+    ).set(
+      36,
+      new Set(['/openspec покажи состояние изменения', '/openspec show the change status']),
     ),
+  ],
+  [
+    'guides/s3-openspec.html',
+    new Map([
+      [
+        119,
+        new Set([
+          '/openspec покажи состояние add-reset-and-years-term',
+          '/openspec show the status of add-reset-and-years-term',
+        ]),
+      ],
+    ]),
   ],
 ]);
 
@@ -366,6 +382,20 @@ await test('pre translation exceptions preserve executable content and stay opt-
   );
 });
 
+/** Ordinal of a mismatched node among nodes with the same tag, as allowlists count them. */
+const tagOrdinal = (nodes: LiteralNode[], mismatch: LiteralMismatch, tag: 'code' | 'pre') =>
+  mismatch.english?.tag === tag
+    ? nodes.slice(0, mismatch.index + 1).filter((node) => node.tag === tag).length - 1
+    : undefined;
+
+/** A translated prompt or template must not stay Russian on an English page. */
+const russianMarkedLiterals = (route: string, nodes: LiteralNode[]) => {
+  const russian = nodes.filter((node) => node.marker && /[\u0400-\u04ff]/u.test(node.text));
+  return russian.length
+    ? { route, mismatches: russian.map((english) => ({ index: -1, english, russian: undefined })) }
+    : undefined;
+};
+
 await test('the built DOM preserves code and pre text across all 43 EN/RU route pairs', async (t) => {
   const output = await mkdtemp(join(tmpdir(), 'bilingual-literal-dom-'));
   t.after(() => rm(output, { recursive: true, force: true }));
@@ -437,6 +467,8 @@ await test('the built DOM preserves code and pre text across all 43 EN/RU route 
         'the rendered RU task-contract pre matches the downloaded Markdown content',
       );
     }
+    const russianMarked = russianMarkedLiterals(route, localeNodes[0]!);
+    if (russianMarked) failures.push(russianMarked);
     const allowedPreText = translatedTemplatePreAllowlist.get(route);
     const allowedInlinePromptText = translatedInlinePromptAllowlist.get(route);
     const mismatches = compareLiteralNodes(localeNodes[0]!, localeNodes[1]!, {
@@ -449,11 +481,8 @@ await test('the built DOM preserves code and pre text across all 43 EN/RU route 
         route,
         mismatches: mismatches.slice(0, 8).map((mismatch) => ({
           ...mismatch,
-          preOrdinal:
-            mismatch.english?.tag === 'pre'
-              ? localeNodes[0]!.slice(0, mismatch.index + 1).filter((node) => node.tag === 'pre')
-                  .length - 1
-              : undefined,
+          preOrdinal: tagOrdinal(localeNodes[0]!, mismatch, 'pre'),
+          codeOrdinal: tagOrdinal(localeNodes[0]!, mismatch, 'code'),
         })),
       });
   }

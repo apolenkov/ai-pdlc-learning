@@ -46,3 +46,12 @@ await test('the English block-r2 chapter for the source data is "Input", not "Si
   assert.equal(input?.title, 'Input');
   assert.ok(list.every((chapter) => !/Sign in/u.test(chapter.title + (chapter.chapter ?? ''))));
 });
+
+await test('English copy writes the step 6 branches with Latin letters', () => {
+  assert.deepEqual(
+    englishTargets()
+      .filter(([, target]) => /6[\u0430\u0431]/u.test(target))
+      .map(([source]) => source),
+    [],
+  );
+});

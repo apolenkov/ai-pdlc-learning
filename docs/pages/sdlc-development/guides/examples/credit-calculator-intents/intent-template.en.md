@@ -14,13 +14,13 @@ Source: <link to the request and confirmed answers>
 ## Problem
 Who experiences the problem, what happens now, and how does it get in their way?
 
-## Result
+## Outcome
 What will the person be able to do after the change?
 
 ## Boundaries
 What is included in the change? Which systems and behavior stay as they are?
 
-## Success Criteria
+## Success Measures
 Which observable scenarios will confirm the outcome? State the input and expected result.
 
 ## Open Questions
