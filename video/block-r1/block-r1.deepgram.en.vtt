@@ -1,0 +1,238 @@
+WEBVTT
+
+00:00:00.025 --> 00:00:02.813
+Topic: the “Requirements in Git” lesson.
+
+00:00:02.838 --> 00:00:05.625
+You'll end up with your first requirement that can be verified.
+
+00:00:07.100 --> 00:00:11.236
+Before this, watch “What are SDD and OpenSpec”.
+
+00:00:11.261 --> 00:00:15.122
+A client calculated a payment: 120,000 rubles,
+
+00:00:15.147 --> 00:00:19.123
+zero rate, 12 months — 10,000 a month.
+
+00:00:19.148 --> 00:00:23.763
+They change the term to 1.5 months, but the screen still shows 10,000.
+
+00:00:23.788 --> 00:00:25.890
+Even though no calculation was done.
+
+00:00:25.915 --> 00:00:30.051
+Analysts used to write to developers: “show a clear error.”
+
+00:00:30.076 --> 00:00:35.080
+What counts as an error, what to show instead of the result, how to check it
+
+00:00:35.105 --> 00:00:36.979
+— everyone read it their own way.
+
+00:00:37.004 --> 00:00:40.065
+We'll show how to write it down once so that anyone can check it.
+
+00:00:40.100 --> 00:00:41.951
+We're moving from Intent to spec.
+
+00:00:43.290 --> 00:00:46.192
+The Intent says what's needed and why.
+
+00:00:46.217 --> 00:00:50.261
+The spec says exactly what behavior we expect and how to check it.
+
+00:00:50.673 --> 00:00:54.077
+You'll do this for one rule: what happens on invalid input.
+
+00:00:55.378 --> 00:00:58.508
+The model helps with a draft, but a human decides.
+
+00:00:58.921 --> 00:01:01.823
+The result is a spec file in your personal branch.
+
+00:01:02.431 --> 00:01:05.036
+You don't need code or OpenSpec here.
+
+00:01:06.400 --> 00:01:08.045
+Start with the Intent.
+
+00:01:08.070 --> 00:01:12.343
+It has a header with the author, decision owner, status and source,
+
+00:01:12.832 --> 00:01:17.105
+followed by five parts: problem, outcome,
+
+00:01:17.130 --> 00:01:20.808
+boundaries, success signals and open questions.
+
+00:01:20.833 --> 00:01:24.306
+What matters to us is the outcome on invalid input:
+
+00:01:24.331 --> 00:01:26.136
+the old result must not be shown.
+
+00:01:26.161 --> 00:01:29.566
+Every expectation needs a source — otherwise it's a guess.
+
+00:01:29.591 --> 00:01:31.213
+If the meaning is unclear,
+
+00:01:31.238 --> 00:01:35.031
+ask the product owner and record the clarification in the same Intent.
+
+00:01:36.500 --> 00:01:38.488
+A spec has five sections.
+
+00:01:39.459 --> 00:01:42.292
+Goal and boundaries: the scope.
+
+00:01:42.317 --> 00:01:46.704
+Requirements and scenarios: behavior and verification.
+
+00:01:46.729 --> 00:01:50.134
+Design notes: constraints on the calculation.
+
+00:01:50.159 --> 00:01:52.923
+Open questions: what is still unknown.
+
+00:01:52.948 --> 00:01:56.764
+Readiness conditions: is there enough data to check everything?
+
+00:01:56.789 --> 00:02:00.605
+Parts of the Intent map to sections: “Problem”
+
+00:02:00.630 --> 00:02:05.908
+goes to goal and scope, “Result” to rules, “Signs of success”
+
+00:02:05.933 --> 00:02:09.223
+to scenarios and readiness conditions, “Boundaries”
+
+00:02:09.248 --> 00:02:13.064
+to design notes, and “Open questions” to the section of the same name.
+
+00:02:13.089 --> 00:02:19.395
+Work in your own project copy and personal branch; don't change the shared main branch.
+
+00:02:19.420 --> 00:02:25.909
+How to make a copy: see “Markdown, Git and collaboration in GitLab from scratch”.
+
+00:02:25.934 --> 00:02:31.167
+One thing matters here: everything you write lives in your branch,
+
+00:02:31.192 --> 00:02:34.825
+and “Reviewing and approving requirements” starts from it.
+
+00:02:34.850 --> 00:02:37.340
+Problem: “show a clear error”.
+
+00:02:37.365 --> 00:02:38.896
+It can't be verified.
+
+00:02:38.921 --> 00:02:45.913
+Goal as a rule: on invalid input, the previous result is cleared to a dash,
+
+00:02:45.938 --> 00:02:48.497
+and the message points to the invalid field.
+
+00:02:48.522 --> 00:02:51.241
+Add a scenario to it in “given, when, then” form.
+
+00:02:51.266 --> 00:02:55.653
+Given: 120,000, 0%,
+
+00:02:55.678 --> 00:02:59.882
+12 months, and a result of 10,000 is already shown.
+
+00:02:59.907 --> 00:03:02.740
+When: the term is changed to 1.5 months.
+
+00:03:02.765 --> 00:03:07.655
+Then: an error message by the term field, and a dash instead of the result.
+
+00:03:07.680 --> 00:03:11.473
+The four existing scenarios stay, making five in total.
+
+00:03:11.498 --> 00:03:14.605
+Delete the resolved question from “Open questions”:
+
+00:03:14.630 --> 00:03:17.875
+the answer is already in the rule, so the question isn't needed.
+
+00:03:17.900 --> 00:03:20.962
+Ask the model, in Ask mode, to read
+
+00:03:20.987 --> 00:03:23.546
+the Spec file and suggest exact edits.
+
+00:03:23.571 --> 00:03:25.490
+It doesn't change files itself.
+
+00:03:25.515 --> 00:03:29.948
+You check the proposal against the Intent: an error clears the result,
+
+00:03:29.973 --> 00:03:33.903
+the message names the field, all four scenarios are in place.
+
+00:03:33.928 --> 00:03:36.373
+Accept what you need, reject the rest.
+
+00:03:36.398 --> 00:03:38.934
+The model doesn't approve on people's behalf.
+
+00:03:38.959 --> 00:03:41.267
+Compare your file with the course sample.
+
+00:03:41.292 --> 00:03:43.439
+Four signs of a good sample.
+
+00:03:43.464 --> 00:03:45.384
+Every rule is testable.
+
+00:03:45.409 --> 00:03:48.585
+Scenarios state exact numbers.
+
+00:03:48.610 --> 00:03:50.986
+No implementation approach is added.
+
+00:03:51.011 --> 00:03:54.484
+And nothing extra beyond the first part of the Intent.
+
+00:03:54.509 --> 00:04:00.952
+Five sections, an error rule, five scenarios, no open questions
+
+00:04:00.977 --> 00:04:04.907
+— everyone will share one starting point in “Review and agree on requirements”.
+
+00:04:04.932 --> 00:04:09.365
+Open Source Control and read the diff: the added rule and scenario.
+
+00:04:09.390 --> 00:04:12.406
+Select the specification file and your Intent,
+
+00:04:12.431 --> 00:04:15.836
+save a version with the message “clarify the result
+
+00:04:15.861 --> 00:04:19.151
+on input error” and publish the branch to your fork.
+
+00:04:19.176 --> 00:04:22.238
+In Jira, leave a single link to the branch.
+
+00:04:22.263 --> 00:04:25.667
+Agreements live in the specification, not in the ticket.
+
+00:04:25.692 --> 00:04:29.782
+You turned the Intent into a rule and a testable scenario,
+
+00:04:29.807 --> 00:04:32.823
+checked the file against the sample and pushed the branch.
+
+00:04:32.848 --> 00:04:35.978
+For now it's your draft: not yet accepted.
+
+00:04:36.003 --> 00:04:39.796
+The merge request, review and human approval
+
+00:04:39.821 --> 00:04:43.500
+— come next, in “Review and agree on requirements”.
