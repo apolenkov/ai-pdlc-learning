@@ -60,6 +60,31 @@ const assertMenuLinkHit = async (page: Page, locale: 'en' | 'ru'): Promise<void>
   );
 };
 
+/** Every visible top-bar control must be the top hit at its center and both edges. */
+const coveredTopbarControls = (page: Page): Promise<string[]> =>
+  page.$$eval(
+    '.site-topbar :is(.site-topbar__identity, .site-page-actions) :is(a, button, summary)',
+    (controls) =>
+      controls
+        .filter((control) => {
+          const rect = control.getBoundingClientRect();
+          return (
+            rect.width > 0 &&
+            rect.height > 0 &&
+            !control.closest('details:not([open]) > :not(summary)')
+          );
+        })
+        .flatMap((control) => {
+          const rect = control.getBoundingClientRect();
+          const y = rect.top + rect.height / 2;
+          const covered = [rect.left + 3, rect.left + rect.width / 2, rect.right - 3].some((x) => {
+            const hit = document.elementFromPoint(x, y);
+            return !hit || !(hit === control || control.contains(hit));
+          });
+          return covered ? [(control.textContent ?? '').trim() || control.className] : [];
+        }),
+  );
+
 await test('analytics deck language menu lower target is hit-testable and navigates EN ↔ RU at 375px', async (t) => {
   const cache = resolve('.cache');
   await mkdir(cache, { recursive: true });
@@ -89,6 +114,15 @@ await test('analytics deck language menu lower target is hit-testable and naviga
     await page.waitForFunction(() => document.documentElement.lang === 'en');
     await assertMenuLinkHit(page, 'en');
     await assertMenuLinkHit(page, 'ru');
+    for (const width of [390, 414, 430])
+      for (const locale of ['en', 'ru']) {
+        await page.setViewport({ width, height: 844 });
+        await page.goto(
+          `http://127.0.0.1:${address.port}/ai-pdlc-learning/${locale}/analytics-process-sdd.html`,
+          { waitUntil: 'load' },
+        );
+        assert.deepEqual(await coveredTopbarControls(page), [], `${locale} top bar at ${width}px`);
+      }
     await page.close();
   } finally {
     await browser.close();
