@@ -249,7 +249,10 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
   .site-current::before { display: none; }
 }
 
-@media (max-width: 389px) {
+/* Language switch + counter + both arrows need about 420px next to the
+   identity links; below that the previous arrow gives way (swipe and the
+   overview still go back). */
+@media (max-width: 439px) {
   .deck-topbar[data-expanded="false"] #previous { display: none; }
 }
 
