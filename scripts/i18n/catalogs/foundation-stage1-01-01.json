@@ -1,5 +1,5 @@
 {
-  "В VS Code: в Source Control Graph найдите коммит": "In VS Code, find the commit in Source Control Graph",
+  "В VS Code: в Source Control Graph найдите коммит": "In VS Code: find the commit in Source Control Graph",
   ". Выберите Checkout (Detached), затем Git: Create Branch... и задайте имя": ". Choose Checkout (Detached), then Git: Create Branch... and enter",
   "— ваша корпоративная учётная запись.": "— your corporate account.",
   "— тот же порядок решает ошибки авторизации при копировании и отправке. Если после неё Git всё равно не принимает вход, остановитесь и сообщите организатору.": "— the same steps fix authentication errors when cloning and pushing. If Git still rejects your sign-in after that, stop and tell the organizer.",

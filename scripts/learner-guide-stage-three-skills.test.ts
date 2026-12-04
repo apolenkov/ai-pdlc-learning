@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { loadGuides } from './learner-guide-test-support.ts';
 
-// OpenSpec 2.2.0: init --tools none writes three files; the project skills and the
+// OpenSpec 2.3.0: init --tools none writes three files; the project skills and the
 // openspec router come with the checkout in .agents/skills/ (change align-openspec-toolchain).
-await test('step 3 names every init file and the supplied OpenSpec 2.2.0 skills', async () => {
+await test('step 3 names every init file and the supplied OpenSpec 2.3.0 skills', async () => {
   const step = (await loadGuides())['3'].steps.find(
     (item) => item.title === 'Обновите правила и подготовьте OpenSpec',
   );

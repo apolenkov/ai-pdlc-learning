@@ -5,7 +5,7 @@ import { guideContent } from './guide-content.ts';
 import { isGuideId } from '../docs/pages/sdlc-development/guides/renderer/common.ts';
 import { steps as renderSteps } from '../docs/pages/sdlc-development/guides/renderer/steps.ts';
 
-// Mirrors buildCodeFenceMask of OpenSpec 2.2.0: a backtick opener's info string has no
+// Mirrors buildCodeFenceMask of OpenSpec 2.3.0: a backtick opener's info string has no
 // backtick, and only a bare fence of the same character and at least its length closes.
 function fenceMask(lines: string[]): boolean[] {
   const mask: boolean[] = [];
@@ -26,7 +26,7 @@ function fenceMask(lines: string[]): boolean[] {
   return mask;
 }
 
-// Mirrors extractRequirementBody of OpenSpec 2.2.0: fenced lines are skipped, the body
+// Mirrors extractRequirementBody of OpenSpec 2.3.0: fenced lines are skipped, the body
 // ends at the next header, and blank and **Key**: metadata lines do not count.
 function requirementBody(lines: string[]): string {
   const mask = fenceMask(lines);
@@ -72,7 +72,7 @@ function checkRequirements(markdown: string, source: string): number {
   return count;
 }
 
-await test('requirement text is counted like the OpenSpec 2.2.0 body reader', () => {
+await test('requirement text is counted like the OpenSpec 2.3.0 body reader', () => {
   const sample = (fence: string[], tail: number) =>
     [
       '### Requirement: Fenced example',

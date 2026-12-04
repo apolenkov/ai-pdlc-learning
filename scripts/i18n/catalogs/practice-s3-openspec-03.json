@@ -1,5 +1,6 @@
 {
-  "В VS Code: в Source Control Graph найдите коммит": "In VS Code, find the commit in Source Control Graph",
+  "Если навык предлагает перейти к Apply или Archive, оставьте Change открытым. Правила AGENTS.md разрешают здесь только планирование.": "If a skill suggests Apply or Archive, leave the Change open. AGENTS.md allows only planning here.",
+  "В VS Code: в Source Control Graph найдите коммит": "In VS Code: find the commit in Source Control Graph",
   ". Выберите Checkout (Detached), затем Git: Create Branch... и задайте имя": ". Choose Checkout (Detached), then Git: Create Branch... and enter",
   "tasks.md — будущие работы": "tasks.md — future work",
   "«Это то, что я просил».": "“This is what I asked for”.",

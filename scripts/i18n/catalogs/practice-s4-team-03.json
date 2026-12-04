@@ -59,7 +59,7 @@
   "Чтобы сравнить результат с учебным эталоном, запустите общую проверку в зарегистрированном клоне на": "To compare the result with the course baseline, run the overall check in the registered clone at",
   ". Сначала сверьте, что путь в выводе CLI ведёт в этот клон. На этой ревизии проверяются два изменения:": ". First confirm that the path in the CLI output points to this clone. Two changes are validated at this revision:",
   ". На SHA ученика список включает и его изменение. На пустом корне команда даёт код 0 и сообщение": ". At the learner's SHA, the list also includes the learner's change. On an empty root, the command returns exit code 0 and prints",
-  "задаёт тот же пин 2.2.0, что и у локальной зависимости учебного комплекта. Сверьте имя с метаданными Store. В учебном комплекте ожидается": "uses the same 2.2.0 pin as the local dependency in the course bundle. Check the name against the Store metadata. The course bundle uses",
+  "задаёт тот же пин 2.3.0, что и у локальной зависимости учебного комплекта. Сверьте имя с метаданными Store. В учебном комплекте ожидается": "uses the same 2.3.0 pin as the local dependency in the course bundle. Check the name against the Store metadata. The course bundle uses",
   "В CI флаг": "In CI, the flag",
   "с версией из": "against the version in",
   "При ошибке регистрации Store остановитесь. Для допуска MR проверьте изменение по имени. Например, из корня того же клона в терминале:": "If Store registration fails, stop. To check the MR, validate the change by name. For example, from the root of the same clone in the terminal:",

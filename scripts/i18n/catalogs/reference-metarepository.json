@@ -1,4 +1,7 @@
 {
+  ". Если CLI предложит перенос или удаление файлов вне списка, сначала сверьте их с командой.": ". If the CLI proposes moving or deleting files outside the list, check with the team first.",
+  "с записью": "with",
+  ". При таком выборе включите в MR": ". If you make this choice, include in the MR",
   "Находите контекст продукта, проверенный SHA и связи между требованиями и кодом.": "Find the product context, a verified SHA, and links between requirements and code.",
   "Подготовка · Мета‑репозиторий продукта · AI PDLC Learning": "Preparation · Product metarepository · AI PDLC Learning",
   "К основному содержанию": "Skip to main content",
@@ -109,15 +112,15 @@
   "каждого навыка открывается.": "skill's SKILL.md file opens.",
   "После клонирования коллеги регистрируют Store на своих компьютерах. Навыки они получают из Git.": "After cloning, colleagues register the Store on their computers. They get the skills from Git.",
   "Перед обновлением выполните": "Before updating, run",
-  ". Набор навыков задаёт профиль на вашей машине. Сверьте с командой, какие навыки CLI добавит, обновит и удалит, в том числе глобально. Если в плане есть заметка": ". The skill set is determined by your machine's profile. Review with the team which skills the CLI will add, update, and remove, including globally. If the plan includes the note",
+  ". Набор навыков задаёт профиль на вашей машине. Сверьте с командой, какие проектные навыки CLI добавит, обновит и удалит. Обновление проектного набора сохраняет глобальные навыки. Если в плане есть заметка": ". The skill set is determined by your machine's profile. Review with the team which project skills the CLI will add, update, and remove. Updating project skills leaves global skills as they are. If the plan includes the note",
   ", посмотрите и план очистки:": ", review the cleanup plan too:",
   "Если список соответствует плану, выполните": "If the list matches the plan, run",
-  ", проверьте изменения в Git и откройте отдельный MR. Если CLI спросит о переносе или удалении файлов, которых не было в списке, откажитесь и сначала сверьте их с командой.": ", inspect the changes in Git, and open a separate MR. If the CLI asks to move or delete files that were not listed, decline and check with the team first.",
+  ", проверьте изменения в Git и откройте отдельный MR. Если CLI спросит, где хранить навыки, выберите": ", inspect the changes in Git, and open a separate MR. If the CLI asks where to keep the skills, choose",
   "Если после": "If, after",
   "CLI перечислил команды": "the CLI lists",
   "версии 1.x внутри репозитория, они отличаются от сгенерированных и могут содержать правки команды. Перенесите нужные инструкции в навык и только потом удалите эти файлы в том же MR. Файлы, о которых CLI пишет": "version 1.x commands inside the repository, they differ from the generated files and may contain team changes. Move any needed instructions into a skill before deleting these files in the same MR. Files the CLI describes as",
   ", в MR не входят: перед удалением проверьте, не нужны ли они в других проектах.": ", are not part of the MR. Before deleting them, check whether other projects need them.",
   "Создайте первое изменение из репозитория кода.": "Create the first change from the code repository.",
   "Поправка к ролику.": "Video correction.",
-  "Кадр настройки навыков снят на прежней версии OpenSpec. Для учебного OpenSpec 2.2.0 выполните эту команду в корне репозитория кода:": "The skill setup scene was recorded with an earlier version of OpenSpec. In the course version (2.2.0), run this command from the root of the code repository:"
+  "Кадр настройки навыков снят на прежней версии OpenSpec. Для учебного OpenSpec 2.3.0 выполните эту команду в корне репозитория кода:": "The skill setup scene was recorded with an earlier version of OpenSpec. In the course version (2.3.0), run this command from the root of the code repository:"
 }

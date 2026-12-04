@@ -2,7 +2,7 @@
 
 A metarepository gives people and agents the context they need to start a task: identify the product, find the current requirements, verify the source revisions of its code, and understand the acceptance criteria. A shared Store holds requirements and changes. Code, checks, and releases remain in the code repositories.
 
-**Video correction.** The skill setup scene was recorded with an earlier version of OpenSpec. In the course version (2.2.0), run this command from the root of the code repository:
+**Video correction.** The skill setup scene was recorded with an earlier version of OpenSpec. In the course version (2.3.0), run this command from the root of the code repository:
 
 ```sh
 openspec init --tools claude,codex --scope project
@@ -114,8 +114,8 @@ Verify that the CLI reports `Config: openspec/config.yaml (exists)`. The `--scop
 
 1. Open a merge request in the code repository with `openspec/config.yaml`, the `.agents/skills/` directory, and the contents of `.claude/skills/`. The CLI creates links to the skills there, or copies them if symbolic links are unavailable. Check that each skill’s `SKILL.md` file opens.
 2. After cloning, colleagues register the Store on their computers. They get the skills from Git.
-3. Before updating, run `openspec update --dry-run`. The skill set is determined by your machine's profile. Review with the team which skills the CLI will add, update, and remove, including globally. If the plan includes the note `Legacy OpenSpec artifacts were found`, review the cleanup plan too: `openspec update --dry-run --force`.
-4. If the list matches the plan, run `openspec update`, inspect the changes in Git, and open a separate merge request. If the CLI asks to move or delete files that were not listed, decline and check with the team first.
+3. Before updating, run `openspec update --dry-run`. The skill set is determined by your machine's profile. Review with the team which project skills the CLI will add, update, and remove. Updating project skills leaves global skills as they are. If the plan includes the note `Legacy OpenSpec artifacts were found`, review the cleanup plan too: `openspec update --dry-run --force`.
+4. If the list matches the plan, run `openspec update`, inspect the changes in Git, and open a separate merge request. If the CLI asks where to keep the skills, choose `Keep in this project`. If you make this choice, include `openspec/config.yaml` with `skillsScope: project` in the merge request. If the CLI proposes moving or deleting files outside the list, check with the team first.
 5. If, after `Kept` the CLI lists `/opsx` version 1.x commands inside the repository; they differ from the generated files and may contain team changes. Move any needed instructions into a skill before deleting these files in the same MR. Files the CLI describes as `in your home folder` are not part of the merge request. Before deleting them, check whether other projects need them.
 
 **Create the first change from the code repository.** The `store:` line directs the command to the Store:

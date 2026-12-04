@@ -159,8 +159,8 @@ await test('the OpenSpec installation steps pin the CLI and its expected version
   const resource = await readPageSource('docs/pages/sdlc-development/corporate-resources.html');
   const install = resource.match(/id="openspec-install-title"[^>]*>[\s\S]*?<\/section>/u)?.[0];
   assert.ok(install, 'missing OpenSpec installation steps');
-  assert.ok(install.includes('<code>npm install -g @fission-ai/openspec@2.2.0</code>'));
-  assert.match(install, /<code>openspec --version<\/code>[^<]*<code>2\.2\.0<\/code>/u);
+  assert.ok(install.includes('<code>npm install -g @fission-ai/openspec@2.3.0</code>'));
+  assert.match(install, /<code>openspec --version<\/code>[^<]*<code>2\.3\.0<\/code>/u);
 });
 
 await test('the installation request covers domain tools only', async () => {

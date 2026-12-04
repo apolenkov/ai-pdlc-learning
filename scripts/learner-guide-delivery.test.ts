@@ -108,7 +108,7 @@ await test('every openspec status command in the handoff names --all or --change
       assert.match(
         invocation,
         /--(?:all|change)\b/u,
-        `${id}: openspec status with multiple active changes requires --change or --all (pinned @fission-ai/openspec@2.2.0), got: ${invocation}`,
+        `${id}: openspec status with multiple active changes requires --change or --all (pinned @fission-ai/openspec@2.3.0), got: ${invocation}`,
       );
     }
   }
@@ -442,7 +442,7 @@ await test('step 5 keeps the map before its steps and moves the developer cycle 
   assert.match(handoff, /Переносить или удалять старые требования для нового комплекта не нужно/u);
   assert.match(
     handoff,
-    /github\.com\/apolenkov\/ai-pdlc-learning-stage-4-code\/blob\/1b3fd5f8b47e6b57591b55741f9c929d49976d68\/docs\/developer-handoff\.md/u,
+    /github\.com\/apolenkov\/ai-pdlc-learning-stage-4-code\/blob\/69a6f7ac94cfc84ed04eac8072e5bf4cff2fc8e2\/docs\/developer-handoff\.md/u,
   );
   assert.doesNotMatch(handoff, /credit-calculator-developer/u);
 });

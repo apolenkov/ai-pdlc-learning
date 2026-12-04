@@ -11,15 +11,15 @@ await test('team CI selects both a change and its registered Store without promp
   const actions = setup[0]!.actions.join('\n');
   assert.match(
     actions,
-    /<code>npm exec --yes --package=@fission-ai\/openspec@2\.2\.0 -- openspec store register \. --yes<\/code>/u,
+    /<code>npm exec --yes --package=@fission-ai\/openspec@2\.3\.0 -- openspec store register \. --yes<\/code>/u,
   );
   assert.match(
     actions,
-    /npm exec --yes --package=@fission-ai\/openspec@2\.2\.0 -- openspec validate limit-credit-amount --strict --no-interactive --store sdd-credit-calculator-product-meta/u,
+    /npm exec --yes --package=@fission-ai\/openspec@2\.3\.0 -- openspec validate limit-credit-amount --strict --no-interactive --store sdd-credit-calculator-product-meta/u,
   );
   assert.match(
     actions,
-    /npm exec --yes --package=@fission-ai\/openspec@2\.2\.0 -- openspec validate --all --strict --no-interactive --store sdd-credit-calculator-product-meta/u,
+    /npm exec --yes --package=@fission-ai\/openspec@2\.3\.0 -- openspec validate --all --strict --no-interactive --store sdd-credit-calculator-product-meta/u,
   );
   assert.match(actions, /полный SHA исходного коммита MR[^]*?diff MR/u);
   assert.match(actions, /код 0 и сообщение <code>No items found to validate\.<\/code>/u);
@@ -29,10 +29,10 @@ await test('team CI selects both a change and its registered Store without promp
     /Путь в <code>Using OpenSpec root<\/code> должен вести в проверяемый клон/u,
   );
   for (const expected of [
-    'course/example/stage-4-import-base',
-    'IMPORT_BASE_SHA=39c543efe3d1a3a253b584c22ad4dee296a53daa',
+    'course/example/stage-4-import-base-openspec-230',
+    'IMPORT_BASE_SHA=9125ba6f66e866770928bf95b74fe428d8630cb0',
     'PLANNING_SHA=a304386b1a33d160cbc297de2812ddeaeddfe380',
-    'SERVICE_SHA=1b3fd5f8b47e6b57591b55741f9c929d49976d68',
+    'SERVICE_SHA=69a6f7ac94cfc84ed04eac8072e5bf4cff2fc8e2',
   ]) {
     assert.ok(actions.includes(expected), expected);
   }
