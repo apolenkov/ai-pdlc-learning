@@ -1,18 +1,25 @@
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, join, resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
-const [film, destination] = process.argv.slice(2);
+const [film, destination, capture] = process.argv.slice(2);
 if (!film || !destination || !/^[a-z0-9-]+$/.test(film)) {
-  throw new Error('Usage: node video/_shared/pilot-en/prepare.mjs <film> <new local working directory>');
+  throw new Error('Usage: node video/_shared/pilot-en/prepare.mjs <film> <new local working directory> [capture dir]');
 }
 const target = resolve(destination);
 if (target === root.slice(0, -1) || target.startsWith(root)) {
   throw new Error('Prepare the pilot outside the repository');
 }
 const video = join(root, 'video', film);
-const changes = JSON.parse(await readFile(join(video, 'pilot-en', 'scenes.json'), 'utf8'));
+const pilot = join(video, 'pilot-en');
+const changes = JSON.parse(await optional(join(pilot, 'scenes.json')) ?? '{}');
+async function optional(path) {
+  return readFile(path, 'utf8').catch((error) => {
+    if (error.code === 'ENOENT') return undefined;
+    throw error;
+  });
+}
 await mkdir(target);
 const generated = new Set(['.hyperframes', 'node_modules', 'renders', 'snapshots']);
 await cp(join(video, 'film'), target, {
@@ -32,6 +39,11 @@ for (const [file, replacements] of Object.entries(changes)) {
     text = text.replace(/^\s*Kit\.subtitles\(S,.*?\);\s*$/gm, '');
   }
   await writeFile(path, text);
+}
+const custom = join(pilot, 'prepare.mjs');
+if (await optional(custom)) {
+  const { default: configure } = await import(pathToFileURL(custom));
+  await configure(target, video, capture);
 }
 const index = join(target, 'index.html');
 const indexHtml = await readFile(index, 'utf8');

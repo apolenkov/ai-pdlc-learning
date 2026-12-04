@@ -23,7 +23,7 @@
     [">одобрение<", ">Approval<"],
     [">владелец продукта<", ">Product owner<"],
     [">ревизия<", ">Revision<"],
-    [">Анализ требований<", ">Requirements analysis<"]
+    ["<div class=\"h-bt\">Анализ требований</div>", "<div class=\"h-bt\" style=\"font-size:31px\">Requirements analysis</div>"]
   ],
   "compositions/scene-05.html": [
     ["С чего начать", "Where to start"],
