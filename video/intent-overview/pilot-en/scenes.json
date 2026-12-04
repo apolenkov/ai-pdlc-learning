@@ -1,0 +1,36 @@
+{
+  "compositions/scene-01.html": [
+    ["Курс · PDLC", "Course · PDLC"],
+    ["Намерение и план", "Intent and Planning"],
+    ["\"проблема\"", "\"Problem\""],
+    ["\"эффект\", 420", "\"Outcome\", 420"],
+    ["\"границы\", 690", "\"Scope\", 690"]
+  ],
+  "compositions/scene-02.html": [
+    ["Шаги курса", "Course steps"],
+    ["Проблема и эффект", "Problem and Outcome"],
+    ["Границы и вопросы", "Boundaries and Questions"],
+    ["План изменений", "Change Plan"],
+    ["Проверка и одобрение", "Review and Approval"]
+  ],
+  "compositions/scene-03.html": [
+    ["Запись намерения — Intent", "The Intent record"],
+    ["человек и модель", "Person and model"],
+    ["общая история версий", "Shared version history"]
+  ],
+  "compositions/scene-04.html": [
+    ["Одно одобрение", "One approval"],
+    [">одобрение<", ">Approval<"],
+    [">владелец продукта<", ">Product owner<"],
+    [">ревизия<", ">Revision<"],
+    [">Анализ требований<", ">Requirements analysis<"]
+  ],
+  "compositions/scene-05.html": [
+    ["С чего начать", "Where to start"],
+    [">подготовка<", ">Preparation<"],
+    [">сразу к шагам<", ">Start with the steps<"],
+    ["\"Проблема и эффект\", 690", "\"Problem and Outcome\", 690"],
+    [">Проблема и эффект<", ">Problem and Outcome<"],
+    ["у каждого шага есть гайд", "Each step has a guide"]
+  ]
+}
