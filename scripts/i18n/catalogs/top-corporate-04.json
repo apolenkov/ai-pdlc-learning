@@ -39,7 +39,7 @@
   "OpenSpec CLI: установка из npm": "OpenSpec CLI: install with npm",
   "Единый рецепт курса для всех ОС — npm-вариант": "Course-wide installation method for all operating systems: npm",
   "официальной инструкции OpenSpec": "the official OpenSpec instructions",
-  "Для установки OpenSpec 2.2.0 через npm нужен Node.js 22.20.0 или новее. Инструменты для вашего шага — в таблице «Что нужно по шагам». На Windows и в VDI глобальную установку выполняйте только согласованным пакетом и выданными правами после": "Installing OpenSpec 2.2.0 with npm requires Node.js 22.20.0 or newer. See “Requirements by course step” for the tools you need. On Windows and VDI, install globally only with an approved package and permissions, after submitting a",
+  "Для установки OpenSpec 2.3.0 через npm нужен Node.js 22.20.0 или новее. Инструменты для вашего шага — в таблице «Что нужно по шагам». На Windows и в VDI глобальную установку выполняйте только согласованным пакетом и выданными правами после": "Installing OpenSpec 2.3.0 with npm requires Node.js 22.20.0 or newer. See “Requirements by course step” for the tools you need. On Windows and VDI, install globally only with an approved package and permissions, after submitting a",
   "; sudo и обходные схемы не применяйте.": "; do not use sudo or workarounds.",
   "Для курса проверьте Node.js версии": "For the course, check that Node.js is version",
   "или новее:": "or newer:",

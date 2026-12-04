@@ -17,7 +17,7 @@ export const guideReferences: GuideContent['guideReferences'] = {
     ['Корпоративные ресурсы курса', '../corporate-resources.html', 'resources'],
     [
       'Учебный образец шага\u00a01\u00a0«Требования в Git» на GitHub',
-      'https://github.com/apolenkov/ai-pdlc-learning-stage-1/tree/f7d0c84a673687c28a49cf3bcbba07160e09b4b6',
+      'https://github.com/apolenkov/ai-pdlc-learning-stage-1/tree/b8012b57b8c2030addb367a8434d31f4cf731cca',
       'reference',
     ],
   ],
@@ -25,7 +25,7 @@ export const guideReferences: GuideContent['guideReferences'] = {
     ['Корпоративные ресурсы курса', '../corporate-resources.html', 'resources'],
     [
       'Учебный образец на GitHub для старта с шага\u00a02\u00a0«Проверяем и согласуем»',
-      'https://github.com/apolenkov/ai-pdlc-learning-stage-2/tree/a15e8adcf14772ea98968a7e3a74799dc65737a9',
+      'https://github.com/apolenkov/ai-pdlc-learning-stage-2/tree/1a9e2a6125dc063d8a0a5ab2a33fee29a7c94f07',
       'reference',
     ],
   ],
@@ -33,7 +33,7 @@ export const guideReferences: GuideContent['guideReferences'] = {
     ['Корпоративные ресурсы курса', '../corporate-resources.html', 'resources'],
     [
       'Учебный образец на GitHub для старта с шага\u00a03\u00a0«Изменение в OpenSpec»',
-      'https://github.com/apolenkov/ai-pdlc-learning-stage-3/tree/b99840d8652af475dbdcb32785633f21d6c2bfac',
+      'https://github.com/apolenkov/ai-pdlc-learning-stage-3/tree/17d105dc714948f317ef78804df1eec38f3acf8d',
       'reference',
     ],
   ],
@@ -65,7 +65,7 @@ export const guideReferences: GuideContent['guideReferences'] = {
     ['Корпоративные ресурсы курса', '../corporate-resources.html#kilo-vscode', 'resources'],
     [
       'Учебный образец метарепозитория на GitHub',
-      'https://github.com/apolenkov/ai-pdlc-learning-stage-4-requirements/tree/2a7d862dda4531ce616471e63bb013e2bb31dec2',
+      'https://github.com/apolenkov/ai-pdlc-learning-stage-4-requirements/tree/587bd5d20f517ca6083f9affc6acf33893796d25',
       'reference',
     ],
   ],
