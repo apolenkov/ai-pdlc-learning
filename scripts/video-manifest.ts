@@ -20,6 +20,7 @@ export type VideoAsset = Readonly<{
 export type LocalizedCaptionAsset = Readonly<{ file: string; sha256: string; size: number }>;
 export type VideoManifest = VideoAsset &
   Readonly<{
+    duration?: number;
     localized?: Readonly<{
       en?: Readonly<{ video?: VideoAsset; captions?: LocalizedCaptionAsset }>;
     }>;
@@ -69,7 +70,7 @@ const readLocalizedVideoAsset = (value: unknown): VideoAsset => {
   return { file, sha256: digest, size, url, ...(audio === undefined ? {} : { audio }) };
 };
 
-const readLocalizedCaptionAsset = (value: unknown): LocalizedCaptionAsset => {
+export const readLocalizedCaptionAsset = (value: unknown): LocalizedCaptionAsset => {
   assertRecord(value, 'English caption asset must be an object');
   const { file, sha256: digest, size } = value;
   assert.ok(typeof file === 'string' && /^[^/\\]+\.vtt$/iu.test(file), 'Localized caption file');
@@ -118,6 +119,12 @@ export const readVideoManifest = async (
     `Video manifest audio must be "${VOICE_ONLY}" when set`,
   );
   const localized = readLocalizedVideos('localized' in manifest ? manifest.localized : undefined);
+  const duration = 'duration' in manifest ? manifest.duration : undefined;
+  assert.ok(
+    duration === undefined ||
+      (typeof duration === 'number' && Number.isFinite(duration) && duration > 0),
+    'Video manifest duration',
+  );
   return {
     ...manifest,
     file: manifest.file,
@@ -126,6 +133,7 @@ export const readVideoManifest = async (
     url: manifest.url,
     ...(audio === undefined ? {} : { audio }),
     ...(localized ? { localized } : {}),
+    ...(duration === undefined ? {} : { duration }),
   };
 };
 

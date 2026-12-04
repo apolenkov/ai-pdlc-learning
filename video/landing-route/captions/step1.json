@@ -1,0 +1,93 @@
+{
+  "screen": [],
+  "pairs": {
+    "2000": {
+      "ru": "Это главная страница курса.",
+      "en": "This is the course home page."
+    },
+    "4080": {
+      "ru": "Один маршрут от намерения до работающего результата.",
+      "en": "One route from intent to a working result."
+    },
+    "7818": {
+      "ru": "Выберите этап или откройте нужную справку.",
+      "en": "Choose a stage or open the relevant guide."
+    },
+    "12500": {
+      "ru": "Сверху карта PDLC, жизненного цикла разработки продукта.",
+      "en": "At the top is the PDLC map, the product development life cycle."
+    },
+    "16944": {
+      "ru": "Семь этапов, от намерения и плана до наблюдения за продуктом.",
+      "en": "Seven stages, from intent and planning to product monitoring."
+    },
+    "21104": {
+      "ru": "На каждом этапе агент готовит, а человек решает.",
+      "en": "At every stage, the agent prepares and a person decides."
+    },
+    "24748": {
+      "ru": "У каждого этапа свой артефакт, от намерения до метрик.",
+      "en": "Each stage has its own artifact, from intent to metrics."
+    },
+    "28625": {
+      "ru": "Курсы есть у первых двух этапов, у реализации практикум, остальные в работе.",
+      "en": "Courses cover the first two stages. Implementation has a workshop, and the rest are in progress."
+    },
+    "35400": {
+      "ru": "Первый раздел: намерение и план.",
+      "en": "The first section is Intent and Planning."
+    },
+    "38060": {
+      "ru": "Карта зрелости покажет, как команда формулирует намерение.",
+      "en": "The maturity map shows how a team formulates intent."
+    },
+    "41759": {
+      "ru": "Курс проведёт по четырём шагам:",
+      "en": "The course guides you through four steps:"
+    },
+    "43652": {
+      "ru": "проблема и эффект, границы и вопросы, план, проверка и одобрение.",
+      "en": "problem and outcome, boundaries and questions, plan, review and approval."
+    },
+    "50300": {
+      "ru": "Второй раздел: анализ.",
+      "en": "The second section is Analysis."
+    },
+    "52210": {
+      "ru": "Карта зрелости анализа и учебный маршрут от запроса к согласованным требованиям.",
+      "en": "An analysis maturity map and a learning route from request to agreed requirements."
+    },
+    "58900": {
+      "ru": "Внизу справка:",
+      "en": "At the bottom, reference guides:"
+    },
+    "60201": {
+      "ru": "Markdown и Git с нуля, роли и зоны ответственности, глоссарий и ресурсы.",
+      "en": "Markdown and Git from the beginning, roles and responsibilities, a glossary, and resources."
+    },
+    "65296": {
+      "ru": "Начните с карты этапов и найдите свой.",
+      "en": "Start with the stage map and find your route."
+    }
+  },
+  "speech": {
+    "speech-4080": {
+      "he": {
+        "before": "מסלול אחד מהכוונה ועד לתוצאה בפועל.",
+        "text": "מסלול אחד מהכוונה ועד לתוצאה שעובדת."
+      }
+    },
+    "speech-43652": {
+      "he": {
+        "before": "הבעיה והשפעתה, גבולות ושאלות, תוכנית, ולבסוף בדיקה ואישור.",
+        "text": "הבעיה וההשפעה הרצויה, גבולות ושאלות,\nתכנון, בדיקה ואישור."
+      }
+    },
+    "speech-50300": {
+      "he": {
+        "before": "החלק השני עוסק בניתוח דרישות.",
+        "text": "החלק השני עוסק בניתוח."
+      }
+    }
+  }
+}

@@ -3,6 +3,7 @@ import { build } from 'esbuild';
 import { basename, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { publishCaptionEdition } from './caption-delivery.ts';
 import { revealCourseMapFilm } from './course-map.ts';
 import { playerData } from './guide-video-player-data.ts';
 import type { VideoSpec } from './guide-video-spec.ts';
@@ -433,6 +434,7 @@ export const addGuideVideo = async (
     vttBytes,
     chaptersBytes,
   );
+  const captions = await publishCaptionEdition(root, spec.manifest, videoAsset, target);
   const data = playerData(
     spec,
     manifest,
@@ -441,7 +443,8 @@ export const addGuideVideo = async (
     tracks,
     chaptersBytes,
     hasPoster,
-    ...(siteRoot ? [assetBase] : []),
+    siteRoot ? assetBase : undefined,
+    captions,
   );
   await addPlayerToPage(outputDir, spec, data, assetBase);
   await revealFilmRows(outputDir, spec, `${assetBase}${videoAsset.file}`);

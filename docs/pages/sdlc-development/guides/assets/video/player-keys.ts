@@ -1,3 +1,4 @@
+import { toggleCaption } from './caption-direction.ts';
 import type { Chapter } from './player-types.ts';
 
 export const bindVideoKeys = (
@@ -6,6 +7,7 @@ export const bindVideoKeys = (
   current: () => number,
   play: (index: number, untilEnd: boolean) => void,
 ): void => {
+  const toggle = toggleCaption(video);
   video.addEventListener('keydown', (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const key = event.key.toLowerCase();
@@ -15,12 +17,8 @@ export const bindVideoKeys = (
         event.preventDefault();
         play(target, false);
       }
-    } else if (key === 'c') {
-      const track = video.textTracks[0];
-      if (track) {
-        event.preventDefault();
-        track.mode = track.mode === 'showing' ? 'hidden' : 'showing';
-      }
+    } else if (key === 'c' && toggle()) {
+      event.preventDefault();
     }
   });
 };

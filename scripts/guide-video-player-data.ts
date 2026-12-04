@@ -1,4 +1,5 @@
 import { basename } from 'node:path';
+import { CAPTION_LANGUAGES, type CaptionFiles } from './caption-delivery.ts';
 
 import { creditTemplate } from './guide-video-credit.ts';
 import { guideVideoOverlay } from './guide-video-overlay.ts';
@@ -17,6 +18,7 @@ export const playerData = (
   chaptersBytes: Buffer,
   hasPoster: boolean,
   assetBase?: string,
+  captions?: CaptionFiles,
 ): string => {
   const extra = spec.extra;
   const suffix = extra ? `-${extra.id}` : '';
@@ -24,6 +26,7 @@ export const playerData = (
     ['file', video.file],
     ...(assetBase ? [['asset-base', assetBase]] : []),
     ['vtt', basename(tracks.vtt)],
+    ...(captions ? CAPTION_LANGUAGES.map((lang) => [`vtt-${lang}`, captions[lang]]) : []),
     ['aria', locale === 'en' ? (spec.ariaEn ?? spec.aria) : spec.aria],
     ['steps', spec.steps ? '1' : '0'],
     ...(spec.playerTitle
