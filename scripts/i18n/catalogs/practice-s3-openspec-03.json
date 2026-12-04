@@ -1,4 +1,6 @@
 {
+  "В VS Code: в Source Control Graph найдите коммит": "In VS Code, find the commit in Source Control Graph",
+  ". Выберите Checkout (Detached), затем Git: Create Branch... и задайте имя": ". Choose Checkout (Detached), then Git: Create Branch... and enter",
   "tasks.md — будущие работы": "tasks.md — future work",
   "«Это то, что я просил».": "“This is what I asked for”.",
   "А — со своим результатом шага 2": "A — with your own step 2 result",

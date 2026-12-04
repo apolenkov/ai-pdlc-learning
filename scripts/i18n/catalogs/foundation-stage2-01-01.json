@@ -1,4 +1,7 @@
 {
+  "В терминале:": "In the terminal:",
+  "В VS Code: в Source Control Graph найдите коммит": "In VS Code, find the commit in Source Control Graph",
+  ". Выберите Checkout (Detached), затем Git: Create Branch... и задайте имя": ". Choose Checkout (Detached), then Git: Create Branch... and enter",
   "— вход в шаг 3 «Изменение в OpenSpec». Принятые правки модели входят в тот же накопительный результат и должны быть проверены людьми до принятия запроса.": "— the input to step 3 “Change in OpenSpec”. Accepted model edits become part of the same cumulative result, and people must review them before the merge request is accepted.",
   "— отставание,": "— behind,",
   "— расхождение. При суффиксе сверьте версию с организатором; ветку шага 2 ещё не создавайте.": "— diverged. If there is a suffix, check the version with the organizer; do not create the step 2 branch yet.",

@@ -119,7 +119,7 @@ const translatedInlinePromptAllowlist = new Map<string, ReadonlyMap<number, Read
     'guides/s3-openspec.html',
     new Map([
       [
-        119,
+        121,
         new Set([
           '/openspec покажи состояние add-reset-and-years-term',
           '/openspec show the status of add-reset-and-years-term',

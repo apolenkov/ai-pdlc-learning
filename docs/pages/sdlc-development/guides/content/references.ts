@@ -17,7 +17,7 @@ export const guideReferences: GuideContent['guideReferences'] = {
     ['Корпоративные ресурсы курса', '../corporate-resources.html', 'resources'],
     [
       'Учебный образец шага\u00a01\u00a0«Требования в Git» на GitHub',
-      'https://github.com/apolenkov/ai-pdlc-learning-stage-1/tree/main',
+      'https://github.com/apolenkov/ai-pdlc-learning-stage-1/tree/f7d0c84a673687c28a49cf3bcbba07160e09b4b6',
       'reference',
     ],
   ],
@@ -25,7 +25,7 @@ export const guideReferences: GuideContent['guideReferences'] = {
     ['Корпоративные ресурсы курса', '../corporate-resources.html', 'resources'],
     [
       'Учебный образец на GitHub для старта с шага\u00a02\u00a0«Проверяем и согласуем»',
-      'https://github.com/apolenkov/ai-pdlc-learning-stage-2/tree/main',
+      'https://github.com/apolenkov/ai-pdlc-learning-stage-2/tree/a15e8adcf14772ea98968a7e3a74799dc65737a9',
       'reference',
     ],
   ],
@@ -33,7 +33,7 @@ export const guideReferences: GuideContent['guideReferences'] = {
     ['Корпоративные ресурсы курса', '../corporate-resources.html', 'resources'],
     [
       'Учебный образец на GitHub для старта с шага\u00a03\u00a0«Изменение в OpenSpec»',
-      'https://github.com/apolenkov/ai-pdlc-learning-stage-3/tree/main',
+      'https://github.com/apolenkov/ai-pdlc-learning-stage-3/tree/b99840d8652af475dbdcb32785633f21d6c2bfac',
       'reference',
     ],
   ],
@@ -65,7 +65,7 @@ export const guideReferences: GuideContent['guideReferences'] = {
     ['Корпоративные ресурсы курса', '../corporate-resources.html#kilo-vscode', 'resources'],
     [
       'Учебный образец метарепозитория на GitHub',
-      'https://github.com/apolenkov/ai-pdlc-learning-stage-4-requirements/tree/main',
+      'https://github.com/apolenkov/ai-pdlc-learning-stage-4-requirements/tree/2a7d862dda4531ce616471e63bb013e2bb31dec2',
       'reference',
     ],
   ],
