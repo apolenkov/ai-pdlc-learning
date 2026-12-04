@@ -6,6 +6,8 @@
 Курс «Анализ с ИИ-агентами»: путь аналитика от запроса бизнеса к проверяемым требованиям в Git.
 Markdown, Git, GitLab, SDD и OpenSpec на одном учебном примере — кредитном калькуляторе.
 
+![Путь от запроса заказчика до проверяемых требований в Git и OpenSpec](docs/media/demo.gif)
+
 [Открыть курс](https://apolenkov.github.io/ai-pdlc-learning/) · [Исходники на GitHub](https://github.com/apolenkov/ai-pdlc-learning)
 
 ## Что здесь
