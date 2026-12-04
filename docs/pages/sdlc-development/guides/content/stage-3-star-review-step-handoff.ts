@@ -13,7 +13,7 @@ export const steps: LearnerStep[] = [
     links: [
       [
         'Архитектура и\u00a0отдельный маршрут реализации',
-        'https://github.com/apolenkov/ai-pdlc-learning-stage-4-requirements/blob/main/docs/architecture/openspec-store-workset.md',
+        'https://github.com/apolenkov/ai-pdlc-learning-stage-4-requirements/blob/2a7d862dda4531ce616471e63bb013e2bb31dec2/docs/architecture/openspec-store-workset.md',
       ],
     ],
     gitNote: 'Для сообщения в Jira команда Git не нужна.',

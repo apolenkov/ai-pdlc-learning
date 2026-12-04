@@ -442,7 +442,7 @@ await test('step 5 keeps the map before its steps and moves the developer cycle 
   assert.match(handoff, /Переносить или удалять старые требования для нового комплекта не нужно/u);
   assert.match(
     handoff,
-    /github\.com\/apolenkov\/ai-pdlc-learning-stage-4-code\/blob\/main\/docs\/developer-handoff\.md/u,
+    /github\.com\/apolenkov\/ai-pdlc-learning-stage-4-code\/blob\/1b3fd5f8b47e6b57591b55741f9c929d49976d68\/docs\/developer-handoff\.md/u,
   );
   assert.doesNotMatch(handoff, /credit-calculator-developer/u);
 });
