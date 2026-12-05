@@ -1,0 +1,194 @@
+{
+  "compositions/scene-03.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Пять вопросов\", step: 3, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Five Questions\", step: 3, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const P_OLD = \"Перед сбросом калькулятор спрашивает подтверждение. \";",
+      "        const P_OLD = \"The calculator asks for confirmation before Reset. \";"
+    ],
+    [
+      "        const P_REST = \"Действие «Сбросить» возвращает сумму 3 000 000 ₽, ставку 15% и срок 240 месяцев, удаляет ошибки и сразу считает платёж.\";",
+      "        const P_REST = \"Reset restores ₽3,000,000, a 15% rate and a 240-month term, clears errors and calculates the payment.\";"
+    ],
+    [
+      "            \"### ПРАВИЛА\",",
+      "            \"### RULES\","
+    ],
+    [
+      "            \"| Успешный расчёт → ошибочный ввод | … ошибка у поля суммы … |\",",
+      "            \"| Valid calculation → invalid input | … amount field error … |\","
+    ],
+    [
+      "            \"| Сброс после расчёта | … |\",",
+      "            \"| Reset after calculation | … |\","
+    ],
+    [
+      "            { t: \"| Сброс после ошибки | Ошибка, затем «Сбросить» | … |\", add: true },",
+      "            { t: \"| Reset after an error | Error, then Reset | … |\", add: true },"
+    ],
+    [
+      "        const spans = (row, str) => { const r = ed.rows[row], a = r.raw.indexOf(str); if (a < 0) throw new Error(\"нет «\" + str + \"» в строке \" + row); return { r, a, chars: r.chars.slice(a, a + str.length) }; };",
+      "        const spans = (row, str) => { const r = ed.rows[row], a = r.raw.indexOf(str); if (a < 0) throw new Error(\"No “\" + str + \"” in line \" + row); return { r, a, chars: r.chars.slice(a, a + str.length) }; };"
+    ],
+    [
+      "          html: `${Kit.icons.file}<span class=\"lb\">Замысел</span><span class=\"nm\">clear-calculation-result.md</span><span class=\"r3-say s1\">в замысле: 16%</span><span class=\"r3-say s2\">замысел обещает: «—»</span>` });",
+      "          html: `${Kit.icons.file}<span class=\"lb\">Intent</span><span class=\"nm\">clear-calculation-result.md</span><span class=\"r3-say s1\">Intent says 16%</span><span class=\"r3-say s2\">Intent says “—”</span>` });"
+    ],
+    [
+      "          [\"Нет ли лишнего?\", \"подтверждение удалено\"],",
+      "          [\"Anything unrequested?\", \"Confirmation removed\"],"
+    ],
+    [
+      "          [\"Ничего ли не пропущено?\", \"сценарий добавлен\"],",
+      "          [\"Anything missing?\", \"Scenario added\"],"
+    ],
+    [
+      "          [\"Совпадают ли числа?\", \"15% → 16%\"],",
+      "          [\"Do the numbers match?\", \"15% → 16%\"],"
+    ],
+    [
+      "          [\"Нет ли противоречий?\", \"«—» вместо платежа\"],",
+      "          [\"Any contradictions?\", \"Dash in place of payment\"],"
+    ],
+    [
+      "          [\"Цело ли принятое?\", \"срок, а не сумма\"],",
+      "          [\"All accepted rules intact?\", \"Term field\"],"
+    ],
+    [
+      "        const gap = div(\"r3-gap\", \"<span data-layout-allow-overlap>нет строки</span>\", ed.rows[5].row);",
+      "        const gap = div(\"r3-gap\", \"<span data-layout-allow-overlap>Missing row</span>\", ed.rows[5].row);"
+    ],
+    [
+      "        warm(2, \"сразу считает платёж\", t(\"сразу\") - 0.05);",
+      "        warm(2, \"calculates the payment\", t(\"сразу\") - 0.05);"
+    ],
+    [
+      "        fix(2, \"сразу считает платёж\", \"показывает «—» вместо результата\", t(\"прочерк.\"), t(\"прочерк.\") + 0.3);",
+      "        fix(2, \"calculates the payment\", \"shows a dash instead of a result\", t(\"прочерк.\"), t(\"прочерк.\") + 0.3);"
+    ],
+    [
+      "        warm(4, \"суммы\", t(\"полю суммы\") - 0.05);",
+      "        warm(4, \"amount\", t(\"полю суммы\") - 0.05);"
+    ],
+    [
+      "        fix(4, \"суммы\", \"срока\", t(\"суммы\") + 0.3, t(\"суммы\") + 0.55);",
+      "        fix(4, \"amount\", \"term\", t(\"суммы\") + 0.3, t(\"суммы\") + 0.55);"
+    ],
+    [
+      "        const NAMES = [\"Обычная ставка\", \"Нулевая ставка\", \"Недопустимая сумма\", \"Недопустимый срок\", \"Успешный расчёт → ошибочный ввод\", \"Сброс после расчёта\", \"Сброс после ошибки\", \"Повторный сброс\"];",
+      "        const NAMES = [\"Standard rate\", \"Zero rate\", \"Invalid amount\", \"Invalid term\", \"Valid calculation → invalid input\", \"Reset after calculation\", \"Reset after an error\", \"Repeat Reset\"];"
+    ],
+    [
+      "        const tab = Kit.aside(S, { parent: sFin, tail: false, html: '<div class=\"r3-th\"><span class=\"a\">Сценарии</span><span class=\"b\">specification.md</span></div>' });",
+      "        const tab = Kit.aside(S, { parent: sFin, tail: false, html: \"<div class=\\\"r3-th\\\"><span class=\\\"a\\\">Scenarios</span><span class=\\\"b\\\">specification.md</span></div>\" });"
+    ],
+    [
+      "        read(\"Сценарии specification.md\", T_IN, DUR);",
+      "        read(\"Scenarios in specification.md\", T_IN, DUR);"
+    ],
+    [
+      "        read(\"Сброс после ошибки\", T_8, DUR);",
+      "        read(\"Reset after an error\", T_8, DUR);"
+    ],
+    [
+      "        read(\"Замысел clear-calculation-result.md\", 2.3, T_SW);",
+      "        read(\"Intent: clear-calculation-result.md\", 2.3, T_SW);"
+    ],
+    [
+      "        read(\"в замысле 16%\", T_SAY1, T_SAY1_OFF);",
+      "        read(\"Intent says 16%\", T_SAY1, T_SAY1_OFF);"
+    ],
+    [
+      "        read(\"замысел обещает «—»\", T_SAY2, T_SW);",
+      "        read(\"Intent says dash\", T_SAY2, T_SW);"
+    ]
+  ],
+  "compositions/scene-04.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Сохранить и отправить\", step: 4, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Commit and Push\", step: 4, duration: DUR,"
+    ],
+    [
+      "                '<div class=\"sc-none\">' + Kit.icons.check + '<span>изменений нет</span></div></div>' });",
+      "                '<div class=\"sc-none\">' + Kit.icons.check + \"<span>No changes</span></div></div>\" });"
+    ],
+    [
+      "        read(\"изменений нет\", T_PUB + 0.45, DUR);",
+      "        read(\"No changes\", T_PUB + 0.45, DUR);"
+    ],
+    [
+      "        const MSG = \"docs: описать сброс формы\";",
+      "        const MSG = \"docs: describe form reset\";"
+    ],
+    [
+      "          html: '<div class=\"sc-lab\">Сообщение версии</div><div class=\"sc-msg\"></div>' });",
+      "          html: \"<div class=\\\"sc-lab\\\">Commit message</div><div class=\\\"sc-msg\\\"></div>\" });"
+    ],
+    [
+      "        read(\"Сообщение версии docs: описать сброс формы\", S.end(\"формы»\"), DUR);",
+      "        read(\"Commit message: docs: describe form reset\", S.end(\"формы»\"), DUR);"
+    ],
+    [
+      "            \"### ПРАВИЛА\",                                                         // 0",
+      "            \"### RULES\",                                                         // 0"
+    ],
+    [
+      "            { t: \"«Сбросить» возвращает сумму 3 000 000 ₽ и ставку 16%.\", add: true }, // 2",
+      "            { t: \"Reset restores ₽3,000,000 and a 16% rate.\", add: true }, // 2"
+    ],
+    [
+      "            \"### СЦЕНАРИИ\",                                                        // 4",
+      "            \"### SCENARIOS\",                                                        // 4"
+    ],
+    [
+      "            \"| Обычная ставка | … |\",                                               // 5",
+      "            \"| Standard rate | … |\",                                               // 5"
+    ],
+    [
+      "            { t: \"| Сброс после расчёта | … |\", add: true },                        // 7",
+      "            { t: \"| Reset after calculation | … |\", add: true },                        // 7"
+    ],
+    [
+      "            { t: \"| Сброс после ошибки | … |\", add: true },                         // 8",
+      "            { t: \"| Reset after an error | … |\", add: true },                         // 8"
+    ],
+    [
+      "            { t: \"| Повторный сброс | … |\", add: true },                            // 9",
+      "            { t: \"| Repeat Reset | … |\", add: true },                            // 9"
+    ],
+    [
+      "        read(\"Сбросить возвращает сумму ставку\", t(\"правило\") + 1.0, T_EDOUT);",
+      "        read(\"Reset restores amount and rate\", t(\"правило\") + 1.0, T_EDOUT);"
+    ],
+    [
+      "        read(\"Сброс после расчёта\", t(\"три\") + 0.9, T_EDOUT);",
+      "        read(\"Reset after calculation\", t(\"три\") + 0.9, T_EDOUT);"
+    ],
+    [
+      "          html: '<div class=\"sc-keep\">' + Kit.icons.check + '<span>прежние сценарии на месте</span></div>' });",
+      "          html: '<div class=\"sc-keep\">' + Kit.icons.check + \"<span>Existing scenarios intact</span></div>\" });"
+    ],
+    [
+      "        read(\"прежние сценарии на месте\", t(\"прежние\"), T_EDOUT);",
+      "        read(\"Existing scenarios intact\", t(\"прежние\"), T_EDOUT);"
+    ],
+    [
+      "          html: '<div class=\"sc-fork-h\">' + Kit.icons.cloud + '<span>Ваш форк</span></div>' +",
+      "          html: '<div class=\"sc-fork-h\">' + Kit.icons.cloud + \"<span>Your fork</span></div>\" +"
+    ],
+    [
+      "        read(\"Ваш форк stage-1-error-result\", t(\"ветка уходит\"), DUR);",
+      "        read(\"Your fork: stage-1-error-result\", t(\"ветка уходит\"), DUR);"
+    ],
+    [
+      "        pill.innerHTML = 'stage-2-reset<span class=\"st\"><i class=\"a\">новая</i><i class=\"b\">в форке</i></span>';",
+      "        pill.innerHTML = \"stage-2-reset<span class=\\\"st\\\"><i class=\\\"a\\\">New</i><i class=\\\"b\\\">In fork</i></span>\";"
+    ],
+    [
+      "        read(\"в форке\", TL + 0.5, DUR, 0);",
+      "        read(\"In fork\", TL + 0.5, DUR, 0);"
+    ]
+  ]
+}

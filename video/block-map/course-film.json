@@ -1,0 +1,70 @@
+{
+  "selector": "#howto-film video",
+  "poster": {
+    "file": "poster.jpg",
+    "size": 108415,
+    "sha256": "a4c0c04b95a92228acbdaedf6ff82ba31cb414bbde0f1b6df418fdb7c7a1550a"
+  },
+  "editions": {
+    "ru": {
+      "video": {
+        "file": "block-map.ru.mp4",
+        "size": 13092369,
+        "sha256": "3e39442290701a022e68bc9c18edca83aca350e00016aee7e102eb3f2cc25cef"
+      },
+      "captions": {
+        "ru": {
+          "file": "ru-audio.ru.vtt",
+          "size": 3017,
+          "sha256": "44ad1be21de039307d8c89e6fad312e771687ff42e60e0afdb7d1f2a79960273"
+        },
+        "en": {
+          "file": "ru-audio.en.vtt",
+          "size": 2156,
+          "sha256": "a2509696a035c71102836d629a74a2d98d5c1f1fab5abe6496b931724e71fa76"
+        },
+        "he": {
+          "file": "ru-audio.he.vtt",
+          "size": 2619,
+          "sha256": "1634277f4c07e9c2239940040569d1b3df56656a539af6af0c869aaead8663e8"
+        }
+      }
+    },
+    "en": {
+      "video": {
+        "file": "block-map.en.mp4",
+        "size": 13336341,
+        "sha256": "d66f088f08593ef8541251845dca0098d0428dded62be7b2775824f70a6c1192"
+      },
+      "captions": {
+        "ru": {
+          "file": "en-audio.ru.vtt",
+          "size": 3017,
+          "sha256": "3ad91d3ccd0751cfc3e7bed5ed653a0c04ac2556de903a78ae682150d3d71d95"
+        },
+        "en": {
+          "file": "en-audio.en.vtt",
+          "size": 2156,
+          "sha256": "1afa71bb55f28127e1c750fecb5258e4e04469ac7d44e2a0694e1f9b8d943091"
+        },
+        "he": {
+          "file": "en-audio.he.vtt",
+          "size": 2619,
+          "sha256": "a9aecabc22ce368b4a3a15f8eb2e6f22f8c97a8188862f8818b4bc1328e52a49"
+        }
+      }
+    }
+  },
+  "chapters": {
+    "en": {
+      "file": "chapters.en.json",
+      "size": 896,
+      "sha256": "42a4cb589fee8b38edea389a926ca3841045b62d419073342fa06f8201ce523c"
+    },
+    "he": {
+      "file": "chapters.he.json",
+      "size": 938,
+      "sha256": "f73647172088c96b3656951b6fd06cb85261f9b7dd3700bb270dd2771d547195"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "selector": ".hero-media video",
+  "poster": {
+    "file": "poster.jpg",
+    "size": 116227,
+    "sha256": "f248fea221a629b4f7d4373daefce902346fac0f04c6ff901c34ab4d475ae6f2"
+  },
+  "editions": {
+    "ru": {
+      "video": {
+        "file": "landing-route.ru.mp4",
+        "size": 11799914,
+        "sha256": "2e2ff6f6429ad754744bb1f7be7eede8b0760020f7f1e0931e9e561081114243"
+      },
+      "captions": {
+        "ru": {
+          "file": "ru-audio.ru.vtt",
+          "size": 2096,
+          "sha256": "5c46b7c43c43dde113df7beb974d45a0574b700b775d266f47b2879ea10e36c7"
+        },
+        "en": {
+          "file": "ru-audio.en.vtt",
+          "size": 1484,
+          "sha256": "74ce4d12b34d00ee86251805ff128123816332fe343c782e3b7d1a90a3cb06d9"
+        },
+        "he": {
+          "file": "ru-audio.he.vtt",
+          "size": 1898,
+          "sha256": "fc7a40cee1c788819f789d2f143a6eab41d5f5a131b5014d0685fc50e736082e"
+        }
+      }
+    },
+    "en": {
+      "video": {
+        "file": "landing-route.en.mp4",
+        "size": 11860359,
+        "sha256": "2c76ea69a1f2454cae187f5ec9e3fbc260de9e404fb0c899038cc4ce885bdf5f"
+      },
+      "captions": {
+        "ru": {
+          "file": "en-audio.ru.vtt",
+          "size": 2053,
+          "sha256": "466912b4ebbac86426377a958040baeed09b216160775dcaf43f720b1ec8c21a"
+        },
+        "en": {
+          "file": "en-audio.en.vtt",
+          "size": 1484,
+          "sha256": "2882f59643dafcb3c8dddd9dd9906203a08280d3805514702d77ffe752aa3f3e"
+        },
+        "he": {
+          "file": "en-audio.he.vtt",
+          "size": 1898,
+          "sha256": "de4bb38bb0c99e5a466a42b5bc648c4938593385fae3f6ad77a8bf7b88906dd7"
+        }
+      }
+    }
+  }
+}

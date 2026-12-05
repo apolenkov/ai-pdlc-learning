@@ -1,0 +1,214 @@
+{
+  "compositions/scene-00.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Проблема → цель\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Problem and Goal\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const plate = Kit.aside(S, { parent: s1, x: 96, y: 400, w: 1300, tail: false, title: \"Перед этим\", text: \"Проверяем и согласуем требования\" });",
+      "        const plate = Kit.aside(S, { parent: s1, x: 96, y: 400, w: 1300, tail: false, title: \"Before this\", text: \"Review and Approve Requirements\" });"
+    ],
+    [
+      "        read(\"Перед этим Проверяем и согласуем требования\", 0.2, T0 - 0.1, 0.2);",
+      "        read(\"Before this: Review and Approve Requirements\", 0.2, T0 - 0.1, 0.2);"
+    ],
+    [
+      "          const r = div(\"r0-row\" + (i === 9 ? \" new\" : \"\"), `<span class=\"no\">${i}</span><span>${i === 9 ? \"срок в годах\" : \"сценарий \" + i}</span>`, card);",
+      "          const r = div(\"r0-row\" + (i === 9 ? \" new\" : \"\"), `<span class=\"no\">${i}</span><span>${i === 9 ? \"Term in years\" : \"Scenario \" + i}</span>`, card);"
+    ],
+    [
+      "        read(\"specification.md сценарий\", T_ROWS, DUR);",
+      "        read(\"specification.md scenario\", T_ROWS, DUR);"
+    ],
+    [
+      "        read(\"срок в годах\", T_NEW, DUR);",
+      "        read(\"Term in years\", T_NEW, DUR);"
+    ],
+    [
+      "        const tags = [[1, \"принято\", t(\"принятое\")], [8, \"новое\", t(\"нового\")], [4, \"осталось\", t(\"что ещё\")]].map(([ri, txt, at], k) => {",
+      "        const tags = [[1, \"Accepted\", t(\"принятое\")], [8, \"New\", t(\"нового\")], [4, \"Kept\", t(\"что ещё\")]].map(([ri, txt, at], k) => {"
+    ],
+    [
+      "        const defs = [[\"предложение\", t(\"предложение,\"), 232, { x: 90 }], [\"разница требований\", t(\"разница\"), 410, { scale: 0.9, y: 30 }], [\"план задач\", t(\"план\"), 588, { scale: 1.06, filter: \"blur(14px)\" }]];",
+      "        const defs = [[\"Proposal\", t(\"предложение,\"), 232, { x: 90 }], [\"Requirements delta\", t(\"разница\"), 410, { scale: 0.9, y: 30 }], [\"Task plan\", t(\"план\"), 588, { scale: 1.06, filter: \"blur(14px)\" }]];"
+    ]
+  ],
+  "compositions/scene-01.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Вход и ветка\", step: 1, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Inputs and Branch\", step: 1, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const c1 = div(\"k-card r1-abs r1-a\", \"Замысел\", s1); c1.style.left = \"96px\"; c1.style.width = \"540px\";",
+      "        const c1 = div(\"k-card r1-abs r1-a\", \"Intent\", s1); c1.style.left = \"96px\"; c1.style.width = \"540px\";"
+    ],
+    [
+      "        const c2 = div(\"k-card r1-abs r1-a\", \"Результат шага 2\", s1); c2.style.left = \"668px\"; c2.style.width = \"640px\";",
+      "        const c2 = div(\"k-card r1-abs r1-a\", \"Step 2 Outcome\", s1); c2.style.left = \"668px\"; c2.style.width = \"640px\";"
+    ],
+    [
+      "        read(\"Замысел\", T0, DUR); read(\"Результат шага 2\", t(\"принятый\"), DUR);",
+      "        read(\"Intent\", T0, DUR); read(\"Step 2 Outcome\", t(\"принятый\"), DUR);"
+    ],
+    [
+      "        const c3 = div(\"k-card r1-abs r1-a r1-new\", \"<span>новый замысел</span>\", s1); c3.style.left = \"1340px\"; c3.style.width = \"484px\"; hide(c3);",
+      "        const c3 = div(\"k-card r1-abs r1-a r1-new\", \"<span>New intent</span>\", s1); c3.style.left = \"1340px\"; c3.style.width = \"484px\"; hide(c3);"
+    ],
+    [
+      "        read(\"новый замысел\", t(\"Новый\"), DUR);",
+      "        read(\"New intent\", t(\"Новый\"), DUR);"
+    ],
+    [
+      "        const jr = div(\"k-card r1-abs r1-jira\", '<div class=\"r1-ttl\">Jira</div><div class=\"r1-sub\">ваша задача</div><span class=\"r1-chip\">ссылка на изменение</span>', s1);",
+      "        const jr = div(\"k-card r1-abs r1-jira\", \"<div class=\\\"r1-ttl\\\">Jira</div><div class=\\\"r1-sub\\\">Your issue</div><span class=\\\"r1-chip\\\">Change link</span>\", s1);"
+    ],
+    [
+      "        read(\"Jira ваша задача\", t(\"джире\"), DUR); read(\"ссылка на изменение\", t(\"ссылка\"), DUR);",
+      "        read(\"Jira: your issue\", t(\"джире\"), DUR); read(\"Change link\", t(\"ссылка\"), DUR);"
+    ],
+    [
+      "        const vs = div(\"k-card r1-abs r1-vs\", `<div class=\"r1-sub\" style=\"margin:0\">VS Code</div><div class=\"r1-st\"><div class=\"r1-it a\"><span class=\"ic\">${Kit.icons.branch}</span>ветка принята${CHECK}</div><div class=\"r1-it b\"><span class=\"ic\">${Kit.icons.file}</span>изменений нет${CHECK}</div></div>`, s1);",
+      "        const vs = div(\"k-card r1-abs r1-vs\", `<div class=\"r1-sub\" style=\"margin:0\">VS Code</div><div class=\"r1-st\"><div class=\"r1-it a\"><span class=\"ic\">${Kit.icons.branch}</span>Accepted branch${CHECK}</div><div class=\"r1-it b\"><span class=\"ic\">${Kit.icons.file}</span>No changes${CHECK}</div></div>`, s1);"
+    ],
+    [
+      "        read(\"VS Code ветка принята\", t(\"принятой\"), DUR); read(\"изменений нет\", t(\"список\"), DUR);",
+      "        read(\"VS Code: accepted branch\", t(\"принятой\"), DUR); read(\"No changes\", t(\"список\"), DUR);"
+    ],
+    [
+      "        const own = div(\"k-card r1-abs r1-own\", '<div class=\"r1-ttl\">своя ветка</div><span class=\"r1-chip\">наследует принятое</span>', s1);",
+      "        const own = div(\"k-card r1-abs r1-own\", \"<div class=\\\"r1-ttl\\\">Your branch</div><span class=\\\"r1-chip\\\">Inherits accepted work</span>\", s1);"
+    ],
+    [
+      "        read(\"своя ветка\", t(\"свою\", 2), DUR); read(\"наследует принятое\", t(\"унаследует\"), DUR);",
+      "        read(\"Your branch\", t(\"свою\", 2), DUR); read(\"Inherits accepted work\", t(\"унаследует\"), DUR);"
+    ],
+    [
+      "        const sm = div(\"r1-abs r1-smp\", `${Kit.icons.folder}<span>учебный образец</span>`, s1); hide(sm);",
+      "        const sm = div(\"r1-abs r1-smp\", `${Kit.icons.folder}<span>Training example</span>`, s1); hide(sm);"
+    ],
+    [
+      "        read(\"учебный образец\", t(\"Учебный\"), DUR);",
+      "        read(\"Training example\", t(\"Учебный\"), DUR);"
+    ]
+  ],
+  "compositions/scene-02.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Правила и OpenSpec\", step: 2, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Rules and OpenSpec\", step: 2, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const ed = Kit.editor(S, { parent: s1, x: 96, y: 232, w: 1180, h: 440, crumb: \"учебная папка\", visible: false,",
+      "        const ed = Kit.editor(S, { parent: s1, x: 96, y: 232, w: 1180, h: 440, crumb: \"Training folder\", visible: false,"
+    ],
+    [
+      "          lines: [\"# Правила репозитория\", \"\", \"## Шаг курса: 3\", \"- Разрешены документы планирования\", \"- Запрещены код, реализация, архив\", \"\", \"## Другие разделы\"] });",
+      "          lines: [\"# Repository rules\", \"\", \"## Course Step: 3\", \"- Planning documents allowed\", \"- No code, implementation or archiving\", \"\", \"## Other sections\"] });"
+    ],
+    [
+      "        read(\"AGENTS.md Шаг курса 3\", T0 + 0.15, DUR);",
+      "        read(\"AGENTS.md course step 3\", T0 + 0.15, DUR);"
+    ],
+    [
+      "        const rules = div(\"k-card r2-abs r2-rules\", '<div class=\"r2-lab\">Правила этапа</div>' +",
+      "        const rules = div(\"k-card r2-abs r2-rules\", \"<div class=\\\"r2-lab\\\">Step rules</div>\" +"
+    ],
+    [
+      "          `<div class=\"r2-ru a\"><span>${OK}</span>документы планирования</div><div class=\"r2-ru no b\"><span>${X}</span>код</div><div class=\"r2-ru no c\"><span>${X}</span>реализация</div><div class=\"r2-ru no d\"><span>${X}</span>архив</div>`, s1);",
+      "          `<div class=\"r2-ru a\"><span>${OK}</span>Planning docs</div><div class=\"r2-ru no b\"><span>${X}</span>Code</div><div class=\"r2-ru no c\"><span>${X}</span>Implementation</div><div class=\"r2-ru no d\"><span>${X}</span>Archiving</div>`, s1);"
+    ],
+    [
+      "        read(\"документы планирования код реализация архив\", t(\"разрешены\"), T_RULES_OUT);",
+      "        read(\"Planning documents allowed. No code, implementation or archiving.\", t(\"разрешены\"), T_RULES_OUT);"
+    ],
+    [
+      "        const rd2 = div(\"k-card r2-abs r2-rd\", '<div class=\"r2-lab\" style=\"font-family:var(--k-font-mono);font-size:34px;font-weight:700;color:var(--k-text)\">README.md</div><span class=\"r2-mono\">## Шаг курса: 3</span>', s1);",
+      "        const rd2 = div(\"k-card r2-abs r2-rd\", \"<div class=\\\"r2-lab\\\" style=\\\"font-family:var(--k-font-mono);font-size:34px;font-weight:700;color:var(--k-text)\\\">README.md</div><span class=\\\"r2-mono\\\">## Course Step: 3</span>\", s1);"
+    ],
+    [
+      "        read(\"README.md Шаг курса 3\", t(\"Обновите\") + 0.3, t(\"Затем\") - 0.1 + 0.55);",
+      "        read(\"README.md course step 3\", t(\"Обновите\") + 0.3, t(\"Затем\") - 0.1 + 0.55);"
+    ],
+    [
+      "        const cmd = div(\"k-card r2-abs r2-cmd\", \"одна команда\", s2); hide(cmd);",
+      "        const cmd = div(\"k-card r2-abs r2-cmd\", \"One command\", s2); hide(cmd);"
+    ],
+    [
+      "          `<div class=\"r2-tr c a\"><span class=\"ic\">${Kit.icons.file}</span>config.yaml<span class=\"d\">настройки</span></div>` +",
+      "          `<div class=\"r2-tr c a\"><span class=\"ic\">${Kit.icons.file}</span>config.yaml<span class=\"d\">Settings</span></div>` +"
+    ],
+    [
+      "          `<div class=\"r2-tr c b\"><span class=\"ic\">${Kit.icons.folder}</span>specs/<span class=\"d\">главные спецификации</span></div>`, s2);",
+      "          `<div class=\"r2-tr c b\"><span class=\"ic\">${Kit.icons.folder}</span>specs/<span class=\"d\">Main specs</span></div>`, s2);"
+    ],
+    [
+      "        read(\"openspec config.yaml настройки\", t(\"настройки\"), DUR);",
+      "        read(\"OpenSpec config.yaml settings\", t(\"настройки\"), DUR);"
+    ],
+    [
+      "        read(\"specs главные спецификации\", t(\"главных\"), DUR);",
+      "        read(\"specs: main specs\", t(\"главных\"), DUR);"
+    ],
+    [
+      "        const inst = div(\"k-card r2-abs r2-inst\", '<div class=\"r2-ttl\">Инструкции для модели</div><span class=\"r2-chip a\">уже в репозитории</span><span class=\"r2-chip b\">команда их не создаёт</span>', s2);",
+      "        const inst = div(\"k-card r2-abs r2-inst\", \"<div class=\\\"r2-ttl\\\">Model instructions</div><span class=\\\"r2-chip a\\\">Already in the repo</span><span class=\\\"r2-chip b\\\">Command leaves them as is</span>\", s2);"
+    ],
+    [
+      "        read(\"Инструкции для модели уже в репозитории\", t(\"лежат\"), DUR);",
+      "        read(\"Model instructions already in the repo\", t(\"лежат\"), DUR);"
+    ],
+    [
+      "        read(\"команда их не создаёт\", t(\"команда\", 2), DUR);",
+      "        read(\"Command leaves them as is\", t(\"команда\", 2), DUR);"
+    ]
+  ],
+  "compositions/scene-03.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Папка изменения\", step: 3, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Change Folder\", step: 3, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const bA = div(\"k-card r3-abs r3-bd\", \"подсказка\", s1); bA.style.left = \"900px\"; bA.style.width = \"400px\";",
+      "        const bA = div(\"k-card r3-abs r3-bd\", \"Scaffold\", s1); bA.style.left = \"900px\"; bA.style.width = \"400px\";"
+    ],
+    [
+      "        const bB = div(\"k-card r3-abs r3-bd\", \"содержание — вы\", s1); bB.style.left = \"1328px\"; bB.style.width = \"496px\";",
+      "        const bB = div(\"k-card r3-abs r3-bd\", \"You write the content\", s1); bB.style.left = \"1328px\"; bB.style.width = \"496px\";"
+    ],
+    [
+      "        read(\"подсказка\", t(\"подсказывают\"), DUR); read(\"содержание — вы\", t(\"содержание\"), DUR);",
+      "        read(\"Scaffold\", t(\"подсказывают\"), DUR); read(\"You write the content\", t(\"содержание\"), DUR);"
+    ],
+    [
+      "        const pr = div(\"k-card r3-abs r3-pr\", '<div class=\"r3-fn\">proposal.md</div><div class=\"r3-sub\">предложение</div><div class=\"r3-chips\"><span class=\"r3-chip a\">цель</span><span class=\"r3-chip b\">граница</span><span class=\"r3-chip c\">замысел · запрос · ветка</span></div>', s1);",
+      "        const pr = div(\"k-card r3-abs r3-pr\", \"<div class=\\\"r3-fn\\\">proposal.md</div><div class=\\\"r3-sub\\\">Proposal</div><div class=\\\"r3-chips\\\"><span class=\\\"r3-chip a\\\">Goal</span><span class=\\\"r3-chip b\\\">Scope</span><span class=\\\"r3-chip c\\\">Intent · Request · Branch</span></div>\", s1);"
+    ],
+    [
+      "        read(\"proposal.md предложение цель граница\", t(\"предложение\"), DUR);",
+      "        read(\"proposal.md proposal goal scope\", t(\"предложение\"), DUR);"
+    ],
+    [
+      "        read(\"замысел запрос ветка\", t(\"связь\"), DUR);",
+      "        read(\"Intent, request, branch\", t(\"связь\"), DUR);"
+    ],
+    [
+      "        const sp = div(\"k-card r3-abs r3-doc\", '<span class=\"r3-fn\">spec.md</span><span class=\"r3-sub\">разница требований</span>', s1); sp.style.top = \"420px\";",
+      "        const sp = div(\"k-card r3-abs r3-doc\", \"<span class=\\\"r3-fn\\\">spec.md</span><span class=\\\"r3-sub\\\">Requirements delta</span>\", s1); sp.style.top = \"420px\";"
+    ],
+    [
+      "        const tk = div(\"k-card r3-abs r3-doc\", '<span class=\"r3-fn\">tasks.md</span><span class=\"r3-sub\">план задач</span>', s1); tk.style.top = \"545px\";",
+      "        const tk = div(\"k-card r3-abs r3-doc\", \"<span class=\\\"r3-fn\\\">tasks.md</span><span class=\\\"r3-sub\\\">Task plan</span>\", s1); tk.style.top = \"545px\";"
+    ],
+    [
+      "        read(\"spec.md разница требований\", t(\"разница\"), DUR); read(\"tasks.md план задач\", t(\"план\"), DUR);",
+      "        read(\"spec.md requirements delta\", t(\"разница\"), DUR); read(\"tasks.md task plan\", t(\"план\"), DUR);"
+    ],
+    [
+      "        const no = div(\"r3-abs r3-no\", \"признаки не затронуты\", s1); hide(no);",
+      "        const no = div(\"r3-abs r3-no\", \"Success criteria unchanged\", s1); hide(no);"
+    ],
+    [
+      "        read(\"design.md\", t(\"Файл\"), DUR); read(\"признаки не затронуты\", t(\"здесь\"), DUR);",
+      "        read(\"design.md\", t(\"Файл\"), DUR); read(\"Success criteria unchanged\", t(\"здесь\"), DUR);"
+    ]
+  ]
+}

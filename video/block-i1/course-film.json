@@ -1,0 +1,70 @@
+{
+  "selector": "#lesson-video video",
+  "poster": {
+    "file": "poster.jpg",
+    "size": 103248,
+    "sha256": "e3131729be063e6a78bd5fdac53c460684a9d51407b34a8220256e53d59a64fc"
+  },
+  "editions": {
+    "ru": {
+      "video": {
+        "file": "block-i1.ru.mp4",
+        "size": 9380907,
+        "sha256": "21f21b75248916a61e21e048fe60929840a8c189d34a707f63f5524f4ddd1479"
+      },
+      "captions": {
+        "en": {
+          "file": "ru-audio.en.vtt",
+          "size": 4910,
+          "sha256": "43a698a78f8afddceeb788a2237399f3485a11ef6cbe6aaf948a00c14d6a8596"
+        },
+        "ru": {
+          "file": "ru-audio.ru.vtt",
+          "size": 6649,
+          "sha256": "8fc0e8b60ed95246b9d4790f331d852f394b77a5983006c95f1a5b04cc0124d6"
+        },
+        "he": {
+          "file": "ru-audio.he.vtt",
+          "size": 5988,
+          "sha256": "58c6f9aabcb1b4a227edebd8b77975c7fb2026df6166f73adab600658fbb8bfd"
+        }
+      }
+    },
+    "en": {
+      "video": {
+        "file": "block-i1.en.mp4",
+        "size": 9812599,
+        "sha256": "a469196717c861370690a341972490941039cf3b735a4638f92f505c11a52011"
+      },
+      "captions": {
+        "en": {
+          "file": "en-audio.en.vtt",
+          "size": 4910,
+          "sha256": "1188e91be088390df552ccbb7afaefed9068b13e3d447d491593516689e470ec"
+        },
+        "ru": {
+          "file": "en-audio.ru.vtt",
+          "size": 6649,
+          "sha256": "55f27464abde66560719fa791fca40b4c83324ef9dfff7d963189d77ed07f4bb"
+        },
+        "he": {
+          "file": "en-audio.he.vtt",
+          "size": 5988,
+          "sha256": "3305d9106eafaebcd89506129b22c3927a65a9be7d65eb9c4b155984e692e1b1"
+        }
+      }
+    }
+  },
+  "chapters": {
+    "en": {
+      "file": "chapters.en.json",
+      "size": 1245,
+      "sha256": "c238a1bf8eacb2b0c1442b97a7858a63e2edce2a1a98f961bb3dc161941ffda9"
+    },
+    "he": {
+      "file": "chapters.he.json",
+      "size": 1315,
+      "sha256": "52a8fccea9cce409dea9f5c8e109d2b5c492d44459064294fe3dfcfe2fd92983"
+    }
+  }
+}

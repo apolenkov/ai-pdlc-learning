@@ -1,0 +1,192 @@
+{
+  "compositions/scene-04.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Задача в Jira\", step: 4, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Jira Issue\", step: 4, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "          '<div class=\"tk-cap\">Задача</div><div class=\"tk-t\">Ограничить допустимую сумму кредита в учебном калькуляторе</div>' +",
+      "          \"<div class=\\\"tk-cap\\\">Issue</div><div class=\\\"tk-t\\\">Limit the loan amount in the training calculator</div>\" +"
+    ],
+    [
+      "          '<div class=\"tk-r\"><div class=\"tk-l\">Исполнитель</div><div class=\"tk-v\">вы</div></div>' +",
+      "          \"<div class=\\\"tk-r\\\"><div class=\\\"tk-l\\\">Assignee</div><div class=\\\"tk-v\\\">You</div></div>\" +"
+    ],
+    [
+      "          '<div class=\"tk-r\"><div class=\"tk-l\"><span class=\"stk\">Диапазон суммы<i class=\"stk-l\"></i></span></div><div class=\"tk-v inf\">живёт в файле требований</div></div>' +",
+      "          \"<div class=\\\"tk-r\\\"><div class=\\\"tk-l\\\"><span class=\\\"stk\\\">Amount limits<i class=\\\"stk-l\\\"></i></span></div><div class=\\\"tk-v inf\\\">In the requirements file</div></div>\" +"
+    ],
+    [
+      "          '<div class=\"tk-r\"><div class=\"tk-l\">Ссылка на файл требований</div><div class=\"tk-v ok\">добавлена</div></div>' +",
+      "          \"<div class=\\\"tk-r\\\"><div class=\\\"tk-l\\\">Requirements file link</div><div class=\\\"tk-v ok\\\">Added</div></div>\" +"
+    ],
+    [
+      "          '<div class=\"tk-r\"><div class=\"tk-l\">Отчёт подготовки</div><div class=\"tk-v ok\">приложен</div></div>' });",
+      "          \"<div class=\\\"tk-r\\\"><div class=\\\"tk-l\\\">Setup report</div><div class=\\\"tk-v ok\\\">Attached</div></div>\" });"
+    ],
+    [
+      "        read(\"Задача Ограничить допустимую сумму кредита в учебном калькуляторе\", T_CARD, DUR);",
+      "        read(\"Issue: Limit the loan amount in the training calculator\", T_CARD, DUR);"
+    ],
+    [
+      "        read(\"Исполнитель вы\", T[0], DUR);",
+      "        read(\"Assignee: you\", T[0], DUR);"
+    ],
+    [
+      "        read(\"Ссылка на файл требований добавлена\", T[2], DUR);",
+      "        read(\"Requirements file link added\", T[2], DUR);"
+    ],
+    [
+      "        read(\"Отчёт подготовки приложен\", T[3], DUR);",
+      "        read(\"Setup report attached\", T[3], DUR);"
+    ],
+    [
+      "        read(\"Диапазон суммы живёт в файле требований\", t(\"он живёт\"), DUR);",
+      "        read(\"Amount limits are in the requirements file\", t(\"он живёт\"), DUR);"
+    ]
+  ],
+  "compositions/scene-05.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Вопросы модели\", step: 5, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Model Questions\", step: 5, duration: DUR,"
+    ],
+    [
+      "            '<div class=\"pm-bar\"><span>Панель модели</span><span class=\"dots\"><i></i><i></i><i></i></span></div>' +",
+      "            \"<div class=\\\"pm-bar\\\"><span>Model panel</span><span class=\\\"dots\\\"><i></i><i></i><i></i></span></div>\" +"
+    ],
+    [
+      "            '<div class=\"pm-blk b1\"><div class=\"pm-lab\"><span class=\"n\">1</span><span>Сверка по файлам, без правок</span></div>' +",
+      "            \"<div class=\\\"pm-blk b1\\\"><div class=\\\"pm-lab\\\"><span class=\\\"n\\\">1</span><span>Read-only file check</span></div>\" +"
+    ],
+    [
+      "              '<div class=\"pm-ans\">Ожидания ниже нового минимума: два — для 101 ₽</div></div>' +",
+      "              \"<div class=\\\"pm-ans\\\">Two cases at ₽101 fall below the new minimum</div></div>\" +"
+    ],
+    [
+      "            '<div class=\"pm-blk b2\"><span class=\"pm-hd\">ответ человека</span><div class=\"pm-lab\"><span class=\"n\">2</span><span>Вопросы</span></div>' +",
+      "            \"<div class=\\\"pm-blk b2\\\"><span class=\\\"pm-hd\\\">Human answer</span><div class=\\\"pm-lab\\\"><span class=\\\"n\\\">2</span><span>Questions</span></div>\" +"
+    ],
+    [
+      "              '<div class=\"pm-q\"><span class=\"q\">Границы входят?</span><span class=\"a\">включены</span></div>' +",
+      "              \"<div class=\\\"pm-q\\\"><span class=\\\"q\\\">Are the limits inclusive?</span><span class=\\\"a\\\">Yes</span></div>\" +"
+    ],
+    [
+      "              '<div class=\"pm-q\"><span class=\"q\">Дробные суммы допустимы?</span><span class=\"a\">допустимы</span></div>' +",
+      "              \"<div class=\\\"pm-q\\\"><span class=\\\"q\\\">Are fractional amounts allowed?</span><span class=\\\"a\\\">Yes</span></div>\" +"
+    ],
+    [
+      "              '<div class=\"pm-q\"><span class=\"q\">Ошибка очищает платёж, общую сумму и переплату?</span><span class=\"a\">очищает</span></div></div>' +",
+      "              \"<div class=\\\"pm-q\\\"><span class=\\\"q\\\">Does an error clear payment, total and interest?</span><span class=\\\"a\\\">Yes</span></div></div>\" +"
+    ],
+    [
+      "        read(\"Ошибка очищает платёж, общую сумму и переплату\", T_Q[2], T_OUT1);",
+      "        read(\"Error clears payment, total and interest\", T_Q[2], T_OUT1);"
+    ],
+    [
+      "        read(\"Ожидания ниже нового минимума: два — для 101 ₽\", T_ANS, T_OUT1);",
+      "        read(\"Two cases at ₽101 fall below the new minimum\", T_ANS, T_OUT1);"
+    ],
+    [
+      "        read(\"включены\", T_A[0], T_OUT1); read(\"допустимы\", T_A[1], T_OUT1); read(\"очищает\", T_A[2], T_OUT1);",
+      "        read(\"Inclusive\", T_A[0], T_OUT1); read(\"Allowed\", T_A[1], T_OUT1); read(\"Yes\", T_A[2], T_OUT1);"
+    ],
+    [
+      "          html: '<div class=\"cmp2 was\"><div class=\"lab\">Проблема</div>' +",
+      "          html: \"<div class=\\\"cmp2 was\\\"><div class=\\\"lab\\\">Problem</div>\" +"
+    ],
+    [
+      "            '<div class=\"ex e1\"><span class=\"no\" data-layout-allow-occlusion>1</span><span class=\"tx\" data-layout-allow-occlusion>101 ₽ → успех</span><i class=\"strike\" data-layout-allow-occlusion></i></div>' +",
+      "            \"<div class=\\\"ex e1\\\"><span class=\\\"no\\\" data-layout-allow-occlusion>1</span><span class=\\\"tx\\\" data-layout-allow-occlusion>₽101 → success</span><i class=\\\"strike\\\" data-layout-allow-occlusion></i></div>\" +"
+    ],
+    [
+      "            '<div class=\"ex e2\"><span class=\"no\" data-layout-allow-occlusion>2</span><span class=\"tx\" data-layout-allow-occlusion>101 ₽ → успех</span><i class=\"strike\" data-layout-allow-occlusion></i></div><div class=\"rp\">оба заменяются новыми</div></div>' });",
+      "            \"<div class=\\\"ex e2\\\"><span class=\\\"no\\\" data-layout-allow-occlusion>2</span><span class=\\\"tx\\\" data-layout-allow-occlusion>₽101 → success</span><i class=\\\"strike\\\" data-layout-allow-occlusion></i></div><div class=\\\"rp\\\">Replace both cases</div></div>\" });"
+    ],
+    [
+      "          html: '<div class=\"cmp2 now\"><div class=\"lab\">Цель</div>' +",
+      "          html: \"<div class=\\\"cmp2 now\\\"><div class=\\\"lab\\\">Goal</div>\" +"
+    ],
+    [
+      "            '<div class=\"inp\"><span class=\"ch c1\">10 001 ₽</span><span class=\"ch c2\">0%</span><span class=\"ch c3\">2 месяца</span></div>' +",
+      "            \"<div class=\\\"inp\\\"><span class=\\\"ch c1\\\">₽10,001</span><span class=\\\"ch c2\\\">0%</span><span class=\\\"ch c3\\\">2 months</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"res\"><div class=\"r r1\"><span>платёж (последний округлён)</span><b>5 001 ₽</b></div><div class=\"r r2\"><span>общая сумма</span><b>10 001 ₽</b></div><div class=\"r r3\"><span>переплата</span><b>0 ₽</b></div></div></div>' });",
+      "            \"<div class=\\\"res\\\"><div class=\\\"r r1\\\"><span>Last payment, rounded</span><b>₽5,001</b></div><div class=\\\"r r2\\\"><span>Total paid</span><b>₽10,001</b></div><div class=\\\"r r3\\\"><span>Interest</span><b>₽0</b></div></div></div>\" });"
+    ],
+    [
+      "        read(\"переплата 0 ₽\", t(\"переплата ноль\"), DUR); read(\"общая сумма 10 001 ₽\", t(\"общая сумма\"), DUR);",
+      "        read(\"Interest ₽0\", t(\"переплата ноль\"), DUR); read(\"Total paid ₽10,001\", t(\"общая сумма\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"gate\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"' + Kit.token(\"--k-ok\") + '\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M7.5 12.5l3 3 6-7\"/></svg><span>Решение — только после вашего подтверждения</span></div>' });",
+      "          html: '<div class=\"gate\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"' + Kit.token(\"--k-ok\") + \"\\\" stroke-width=\\\"2.4\\\" stroke-linecap=\\\"round\\\" stroke-linejoin=\\\"round\\\"><circle cx=\\\"12\\\" cy=\\\"12\\\" r=\\\"10\\\"/><path d=\\\"M7.5 12.5l3 3 6-7\\\"/></svg><span>You confirm the decision</span></div>\" });"
+    ],
+    [
+      "        read(\"Решение — только после вашего подтверждения\", T_GATE, DUR);",
+      "        read(\"You confirm the decision\", T_GATE, DUR);"
+    ]
+  ],
+  "compositions/scene-06.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Изменение\", step: 6, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Change\", step: 6, duration: DUR,"
+    ],
+    [
+      "          { id: \"f1\", nm: \"proposal.md\", ds: \"предложение\", at: t(\"предложение,\") },",
+      "          { id: \"f1\", nm: \"proposal.md\", ds: \"Proposal\", at: t(\"предложение,\") },"
+    ],
+    [
+      "          { id: \"f2\", nm: \"specs/…/spec.md\", ds: \"новые и уточнённые требования\", at: t(\"требования,\") },",
+      "          { id: \"f2\", nm: \"specs/…/spec.md\", ds: \"New and clarified requirements\", at: t(\"требования,\") },"
+    ],
+    [
+      "          { id: \"f3\", nm: \"design.md\", ds: \"описание устройства решения\", at: t(\"описание\") },",
+      "          { id: \"f3\", nm: \"design.md\", ds: \"How the solution works\", at: t(\"описание\") },"
+    ],
+    [
+      "          { id: \"f4\", nm: \"tasks.md\", ds: \"задачи\", at: t(\"задачи.\") },",
+      "          { id: \"f4\", nm: \"tasks.md\", ds: \"Tasks\", at: t(\"задачи.\") },"
+    ],
+    [
+      "          html: '<div class=\"tr\"><div class=\"ttl\">ИЗМЕНЕНИЕ</div><div class=\"dir\">openspec/changes/<br>limit-credit-amount/</div>' +",
+      "          html: \"<div class=\\\"tr\\\"><div class=\\\"ttl\\\">CHANGE</div><div class=\\\"dir\\\">openspec/changes/<br>limit-credit-amount/</div>\" +"
+    ],
+    [
+      "            \"## Лимит суммы\",",
+      "            \"## Amount limits\","
+    ],
+    [
+      "            \"Сумма от 10 000 до 100 000 000 ₽ включительно.\",",
+      "            \"Amount from ₽10,000 to ₽100,000,000 inclusive.\","
+    ],
+    [
+      "            \"Вне диапазона — ошибка и «—» во всех результатах.\",",
+      "            \"Out of range: show an error and dashes for all results.\","
+    ],
+    [
+      "        read(\"Сумма от 10 000 до 100 000 000 ₽ включительно. Вне диапазона — ошибка и «—» во всех результатах.\", T_ED, DUR);",
+      "        read(\"Amount from ₽10,000 to ₽100,000,000 inclusive. Outside the range, show an error and dashes for all results.\", T_ED, DUR);"
+    ],
+    [
+      "        const c1 = mk(0, lnk + '<span class=\"t\">зависит от всех действующих изменений</span>', Kit.token(\"--k-info\"));",
+      "        const c1 = mk(0, lnk + \"<span class=\\\"t\\\">Depends on all active changes</span>\", Kit.token(\"--k-info\"));"
+    ],
+    [
+      "        const c2 = mk(1, lnk + '<span class=\"t\">заменяет только подтверждённые ожидания</span>', Kit.token(\"--k-info\"));",
+      "        const c2 = mk(1, lnk + \"<span class=\\\"t\\\">Replaces only confirmed cases</span>\", Kit.token(\"--k-info\"));"
+    ],
+    [
+      "        const c3 = mk(2, '<span class=\"stop\"><span class=\"no\">перенос в код<i></i></span><span class=\"no\">архивация<i></i></span></span><span class=\"nw\">не сейчас</span>', Kit.token(\"--k-accent\"));",
+      "        const c3 = mk(2, \"<span class=\\\"stop\\\"><span class=\\\"no\\\">Implementation<i></i></span><span class=\\\"no\\\">Archiving<i></i></span></span><span class=\\\"nw\\\">Later</span>\", Kit.token(\"--k-accent\"));"
+    ],
+    [
+      "        read(\"зависит от всех действующих изменений\", T_C1, DUR); read(\"заменяет только подтверждённые ожидания\", T_C2, DUR);",
+      "        read(\"Depends on all active changes\", T_C1, DUR); read(\"Replaces only confirmed cases\", T_C2, DUR);"
+    ],
+    [
+      "        read(\"не сейчас перенос в код архивация не запускать\", T_C3, DUR);",
+      "        read(\"Implementation and archiving come later\", T_C3, DUR);"
+    ]
+  ]
+}

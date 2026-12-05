@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.025 --> 00:00:02.780
+The Intent and Planning course is a PDLC stage:
+
+00:00:02.805 --> 00:00:08.600
+here, intent is separated from implementation, and the problem, outcome, and boundaries are recorded.
+
+00:00:08.625 --> 00:00:09.590
+The course steps:
+
+00:00:09.615 --> 00:00:15.500
+problem and outcome, boundaries and questions, change plan, review, and approval.
+
+00:00:15.525 --> 00:00:17.783
+The intent record is called an Intent:
+
+00:00:17.808 --> 00:00:21.194
+one document beside the code in a shared version history.
+
+00:00:21.219 --> 00:00:23.500
+People and models read it the same way.
+
+00:00:23.525 --> 00:00:27.608
+There is one approval, from the product owner, with a link to the merge request (MR).
+
+00:00:27.633 --> 00:00:31.600
+An approved Intent revision opens analysis, where the Spec is created.
+
+00:00:31.625 --> 00:00:38.969
+Start with preparation if Markdown and Git are new to you, or go straight to “Problem and Outcome.”
+
+00:00:38.994 --> 00:00:40.722
+Each step has a guide.

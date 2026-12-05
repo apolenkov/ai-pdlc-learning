@@ -1,0 +1,206 @@
+{
+  "compositions/scene-00.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Зачем это нужно\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Why It Matters\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const plate = Kit.aside(S, { parent: sA, x: 96, y: 400, w: 1300, tail: false, title: \"Перед этим\", text: \"Требования в контексте продукта\" });",
+      "        const plate = Kit.aside(S, { parent: sA, x: 96, y: 400, w: 1300, tail: false, title: \"Before this\", text: \"Requirements in Product Context\" });"
+    ],
+    [
+      "        read(\"Перед этим Требования в контексте продукта\", 0, T0 - 0.1, 0.2);",
+      "        read(\"Before this: Requirements in Product Context\", 0, T0 - 0.1, 0.2);"
+    ],
+    [
+      "          `<div class=\"cl-ttl\">${CALC}Кредитный калькулятор</div>` +",
+      "          `<div class=\"cl-ttl\">${CALC}Loan Calculator</div>` +"
+    ],
+    [
+      "          '<div class=\"cl-f\"><div class=\"cl-l\">Сумма кредита, ₽</div><div class=\"cl-v\" id=\"f-sum\"><span class=\"va\">3 000 000</span><span class=\"vb\">500</span></div></div>' +",
+      "          \"<div class=\\\"cl-f\\\"><div class=\\\"cl-l\\\">Loan Amount, ₽</div><div class=\\\"cl-v\\\" id=\\\"f-sum\\\"><span class=\\\"va\\\">3,000,000</span><span class=\\\"vb\\\">500</span></div></div>\" +"
+    ],
+    [
+      "          '<div class=\"cl-f\"><div class=\"cl-l\">Ставка, % годовых</div><div class=\"cl-v\"><span class=\"va\">16</span><span class=\"vb\">0</span></div></div>' +",
+      "          \"<div class=\\\"cl-f\\\"><div class=\\\"cl-l\\\">Annual Rate, %</div><div class=\\\"cl-v\\\"><span class=\\\"va\\\">16</span><span class=\\\"vb\\\">0</span></div></div>\" +"
+    ],
+    [
+      "          '<div class=\"cl-f\"><div class=\"cl-l\">Срок, месяцев</div><div class=\"cl-v\"><span class=\"va\">240</span><span class=\"vb\">10</span></div></div>' +",
+      "          \"<div class=\\\"cl-f\\\"><div class=\\\"cl-l\\\">Term, Months</div><div class=\\\"cl-v\\\"><span class=\\\"va\\\">240</span><span class=\\\"vb\\\">10</span></div></div>\" +"
+    ],
+    [
+      "          '<div class=\"cl-f\"><div class=\"cl-l\">Результат</div><div class=\"cl-v res\"><span class=\"va\">41 738 ₽</span><span class=\"vb\">50 ₽</span></div></div>' +",
+      "          \"<div class=\\\"cl-f\\\"><div class=\\\"cl-l\\\">Result</div><div class=\\\"cl-v res\\\"><span class=\\\"va\\\">₽41,738</span><span class=\\\"vb\\\">₽50</span></div></div>\" +"
+    ],
+    [
+      "          '<div class=\"cl-no\" style=\"opacity:0\">сообщения нет</div>' });",
+      "          \"<div class=\\\"cl-no\\\" style=\\\"opacity:0\\\">No message</div>\" });"
+    ],
+    [
+      "        read(\"Кредитный калькулятор Сумма кредита 3 000 000 Ставка 16 Срок 240 Результат 41 738 ₽\", 0.1, t(\"пятьсот\"));",
+      "        read(\"Loan calculator: amount 3,000,000, rate 16, term 240, result ₽41,738\", 0.1, t(\"пятьсот\"));"
+    ],
+    [
+      "        read(\"Кредитный калькулятор Сумма кредита 500 Ставка 0 Срок 10 Результат 50 ₽ сообщения нет\", T_500 + 0.65, DUR, 0);",
+      "        read(\"Loan calculator: amount 500, rate 0, term 10, result ₽50, no message\", T_500 + 0.65, DUR, 0);"
+    ],
+    [
+      "          { y: 206, h: 170, ttl: \"ТЗ 2021 · Word\", det: \"ФТ-7: сумма не ограничивается\", at: t(\"техническое задание\"), dAt: t(\"сумма без\"), hl: [t(\"Задание говорит\"), t(\"Комментарий\") - 0.1] },",
+      "          { y: 206, h: 170, ttl: \"2021 Requirements · Word\", det: \"FR-7: No amount limit\", at: t(\"техническое задание\"), dAt: t(\"сумма без\"), hl: [t(\"Задание говорит\"), t(\"Комментарий\") - 0.1] },"
+    ],
+    [
+      "          { y: 396, h: 230, ttl: \"Страница · Confluence\", det: \"комментарий 14.03.2023: минимум 10&nbsp;000&nbsp;₽ (в&nbsp;текст&nbsp;не&nbsp;внесён)\", at: t(\"страница\"), dAt: t(\"минимум\"), hl: [t(\"Комментарий\"), t(\"А экран\") - 0.1] },",
+      "          { y: 396, h: 230, ttl: \"Confluence Page\", det: \"14 Mar 2023 comment: ₽10,000 minimum (page unchanged)\", at: t(\"страница\"), dAt: t(\"минимум\"), hl: [t(\"Комментарий\"), t(\"А экран\") - 0.1] },"
+    ],
+    [
+      "          { y: 646, h: 170, ttl: \"Заметки аналитика\", det: \"500 ₽, 0%, 10 месяцев → 50 ₽\", at: t(\"заметки\"), dAt: T_500 + 0.2, hl: [t(\"А экран\"), t(\"Покажем\") - 0.1] },",
+      "          { y: 646, h: 170, ttl: \"Analyst Notes\", det: \"₽500, 0%, 10 months → ₽50\", at: t(\"заметки\"), dAt: T_500 + 0.2, hl: [t(\"А экран\"), t(\"Покажем\") - 0.1] },"
+    ],
+    [
+      "        const fin = Kit.aside(S, { parent: sA, x: 980, y: 690, w: 844, h: 126, tail: false, html: \"«есть» ≠ «хотим»\" });",
+      "        const fin = Kit.aside(S, { parent: sA, x: 980, y: 690, w: 844, h: 126, tail: false, html: \"Current ≠ Desired\" });"
+    ],
+    [
+      "        read(\"есть не равно хотим\", t(\"«есть»\"), DUR);",
+      "        read(\"Current and desired are different\", t(\"«есть»\"), DUR);"
+    ]
+  ],
+  "compositions/scene-01.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Вход и выход\", step: 1, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Inputs and Outcome\", step: 1, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        cap(\"Вход\", 96, 206, 0.1);",
+      "        cap(\"Inputs\", 96, 206, 0.1);"
+    ],
+    [
+      "        const SRC = [[\"ТЗ 2021 в Word\", t(\"задание\")], [\"страница Confluence\", t(\"страница\")], [\"наблюдения аналитика\", t(\"наблюдения\")]];",
+      "        const SRC = [[\"2021 requirements in Word\", t(\"задание\")], [\"Confluence page\", t(\"страница\")], [\"Analyst observations\", t(\"наблюдения\")]];"
+    ],
+    [
+      "        cap(\"Выход\", 1000, 206, T_OUT);",
+      "        cap(\"Outcome\", 1000, 206, T_OUT);"
+    ],
+    [
+      "          '<div class=\"ot-t\">Принятое изменение</div><div class=\"ot-m\">baseline-current-state</div><div class=\"ot-s\">добавленные требования (ADDED) по компонентам</div>' });",
+      "          \"<div class=\\\"ot-t\\\">Accepted Change</div><div class=\\\"ot-m\\\">baseline-current-state</div><div class=\\\"ot-s\\\">ADDED requirements by component</div>\" });"
+    ],
+    [
+      "        read(\"Принятое изменение baseline-current-state\", t(\"принятое\"), DUR); read(\"добавленные требования ADDED по компонентам\", t(\"добавленными\"), DUR);",
+      "        read(\"Accepted change: baseline-current-state\", t(\"принятое\"), DUR); read(\"ADDED requirements by component\", t(\"добавленными\"), DUR);"
+    ],
+    [
+      "          '<div class=\"ch-t\">Главная спецификация</div><div class=\"ch-s m\">openspec/specs/&lt;компонент&gt;/spec.md</div>' });",
+      "          \"<div class=\\\"ch-t\\\">Main Specification</div><div class=\\\"ch-s m\\\">openspec/specs/&lt;component&gt;/spec.md</div>\" });"
+    ],
+    [
+      "        read(\"Главная спецификация openspec specs компонент spec.md\", t(\"Главную\"), DUR);",
+      "        read(\"Main specification openspec specs component spec.md\", t(\"Главную\"), DUR);"
+    ],
+    [
+      "        const lk = Kit.aside(S, { parent: s1, x: 96, y: 716, w: 1728, h: 92, tail: false, html: LOCK + \"<span>руками не правят — даже первую</span>\" });",
+      "        const lk = Kit.aside(S, { parent: s1, x: 96, y: 716, w: 1728, h: 92, tail: false, html: LOCK + \"<span>Keep every main spec read-only</span>\" });"
+    ],
+    [
+      "        read(\"руками не правят даже первую\", t(\"руками\"), DUR);",
+      "        read(\"Keep every main spec read-only\", t(\"руками\"), DUR);"
+    ],
+    [
+      "          '<div class=\"ch-t\">Архив</div><div class=\"ch-s\">этап разработки · вне курса</div>' });",
+      "          \"<div class=\\\"ch-t\\\">Archive</div><div class=\\\"ch-s\\\">Development stage · Outside this course</div>\" });"
+    ],
+    [
+      "        read(\"Архив этап разработки вне курса\", t(\"после архива\"), DUR);",
+      "        read(\"Archive: development stage, outside this course\", t(\"после архива\"), DUR);"
+    ]
+  ],
+  "compositions/scene-02.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Копия базы и источники\", step: 2, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Base Copy and Sources\", step: 2, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "          { n: \"├── docs/legacy/\", at: t(\"исходные документы\"), key: \"doc\", c: \"только читать, источник\", cAt: t(\"Документы\") },",
+      "          { n: \"├── docs/legacy/\", at: t(\"исходные документы\"), key: \"doc\", c: \"Read-only source\", cAt: t(\"Документы\") },"
+    ],
+    [
+      "          { n: \"├── intents/\", at: t(\"требований\"), c: \"пусто\", cAt: t(\"изменений\") },",
+      "          { n: \"├── intents/\", at: t(\"требований\"), c: \"Empty\", cAt: t(\"изменений\") },"
+    ],
+    [
+      "          { n: \"    ├── specs/\", at: t(\"требований\") + 0.3, c: \"пусто\", cAt: t(\"изменений\") + 0.15 },",
+      "          { n: \"    ├── specs/\", at: t(\"требований\") + 0.3, c: \"Empty\", cAt: t(\"изменений\") + 0.15 },"
+    ],
+    [
+      "          { n: \"    └── changes/\", at: t(\"требований\") + 0.45, c: \"пусто\", cAt: t(\"изменений\") + 0.3 },",
+      "          { n: \"    └── changes/\", at: t(\"требований\") + 0.45, c: \"Empty\", cAt: t(\"изменений\") + 0.3 },"
+    ],
+    [
+      "          '<div class=\"rc-t\">Ваша копия базы</div><div class=\"rc-chip\" style=\"opacity:0\">открыта в VS Code</div>' });",
+      "          \"<div class=\\\"rc-t\\\">Your Copy of the Base</div><div class=\\\"rc-chip\\\" style=\\\"opacity:0\\\">Open in VS Code</div>\" });"
+    ],
+    [
+      "        read(\"Ваша копия базы\", t(\"свою копию\"), DUR); read(\"открыта в VS Code\", t(\"VS Code\"), DUR);",
+      "        read(\"Your copy of the base\", t(\"свою копию\"), DUR); read(\"Open in VS Code\", t(\"VS Code\"), DUR);"
+    ],
+    [
+      "          '<div class=\"rc-cap\">Личная ветка</div><div class=\"rc-m\">course/&lt;LOGIN&gt;/stage-4-legacy</div>' });",
+      "          \"<div class=\\\"rc-cap\\\">Your Branch</div><div class=\\\"rc-m\\\">course/&lt;LOGIN&gt;/stage-4-legacy</div>\" });"
+    ],
+    [
+      "        read(\"Личная ветка course LOGIN stage-4-legacy\", t(\"личную\"), DUR);",
+      "        read(\"Your branch course LOGIN stage-4-legacy\", t(\"личную\"), DUR);"
+    ],
+    [
+      "          '<div class=\"cv-r\"><span>ТЗ</span><span class=\"ar\">→</span><span>обычный текст</span></div>' +",
+      "          \"<div class=\\\"cv-r\\\"><span>Requirements</span><span class=\\\"ar\\\">→</span><span>Plain text</span></div>\" +"
+    ],
+    [
+      "          '<div class=\"cv-r\"><span>страница</span><span class=\"ar\">→</span><span>экспорт текста</span></div>' +",
+      "          \"<div class=\\\"cv-r\\\"><span>Page</span><span class=\\\"ar\\\">→</span><span>Text export</span></div>\" +"
+    ],
+    [
+      "          '<div class=\"cv-r\"><span>+</span><span class=\"m\">observed-2026.md</span><span class=\"ar\">→</span><span>модели</span></div>' });",
+      "          \"<div class=\\\"cv-r\\\"><span>+</span><span class=\\\"m\\\">observed-2026.md</span><span class=\\\"ar\\\">→</span><span>To the model</span></div>\" });"
+    ],
+    [
+      "        read(\"ТЗ обычный текст\", t(\"Задание сохраните\"), DUR); read(\"страница экспорт текста\", t(\"страницу\"), DUR); read(\"observed-2026.md модели\", t(\"и дайте\"), DUR);",
+      "        read(\"Requirements to plain text\", t(\"Задание сохраните\"), DUR); read(\"Page to text export\", t(\"страницу\"), DUR); read(\"observed-2026.md to the model\", t(\"и дайте\"), DUR);"
+    ]
+  ],
+  "compositions/scene-03.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Три компонента\", step: 3, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Three Components\", step: 3, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "          { x: 96, d: \"расчёт платежа\", n: \"payment-calculation\", at: t(\"У расчёта\"), nAt: t(\"расчёт платежа\") },",
+      "          { x: 96, d: \"Payment calculation\", n: \"payment-calculation\", at: t(\"У расчёта\"), nAt: t(\"расчёт платежа\") },"
+    ],
+    [
+      "          { x: 96 + 588, d: \"допустимые значения и ошибки\", n: \"input-validation\", at: t(\"проверки ввода\"), nAt: t(\"проверка ввода\") },",
+      "          { x: 96 + 588, d: \"Valid values and errors\", n: \"input-validation\", at: t(\"проверки ввода\"), nAt: t(\"проверка ввода\") },"
+    ],
+    [
+      "          { x: 96 + 1176, d: \"поля, результат и работа страницы\", n: \"calculator-screen\", at: t(\"и экрана\"), nAt: t(\"экран калькулятора\") },",
+      "          { x: 96 + 1176, d: \"Fields, result and page behavior\", n: \"calculator-screen\", at: t(\"и экрана\"), nAt: t(\"экран калькулятора\") },"
+    ],
+    [
+      "        const tag = document.createElement(\"div\"); tag.className = \"tg\"; tag.innerHTML = \"те же имена — в будущем <i>openspec/specs/</i>\";",
+      "        const tag = document.createElement(\"div\"); tag.className = \"tg\"; tag.innerHTML = \"Same names in future <i>openspec/specs/</i>\";"
+    ],
+    [
+      "        read(\"те же имена в будущем openspec specs\", t(\"Имена одинаковы\"), DUR);",
+      "        read(\"Same names in future openspec specs\", t(\"Имена одинаковы\"), DUR);"
+    ],
+    [
+      "        const pl = Kit.aside(S, { parent: s1, x: 96, y: 730, w: 1728, h: 92, tail: false, html: \"каждое требование — в одном компоненте и с источником\" });",
+      "        const pl = Kit.aside(S, { parent: s1, x: 96, y: 730, w: 1728, h: 92, tail: false, html: \"Put each requirement in one component and cite its source\" });"
+    ],
+    [
+      "        read(\"каждое требование в одном компоненте и с источником\", t(\"Каждое\"), DUR);",
+      "        read(\"Put each requirement in one component and cite its source\", t(\"Каждое\"), DUR);"
+    ]
+  ]
+}

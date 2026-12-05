@@ -190,10 +190,13 @@ const parsedChapters = async (path: string): Promise<Record<string, unknown>[]> 
   return parsed.filter(isRecord);
 };
 
-export const checkEnglishTracks = async (temporary: string): Promise<void> => {
+export const checkEnglishTracks = async (
+  temporary: string,
+  courseFilmTracks: { has(path: string): boolean },
+): Promise<void> => {
   const englishTracks = (await exec('git', ['ls-files', '--', '*.en.vtt'])).stdout
     .split('\n')
-    .filter((path) => path !== '');
+    .filter((path) => path !== '' && !courseFilmTracks.has(path));
   const manifests = (await exec('git', ['ls-files', '--', 'video/*/video-manifest.json'])).stdout
     .split('\n')
     .filter((path) => path !== '' && path !== 'video/landing-route/video-manifest.json');

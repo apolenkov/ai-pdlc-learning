@@ -12,6 +12,12 @@ import type { VideoSpec } from './guide-video-spec.ts';
 import { LANDING_VIDEO } from './landing-video.ts';
 import { findTranslation } from './i18n/core.ts';
 import { hebrewDictionary } from './i18n/hebrew/catalogs.ts';
+import {
+  addCourseFilmFixture,
+  checkSharedFixtureFiles,
+  localizedLandingFixture,
+} from './course-film-pages-test-support.ts';
+import { filmChaptersId } from './course-film-catalog.ts';
 
 const workflowRuns = async (): Promise<string[]> => {
   const flow: unknown = parse(await readFile('.github/workflows/pages.yml', 'utf8'));
@@ -121,7 +127,7 @@ const scriptConfig = (
             : spec.extra.goal
       }"`
     : '';
-  return `<script type="application/json" id="guide-video-chapters" data-file="${file}" data-vtt="${vtt}" data-asset-base="../../media/guides/assets/video/"${goal}></script>`;
+  return `<script type="application/json" id="${filmChaptersId(spec)}" data-file="${file}" data-vtt="${vtt}" data-asset-base="../../media/guides/assets/video/"${goal}>[]</script>`;
 };
 
 const hebrewTrackPaths = (spec: (typeof GUIDE_VIDEOS)[number]) => ({
@@ -318,22 +324,31 @@ const createLandingFixture = async (sourceRoot: string, root: string): Promise<s
 
   const landingHtml = (base: string, video: string, captions: string) =>
     `<html><body><video><source src="${base}${video}"><track src="${base}${captions}"></video></body></html>`;
-  await writeFile(
-    resolve(siteRoot, 'en/index.html'),
-    landingHtml('../media/landing-route/', 'landing-en.mp4', stringValue(englishCaptions.file)),
-  );
+  const englishChapters = stringValue(recordField(landingEnglish, 'chapters')?.file);
+  const englishLanding = (base: string) =>
+    localizedLandingFixture(
+      base,
+      'landing-en.mp4',
+      stringValue(englishCaptions.file),
+      englishChapters,
+      'en',
+    );
+  await writeFile(resolve(siteRoot, 'en/index.html'), englishLanding('../media/landing-route/'));
   await writeFile(
     resolve(siteRoot, 'ru/index.html'),
     landingHtml('../media/landing-route/', 'landing-ru.mp4', stringValue(russianCaptions.file)),
   );
   await writeFile(
     resolve(siteRoot, 'he/index.html'),
-    `<html><body><figure class="hero-media"><video><source src="../media/landing-route/landing-ru.mp4"><track kind="captions" srclang="he" label="כתוביות בעברית" src="../media/landing-route/${hebrewTrackFiles[0]}" default><track kind="chapters" srclang="he" label="פרקים" src="../media/landing-route/${hebrewTrackFiles[1]}"></video></figure></body></html>`,
+    localizedLandingFixture(
+      '../media/landing-route/',
+      'landing-ru.mp4',
+      hebrewTrackFiles[0]!,
+      hebrewTrackFiles[1]!,
+      'he',
+    ),
   );
-  await writeFile(
-    resolve(siteRoot, 'index.html'),
-    landingHtml('./media/landing-route/', 'landing-en.mp4', stringValue(englishCaptions.file)),
-  );
+  await writeFile(resolve(siteRoot, 'index.html'), englishLanding('./media/landing-route/'));
   return hebrewTrackFiles;
 };
 
@@ -346,6 +361,7 @@ await test('Pages verifies localized tracks against manifests in one shared medi
   const hebrewTrackFiles = await createLandingFixture(sourceRoot, root);
   const siteRoot = resolve(root, 'dist/site');
   const guideMedia = resolve(siteRoot, 'media/guides/assets/video');
+  const newVideo = await addCourseFilmFixture(sourceRoot, root, siteRoot);
 
   const lines = await workflowRuns();
   const command = lines.find((line) => line.includes('check-pages-videos.ts'));
@@ -362,16 +378,13 @@ await test('Pages verifies localized tracks against manifests in one shared medi
     });
   const complete = run();
   assert.equal(complete.status, 0, complete.stderr);
-  for (const file of guideBytes.keys()) {
-    assert.ok(await readFile(resolve(guideMedia, file)));
-    assert.equal(
-      await readFile(resolve(siteRoot, 'en/media/guides/assets/video', file)).then(
-        () => true,
-        () => false,
-      ),
-      false,
-    );
-  }
+  const validNewVideo = await readFile(newVideo);
+  await writeFile(newVideo, Buffer.alloc(validNewVideo.length));
+  const badNewVideo = run();
+  assert.notEqual(badNewVideo.status, 0);
+  assert.match(badNewVideo.stderr, /block-0\.ru\.mp4: SHA256 differs/u);
+  await writeFile(newVideo, validNewVideo);
+  await checkSharedFixtureFiles(siteRoot, guideBytes.keys());
 
   const first = GUIDE_VIDEOS[0]!;
   const firstManifestPath = resolve(root, first.manifest);
@@ -425,7 +438,8 @@ await test('Pages verifies localized tracks against manifests in one shared medi
 
   const landingPage = resolve(siteRoot, 'he/index.html');
   const validLanding = await readFile(landingPage, 'utf8');
-  const captionSource = `src="../media/landing-route/${hebrewTrackFiles[0]}"`;
+  const captionSource =
+    'src="../media/guides/assets/video/course-films/landing-route/en-audio.he.vtt"';
   const chapterSource = `src="../media/landing-route/${hebrewTrackFiles[1]}"`;
   const swappedLanding = validLanding
     .replace(captionSource, 'src="__HEBREW_TRACK_SWAP__"')

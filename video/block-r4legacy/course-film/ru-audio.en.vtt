@@ -1,0 +1,274 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.100
+This lesson is about documenting an existing product.
+
+00:00:03.120 --> 00:00:06.910
+You will turn old documents into verifiable requirements.
+
+00:00:08.167 --> 00:00:11.786
+Before this, watch “Requirements in Product Context.”
+
+00:00:11.806 --> 00:00:15.571
+The calculator works, but there are no requirements in its repository.
+
+00:00:15.591 --> 00:00:19.358
+There is a 2021 statement of work in Word,
+
+00:00:19.378 --> 00:00:22.376
+a Confluence page, and an analyst’s notes.
+
+00:00:22.396 --> 00:00:25.268
+The statement says there is no amount limit.
+
+00:00:25.288 --> 00:00:28.806
+A comment on the page promises a minimum of 10,000.
+
+00:00:28.826 --> 00:00:31.171
+But the screen calculates amounts as low as 500 rubles.
+
+00:00:31.191 --> 00:00:34.478
+We will show how to record what the product does now,
+
+00:00:34.498 --> 00:00:36.397
+with each requirement grounded
+
+00:00:36.418 --> 00:00:40.220
+in a source, keeping “what is” separate from “what we want.”
+
+00:00:41.533 --> 00:00:45.936
+After Step 5, “Requirements in Product Context,” the route branches:
+
+00:00:45.956 --> 00:00:50.805
+6a is a new product, 6b is an existing one. You can take both.
+
+00:00:50.825 --> 00:00:53.730
+Take the branch assigned by the coordinator.
+
+00:00:53.750 --> 00:00:55.512
+You are on Step 6b.
+
+00:00:55.578 --> 00:00:59.564
+The product works, and its requirements are in old documents.
+
+00:00:59.584 --> 00:01:03.721
+Record the current state as it is, in the first change.
+
+00:01:03.741 --> 00:01:06.622
+The model drafts. People decide.
+
+00:01:06.642 --> 00:01:09.914
+The outcome is an approved change, not code.
+
+00:01:12.700 --> 00:01:15.750
+Input: three sources, the Word statement of work,
+
+00:01:15.770 --> 00:01:18.884
+a Confluence page, and the analyst’s observations.
+
+00:01:18.904 --> 00:01:23.211
+Output: an approved change adding requirements for each component.
+
+00:01:23.231 --> 00:01:26.746
+Do not edit the main specification by hand, not even the first one.
+
+00:01:26.766 --> 00:01:29.817
+Record the current state in the first change,
+
+00:01:29.837 --> 00:01:34.876
+and after archiving, during development, it becomes the main specification.
+
+00:01:38.167 --> 00:01:40.226
+The coordinator provided an empty base:
+
+00:01:40.246 --> 00:01:42.596
+source documents are in a separate folder,
+
+00:01:42.616 --> 00:01:44.532
+with no requirements or changes yet.
+
+00:01:44.552 --> 00:01:49.303
+Make your own copy, open it in VS Code, and create a personal branch.
+
+00:01:49.323 --> 00:01:52.371
+Read the documents only. They are the sources.
+
+00:01:52.391 --> 00:01:55.507
+Save the statement as plain text, and export the page
+
+00:01:55.527 --> 00:01:59.270
+as text. Give both to the model along with the observations.
+
+00:02:02.533 --> 00:02:06.408
+The calculation, input validation, and screen have different requirements.
+
+00:02:06.428 --> 00:02:08.937
+There are three components: payment calculation,
+
+00:02:08.957 --> 00:02:11.493
+input validation, and the calculator screen.
+
+00:02:11.513 --> 00:02:15.413
+Use the same names in the change and the future main specification.
+
+00:02:15.433 --> 00:02:19.975
+Each requirement belongs to one component and has a source.
+
+00:02:23.200 --> 00:02:26.290
+Ask the model to draft a proposal,
+
+00:02:26.310 --> 00:02:29.290
+tasks, and added requirements for each component.
+
+00:02:29.310 --> 00:02:33.607
+It describes only the current state, including known defects,
+
+00:02:33.627 --> 00:02:36.349
+and names a source for every requirement.
+
+00:02:36.369 --> 00:02:38.749
+It lists discrepancies in a table,
+
+00:02:38.769 --> 00:02:42.098
+but does not resolve them. A person considers the options and question.
+
+00:02:42.118 --> 00:02:45.844
+If the model resolves a discrepancy or fixes a defect on its own,
+
+00:02:45.864 --> 00:02:47.959
+bring it back to the source material.
+
+00:02:51.267 --> 00:02:52.949
+This is the person’s job.
+
+00:02:52.969 --> 00:02:54.157
+Follow four rules.
+
+00:02:54.177 --> 00:02:57.508
+First, record the product behavior that you verified.
+
+00:02:57.528 --> 00:03:00.766
+Among documents, choose the latest dated decision,
+
+00:03:00.786 --> 00:03:03.934
+not simply the page with the most recent edit date.
+
+00:03:03.954 --> 00:03:05.746
+A comment is not a decision
+
+00:03:05.766 --> 00:03:09.454
+until the agreement is added to the page text or the product.
+
+00:03:09.474 --> 00:03:11.568
+If the sources do not settle the question,
+
+00:03:11.588 --> 00:03:14.521
+record an open question for the product owner.
+
+00:03:14.541 --> 00:03:17.142
+Consider the minimum amount. The statement
+
+00:03:17.162 --> 00:03:20.307
+says there is no limit. A comment promises 10,000,
+
+00:03:20.327 --> 00:03:23.863
+but it was never added to the text, and the screen accepts 500.
+
+00:03:23.883 --> 00:03:28.595
+Record no amount limit. Treat the minimum as input to the next change.
+
+00:03:28.615 --> 00:03:31.155
+Record the error behavior as it is,
+
+00:03:31.175 --> 00:03:33.681
+and note “will be fixed in a separate change.”
+
+00:03:33.701 --> 00:03:35.761
+The purpose of the calculator remains
+
+00:03:35.781 --> 00:03:38.595
+an open question for the product owner.
+
+00:03:41.833 --> 00:03:44.598
+Open a fresh model task with no history:
+
+00:03:44.618 --> 00:03:47.151
+it checks every requirement against its sources
+
+00:03:47.171 --> 00:03:49.538
+and looks for requirements without a source.
+
+00:03:49.558 --> 00:03:52.169
+Fix findings in the original task.
+
+00:03:52.189 --> 00:03:55.484
+A model review does not count as human approval.
+
+00:03:55.504 --> 00:03:58.204
+Reviewer comments and one approval are required
+
+00:03:58.224 --> 00:04:00.596
+from the product owner on the current version:
+
+00:04:00.616 --> 00:04:03.348
+The product owner says, “This is what I asked for.”
+
+00:04:03.368 --> 00:04:07.413
+The analyst checks meaning and completeness; the tech lead checks feasibility.
+
+00:04:07.433 --> 00:04:09.388
+An architect joins when a trigger applies
+
+00:04:09.408 --> 00:04:11.690
+or when the analyst and tech lead disagree;
+
+00:04:11.710 --> 00:04:13.584
+and the architect resolves the disagreement.
+
+00:04:13.604 --> 00:04:17.089
+In this example, the product owner also owns the decision:
+
+00:04:17.109 --> 00:04:19.985
+they approve the requirements, and the tech lead accepts the code.
+
+00:04:20.005 --> 00:04:22.048
+If a question for the product owner remains open,
+
+00:04:22.068 --> 00:04:24.672
+do not call the change approved.
+
+00:04:27.900 --> 00:04:31.167
+The approved change is archived during development,
+
+00:04:31.187 --> 00:04:35.081
+creating three main specifications, one for each component.
+
+00:04:35.101 --> 00:04:39.030
+Agree on the next enhancement, such as an amount limit from the bank system,
+
+00:04:39.050 --> 00:04:41.916
+in a separate change on top of them.
+
+00:04:41.936 --> 00:04:46.406
+Do not mix documenting the current state with a new enhancement.
+
+00:04:48.167 --> 00:04:52.040
+You recorded how the product works now across three components,
+
+00:04:52.060 --> 00:04:54.802
+resolved discrepancies, verified scenarios,
+
+00:04:54.822 --> 00:04:56.648
+and collected human approval.
+
+00:04:56.673 --> 00:05:00.026
+Next is “Development Practice with Agreed Requirements”:
+
+00:05:00.046 --> 00:05:02.587
+you will implement the approved change there.
+
+00:05:02.607 --> 00:05:05.759
+This step differed from Step 5 only in its starting point:
+
+00:05:05.779 --> 00:05:07.879
+you started with older documents.

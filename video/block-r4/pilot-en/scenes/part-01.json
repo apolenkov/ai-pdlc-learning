@@ -1,0 +1,210 @@
+{
+  "compositions/scene-00.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Зачем это нужно\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Why It Matters\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const plate = Kit.aside(S, { parent: sA, x: 96, y: 400, w: 1300, tail: false, title: \"Перед этим\", text: \"Как работает команда продукта\" });",
+      "        const plate = Kit.aside(S, { parent: sA, x: 96, y: 400, w: 1300, tail: false, title: \"Before this\", text: \"How the Product Team Works\" });"
+    ],
+    [
+      "        read(\"Перед этим Как работает команда продукта\", 0, T0, 0.2);",
+      "        read(\"Before this: How the Product Team Works\", 0, T0, 0.2);"
+    ],
+    [
+      "        const bank = Kit.aside(S, { parent: rt, tail: false, html: '<div class=\"bk-cap\">Источник: система банка</div>' +",
+      "        const bank = Kit.aside(S, { parent: rt, tail: false, html: \"<div class=\\\"bk-cap\\\">Source: Bank System</div>\" +"
+    ],
+    [
+      "          '<div class=\"bk-r\"><div class=\"bk-l\">минимум</div><div class=\"bk-n\">10 000 ₽</div></div>' +",
+      "          \"<div class=\\\"bk-r\\\"><div class=\\\"bk-l\\\">Minimum</div><div class=\\\"bk-n\\\">₽10,000</div></div>\" +"
+    ],
+    [
+      "          '<div class=\"bk-r\"><div class=\"bk-l\">максимум</div><div class=\"bk-n\">100 000 000 ₽</div></div>' });",
+      "          \"<div class=\\\"bk-r\\\"><div class=\\\"bk-l\\\">Maximum</div><div class=\\\"bk-n\\\">₽100,000,000</div></div>\" });"
+    ],
+    [
+      "        read(\"Источник система банка\", T_BANK + 0.1, t(\"Но в\"));",
+      "        read(\"Source: Bank System\", T_BANK + 0.1, t(\"Но в\"));"
+    ],
+    [
+      "        read(\"минимум 10 000 ₽\", t(\"не меньше\"), DUR); read(\"максимум 100 000 000 ₽\", t(\"не больше\"), DUR);",
+      "        read(\"Minimum ₽10,000\", t(\"не меньше\"), DUR); read(\"Maximum ₽100,000,000\", t(\"не больше\"), DUR);"
+    ],
+    [
+      "          `<div class=\"cl-ttl\">${CALC}Кредитный калькулятор</div>` +",
+      "          `<div class=\"cl-ttl\">${CALC}Loan Calculator</div>` +"
+    ],
+    [
+      "          '<div class=\"cl-f\"><div class=\"cl-l\">Сумма</div><div class=\"cl-v\">101 ₽</div></div>' +",
+      "          \"<div class=\\\"cl-f\\\"><div class=\\\"cl-l\\\">Amount</div><div class=\\\"cl-v\\\">₽101</div></div>\" +"
+    ],
+    [
+      "          '<div class=\"cl-ok\">платёж посчитан</div>' });",
+      "          \"<div class=\\\"cl-ok\\\">Payment calculated</div>\" });"
+    ],
+    [
+      "        read(\"Кредитный калькулятор Сумма 101 ₽ платёж посчитан\", T_OLD, t(\"спорить\"));",
+      "        read(\"Loan calculator: amount ₽101, payment calculated\", T_OLD, t(\"спорить\"));"
+    ],
+    [
+      "          '<div><div class=\"ex-c\">Старое ожидание</div><div class=\"ex-t\"><span class=\"stk\">101 ₽ → успех<i class=\"stk-l\"></i></span></div></div>' });",
+      "          \"<div><div class=\\\"ex-c\\\">Old expectation</div><div class=\\\"ex-t\\\"><span class=\\\"stk\\\">₽101 → success<i class=\\\"stk-l\\\"></i></span></div></div>\" });"
+    ],
+    [
+      "        read(\"Старое ожидание 101 ₽ успех\", T_OK - 0.3, t(\"спорить\"));",
+      "        read(\"Old expectation: ₽101 succeeds\", T_OK - 0.3, t(\"спорить\"));"
+    ],
+    [
+      "        read(\"Старое ожидание 101 ₽ успех\", T_CLASH + 0.45, DUR, 0);",
+      "        read(\"Old expectation: ₽101 succeeds\", T_CLASH + 0.45, DUR, 0);"
+    ],
+    [
+      "        const clash = Kit.aside(S, { parent: sA, tail: false, html: '<div class=\"vs-t\">101 ₽ &lt; 10 000 ₽</div><div class=\"vs-s\">ожидания спорят друг с другом</div>' });",
+      "        const clash = Kit.aside(S, { parent: sA, tail: false, html: \"<div class=\\\"vs-t\\\">₽101 &lt; ₽10,000</div><div class=\\\"vs-s\\\">The expectations conflict</div>\" });"
+    ],
+    [
+      "        clash.show(T_CLASH + 0.2); read(\"101 ₽ меньше 10 000 ₽ ожидания спорят друг с другом\", T_CLASH + 0.2, DUR);",
+      "        clash.show(T_CLASH + 0.2); read(\"₽101 below ₽10,000. The expectations conflict.\", T_CLASH + 0.2, DUR);"
+    ],
+    [
+      "        mk(\"bad\", \"заметит разработчик\", \"когда уже пишет код\", t(\"заметит\"), \"заметит разработчик когда уже пишет код\");",
+      "        mk(\"bad\", \"Developer catches it\", \"While writing code\", t(\"заметит\"), \"Developer catches it while writing code\");"
+    ],
+    [
+      "        mk(\"good r\", \"до кода\", \"ожидания согласованы людьми\", t(\"до кода\"), \"до кода ожидания согласованы людьми\");",
+      "        mk(\"good r\", \"Before coding\", \"People agree on expectations\", t(\"до кода\"), \"Agree before coding\");"
+    ]
+  ],
+  "compositions/scene-01.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Карта метарепозитория\", step: 1, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Meta-repository Map\", step: 1, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "          [\"intents/\", \"Смысл до решения. Пишет владелец продукта\"],",
+      "          [\"intents/\", \"Intent before a solution. The product owner writes it.\"],"
+    ],
+    [
+      "          [\"openspec/specs/\", \"Как продукт работает сейчас. Руками не правят\"],",
+      "          [\"openspec/specs/\", \"How the product works today. Keep this read-only.\"],"
+    ],
+    [
+      "          [\"openspec/changes/\", \"Изменения в работе: одна доработка — одна папка\"],",
+      "          [\"openspec/changes/\", \"Active changes: one folder per change\"],"
+    ],
+    [
+      "          [\"openspec/changes/archive/\", \"Архив реализованного. Читать можно, править нельзя\"],",
+      "          [\"openspec/changes/archive/\", \"Read-only archive of implemented changes\"],"
+    ],
+    [
+      "          [\"AGENTS.md\", \"Правила для модели. Пишет техлид\"],",
+      "          [\"AGENTS.md\", \"Model rules. The tech lead writes them.\"],"
+    ],
+    [
+      "          [\".agents/skills/\", \"Навыки для модели. Пишет команда платформы\"],",
+      "          [\".agents/skills/\", \"Model skills. The platform team writes them.\"],"
+    ],
+    [
+      "          [\"README.md\", \"Что здесь лежит и с чего начать. Пишет владелец продукта\"],",
+      "          [\"README.md\", \"What’s here and where to start. The product owner writes it.\"],"
+    ],
+    [
+      "          '<div class=\"pl-cap\">Вход</div><div class=\"pl-t\">Замысел два</div><div class=\"pl-s\">«Лимит суммы из системы банка»</div>' });",
+      "          \"<div class=\\\"pl-cap\\\">Input</div><div class=\\\"pl-t\\\">Intent 2</div><div class=\\\"pl-s\\\">“Amount limits from the bank system”</div>\" });"
+    ],
+    [
+      "        read(\"Вход Замысел два Лимит суммы из системы банка\", T_IN + 0.3, DUR);",
+      "        read(\"Input: Intent 2, amount limits from the bank system\", T_IN + 0.3, DUR);"
+    ],
+    [
+      "          '<div class=\"pl-t\" style=\"margin-top:0\">Связь с банком</div><div class=\"pl-s\">→ нужен архитектор</div>' });",
+      "          \"<div class=\\\"pl-t\\\" style=\\\"margin-top:0\\\">Bank integration</div><div class=\\\"pl-s\\\">→ Involve an architect</div>\" });"
+    ],
+    [
+      "        read(\"Связь с банком нужен архитектор\", t(\"связь\"), DUR);",
+      "        read(\"Bank integration calls for an architect\", t(\"связь\"), DUR);"
+    ]
+  ],
+  "compositions/scene-02.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Форк и выданная ветка\", step: 2, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Fork and Assigned Branch\", step: 2, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "          { y: 206, t: \"Метарепозиторий\", s: \"общий, на сервере\", chip: `${LOCK}<span><span class=\"m\">main</span> защищён</span>`, at: t(\"подготовил\"), chipAt: t(\"защищена\") },",
+      "          { y: 206, t: \"Meta-repository\", s: \"Shared on the server\", chip: `${LOCK}<span><span class=\"m\">main</span> protected</span>`, at: t(\"подготовил\"), chipAt: t(\"защищена\") },"
+    ],
+    [
+      "          { y: 386, t: \"Ваш форк\", s: \"копия на сервере\", chip: \"клонируете в VS Code\", at: t(\"форк\"), chipAt: t(\"копируете\") },",
+      "          { y: 386, t: \"Your fork\", s: \"Copy on the server\", chip: \"Clone in VS Code\", at: t(\"форк\"), chipAt: t(\"копируете\") },"
+    ],
+    [
+      "          { y: 566, t: \"Выданная ветка\", s: \"IMPORT_BASE_BRANCH\", mono: true, chip: \"рабочая\", ok: true, at: t(\"выбираете\"), chipAt: t(\"только в\") },",
+      "          { y: 566, t: \"Assigned branch\", s: \"IMPORT_BASE_BRANCH\", mono: true, chip: \"Working branch\", ok: true, at: t(\"выбираете\"), chipAt: t(\"только в\") },"
+    ],
+    [
+      "          '<div class=\"cd-h\">Карточка организатора: шесть полей</div>' + F.map((f) => `<div class=\"cd-f\">${f}</div>`).join(\"\") });",
+      "          \"<div class=\\\"cd-h\\\">Organizer’s Card: Six Fields</div>\" + F.map((f) => `<div class=\"cd-f\">${f}</div>`).join(\"\") });"
+    ],
+    [
+      "        read(\"Карточка организатора шесть полей META_REPOSITORY_URL IMPORT_BASE_BRANCH IMPORT_BASE_SHA PLANNING_SHA SERVICE_SHA REVIEW_REFERENCE\", t(\"шести\") + 0.7, DUR);",
+      "        read(\"Organizer card: META_REPOSITORY_URL IMPORT_BASE_BRANCH IMPORT_BASE_SHA PLANNING_SHA SERVICE_SHA REVIEW_REFERENCE\", t(\"шести\") + 0.7, DUR);"
+    ],
+    [
+      "          '<div class=\"st-a\">версия не совпала с карточкой</div><div class=\"st-x\">→</div><div class=\"st-b\">остановитесь, скажите организатору</div>' });",
+      "          \"<div class=\\\"st-a\\\">Revision differs from the card</div><div class=\\\"st-x\\\">→</div><div class=\\\"st-b\\\">Stop and tell the organizer</div>\" });"
+    ],
+    [
+      "        read(\"версия не совпала с карточкой\", t(\"Если версия\"), DUR); read(\"остановитесь скажите организатору\", t(\"остановитесь\"), DUR);",
+      "        read(\"Revision differs from the card\", t(\"Если версия\"), DUR); read(\"Stop and tell the organizer\", t(\"остановитесь\"), DUR);"
+    ]
+  ],
+  "compositions/scene-03.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Подготовка и своя ветка\", step: 3, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Setup and Your Branch\", step: 3, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "          [\"один навык\", t(\"один навык\"), t(\"Вставьте\") - 0.1],",
+      "          [\"One skill\", t(\"один навык\"), t(\"Вставьте\") - 0.1],"
+    ],
+    [
+      "          [\"карточка целиком\", t(\"карточку\"), t(\"дождитесь\") - 0.1],",
+      "          [\"Entire card\", t(\"карточку\"), t(\"дождитесь\") - 0.1],"
+    ],
+    [
+      "          [\"отчёт\", t(\"дождитесь\"), t(\"Тогда создайте\") - 0.1],",
+      "          [\"Report\", t(\"дождитесь\"), t(\"Тогда создайте\") - 0.1],"
+    ],
+    [
+      "          [\"ветка\", t(\"Тогда создайте\"), DUR],",
+      "          [\"Branch\", t(\"Тогда создайте\"), DUR],"
+    ],
+    [
+      "          `<div class=\"rp-h\">${DOC}Отчёт подготовки</div>` +",
+      "          `<div class=\"rp-h\">${DOC}Setup report</div>` +"
+    ],
+    [
+      "          [\"хранилище проверено\", \"две подготовки успешны\", \"номера версий совпали с карточкой\"].map((x) => `<div class=\"ck\">${CHECK}<span>${x}</span></div>`).join(\"\") });",
+      "          [\"Repository checked\", \"Both setup steps passed\", \"Revisions match the card\"].map((x) => `<div class=\"ck\">${CHECK}<span>${x}</span></div>`).join(\"\") });"
+    ],
+    [
+      "          '<div class=\"bc-cap\">Ветка для требований</div>' +",
+      "          \"<div class=\\\"bc-cap\\\">Requirements branch</div>\" +"
+    ],
+    [
+      "          `<div class=\"bc-from\">${UP}<span>от выданной базы</span></div>` +",
+      "          `<div class=\"bc-from\">${UP}<span>From the assigned base</span></div>` +"
+    ],
+    [
+      "        read(\"Ветка для требований course LOGIN stage-4 amount limits\", t(\"создайте\"), DUR);",
+      "        read(\"Requirements branch course LOGIN stage-4 amount limits\", t(\"создайте\"), DUR);"
+    ],
+    [
+      "        read(\"от выданной базы IMPORT_BASE_BRANCH\", T_BASE, DUR);",
+      "        read(\"From the assigned base IMPORT_BASE_BRANCH\", T_BASE, DUR);"
+    ]
+  ]
+}

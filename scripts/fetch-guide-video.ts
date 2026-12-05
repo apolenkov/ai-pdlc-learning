@@ -13,13 +13,16 @@ import {
   sourcesAssetsDir,
   sourcesManifestPath,
 } from './guide-video.ts';
+import { COURSE_FILM_VOICES, readCourseFilms } from './course-film-catalog.ts';
 import { publishedVideos } from './landing-video.ts';
+import { courseNavigationRow } from './site-navigation-contract.ts';
+import type { VideoAsset } from './video-manifest.ts';
 
 /**
  * Fetches the lesson videos from the GitHub release named in each video-manifest.json into the
  * git-ignored guides/assets/video/ and checks size and sha256. It never runs from tests or hooks, and
- * any problem (no network, missing asset) is one stderr line, exit 0: the Pages workflow then fails on
- * check-pages-videos.ts, a local build simply hides the player.
+ * unavailability of the legacy media is reported as skipped. Fetching the two course film editions
+ * for the public site fails on unavailable or invalid files.
  */
 const hashOf = async (path: string): Promise<string> => {
   const hash = createHash('sha256');
@@ -34,6 +37,9 @@ const download = async (urlText: string, part: string): Promise<void> => {
   await pipeline(response.body, createWriteStream(part));
 };
 
+const errorText = (error: unknown): string =>
+  String(error instanceof Error ? error.message : error).replace(/[\r\n]+/gu, ' ');
+
 const matches = async (path: string, sha256: string): Promise<boolean> => {
   try {
     return (await hashOf(path)) === sha256;
@@ -44,43 +50,46 @@ const matches = async (path: string, sha256: string): Promise<boolean> => {
   }
 };
 
+async function fetchVideoAsset(
+  root: string,
+  asset: VideoAsset,
+  downloadFile: typeof download,
+): Promise<boolean> {
+  const target = resolve(root, GUIDE_VIDEO_DIR, asset.file);
+  if ((await matches(target, asset.sha256)) && (await stat(target)).size === asset.size)
+    return false;
+  const work = await mkdtemp(resolve(dirname(target), '.video-'));
+  try {
+    const part = resolve(work, 'download.part');
+    await downloadFile(asset.url, part);
+    const size = (await stat(part)).size;
+    if (size !== asset.size || (await hashOf(part)) !== asset.sha256)
+      throw new Error(`${asset.file}: downloaded file does not match the manifest (${size} bytes)`);
+    await rename(part, target);
+    return true;
+  } finally {
+    await rm(work, { recursive: true, force: true }).catch(() => {});
+  }
+}
+
 export const fetchGuideVideo = async (
   root = process.cwd(),
   downloadFile = download,
   spec: { readonly manifest: string } = BLOCK_0A,
 ): Promise<'present' | 'fetched' | 'skipped'> => {
-  let work: string | undefined;
   try {
     const manifest = await readVideoManifest(root, spec);
-    const assets = [manifest];
-    const englishVideo = manifest.localized?.en?.video;
-    if (englishVideo) assets.push(englishVideo);
+    const english = manifest.localized?.en?.video;
+    const assets = english ? [manifest, english] : [manifest];
     let fetched = false;
-    for (const [index, asset] of assets.entries()) {
-      const target = resolve(root, GUIDE_VIDEO_DIR, asset.file);
-      if ((await matches(target, asset.sha256)) && (await stat(target)).size === asset.size)
-        continue;
-      fetched = true;
-      work ??= await mkdtemp(resolve(dirname(target), '.video-'));
-      const part = resolve(work, `${index}.part`);
-      await downloadFile(asset.url, part);
-      const size = (await stat(part)).size;
-      if (size !== asset.size || (await hashOf(part)) !== asset.sha256)
-        throw new Error(`downloaded file does not match the manifest (${size} bytes)`);
-      await rename(part, target);
-    }
+    for (const asset of assets)
+      if (await fetchVideoAsset(root, asset, downloadFile)) fetched = true;
     return fetched ? 'fetched' : 'present';
   } catch (error) {
     process.stderr.write(
-      `fetch-guide-video: skipped, lesson video not available (${String(error instanceof Error ? error.message : error).replace(/[\r\n]+/gu, ' ')})\n`,
+      `fetch-guide-video: skipped, lesson video not available (${errorText(error)})\n`,
     );
     return 'skipped';
-  } finally {
-    try {
-      if (work) await rm(work, { recursive: true, force: true });
-    } catch {
-      /* Cleanup must not replace the fetch result or its diagnostic. */
-    }
   }
 };
 
@@ -150,7 +159,7 @@ export const fetchSources = async (
     return 'fetched';
   } catch (error) {
     process.stderr.write(
-      `fetch-guide-video: skipped, ${block} sources not available (${String(error instanceof Error ? error.message : error).replace(/[\r\n]+/gu, ' ')})\n`,
+      `fetch-guide-video: skipped, ${block} sources not available (${errorText(error)})\n`,
     );
     return 'skipped';
   } finally {
@@ -178,18 +187,41 @@ const sourceBlocks = async (root: string): Promise<string[]> => {
   return found.length > 0 ? found.sort() : ['block-0a'];
 };
 
+async function fetchPublishedVideos(root: string): Promise<void> {
+  const publicSite = courseNavigationRow() === 'public';
+  for (const spec of publishedVideos()) {
+    const result = await fetchGuideVideo(root, download, spec);
+    if (result === 'skipped') {
+      if (publicSite) process.exitCode = 1;
+      return;
+    }
+    process.stdout.write(`fetch-guide-video: ${result} (${spec.page})\n`);
+  }
+  if (!publicSite) return;
+  try {
+    for (const film of await readCourseFilms(root)) {
+      for (const voice of COURSE_FILM_VOICES) {
+        const { video } = film.editions[voice];
+        const fetched = await fetchVideoAsset(root, video, download);
+        process.stdout.write(
+          `fetch-guide-video: ${fetched ? 'fetched' : 'present'} (${video.file})\n`,
+        );
+      }
+    }
+  } catch (error) {
+    process.stderr.write(`fetch-guide-video: course film download failed (${errorText(error)})\n`);
+    process.exitCode = 1;
+  }
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
+  const root = process.cwd();
   if (process.argv.includes('--sources')) {
-    for (const block of await sourceBlocks(process.cwd())) {
-      const result = await fetchSources(process.cwd(), download, block);
+    for (const block of await sourceBlocks(root)) {
+      const result = await fetchSources(root, download, block);
       if (result !== 'skipped') process.stdout.write(`fetch-guide-video: ${result} (${block})\n`);
     }
   } else {
-    // One diagnostic line at most: the first unavailable video stops the run (the network and the release are shared).
-    for (const spec of publishedVideos()) {
-      const result = await fetchGuideVideo(process.cwd(), download, spec);
-      if (result === 'skipped') break;
-      process.stdout.write(`fetch-guide-video: ${result} (${spec.page})\n`);
-    }
+    await fetchPublishedVideos(root);
   }
 }

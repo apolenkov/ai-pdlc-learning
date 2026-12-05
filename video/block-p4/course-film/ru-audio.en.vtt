@@ -1,0 +1,177 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:03.990
+This preparation lesson is about the product metarepository.
+
+00:00:04.010 --> 00:00:09.132
+You will learn where task context lives and how to connect requirements to code.
+
+00:00:10.367 --> 00:00:14.731
+Before this, watch “What Are SDD and OpenSpec?”
+
+00:00:14.751 --> 00:00:20.078
+An analyst gets a task, but the agent does not know the product, requirements, or code version.
+
+00:00:20.098 --> 00:00:23.629
+Context is scattered across chats, notes, and repositories.
+
+00:00:23.649 --> 00:00:27.344
+The agent guesses, and the mistake surfaces at acceptance.
+
+00:00:29.500 --> 00:00:33.242
+That is why every task starts with a metarepository.
+
+00:00:33.262 --> 00:00:37.741
+It tells you what is changing, why, and where the result belongs.
+
+00:00:37.761 --> 00:00:42.515
+Requirements live in the shared Store. Code and releases live in code repositories.
+
+00:00:45.267 --> 00:00:47.039
+Keep five things distinct.
+
+00:00:47.059 --> 00:00:51.179
+A product is a business entity. Here, web and API are one product.
+
+00:00:51.199 --> 00:00:56.319
+A code repository holds one service’s source. Web and API have separate repositories.
+
+00:00:56.339 --> 00:00:59.889
+The metarepository stores context, rules, and links.
+
+00:00:59.919 --> 00:01:05.146
+The Store is a separate repository for shared requirements and changes.
+
+00:01:05.166 --> 00:01:10.567
+A workspace is local folders and tools. It does not grant the agent permissions.
+
+screen-store-separate-repository
+00:01:05.367 --> 00:01:09.567 line:8%
+On screen: Store: shared requirements
+and changes in a separate repo
+
+00:01:18.033 --> 00:01:21.571
+To keep the agent from guessing, everything has a home.
+
+00:01:21.591 --> 00:01:25.400
+The root README says where to go and how to start.
+
+00:01:25.420 --> 00:01:29.102
+AGENTS.md sets the workflow and context boundaries.
+
+00:01:29.122 --> 00:01:33.344
+These are rules, not a security barrier. Environment permissions control access.
+
+00:01:33.364 --> 00:01:36.928
+The metarepository holds links and versions, not copies.
+
+00:01:36.948 --> 00:01:41.581
+Requirements are in the Store. Code repositories contain code and a pointer to the Store.
+
+00:01:41.601 --> 00:01:45.568
+The request and status are in Jira; tests and the MR are with the service,
+
+00:01:45.587 --> 00:01:47.876
+and releases are in the release system.
+
+00:01:54.667 --> 00:01:57.790
+Connect the shared requirements from two machines.
+
+00:01:57.810 --> 00:01:59.543
+The Store feature is still in beta.
+
+00:01:59.563 --> 00:02:05.119
+First, one person creates the Store with store setup outside another repository.
+
+00:02:05.139 --> 00:02:08.932
+The command creates a folder, makes the first commit, and registers the Store.
+
+00:02:08.952 --> 00:02:11.552
+In GitLab, create an empty product-specs repository,
+
+00:02:11.572 --> 00:02:14.541
+and push the first commit with git push.
+
+00:02:14.561 --> 00:02:19.122
+On the other machine, clone the Store and connect it with store register.
+
+00:02:19.142 --> 00:02:22.121
+In the code repository, create an OpenSpec folder,
+
+00:02:22.141 --> 00:02:25.572
+then set the Store and its name in the configuration file.
+
+00:02:25.592 --> 00:02:27.690
+Add that line before running init:
+
+00:02:27.711 --> 00:02:31.491
+otherwise local specs appear and the pointer has no effect.
+
+00:02:31.511 --> 00:02:36.268
+Run new change from the code repository to create a change in the Store.
+
+00:02:36.288 --> 00:02:37.815
+For colleagues to see it,
+
+00:02:37.835 --> 00:02:41.721
+save the change on a separate Store branch and send it for review.
+
+00:02:41.741 --> 00:02:45.104
+This does not submit code. Requirements are approved first.
+
+00:02:45.124 --> 00:02:49.607
+store doctor checks the OpenSpec root and metadata.
+
+00:02:49.627 --> 00:02:54.267
+There is no synchronization. Run git pull before work.
+
+00:02:58.933 --> 00:03:04.430
+The branch can change, so record the exact commit and its full hash.
+
+00:03:04.450 --> 00:03:06.802
+Each code repository has its own hash:
+
+00:03:06.822 --> 00:03:10.373
+the Store and change ID do not replace it.
+
+00:03:10.393 --> 00:03:13.040
+For analysis, use a read-only snapshot;
+
+00:03:13.060 --> 00:03:15.533
+for implementation, use a separate working copy.
+
+00:03:15.553 --> 00:03:18.679
+The copy’s commit must match the recorded hash.
+
+00:03:21.900 --> 00:03:26.298
+The contract links the product, request, Store, and requirements commit,
+
+00:03:26.318 --> 00:03:29.466
+the starting code commits, branch, and acceptance.
+
+00:03:29.486 --> 00:03:33.102
+If a required field is empty, the work is not ready.
+
+00:03:33.122 --> 00:03:35.444
+Approve requirements before code.
+
+00:03:35.464 --> 00:03:38.208
+Submit a separate MR to each repository for code,
+
+00:03:38.228 --> 00:03:41.029
+and a separate request to the Store for task statuses.
+
+00:03:41.049 --> 00:03:43.990
+Archive after code and statuses have been merged.
+
+00:03:44.010 --> 00:03:47.019
+Verify the release for each service.
+
+00:03:51.133 --> 00:03:54.473
+You know where a task begins and where to get its requirements,
+
+00:03:54.493 --> 00:03:57.403
+how to connect the Store and pin a code version.
+
+00:03:57.526 --> 00:04:02.361
+Next is “Requirements in Git”: we will turn intent into a verifiable requirement.

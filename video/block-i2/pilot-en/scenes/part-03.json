@@ -1,0 +1,276 @@
+{
+  "compositions/scene-03.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Шапка и две проверки\", step: 3, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Header and Two Checks\", step: 3, duration: DUR,"
+    ],
+    [
+      "        const ed = Kit.editor(S, { parent: s1, x: 96, y: 215, w: 1180, h: 596, crumb: \"калькулятор · учебный пример\", visible: false,",
+      "        const ed = Kit.editor(S, { parent: s1, x: 96, y: 215, w: 1180, h: 596, crumb: \"Calculator · Training Example\", visible: false,"
+    ],
+    [
+      "            \"# Запись намерения\",",
+      "            \"# Intent Record\","
+    ],
+    [
+      "            \"Инициатор: представитель кредитного отдела\",",
+      "            \"Requester: credit department representative\","
+    ],
+    [
+      "            \"Владелец решения: владелец продукта\",",
+      "            \"Decision owner: product owner\","
+    ],
+    [
+      "            \"Помощник (аналитик): аналитик помогает\",",
+      "            \"Contributor: analyst\","
+    ],
+    [
+      "            \"Состояние: черновик\",",
+      "            \"Status: draft\","
+    ],
+    [
+      "            \"Источник: письмо владельца продукта\",",
+      "            \"Source: product owner’s email\","
+    ],
+    [
+      "            \"## План изменений\",",
+      "            \"## Change Plan\","
+    ],
+    [
+      "        st.textContent = \"  → «принят»\";",
+      "        st.textContent = \"  → approved\";"
+    ],
+    [
+      "        read(\"Запись намерения Инициатор представитель кредитного отдела Владелец решения владелец продукта Состояние черновик Источник письмо владельца продукта\", 2.05, DUR);",
+      "        read(\"Intent record: credit department requester, product owner as decision owner, draft, product owner’s email\", 2.05, DUR);"
+    ],
+    [
+      "        read(\"Помощник аналитик аналитик помогает\", T_HELP - 0.2, DUR);",
+      "        read(\"Contributor: analyst\", T_HELP - 0.2, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-sh\"><div class=\"cap\">Шапка записи</div>' +",
+      "          html: \"<div class=\\\"sc-sh\\\"><div class=\\\"cap\\\">Record Header</div>\" +"
+    ],
+    [
+      "            '<div class=\"f\"><span class=\"k\">инициатор:</span> кредитный отдел</div>' +",
+      "            \"<div class=\\\"f\\\"><span class=\\\"k\\\">Requester:</span> credit department</div>\" +"
+    ],
+    [
+      "            '<div class=\"f\"><span class=\"k\">владелец решения:</span> владелец продукта</div>' +",
+      "            \"<div class=\\\"f\\\"><span class=\\\"k\\\">Decision owner:</span> product owner</div>\" +"
+    ],
+    [
+      "            '<div class=\"f\"><span class=\"k\">состояние:</span> черновик <span class=\"ok2 fin\">→ принят</span></div>' +",
+      "            \"<div class=\\\"f\\\"><span class=\\\"k\\\">Status:</span> draft <span class=\\\"ok2 fin\\\">→ approved</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"f\"><span class=\"k\">источник:</span> письмо владельца продукта</div></div>' });",
+      "            \"<div class=\\\"f\\\"><span class=\\\"k\\\">Source:</span> product owner’s email</div></div>\" });"
+    ],
+    [
+      "        read(\"Шапка записи инициатор представитель кредитного отдела владелец решения владелец продукта состояние черновик источник письмо владельца продукта\", 2.1, DUR);",
+      "        read(\"Record header: credit department requester, product owner decides, draft, product owner’s email\", 2.1, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-strip\">проверок две</div>' });",
+      "          html: \"<div class=\\\"sc-strip\\\">Two Checks</div>\" });"
+    ],
+    [
+      "        read(\"проверок две\", t(\"Проверок две\"), DUR, 0);",
+      "        read(\"two checks\", t(\"Проверок две\"), DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"sc-tile\"><div class=\"cap\"><span class=\"ic\">' + ICON_GEAR + '</span>Структура</div>' +",
+      "          html: '<div class=\"sc-tile\"><div class=\"cap\"><span class=\"ic\">' + ICON_GEAR + \"</span>Structure</div>\" +"
+    ],
+    [
+      "            '<div class=\"sub\">все разделы есть · поля заполнены</div>' +",
+      "            \"<div class=\\\"sub\\\">all sections and fields filled in</div>\" +"
+    ],
+    [
+      "            '<span class=\"tag a1\">автоматическая проверка формы</span></div>' });",
+      "            \"<span class=\\\"tag a1\\\">automated format check</span></div>\" });"
+    ],
+    [
+      "        read(\"Структура все разделы есть поля заполнены\", t(\"Структура\"), DUR);",
+      "        read(\"Structure: all sections and fields filled in\", t(\"Структура\"), DUR);"
+    ],
+    [
+      "        read(\"автоматическая проверка формы\", t(\"автоматическая проверка\"), DUR, 0);",
+      "        read(\"automated format check\", t(\"автоматическая проверка\"), DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"sc-tile\"><div class=\"cap\"><span class=\"ic\">' + ICON_EYE + '</span>Смысл</div>' +",
+      "          html: '<div class=\"sc-tile\"><div class=\"cap\"><span class=\"ic\">' + ICON_EYE + \"</span>Meaning</div>\" +"
+    ],
+    [
+      "            '<div class=\"sub\">проблема без решения · границы и эффект проверяемы</div>' +",
+      "            \"<div class=\\\"sub\\\">problem without a solution, testable scope and outcome</div>\" +"
+    ],
+    [
+      "            '<span class=\"tag a2\">проверяет человек</span></div>' });",
+      "            \"<span class=\\\"tag a2\\\">reviewed by a person</span></div>\" });"
+    ],
+    [
+      "        read(\"Смысл проблема без решения границы и эффект проверяемы проверяет человек\", t(\"Смысл проверяет человек\"), DUR);",
+      "        read(\"Meaning: problem without a solution, testable scope and outcome, reviewed by a person\", t(\"Смысл проверяет человек\"), DUR);"
+    ],
+    [
+      "        read(\"План изменений\", T_PLAN, DUR, 0);",
+      "        read(\"Change Plan\", T_PLAN, DUR, 0);"
+    ]
+  ],
+  "compositions/scene-04.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Документ шагов 1–2 готов\", step: null, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Steps 1 and 2 Are Ready\", step: null, duration: DUR,"
+    ],
+    [
+      "          { html: \"раздел «Границы» <i>заполнен</i>\", at: 2.05, tick: t(\"заполнены\") },",
+      "          { html: \"Scope <i>complete</i>\", at: 2.05, tick: t(\"заполнены\") },"
+    ],
+    [
+      "          { html: \"раздел «Открытые вопросы» <i>заполнен</i>\", at: 2.2, tick: t(\"заполнены\") + 0.25 },",
+      "          { html: \"Open Questions <i>complete</i>\", at: 2.2, tick: t(\"заполнены\") + 0.25 },"
+    ],
+    [
+      "          { html: \"шапка <i>заполнена</i>\", at: t(\"шапка заполнена\") - 0.3, tick: t(\"шапка заполнена\") + 0.7 },",
+      "          { html: \"Header <i>complete</i>\", at: t(\"шапка заполнена\") - 0.3, tick: t(\"шапка заполнена\") + 0.7 },"
+    ],
+    [
+      "          read(\"раздел Границы Открытые вопросы шапка заполнен заполнена\", r.at, DUR);",
+      "          read(\"Scope, open questions, and header complete\", r.at, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-gd\"><div class=\"cap\">Проверьте документ <span class=\"pin\">по списку гайда</span></div>' +",
+      "          html: \"<div class=\\\"sc-gd\\\"><div class=\\\"cap\\\">Check the Record <span class=\\\"pin\\\">with the guide checklist</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"items\"><div class=\"sc-gi g1\"><span class=\"ok\">' + CHECK + '</span>затронутые названы</div>' +",
+      "            '<div class=\"items\"><div class=\"sc-gi g1\"><span class=\"ok\">' + CHECK + \"</span>people and systems listed</div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-gi g2\"><span class=\"ok\">' + CHECK + '</span>исключения записаны</div>' +",
+      "            '<div class=\"sc-gi g2\"><span class=\"ok\">' + CHECK + \"</span>exclusions recorded</div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-gi g3\"><span class=\"ok\">' + CHECK + '</span>у каждого вопроса — адресат</div></div></div>' });",
+      "            '<div class=\"sc-gi g3\"><span class=\"ok\">' + CHECK + \"</span>someone to ask for each question</div></div></div>\" });"
+    ],
+    [
+      "        read(\"Проверьте документ по списку гайда затронутые названы исключения записаны у каждого вопроса адресат\", t(\"списку гайда\"), DUR);",
+      "        read(\"Check the guide checklist: affected parties, exclusions, and someone to ask for each question\", t(\"списку гайда\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-miss\"><span class=\"q\">?</span><span>результат <i>пока не разложен на части</i> — покажет план</span></div>' });",
+      "          html: \"<div class=\\\"sc-miss\\\"><span class=\\\"q\\\">?</span><span>Next, split the outcome into changes</span></div>\" });"
+    ],
+    [
+      "        read(\"результат пока не разложен на части покажет план\", t(\"не разложен\"), DUR);",
+      "        read(\"Next, split the outcome into changes\", t(\"не разложен\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-next\"><span class=\"lab\">Дальше:</span><span class=\"nm\">«План изменений»</span>' +",
+      "          html: \"<div class=\\\"sc-next\\\"><span class=\\\"lab\\\">Next:</span><span class=\\\"nm\\\">Change Plan</span>\" +"
+    ],
+    [
+      "        read(\"Дальше План изменений\", t(\"Дальше\"), DUR, 0);",
+      "        read(\"Next: Change Plan\", t(\"Дальше\"), DUR, 0);"
+    ]
+  ],
+  "compositions/scene-t1.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 1\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 1\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Кто затронут и что не меняем\", at: 0, stagger: 0, dur: 0 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Who Is Affected and What Stays\", at: 0, stagger: 0, dur: 0 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Люди, системы, исключения\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"People, Systems, Exclusions\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t2.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 2\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 2\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Открытые вопросы с\", at: 0, stagger: 0, dur: 0 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Open Questions:\", at: 0, stagger: 0, dur: 0 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 630, size: 72, text: \"адресатом и источником\", at: 0, stagger: 0, dur: 0 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 630, size: 72, text: \"Who to Ask and Source\", at: 0, stagger: 0, dur: 0 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 728, size: 48, color: \"var(--k-text-2)\", text: \"Адресат, источник, срок\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 728, size: 48, color: \"var(--k-text-2)\", text: \"Who to Ask, Source, and Due Date\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t3.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 3\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 3\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Шапка и две проверки\", at: 0, stagger: 0, dur: 0 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Header and Two Checks\", at: 0, stagger: 0, dur: 0 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Кто сообщил, кто решает\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Who Reported It and Who Decides\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t4.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 4\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Recap\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Документ шагов 1–2 готов\", at: 0, stagger: 0, dur: 0 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Steps 1 and 2 Are Ready\", at: 0, stagger: 0, dur: 0 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "kit/kit.js": [
+    [
+      "${total} частей",
+      "${total} parts"
+    ],
+    [
+      "<b>Готово</b>",
+      "<b>Complete</b>"
+    ],
+    [
+      "<b>Готово: ${total} из ${total}</b>",
+      "<b>Complete: ${total} of ${total}</b>"
+    ],
+    [
+      "Часть ${n}",
+      "Part ${n}"
+    ],
+    [
+      "Часть ${p.n}",
+      "Part ${p.n}"
+    ]
+  ]
+}

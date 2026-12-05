@@ -1,0 +1,176 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.086
+Before this, watch “Problem and impact”.
+
+00:00:03.106 --> 00:00:07.420
+The start of the record is ready: problem,
+result, signs of success.
+
+00:00:07.440 --> 00:00:12.405
+But a disputed zone remains: who the change
+affects and what is out of scope.
+
+00:00:12.425 --> 00:00:16.517
+This video covers that zone: you'll
+name the affected people and systems,
+
+00:00:16.537 --> 00:00:20.892
+record exclusions and constraints,
+and write up open questions.
+
+00:00:20.912 --> 00:00:24.054
+After that, the full document
+awaits the change plan.
+
+00:00:24.074 --> 00:00:26.028
+We start with boundaries.
+
+00:00:28.767 --> 00:00:32.289
+A boundary separates the work
+from what we leave untouched.
+
+00:00:32.309 --> 00:00:35.664
+We name who is affected:
+website customers, support,
+
+00:00:35.684 --> 00:00:39.186
+the calculator screen, including
+those whose work changes.
+
+00:00:39.206 --> 00:00:45.015
+Separately, we note what we don't change: the formula,
+fees, the bank's other products.
+
+00:00:45.087 --> 00:00:49.068
+Separately, constraints: rules
+we account for up front.
+
+00:00:49.088 --> 00:00:51.440
+In the training example, there's one constraint:
+
+00:00:51.460 --> 00:00:55.429
+the calculation runs in the browser,
+and no data is sent anywhere.
+
+00:00:55.449 --> 00:00:59.840
+Each boundary rests on the request
+or a confirmed answer.
+
+00:00:59.860 --> 00:01:04.532
+An unclear boundary goes to the owner as a question;
+we don't make up an answer.
+
+00:01:04.552 --> 00:01:10.072
+The “Boundaries” section names people, systems,
+exclusions and constraints with sources
+
+00:01:10.092 --> 00:01:13.932
+— so the “we didn't ask for this”
+dispute is settled in advance.
+
+00:01:17.133 --> 00:01:21.518
+An open question is something still
+unknown that affects the decision.
+
+00:01:21.538 --> 00:01:26.055
+For each question, we name the addressee
+— the person who knows the answer,
+
+00:01:26.075 --> 00:01:30.161
+the source — where the question
+came from — and the answer deadline.
+
+00:01:30.181 --> 00:01:35.179
+Addressees in the training example: the product
+owner, support, the initiator.
+
+00:01:35.199 --> 00:01:38.041
+Nobody will close a question without an addressee.
+
+00:01:38.061 --> 00:01:42.812
+We don't record an assumption as a decision:
+the unknown stays a question.
+
+00:01:42.832 --> 00:01:45.269
+If we can't get an answer, we write down
+
+00:01:45.289 --> 00:01:48.333
+what blocks closure,
+instead of inventing a decision.
+
+00:01:48.353 --> 00:01:51.293
+A critical gap becomes
+a condition for approval
+
+00:01:51.313 --> 00:01:54.073
+or a reason to return the document
+to the product owner.
+
+00:01:54.093 --> 00:01:59.069
+Check yourself: does each question
+have an addressee, a source and a deadline?
+
+00:02:02.300 --> 00:02:05.570
+The top of the record is the header:
+who reported the need,
+
+00:02:05.590 --> 00:02:09.394
+who owns the decision,
+the document status, the source.
+
+00:02:09.414 --> 00:02:13.365
+Fill in the assisting analyst field
+if an analyst takes part.
+
+00:02:13.385 --> 00:02:16.220
+The status changes from “draft” to “accepted”
+
+00:02:16.240 --> 00:02:19.177
+only after the owner’s
+approval in step 4.
+
+00:02:19.197 --> 00:02:20.458
+There are two checks.
+
+00:02:20.478 --> 00:02:24.227
+The structure check confirms: all
+sections are present, fields are filled in,
+
+00:02:24.247 --> 00:02:27.085
+— an automated form check
+handles this one.
+
+00:02:27.105 --> 00:02:30.901
+A person checks the meaning:
+the problem is described without a solution,
+
+00:02:30.921 --> 00:02:33.205
+boundaries and effect are verifiable.
+
+00:02:33.225 --> 00:02:38.423
+The “Change plan” section stays a heading
+for now: we break down the result in step 3.
+
+00:02:38.443 --> 00:02:42.288
+The checks are covered in full
+in the “Review and approval” step.
+
+00:02:45.567 --> 00:02:50.525
+The “Boundaries” and “Open questions”
+sections are filled in, and so is the header.
+
+00:02:50.545 --> 00:02:53.878
+Check the document against the guide’s
+checklist: affected parties are named,
+
+00:02:53.898 --> 00:02:57.707
+exclusions are recorded, and each
+question is addressed to someone.
+
+00:02:57.727 --> 00:03:02.208
+The result isn’t broken down yet:
+the plan will show what it consists of.
+
+00:03:02.228 --> 00:03:04.605
+Next: “Change plan”.

@@ -1,0 +1,168 @@
+{
+  "compositions/scene-06.html": [
+    [
+      "        const hd = Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Проверка и одобрение\", step: 6, duration: DUR,",
+      "        const hd = Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Review and Approval\", step: 6, duration: DUR,"
+    ],
+    [
+      "          { cls: \"c1\", b: \"Модель готовит\", s: \"черновик изменения\", x: 96, at: 2.1, w: W1 },",
+      "          { cls: \"c1\", b: \"Model prepares\", s: \"Draft change\", x: 96, at: 2.1, w: W1 },"
+    ],
+    [
+      "          { cls: \"c2\", b: \"Независимая проверка\", s: \"новая задача без истории, сверяет с источниками\", x: 96 + W1 + GAP, at: t(\"новую задачу\"), w: W2 },",
+      "          { cls: \"c2\", b: \"Independent review\", s: \"Fresh task checks the sources\", x: 96 + W1 + GAP, at: t(\"новую задачу\"), w: W2 },"
+    ],
+    [
+      "          { cls: \"c3\", b: \"Вы решаете\", s: \"замечания — в исходной задаче\", x: 96 + W1 + W2 + 2 * GAP, at: t(\"Замечания\"), w: W3 },",
+      "          { cls: \"c3\", b: \"You decide\", s: \"Put findings in the original task\", x: 96 + W1 + W2 + 2 * GAP, at: t(\"Замечания\"), w: W3 },"
+    ],
+    [
+      "          html: '<div class=\"pl\">' + stop(ACC) + \"<span>Проверка моделью не считается одобрением человека</span></div>\" });",
+      "          html: '<div class=\"pl\">' + stop(ACC) + \"<span>A person gives approval</span></div>\" });"
+    ],
+    [
+      "        read(\"Проверка моделью не считается одобрением человека\", T_NOT, DUR);",
+      "        read(\"A person gives approval\", T_NOT, DUR);"
+    ],
+    [
+      "        const lbl = document.createElement(\"div\"); lbl.className = \"lbl\"; lbl.textContent = \"Комментарии и одно одобрение на актуальной версии\";",
+      "        const lbl = document.createElement(\"div\"); lbl.className = \"lbl\"; lbl.textContent = \"Comments and One Approval on the Latest Revision\";"
+    ],
+    [
+      "          { rl: \"Владелец продукта\", tx: \"«это то, что я просил»\", at: t(\"владелец продукта\") },",
+      "          { rl: \"Product Owner\", tx: \"“That’s what I asked for”\", at: t(\"владелец продукта\") },"
+    ],
+    [
+      "          { rl: \"Аналитик\", tx: \"комментарий: смысл и полнота\", at: t(\"аналитик\") },",
+      "          { rl: \"Analyst\", tx: \"Reviews meaning and completeness\", at: t(\"аналитик\") },"
+    ],
+    [
+      "          { rl: \"Техлид\", tx: \"комментарий: реализуемость\", at: t(\"техлид\") },",
+      "          { rl: \"Tech Lead\", tx: \"Reviews feasibility\", at: t(\"техлид\") },"
+    ],
+    [
+      "          { rl: \"Архитектор\", tx: \"по признакам или при споре аналитика и техлида; спор решает архитектор\", at: t(\"Архитектор\") },",
+      "          { rl: \"Architect\", tx: \"Involve the architect as needed or to settle an analyst and tech lead dispute\", at: t(\"Архитектор\") },"
+    ],
+    [
+      "            html: '<div class=\"mk\"><div class=\"ic\">' + (i === 0 ? check(\"currentColor\") : CMT) + '</div><div class=\"rl\">' + m.rl + '</div><div class=\"tx\">' + m.tx + \"</div>\" + (i === 0 ? '<span class=\"acc\">одобряет</span>' : \"\") + \"</div>\" });",
+      "            html: '<div class=\"mk\"><div class=\"ic\">' + (i === 0 ? check(\"currentColor\") : CMT) + '</div><div class=\"rl\">' + m.rl + '</div><div class=\"tx\">' + m.tx + \"</div>\" + (i === 0 ? \"<span class=\\\"acc\\\">Approves</span>\" : \"\") + \"</div>\" });"
+    ],
+    [
+      "          html: '<div class=\"pl\" style=\"font-size:36px\"><span>Владелец продукта — владелец решения: он одобряет, а код принимает техлид</span></div>' });",
+      "          html: \"<div class=\\\"pl\\\" style=\\\"font-size:36px\\\"><span>The product owner approves. The tech lead accepts the code.</span></div>\" });"
+    ],
+    [
+      "        read(\"Владелец продукта — владелец решения: он одобряет, а код принимает техлид\", T_OWN, DUR);",
+      "        read(\"The product owner approves. The tech lead accepts the code.\", T_OWN, DUR);"
+    ],
+    [
+      "          html: '<div class=\"pl\">' + stop(ACC) + \"<span>При открытом вопросе владельца продукта изменение не принято</span></div>\" });",
+      "          html: '<div class=\"pl\">' + stop(ACC) + \"<span>An open question for the product owner blocks acceptance</span></div>\" });"
+    ],
+    [
+      "        read(\"При открытом вопросе владельца продукта изменение не принято\", T_STOP, DUR);",
+      "        read(\"An open question for the product owner blocks acceptance\", T_STOP, DUR);"
+    ]
+  ],
+  "compositions/scene-07.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Следующее пожелание\", step: 7, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Next Request\", step: 7, duration: DUR,"
+    ],
+    [
+      "          { cls: \"c1\", b: \"Принятое изменение\", s: \"baseline-current-state\", mono: true, x: 96, at: t(\"Принятое\") + 0.1, w: W1 },",
+      "          { cls: \"c1\", b: \"Accepted Change\", s: \"baseline-current-state\", mono: true, x: 96, at: t(\"Принятое\") + 0.1, w: W1 },"
+    ],
+    [
+      "          { cls: \"c2\", b: \"Архив\", s: \"на этапе разработки\", x: 96 + W1 + GAP, at: t(\"архивируют\"), w: W2 },",
+      "          { cls: \"c2\", b: \"Archive\", s: \"During development\", x: 96 + W1 + GAP, at: t(\"архивируют\"), w: W2 },"
+    ],
+    [
+      "          { cls: \"c3\", b: \"Три главные спецификации\", s: \"по одной на компонент\", x: 96 + W1 + W2 + 2 * GAP, at: t(\"три главные\"), w: W3 },",
+      "          { cls: \"c3\", b: \"Three Main Specifications\", s: \"One per component\", x: 96 + W1 + W2 + 2 * GAP, at: t(\"три главные\"), w: W3 },"
+    ],
+    [
+      "          html: '<div class=\"fl c1\"><b>Новое изменение</b><span>пример: лимит суммы из системы банка</span></div>' });",
+      "          html: \"<div class=\\\"fl c1\\\"><b>New change</b><span>Example: amount limits from the bank system</span></div>\" });"
+    ],
+    [
+      "        read(\"Новое изменение пример: лимит суммы из системы банка\", T_NEW, DUR);",
+      "        read(\"New change: amount limits from the bank system\", T_NEW, DUR);"
+    ],
+    [
+      "        up.innerHTML = '<svg viewBox=\"0 0 30 56\" fill=\"none\"><path d=\"M15 53V6M5 16L15 5L25 16\" stroke=\"' + ACC + '\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>поверх</span>';",
+      "        up.innerHTML = '<svg viewBox=\"0 0 30 56\" fill=\"none\"><path d=\"M15 53V6M5 16L15 5L25 16\" stroke=\"' + ACC + \"\\\" stroke-width=\\\"3.5\\\" stroke-linecap=\\\"round\\\" stroke-linejoin=\\\"round\\\"/></svg><span>Builds on</span>\";"
+    ],
+    [
+      "        read(\"поверх\", T_UP, DUR);",
+      "        read(\"Builds on\", T_UP, DUR);"
+    ],
+    [
+      "          html: '<div class=\"pl\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"' + ACC + '\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M6 6l12 12\"/></svg><span>Не смешивайте восстановление текущего состояния с новой доработкой</span></div>' });",
+      "          html: '<div class=\"pl\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"' + ACC + \"\\\" stroke-width=\\\"2.4\\\" stroke-linecap=\\\"round\\\" stroke-linejoin=\\\"round\\\"><circle cx=\\\"12\\\" cy=\\\"12\\\" r=\\\"10\\\"/><path d=\\\"M6 6l12 12\\\"/></svg><span>Record today’s behavior and new work in separate changes</span></div>\" });"
+    ],
+    [
+      "        read(\"Не смешивайте восстановление текущего состояния с новой доработкой\", T_NO, DUR);",
+      "        read(\"Record today’s behavior and new work in separate changes\", T_NO, DUR);"
+    ]
+  ],
+  "compositions/scene-08.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Что дальше\", step: null, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"What’s Next\", step: null, duration: DUR,"
+    ],
+    [
+      "          { html: \"Три компонента\", at: t(\"три компонента\"), tick: S.end(\"три компонента\") },",
+      "          { html: \"Three Components\", at: t(\"три компонента\"), tick: S.end(\"три компонента\") },"
+    ],
+    [
+      "          { html: \"Разобранные расхождения\", at: t(\"разобранные\"), tick: S.end(\"расхождения\") },",
+      "          { html: \"Discrepancies Reviewed\", at: t(\"разобранные\"), tick: S.end(\"расхождения\") },"
+    ],
+    [
+      "          { html: \"Проверенные сценарии\", at: t(\"проверенные\"), tick: S.end(\"сценарии\") },",
+      "          { html: \"Scenarios Checked\", at: t(\"проверенные\"), tick: S.end(\"сценарии\") },"
+    ],
+    [
+      "          { html: \"Одобрение\", at: t(\"одобрение людей\"), tick: S.end(\"людей\") },",
+      "          { html: \"Approval\", at: t(\"одобрение людей\"), tick: S.end(\"людей\") },"
+    ],
+    [
+      "          html: '<div class=\"out\"><div class=\"lab\">Выход</div><div class=\"big\">принятое изменение</div><div class=\"cd\">baseline-current-state</div><div class=\"by\">главная спецификация — после архива, на этапе разработки</div></div>' });",
+      "          html: \"<div class=\\\"out\\\"><div class=\\\"lab\\\">Outcome</div><div class=\\\"big\\\">Accepted change</div><div class=\\\"cd\\\">baseline-current-state</div><div class=\\\"by\\\">Main specs follow archiving during development</div></div>\" });"
+    ],
+    [
+      "        read(\"Выход\", T_OUT + 0.1, DUR); read(\"принятое изменение\", T_OUT + 0.3, DUR); read(\"baseline-current-state\", T_OUT + 0.7, DUR);",
+      "        read(\"Outcome\", T_OUT + 0.1, DUR); read(\"Accepted change\", T_OUT + 0.3, DUR); read(\"baseline-current-state\", T_OUT + 0.7, DUR);"
+    ],
+    [
+      "        read(\"главная спецификация — после архива, на этапе разработки\", T_OUT + 1.1, DUR);",
+      "        read(\"Main specs follow archiving during development\", T_OUT + 1.1, DUR);"
+    ],
+    [
+      "          html: '<div class=\"draft\"><span class=\"k\">Код</span><span>пока не менялся</span></div>' });",
+      "          html: \"<div class=\\\"draft\\\"><span class=\\\"k\\\">Code</span><span>Unchanged so far</span></div>\" });"
+    ],
+    [
+      "        read(\"Код пока не менялся\", T_CODE, DUR);",
+      "        read(\"Code unchanged so far\", T_CODE, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-next\"><div><div class=\"lab\">Дальше</div><div class=\"nm\">Практика разработки по согласованным требованиям</div>' +",
+      "          html: \"<div class=\\\"sc-next\\\"><div><div class=\\\"lab\\\">Next</div><div class=\\\"nm\\\">Development Practice with Agreed Requirements</div>\" +"
+    ],
+    [
+      "                '<div class=\"sb\">по принятому изменению пишут код</div></div>' +",
+      "                \"<div class=\\\"sb\\\">Write code from the accepted change</div></div>\" +"
+    ],
+    [
+      "        read(\"Дальше Практика разработки по согласованным требованиям\", t(\"Практика\"), DUR);",
+      "        read(\"Next: Development Practice with Agreed Requirements\", t(\"Практика\"), DUR);"
+    ],
+    [
+      "        read(\"по принятому изменению пишут код\", t(\"там по принятому\"), DUR);",
+      "        read(\"Write code from the accepted change\", t(\"там по принятому\"), DUR);"
+    ]
+  ]
+}

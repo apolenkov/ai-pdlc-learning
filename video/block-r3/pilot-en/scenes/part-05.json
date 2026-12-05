@@ -1,0 +1,174 @@
+{
+  "compositions/scene-t2.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 2\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 2\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Правила и OpenSpec\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Rules and OpenSpec\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Правила этапа, структура OpenSpec\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Step Rules and OpenSpec Structure\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t3.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 3\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 3\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Папка изменения\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Change Folder\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Предложение, разница, план\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Proposal, Delta and Plan\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t4.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 4\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 4\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Накопительные требования\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Cumulative Requirements\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Восемь сценариев и срок в годах\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Eight Scenarios and Term in Years\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t5.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 5\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 5\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Проверка переноса\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Check the Migration\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Таблица переноса 8/8\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Migration Table: 8/8\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t6.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 6\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 6\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Сохранение версии\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Save the Revision\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Только нужные правки\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Keep Only the Intended Changes\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t7.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 7\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 7\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Запрос и одобрение\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Request and Approval\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Комментарии, одно одобрение, архитектор по признакам\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Comments, One Approval, Architect as Needed\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t8.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 8\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 8\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Передача в\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Handoff to\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 630, size: 72, text: \"«Контекст продукта»\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 630, size: 72, text: \"Product Context\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 770, size: 48, color: \"var(--k-text-2)\", text: \"Для передачи\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 770, size: 48, color: \"var(--k-text-2)\", text: \"For Handoff\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "kit/kit.js": [
+    [
+      "${total} частей",
+      "${total} Parts"
+    ],
+    [
+      "<b>Готово</b>",
+      "<b>Complete</b>"
+    ],
+    [
+      "Часть ${n} ·",
+      "Part ${n}"
+    ],
+    [
+      "На компьютере",
+      "On Your Computer"
+    ],
+    [
+      "В GitLab",
+      "In GitLab"
+    ],
+    [
+      "последний шаг",
+      "Last Step"
+    ],
+    [
+      "осталось ${total - n}",
+      "${total - n} left"
+    ],
+    [
+      "Шаг ${n}",
+      "Step ${n}"
+    ],
+    [
+      "${total} шагов в двух частях",
+      "${total} Steps in Two Parts"
+    ],
+    [
+      "Часть ${p.n}",
+      "Part ${p.n}"
+    ]
+  ]
+}

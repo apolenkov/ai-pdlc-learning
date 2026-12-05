@@ -1,0 +1,174 @@
+{
+  "compositions/scene-00.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Зачем это нужно\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Why It Matters\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const plate = Kit.aside(S, { parent: sA, x: 800, y: 300, w: 1024, tail: false, title: \"Перед этим\", html: '<div class=\"lb\">Перед этим · подготовка</div><div class=\"tx\">«Что такое SDD и OpenSpec»</div>' });",
+      "        const plate = Kit.aside(S, { parent: sA, x: 800, y: 300, w: 1024, tail: false, title: \"Before This\", html: \"<div class=\\\"lb\\\">Before this · Preparation</div><div class=\\\"tx\\\">What Are SDD and OpenSpec?</div>\" });"
+    ],
+    [
+      "        read(\"Перед этим подготовка SDD и OpenSpec\", 0.2, t(\"черновик\"));",
+      "        read(\"Before this: Preparation, SDD and OpenSpec\", 0.2, t(\"черновик\"));"
+    ],
+    [
+      "        const ev = Kit.aside(S, { parent: sA, x: 800, y: 480, w: 1024, tail: false, html: '<div class=\"lb night\">Вечер</div><div class=\"tx\">Владелец продукта записал замысел</div>' });",
+      "        const ev = Kit.aside(S, { parent: sA, x: 800, y: 480, w: 1024, tail: false, html: \"<div class=\\\"lb night\\\">Evening</div><div class=\\\"tx\\\">The product owner records the intent</div>\" });"
+    ],
+    [
+      "        ev.show(t(\"владелец\")); read(\"Вечер Владелец продукта записал замысел\", t(\"владелец\"), t(\"черновик\"));",
+      "        ev.show(t(\"владелец\")); read(\"Evening: The product owner records the intent\", t(\"владелец\"), t(\"черновик\"));"
+    ],
+    [
+      "        const fd = Kit.aside(S, { parent: sB, x: 800, y: 240, w: 1024, tail: false, html: '<div class=\"fd-h\">' + folder + \"<div><span>Утро ·</span> «Готово к проверке»</div></div>\" });",
+      "        const fd = Kit.aside(S, { parent: sB, x: 800, y: 240, w: 1024, tail: false, html: '<div class=\"fd-h\">' + folder + \"<div><span>Morning ·</span> Ready for Review</div></div>\" });"
+    ],
+    [
+      "        read(\"Утро Готово к проверке\", t(\"черновик\") + 0.5, DUR);",
+      "        read(\"Morning: Ready for Review\", t(\"черновик\") + 0.5, DUR);"
+    ],
+    [
+      "        [[\"Черновик спецификации\", \"черновик\", 0.6], [\"Изменение\", \"изменение\", 0], [\"Исправление кода\", \"исправление\", 0]].forEach(([txt, w, d]) => {",
+      "        [[\"Draft Spec\", \"черновик\", 0.6], [\"Change\", \"изменение\", 0], [\"Code Fix\", \"исправление\", 0]].forEach(([txt, w, d]) => {"
+    ],
+    [
+      "        [[\"Прочитать\", \"прочитать\"], [\"Проверить\", \"проверить\"], [\"Решить\", \"решить\"]].forEach(([txt, w]) => {",
+      "        [[\"Read\", \"прочитать\"], [\"Review\", \"проверить\"], [\"Decide\", \"решить\"]].forEach(([txt, w]) => {"
+    ],
+    [
+      "        const dir = div(\"dir\", \"Не сегодняшний день — направление\", sB); hide(dir); Kit.popIn(S, dir, t(\"Это\")); read(dir.textContent, t(\"Это\"), DUR);",
+      "        const dir = div(\"dir\", \"Where We’re Heading\", sB); hide(dir); Kit.popIn(S, dir, t(\"Это\")); read(dir.textContent, t(\"Это\"), DUR);"
+    ]
+  ],
+  "compositions/scene-01.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        const def = Kit.aside(S, { parent: sA, x: 860, y: 270, w: 964, tail: false, html: '<div class=\"lb\">Фабрика</div><div class=\"tx\">Основную работу делают автоматы</div>' });",
+      "        const def = Kit.aside(S, { parent: sA, x: 860, y: 270, w: 964, tail: false, html: \"<div class=\\\"lb\\\">Factory</div><div class=\\\"tx\\\">Automation does most of the work</div>\" });"
+    ],
+    [
+      "        def.show(0.3); read(\"Фабрика Основную работу делают автоматы\", 0.3, t(\"разработке\") - 0.3);",
+      "        def.show(0.3); read(\"Factory: Automation does most of the work\", 0.3, t(\"разработке\") - 0.3);"
+    ],
+    [
+      "        const ppl = Kit.aside(S, { parent: sA, x: 860, y: 460, w: 964, tail: false, html: '<div class=\"lb\">Люди</div><div class=\"tx\">Задают цели и контролируют результат</div>' });",
+      "        const ppl = Kit.aside(S, { parent: sA, x: 860, y: 460, w: 964, tail: false, html: \"<div class=\\\"lb\\\">People</div><div class=\\\"tx\\\">Set the goals and check the results</div>\" });"
+    ],
+    [
+      "        ppl.show(t(\"а люди\")); read(\"Люди Задают цели и контролируют результат\", t(\"а люди\"), t(\"разработке\") - 0.3);",
+      "        ppl.show(t(\"а люди\")); read(\"People set the goals and check the results\", t(\"а люди\"), t(\"разработке\") - 0.3);"
+    ],
+    [
+      "        const dark = Kit.aside(S, { parent: sA, x: 860, y: 650, w: 964, tail: false, html: '<div class=\"tx\">Свет не нужен</div>' });",
+      "        const dark = Kit.aside(S, { parent: sA, x: 860, y: 650, w: 964, tail: false, html: \"<div class=\\\"tx\\\">No lights needed</div>\" });"
+    ],
+    [
+      "        dark.show(t(\"Свет\")); read(\"Свет не нужен\", t(\"Свет\"), t(\"разработке\") - 0.3);",
+      "        dark.show(t(\"Свет\")); read(\"No lights needed\", t(\"Свет\"), t(\"разработке\") - 0.3);"
+    ],
+    [
+      "        const ag = Kit.aside(S, { parent: row, tail: false, html: '<div class=\"who\">' + robot + \"<b>Агенты</b></div>\" });",
+      "        const ag = Kit.aside(S, { parent: row, tail: false, html: '<div class=\"who\">' + robot + \"<b>Agents</b></div>\" });"
+    ],
+    [
+      "        const ag1 = div(\"role\", \"Делают рутину\", ag.el), ag2 = div(\"def\", \"Агент — модель, которая сама выполняет цепочку действий\", ag.el);",
+      "        const ag1 = div(\"role\", \"Handle Routine Work\", ag.el), ag2 = div(\"def\", \"An agent is a model that carries out a sequence of actions\", ag.el);"
+    ],
+    [
+      "        const hu = Kit.aside(S, { parent: row, tail: false, html: '<div class=\"who\">' + person + \"<b>Люди</b></div>\" });",
+      "        const hu = Kit.aside(S, { parent: row, tail: false, html: '<div class=\"who\">' + person + \"<b>People</b></div>\" });"
+    ],
+    [
+      "        const hu1 = div(\"role ok\", \"Решают и проверяют\", hu.el);",
+      "        const hu1 = div(\"role ok\", \"Decide and Review\", hu.el);"
+    ],
+    [
+      "        read(\"Делают рутину\", t(\"рутину\"), DUR); read(ag2.textContent, t(\"модели\"), DUR); read(\"Решают и проверяют\", t(\"решают\"), DUR);",
+      "        read(\"Handle Routine Work\", t(\"рутину\"), DUR); read(ag2.textContent, t(\"модели\"), DUR); read(\"Decide and Review\", t(\"решают\"), DUR);"
+    ]
+  ],
+  "compositions/scene-02.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "          [\"Отзывы пользователей\", \"\", \"отзывы\", ic('<path d=\"M8 12h40v24H24l-10 9v-9H8z\"/>', \"info\")],",
+      "          [\"User Feedback\", \"\", \"отзывы\", ic('<path d=\"M8 12h40v24H24l-10 9v-9H8z\"/>', \"info\")],"
+    ],
+    [
+      "          [\"Замыслы владельца продукта\", \"\", \"замыслы\", ic('<path d=\"M28 8a14 14 0 0 1 8 25v5H20v-5a14 14 0 0 1 8-25zM21 46h14\"/>', \"accent\")],",
+      "          [\"Product Owner’s Intent\", \"\", \"замыслы\", ic('<path d=\"M28 8a14 14 0 0 1 8 25v5H20v-5a14 14 0 0 1 8-25zM21 46h14\"/>', \"accent\")],"
+    ],
+    [
+      "          [\"Ошибки и логи\", \"Sentry — сервис сбора ошибок\", \"ошибки\", ic('<path d=\"M28 8l22 38H6z\"/><path d=\"M28 22v11M28 39v1\"/>', \"accent\")],",
+      "          [\"Errors and Logs\", \"Sentry collects errors\", \"ошибки\", ic('<path d=\"M28 8l22 38H6z\"/><path d=\"M28 22v11M28 39v1\"/>', \"accent\")],"
+    ],
+    [
+      "          [\"Производительность\", \"где медленно, не хватает индексов\", \"производительность\", ic('<path d=\"M8 40a20 20 0 0 1 40 0\"/><path d=\"M28 40l10-14\"/>', \"info\")],",
+      "          [\"Performance\", \"slow queries and missing indexes\", \"производительность\", ic('<path d=\"M8 40a20 20 0 0 1 40 0\"/><path d=\"M28 40l10-14\"/>', \"info\")],"
+    ],
+    [
+      "          [\"Метрики\", \"\", \"метрики\", ic('<path d=\"M10 46V10M10 46h38M18 38V28M28 38V18M38 38V24\"/>', \"ok\")],",
+      "          [\"Metrics\", \"\", \"метрики\", ic('<path d=\"M10 46V10M10 46h38M18 38V28M28 38V18M38 38V24\"/>', \"ok\")],"
+    ],
+    [
+      "        const ctx = Kit.aside(S, { parent: s1, x: CX, y: CY, w: 644, tail: false, html: '<div class=\"ctx-h\">' + folder + \"<div><b>Контекст</b><i>папка продукта в Git</i></div></div>\" });",
+      "        const ctx = Kit.aside(S, { parent: s1, x: CX, y: CY, w: 644, tail: false, html: '<div class=\"ctx-h\">' + folder + \"<div><b>Context</b><i>Product folder in Git</i></div></div>\" });"
+    ],
+    [
+      "        ctx.show(0.3); read(\"Контекст папка продукта в Git\", 0.3, DUR);",
+      "        ctx.show(0.3); read(\"Context: Product folder in Git\", 0.3, DUR);"
+    ],
+    [
+      "        const same = div(\"ctx-p\", \"Тот же, что у людей\", ctx.el); hide(same); Kit.popIn(S, same, t(\"тот же\")); read(\"Тот же, что у людей\", t(\"тот же\"), DUR);",
+      "        const same = div(\"ctx-p\", \"The Same Context People Use\", ctx.el); hide(same); Kit.popIn(S, same, t(\"тот же\")); read(\"The Same Context People Use\", t(\"тот же\"), DUR);"
+    ],
+    [
+      "        [[\"Замыслы\", t(\"замыслы\", 2)], [\"Спецификации\", t(\"спецификации\")], [\"Устройство системы\", t(\"устройство\")]].forEach(([txt, at]) => {",
+      "        [[\"Intent\", t(\"замыслы\", 2)], [\"Specifications\", t(\"спецификации\")], [\"System Design\", t(\"устройство\")]].forEach(([txt, at]) => {"
+    ]
+  ],
+  "compositions/scene-03.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        const planet = div(\"planet\", folder + \"<b>Контекст</b>\", s1);",
+      "        const planet = div(\"planet\", folder + \"<b>Context</b>\", s1);"
+    ],
+    [
+      "        hide(planet); Kit.popIn(S, planet, 0.1); read(\"Контекст\", 0.1, DUR);",
+      "        hide(planet); Kit.popIn(S, planet, 0.1); read(\"Context\", 0.1, DUR);"
+    ],
+    [
+      "        const c1 = Kit.aside(S, { parent: s1, x: 860, y: 230, w: 964, tail: false, html: '<div class=\"lb night\">Каждую ночь</div><div class=\"tx\">Агенты разбирают ошибки из Sentry и логи</div><div class=\"tx\" id=\"p3-models\">Модели проверяют код по техническим стандартам</div>' });",
+      "        const c1 = Kit.aside(S, { parent: s1, x: 860, y: 230, w: 964, tail: false, html: \"<div class=\\\"lb night\\\">Every Night</div><div class=\\\"tx\\\">Agents investigate Sentry errors and logs</div><div class=\\\"tx\\\" id=\\\"p3-models\\\">Models review code against technical standards</div>\" });"
+    ],
+    [
+      "        c1.show(0.3); read(\"Каждую ночь Агенты разбирают ошибки из Sentry и логи\", 0.3, DUR);",
+      "        c1.show(0.3); read(\"Every night: Agents investigate Sentry errors and logs\", 0.3, DUR);"
+    ],
+    [
+      "        const c3 = Kit.aside(S, { parent: s1, x: 860, y: 460, w: 964, tail: false, html: '<div class=\"fh\">' + ic(TASK, \"accent\") + \"По находкам — задачи</div>\" });",
+      "        const c3 = Kit.aside(S, { parent: s1, x: 860, y: 460, w: 964, tail: false, html: '<div class=\"fh\">' + ic(TASK, \"accent\") + \"Findings Become Tasks</div>\" });"
+    ],
+    [
+      "        c3.show(t(\"По находкам\")); read(\"По находкам — задачи\", t(\"По находкам\"), DUR);",
+      "        c3.show(t(\"По находкам\")); read(\"Findings become tasks\", t(\"По находкам\"), DUR);"
+    ],
+    [
+      "        [[MERGE, \"ok\", \"<b>Можно:</b> запрос на слияние (Merge Request, MR)<br>с исправлением\", \"можно\"], [SPEC, \"info\", \"<b>Нельзя:</b> спецификация или задача для человека\", \"нельзя\"]].forEach(([icon, col, html, w]) => {",
+      "        [[MERGE, \"ok\", \"<b>If possible:</b> a merge request (MR)<br>with the fix\", \"можно\"], [SPEC, \"info\", \"<b>Otherwise:</b> a specification or a task for a person\", \"нельзя\"]].forEach(([icon, col, html, w]) => {"
+    ]
+  ]
+}

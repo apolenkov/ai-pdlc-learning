@@ -198,7 +198,7 @@ for (const [name, fetch] of [
           resolve('scripts/fetch-guide-video.ts'),
           ...(name === 'sources' ? ['--sources'] : []),
         ],
-        { cwd: root, env: { PATH: '' } },
+        { cwd: root, env: { PATH: '', COURSE_NAV: 'customdev' } },
       );
       assert.equal(stdout, '');
       assert.match(stderr, /^fetch-guide-video: skipped[^\r\n]*\n$/u);
@@ -342,7 +342,7 @@ await test('sources: any block with a sources-manifest is fetched into its own f
   );
 });
 
-await test('fetch-guide-video exits 0 with one stderr line when the download is unavailable', async (t) => {
+await test('fetch-guide-video preserves the soft failure for the legacy-only build', async (t) => {
   const { root } = await fixture(false);
   t.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(dirname(join(root, BLOCK_0.manifest)), { recursive: true });
@@ -350,7 +350,7 @@ await test('fetch-guide-video exits 0 with one stderr line when the download is 
   const { stdout, stderr } = await run(
     process.execPath,
     ['--experimental-strip-types', resolve('scripts/fetch-guide-video.ts')],
-    { cwd: root, env: { PATH: '' } },
+    { cwd: root, env: { PATH: '', COURSE_NAV: 'customdev' } },
   );
   assert.equal(stdout, '');
   assert.match(stderr, /^fetch-guide-video: skipped/u);
@@ -417,7 +417,7 @@ await test('fetch-guide-video --sources exits 0 with one stderr line when the do
   const { stdout, stderr } = await run(
     process.execPath,
     ['--experimental-strip-types', resolve('scripts/fetch-guide-video.ts'), '--sources'],
-    { cwd: root, env: { PATH: '' } },
+    { cwd: root, env: { PATH: '', COURSE_NAV: 'customdev' } },
   );
   assert.equal(stdout, '');
   assert.match(stderr, /^fetch-guide-video: skipped/u);

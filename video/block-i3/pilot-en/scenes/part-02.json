@@ -1,0 +1,176 @@
+{
+  "compositions/scene-02.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Три изменения калькулятора\", step: 2, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Three Calculator Changes\", step: 2, duration: DUR,"
+    ],
+    [
+      "        const ed = Kit.editor(S, { parent: s1, x: 96, y: 215, w: 1180, h: 560, crumb: \"калькулятор · учебный пример\", visible: false,",
+      "        const ed = Kit.editor(S, { parent: s1, x: 96, y: 215, w: 1180, h: 560, crumb: \"Calculator · Training Example\", visible: false,"
+    ],
+    [
+      "            \"## План изменений\",",
+      "            \"## Change Plan\","
+    ],
+    [
+      "            \"change-1 · ошибка ввода:\",",
+      "            \"change-1 · Invalid input:\","
+    ],
+    [
+      "            \"старый платёж → «—»; у поля —\",",
+      "            \"old payment → dash; field-level\","
+    ],
+    [
+      "            \"сообщение\",",
+      "            \"error message\","
+    ],
+    [
+      "            \"change-2 · сброс: 3 000 000 ₽,\",",
+      "            \"change-2 · Reset: ₽3,000,000,\","
+    ],
+    [
+      "            \"16 %, 240 мес.; сам не запускается\",",
+      "            \"16%, 240 months; wait for Calculate\","
+    ],
+    [
+      "            \"change-3 · срок в годах: 2 года =\",",
+      "            \"change-3 · Term in years:\","
+    ],
+    [
+      "            \"24 мес., тот же срок\",",
+      "            \"2 years = 24 months\","
+    ],
+    [
+      "        read(\"План изменений\", 2.05, DUR, 0);",
+      "        read(\"Change Plan\", 2.05, DUR, 0);"
+    ],
+    [
+      "        read(\"change-1 ошибка ввода старый платёж у поля сообщение\", t(\"Первое\") - 0.2, DUR);",
+      "        read(\"change-1: invalid input, clear payment and show field error\", t(\"Первое\") - 0.2, DUR);"
+    ],
+    [
+      "        read(\"change-2 сброс 3 000 000 ₽ 16 % 240 мес сам не запускается\", t(\"Второе\") - 0.2, DUR);",
+      "        read(\"change-2: reset to ₽3,000,000, 16%, 240 months; wait for Calculate\", t(\"Второе\") - 0.2, DUR);"
+    ],
+    [
+      "        read(\"change-3 срок в годах 2 года 24 мес тот же срок\", t(\"Третье\") - 0.2, DUR);",
+      "        read(\"change-3: term in years, 2 years = 24 months\", t(\"Третье\") - 0.2, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-err\"><div class=\"cap\"><span class=\"id\">change-1</span>ошибка ввода<span class=\"msg\">сообщение у поля</span></div>' +",
+      "          html: \"<div class=\\\"sc-err\\\"><div class=\\\"cap\\\"><span class=\\\"id\\\">change-1</span>Invalid Input<span class=\\\"msg\\\">error by the field</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-fld\"><span class=\"lb\">срок</span><span class=\"in bad\">абв</span></div>' +",
+      "            \"<div class=\\\"sc-fld\\\"><span class=\\\"lb\\\">Term</span><span class=\\\"in bad\\\">abc</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-fld\"><span class=\"lb\">платёж</span><span class=\"res\"><span class=\"old\">48 590 ₽</span><span class=\"dash\" style=\"display:none\">—</span></span></div></div>' });",
+      "            \"<div class=\\\"sc-fld\\\"><span class=\\\"lb\\\">Payment</span><span class=\\\"res\\\"><span class=\\\"old\\\">₽48,590</span><span class=\\\"dash\\\" style=\\\"display:none\\\">—</span></span></div></div>\" });"
+    ],
+    [
+      "        read(\"change-1 ошибка ввода срок абв платёж 48 590 ₽\", t(\"Первое\"), t(\"тире\"));",
+      "        read(\"change-1: invalid input, term abc, payment ₽48,590\", t(\"Первое\"), t(\"тире\"));"
+    ],
+    [
+      "        read(\"сообщение у поля\", t(\"сообщение\") - 0.3, DUR, 0);",
+      "        read(\"error by the field\", t(\"сообщение\") - 0.3, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"sc-num\"><div class=\"cap\"><span class=\"id\">change-2</span>сброс формы</div>' +",
+      "          html: \"<div class=\\\"sc-num\\\"><div class=\\\"cap\\\"><span class=\\\"id\\\">change-2</span>Reset Form</div>\" +"
+    ],
+    [
+      "            '<div class=\"nums\"><span class=\"nb n1\">3 000 000 ₽<i>сумма</i></span><span class=\"nb n2\">16 %<i>ставка</i></span><span class=\"nb n3\">240 мес.<i>срок</i></span></div>' +",
+      "            \"<div class=\\\"nums\\\"><span class=\\\"nb n1\\\">₽3,000,000<i>amount</i></span><span class=\\\"nb n2\\\">16%<i>rate</i></span><span class=\\\"nb n3\\\">240 months<i>term</i></span></div>\" +"
+    ],
+    [
+      "            '<span class=\"src\">исходные значения · обращение</span></div>' });",
+      "            \"<span class=\\\"src\\\">Default values · source: request</span></div>\" });"
+    ],
+    [
+      "        read(\"change-2 сброс формы\", t(\"Второе\"), DUR, 0);",
+      "        read(\"change-2: reset form\", t(\"Второе\"), DUR, 0);"
+    ],
+    [
+      "        read(\"исходные значения обращение 3 000 000 ₽ сумма 16 % ставка 240 мес срок\", t(\"исходным значениям\"), DUR);",
+      "        read(\"default values from the request: ₽3,000,000 amount, 16% rate, 240 months term\", t(\"исходным значениям\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-eq\"><div class=\"cap\"><span class=\"id\">change-3</span>срок в годах</div>' +",
+      "          html: \"<div class=\\\"sc-eq\\\"><div class=\\\"cap\\\"><span class=\\\"id\\\">change-3</span>Term in Years</div>\" +"
+    ],
+    [
+      "            '<div class=\"big\"><b>2 года</b> = <b>24 мес.</b></div></div>' });",
+      "            \"<div class=\\\"big\\\"><b>2 years</b> = <b>24 months</b></div></div>\" });"
+    ],
+    [
+      "        read(\"change-3 срок в годах 2 года 24 мес\", t(\"Третье\"), DUR);",
+      "        read(\"change-3: term in years, 2 years = 24 months\", t(\"Третье\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-tbl\"><div class=\"cap\">План изменений · по смыслу независимы</div>' +",
+      "          html: \"<div class=\\\"sc-tbl\\\"><div class=\\\"cap\\\">Change Plan · Independent Changes</div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-tr\"><div class=\"sc-th\">id</div><div class=\"sc-th\">изменение</div><div class=\"sc-th\">результат для человека</div><div class=\"sc-th\">зависит от</div></div>' +",
+      "            \"<div class=\\\"sc-tr\\\"><div class=\\\"sc-th\\\">ID</div><div class=\\\"sc-th\\\">change</div><div class=\\\"sc-th\\\">user outcome</div><div class=\\\"sc-th\\\">depends on</div></div>\" +"
+    ],
+    [
+      "            tr(\"change-1\", \"ошибка ввода: «—» + сообщение у поля\", \"расчёт видно как невыполненный\", \"—\") +",
+      "            tr(\"change-1\", \"invalid input: dash and field error\", \"users see the calculation failed\", \"—\") +"
+    ],
+    [
+      "            tr(\"change-2\", \"сброс формы: 3 000 000 ₽ · 16 % · 240 мес.\", \"возврат к исходным значениям\", \"—\") +",
+      "            tr(\"change-2\", \"reset form: ₽3,000,000 · 16% · 240 months\", \"restore default values\", \"—\") +"
+    ],
+    [
+      "            tr(\"change-3\", \"срок в годах: 2 года = 24 мес.\", \"тот же срок для расчёта\", \"—\") + \"</div>\" });",
+      "            tr(\"change-3\", \"term in years: 2 years = 24 months\", \"same term for calculation\", \"—\") + \"</div>\" });"
+    ],
+    [
+      "        read(\"План изменений по смыслу независимы id изменение результат для человека зависит от\", T_S2 + 0.1, DUR);",
+      "        read(\"Independent changes: ID, change, user outcome, dependency\", T_S2 + 0.1, DUR);"
+    ],
+    [
+      "        read(\"change-1 ошибка ввода сообщение у поля расчёт видно как невыполненный\", T_S2 + 0.1, DUR);",
+      "        read(\"change-1: invalid input and a field error show that the calculation failed\", T_S2 + 0.1, DUR);"
+    ],
+    [
+      "        read(\"change-2 сброс формы 3 000 000 ₽ 16 % 240 мес возврат к исходным значениям\", T_S2 + 0.1, DUR);",
+      "        read(\"change-2: reset to ₽3,000,000, 16%, 240 months\", T_S2 + 0.1, DUR);"
+    ],
+    [
+      "        read(\"change-3 срок в годах 2 года 24 мес тот же срок для расчёта\", T_S2 + 0.1, DUR);",
+      "        read(\"change-3: 2 years and 24 months give the same calculation term\", T_S2 + 0.1, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-ord\"><span class=\"k\">порядок:</span><span class=\"st\">ошибка ввода</span><span class=\"ar\">→</span>' +",
+      "          html: \"<div class=\\\"sc-ord\\\"><span class=\\\"k\\\">Order:</span><span class=\\\"st\\\">invalid input</span><span class=\\\"ar\\\">→</span>\" +"
+    ],
+    [
+      "            '<span class=\"st\">сброс</span><span class=\"ar\">→</span><span class=\"st\">срок в годах</span>' +",
+      "            \"<span class=\\\"st\\\">reset</span><span class=\\\"ar\\\">→</span><span class=\\\"st\\\">term in years</span>\" +"
+    ],
+    [
+      "            '<span class=\"tag\">решение владельца · условие учебного примера</span></div>' });",
+      "            \"<span class=\\\"tag\\\">product owner’s decision in this example</span></div>\" });"
+    ],
+    [
+      "        read(\"порядок ошибка ввода сброс срок в годах\", t(\"Порядок\"), DUR);",
+      "        read(\"Order: invalid input, reset, term in years\", t(\"Порядок\"), DUR);"
+    ],
+    [
+      "        read(\"решение владельца условие учебного примера\", t(\"решению владельца\"), DUR, 0);",
+      "        read(\"product owner’s decision in this example\", t(\"решению владельца\"), DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"sc-srcs\"><span class=\"k\">источник каждой строки</span><span class=\"v\">обращение</span><span>или</span><span class=\"v\">подтверждённый ответ</span></div>' });",
+      "          html: \"<div class=\\\"sc-srcs\\\"><span class=\\\"k\\\">Source for Each Row</span><span class=\\\"v\\\">request</span><span>or</span><span class=\\\"v\\\">confirmed answer</span></div>\" });"
+    ],
+    [
+      "        read(\"источник каждой строки обращение или подтверждённый ответ\", t(\"опирается на обращение\"), DUR);",
+      "        read(\"Source for each row: request or confirmed answer\", t(\"опирается на обращение\"), DUR);"
+    ]
+  ]
+}

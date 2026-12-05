@@ -1,0 +1,166 @@
+{
+  "compositions/scene-00.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Одно большое дело\", step: null, mode: \"intro\", duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"One Big Task\", step: null, mode: \"intro\", duration: DUR,"
+    ],
+    [
+      "        cover.innerHTML = '<div class=\"poster-card\"><div class=\"poster-copy\"><div class=\"poster-kicker\">Шаг 3</div><div class=\"poster-rule\"></div><div class=\"poster-heading\">Намерение и план</div><div class=\"poster-sub\">План изменений</div></div><div class=\"poster-prev\"><b>Перед этим</b> посмотрите «Границы и вопросы»</div><div class=\"poster-art\"></div></div>';",
+      "        cover.innerHTML = \"<div class=\\\"poster-card\\\"><div class=\\\"poster-copy\\\"><div class=\\\"poster-kicker\\\">Step 3</div><div class=\\\"poster-rule\\\"></div><div class=\\\"poster-heading\\\">Intent and Plan</div><div class=\\\"poster-sub\\\">Change Plan</div></div><div class=\\\"poster-prev\\\"><b>Before This</b> watch “Scope and Questions”</div><div class=\\\"poster-art\\\"></div></div>\";"
+    ],
+    [
+      "          html: '<div class=\"sc-fill\"><span class=\"cap\">Запись почти полна:</span><span class=\"chips\">' +",
+      "          html: \"<div class=\\\"sc-fill\\\"><span class=\\\"cap\\\">Intent Record Almost Complete</span><span class=\\\"chips\\\">\" +"
+    ],
+    [
+      "            '<span class=\"ch c1\">проблема</span><span class=\"ch c2\">эффект</span><span class=\"ch c3\">границы</span><span class=\"ch c4\">открытые вопросы</span></span></div>' });",
+      "            \"<span class=\\\"ch c1\\\">problem</span><span class=\\\"ch c2\\\">outcome</span><span class=\\\"ch c3\\\">scope</span><span class=\\\"ch c4\\\">open questions</span></span></div>\" });"
+    ],
+    [
+      "        read(\"Запись почти полна проблема эффект границы открытые вопросы\", T_OPEN, DUR);",
+      "        read(\"Intent record almost complete: problem, outcome, scope, open questions\", T_OPEN, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-big\"><div class=\"cap\">Результат</div><span class=\"tag\">одно большое дело</span></div>' });",
+      "          html: \"<div class=\\\"sc-big\\\"><div class=\\\"cap\\\">Outcome</div><span class=\\\"tag\\\">one big task</span></div>\" });"
+    ],
+    [
+      "        read(\"Результат одно большое дело\", t(\"результат\") - 0.3, DUR);",
+      "        read(\"Outcome: one big task\", t(\"результат\") - 0.3, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-ch\"><span class=\"n\">' + (i + 1) + '</span><span class=\"tx\">изменение — <i>свой результат · признак готовности</i></span></div>' }));",
+      "          html: '<div class=\"sc-ch\"><span class=\"n\">' + (i + 1) + \"</span><span class=\\\"tx\\\">One change: <i>its own outcome and done criterion</i></span></div>\" }));"
+    ],
+    [
+      "        read(\"изменение свой результат признак готовности\", t(\"самостоятельные изменения\"), DUR);",
+      "        read(\"One change: its own outcome and done criterion\", t(\"самостоятельные изменения\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-nodate\"><span class=\"x\">дд.мм</span><span>без дат — <i>сроки называет анализ</i></span></div>' });",
+      "          html: \"<div class=\\\"sc-nodate\\\"><span class=\\\"x\\\">DD.MM</span><span><i>Set dates during analysis</i></span></div>\" });"
+    ],
+    [
+      "        read(\"без дат сроки называет анализ\", t(\"Без дат\"), DUR);",
+      "        read(\"Set dates during analysis\", t(\"Без дат\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-def\"><div class=\"cap\">План изменений = из чего состоит результат</div>' +",
+      "          html: \"<div class=\\\"sc-def\\\"><div class=\\\"cap\\\">Break the Outcome Into Changes</div>\" +"
+    ],
+    [
+      "            '<div class=\"row\"><span class=\"f\">самостоятельное изменение:</span><span class=\"f\">результат</span><span class=\"f\">роль</span><span class=\"f\">зависимость</span><span class=\"f\">признак готовности</span></div></div>' });",
+      "            \"<div class=\\\"row\\\"><span class=\\\"f\\\">Independent change:</span><span class=\\\"f\\\">outcome</span><span class=\\\"f\\\">role</span><span class=\\\"f\\\">dependency</span><span class=\\\"f\\\">done criterion</span></div></div>\" });"
+    ],
+    [
+      "        read(\"План изменений из чего состоит результат самостоятельное изменение результат роль зависимость признак готовности\", t(\"Определение короткое\"), DUR);",
+      "        read(\"Break the outcome into changes, each with outcome, role, dependency, and done criterion\", t(\"Определение короткое\"), DUR);"
+    ]
+  ],
+  "compositions/scene-01.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Что такое план изменений\", step: 1, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"What Is a Change Plan?\", step: 1, duration: DUR,"
+    ],
+    [
+      "          html: '<div class=\"sc-def\"><span class=\"k\">определение</span><span>план изменений — <b>перечень самостоятельных изменений</b>, из которых состоит результат</span></div>' });",
+      "          html: \"<div class=\\\"sc-def\\\"><span class=\\\"k\\\">Definition</span><span>A change plan lists the <b>independent changes</b> needed for the outcome.</span></div>\" });"
+    ],
+    [
+      "        read(\"определение план изменений перечень самостоятельных изменений из которых состоит результат\", 2.05, DUR);",
+      "        read(\"A change plan lists the independent changes needed for the outcome\", 2.05, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-tpl\"><div class=\"cap\">Строка плана = изменение <span class=\"pin\">· пять полей</span></div>' +",
+      "          html: \"<div class=\\\"sc-tpl\\\"><div class=\\\"cap\\\">One Change per Row <span class=\\\"pin\\\">· five fields</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-fd f1\"><span class=\"n\">1</span><span class=\"tx\">что меняется</span></div>' +",
+      "            \"<div class=\\\"sc-fd f1\\\"><span class=\\\"n\\\">1</span><span class=\\\"tx\\\">what changes</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-fd f2\"><span class=\"n\">2</span><span class=\"tx\">какой результат видит человек</span></div>' +",
+      "            \"<div class=\\\"sc-fd f2\\\"><span class=\\\"n\\\">2</span><span class=\\\"tx\\\">what the user sees</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-fd f3\"><span class=\"n\">3</span><span class=\"tx\">кто делает</span></div>' +",
+      "            \"<div class=\\\"sc-fd f3\\\"><span class=\\\"n\\\">3</span><span class=\\\"tx\\\">who does it</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-fd f4\"><span class=\"n\">4</span><span class=\"tx\">от чего зависит</span></div>' +",
+      "            \"<div class=\\\"sc-fd f4\\\"><span class=\\\"n\\\">4</span><span class=\\\"tx\\\">what it depends on</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-fd f5\"><span class=\"n\">5</span><span class=\"tx\">когда считаем готовым</span></div>' +",
+      "            \"<div class=\\\"sc-fd f5\\\"><span class=\\\"n\\\">5</span><span class=\\\"tx\\\">how we know it is done</span></div>\" +"
+    ],
+    [
+      "        read(\"Строка плана изменение пять полей\", t(\"пять полей\") - 0.3, DUR);",
+      "        read(\"One change per row, five fields\", t(\"пять полей\") - 0.3, DUR);"
+    ],
+    [
+      "        read(\"что меняется какой результат видит человек кто делает от чего зависит когда считаем готовым\", t(\"что меняется\"), DUR);",
+      "        read(\"what changes, what users see, who does it, dependencies, and how we know it is done\", t(\"что меняется\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-note\"><span class=\"ic\">дд.мм</span><span>календарных обещаний нет — <i>сроки называет этап анализа</i></span></div>' });",
+      "          html: \"<div class=\\\"sc-note\\\"><span class=\\\"ic\\\">DD.MM</span><span>Dates come from <i>analysis</i></span></div>\" });"
+    ],
+    [
+      "        read(\"календарных обещаний нет сроки называет этап анализа\", t(\"Календарных обещаний\"), DUR);",
+      "        read(\"Dates come from analysis\", t(\"Календарных обещаний\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-note\"><span class=\"ic\">ч</span><span>продуктовые изменения — <i>для человека, не технические задачи</i></span></div>' });",
+      "          html: \"<div class=\\\"sc-note\\\"><span class=\\\"ic\\\">U</span><span>Describe the <i>change the user sees</i></span></div>\" });"
+    ],
+    [
+      "        read(\"продуктовые изменения для человека не технические задачи\", t(\"продуктовые\"), DUR);",
+      "        read(\"Describe the change the user sees\", t(\"продуктовые\"), DUR);"
+    ],
+    [
+      "            '<div class=\"sc-rl r1\"><span class=\"v\">пишет</span>владелец продукта</div>' +",
+      "            \"<div class=\\\"sc-rl r1\\\"><span class=\\\"v\\\">Writes</span>product owner</div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-rl r2\"><span class=\"v\">помогает</span>аналитик</div>' +",
+      "            \"<div class=\\\"sc-rl r2\\\"><span class=\\\"v\\\">Helps</span>analyst</div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-rl r3\"><span class=\"v\">комментирует</span>техлид</div></div>' });",
+      "            \"<div class=\\\"sc-rl r3\\\"><span class=\\\"v\\\">Comments</span>tech lead</div></div>\" });"
+    ],
+    [
+      "        read(\"пишет владелец продукта помогает аналитик комментирует техлид\", t(\"Пишет владелец\"), DUR);",
+      "        read(\"Product owner writes, analyst helps, tech lead comments\", t(\"Пишет владелец\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-flow\"><div class=\"a\">строка плана<i>одно изменение</i></div><span class=\"ar\">' + ARR + '</span>' +",
+      "          html: \"<div class=\\\"sc-flow\\\"><div class=\\\"a\\\">Plan Row<i>one change</i></div><span class=\\\"ar\\\">\" + ARR + '</span>' +"
+    ],
+    [
+      "            '<div class=\"b\">отдельное изменение анализа<i>анализ возьмёт её как своё</i></div>' +",
+      "            \"<div class=\\\"b\\\">Change in Analysis<i>taken up on its own</i></div>\" +"
+    ],
+    [
+      "            '<div class=\"refs\"><span class=\"rf1\">ссылка на пункт плана</span><span class=\"rf2\">ревизия принятой записи</span></div></div>' });",
+      "            \"<div class=\\\"refs\\\"><span class=\\\"rf1\\\">link to plan item</span><span class=\\\"rf2\\\">approved intent revision</span></div></div>\" });"
+    ],
+    [
+      "        read(\"строка плана одно изменение отдельное изменение анализа анализ возьмёт её как своё\", T_S2 + 0.1, DUR);",
+      "        read(\"One plan row becomes one change in analysis\", T_S2 + 0.1, DUR);"
+    ],
+    [
+      "        read(\"ссылка на пункт плана ревизия принятой записи\", t(\"пункт\") - 0.3, DUR);",
+      "        read(\"link to plan item and approved intent revision\", t(\"пункт\") - 0.3, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-hint\"><span class=\"k\">тяга записать дату</span><span>→ вернуть дату владельцу: <i>план хранит состав и порядок</i></span></div>' });",
+      "          html: \"<div class=\\\"sc-hint\\\"><span class=\\\"k\\\">Need a Date?</span><span>Ask the owner. <i>The plan records scope and order.</i></span></div>\" });"
+    ],
+    [
+      "        read(\"тяга записать дату вернуть дату владельцу план хранит состав и порядок\", t(\"Тяга записать дату\"), DUR);",
+      "        read(\"Need a date? Ask the owner. The plan records scope and order.\", t(\"Тяга записать дату\"), DUR);"
+    ]
+  ]
+}

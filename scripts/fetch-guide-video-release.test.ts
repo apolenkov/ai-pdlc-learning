@@ -29,7 +29,7 @@ const serve = async (t: test.TestContext, asset: Buffer): Promise<string> => {
   return `http://127.0.0.1:${address.port}/releases/download/media-v1/asset.mp4`;
 };
 
-const fetchInto = async (t: test.TestContext, url: string) => {
+const fetchInto = async (t: test.TestContext, url: string, row = 'customdev') => {
   const root = await mkdtemp(join(tmpdir(), 'fetch-release-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(join(root, GUIDE_VIDEO_DIR), { recursive: true });
@@ -39,7 +39,7 @@ const fetchInto = async (t: test.TestContext, url: string) => {
   const { stdout, stderr } = await run(
     process.execPath,
     ['--experimental-strip-types', resolve('scripts/fetch-guide-video.ts')],
-    { cwd: root },
+    { cwd: root, env: { ...process.env, COURSE_NAV: row } },
   );
   return { root, stdout, stderr, target: join(root, GUIDE_VIDEO_DIR, 'block-0-720p.mp4') };
 };
@@ -70,9 +70,17 @@ await test('a release asset with other bytes is refused and nothing is written',
   await assert.rejects(readFile(target), /ENOENT/u);
 });
 
-await test('a missing release asset is one stderr line, exit 0', async (t) => {
+await test('missing legacy-only release media is one stderr line, exit 0', async (t) => {
   const url = (await serve(t, FILM)).replace('asset.mp4', 'missing.mp4');
   const { stderr } = await fetchInto(t, url);
   assert.match(stderr, /^fetch-guide-video: skipped, .*HTTP 404/u);
   assert.equal(stderr.trim().split('\n').length, 1);
+});
+
+await test('the public film fetch fails closed if a required release asset is missing', async (t) => {
+  const url = (await serve(t, FILM)).replace('asset.mp4', 'missing.mp4');
+  await assert.rejects(fetchInto(t, url, 'public'), {
+    code: 1,
+    stderr: /^fetch-guide-video: skipped, [^\r\n]*HTTP 404\)\n$/u,
+  });
 });

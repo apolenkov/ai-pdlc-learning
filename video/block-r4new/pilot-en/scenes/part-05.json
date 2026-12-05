@@ -1,0 +1,126 @@
+{
+  "compositions/scene-t3.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 3\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 3\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Окружение с моделью\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Model Environment\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Описание, словарь, правила\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Description, Glossary, Rules\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t4.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 4\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 4\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Замысел и первое изменение\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Intent and First Change\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Ответы вместо догадок\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Answers Replace Guesses\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t5.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 5\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 5\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Проверка и одобрение\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Review and Approval\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Модель, затем люди\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Model, Then People\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t6.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 6\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 6\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Дальше — «Практикум\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Next: Development\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 630, size: 72, text: \"разработки»\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 630, size: 72, text: \"Practice\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 770, size: 48, color: \"var(--k-text-2)\", text: \"Принято — и что дальше\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 770, size: 48, color: \"var(--k-text-2)\", text: \"Accepted. What’s Next?\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "kit/kit.js": [
+    [
+      "${total} частей",
+      "${total} Parts"
+    ],
+    [
+      "<b>Готово</b>",
+      "<b>Complete</b>"
+    ],
+    [
+      "Часть ${n} ·",
+      "Part ${n}"
+    ],
+    [
+      "На компьютере",
+      "On Your Computer"
+    ],
+    [
+      "В GitLab",
+      "In GitLab"
+    ],
+    [
+      "последний шаг",
+      "Last Step"
+    ],
+    [
+      "осталось ${total - n}",
+      "${total - n} left"
+    ],
+    [
+      "Шаг ${n}",
+      "Step ${n}"
+    ],
+    [
+      "${total} шагов в двух частях",
+      "${total} Steps in Two Parts"
+    ],
+    [
+      "Часть ${p.n}",
+      "Part ${p.n}"
+    ]
+  ],
+  "index.html": [
+    [
+      "{\"0m\":{\"n\":\"0m\",\"duration\":9,\"chapter\":\"Проблема → цель\",\"step\":null,\"title\":\"Карта маршрута\",\"audio\":\"assets/vo/scene-0m.mp3\",\"header\":{\"mode\":\"parts\",\"total\":6},\"audioDuration\":7.44},\"00\":{\"n\":0,\"duration\":26,\"chapter\":\"Проблема → цель\",\"step\":null,\"title\":\"Проблема → цель\",\"audio\":\"assets/vo/scene-0.mp3\",\"header\":{\"mode\":\"parts\",\"total\":6},\"audioDuration\":24.42},\"0b\":{\"n\":\"0b\",\"duration\":35.5,\"chapter\":\"Как меняется работа\",\"step\":null,\"title\":\"Как меняется работа\",\"audio\":\"assets/vo/scene-0b.mp3\",\"header\":{\"mode\":\"parts\",\"total\":6},\"audioDuration\":33.78},\"t1\":{\"id\":\"t1\",\"kind\":\"title\",\"of\":1,\"overlay\":true,\"duration\":2,\"chapter\":\"Вход и выход\",\"step\":1,\"title\":\"Вход и выход\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":6}},\"01\":{\"n\":1,\"duration\":31.9,\"chapter\":\"Вход и выход\",\"step\":1,\"title\":\"Вход и выход\",\"audio\":\"assets/vo/scene-1.mp3\",\"header\":{\"mode\":\"parts\",\"total\":6},\"audioDuration\":29.8},\"t2\":{\"id\":\"t2\",\"kind\":\"title\",\"of\":2,\"overlay\":true,\"duration\":2,\"chapter\":\"Пустой репозиторий и копия\",\"step\":2,\"title\":\"Пустой репозиторий и копия\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":6}},\"02\":{\"n\":2,\"duration\":22,\"chapter\":\"Пустой репозиторий и копия\",\"step\":2,\"title\":\"Пустой репозиторий и копия\",\"audio\":\"assets/vo/scene-2.mp3\",\"header\":{\"mode\":\"parts\",\"total\":6},\"audioDuration\":19.95},\"t3\":{\"id\":\"t3\",\"kind\":\"title\",\"of\":3,\"overlay\":true,\"duration\":2,\"chapter\":\"Окружение с моделью\",\"step\":3,\"title\":\"Окружение с моделью\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":6}},\"03\":{\"n\":3,\"duration\":26.7,\"chapter\":\"Окружение с моделью\",\"step\":3,\"title\":\"Окружение с моделью\",\"audio\":\"assets/vo/scene-3.mp3\",\"header\":{\"mode\":\"parts\",\"total\":6},\"audioDuration\":24.67},\"t4\":{\"id\":\"t4\",\"kind\":\"title\",\"of\":4,\"overlay\":true,\"duration\":2,\"chapter\":\"Замысел и первое изменение\",\"step\":4,\"title\":\"Замысел и первое изменение\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":6}},\"04\":{\"n\":4,\"duration\":50.1,\"chapter\":\"Замысел и первое изменение\",\"step\":4,\"title\":\"Замысел и первое изменение\",\"audio\":\"assets/vo/scene-4.mp3\",\"header\":{\"mode\":\"parts\",\"total\":6},\"audioDuration\":48.05},\"t5\":{\"id\":\"t5\",\"kind\":\"title\",\"of\":5,\"overlay\":true,\"duration\":2,\"chapter\":\"Проверка и одобрение\",\"step\":5,\"title\":\"Проверка и одобрение\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":6}},\"05\":{\"n\":5,\"duration\":42.4,\"chapter\":\"Проверка и одобрение\",\"step\":5,\"title\":\"Проверка и одобрение\",\"audio\":\"assets/vo/scene-5.mp3\",\"header\":{\"mode\":\"parts\",\"total\":6},\"audioDuration\":40.82},\"t6\":{\"id\":\"t6\",\"kind\":\"title\",\"of\":6,\"overlay\":true,\"duration\":2,\"chapter\":\"Дальше — «Практикум разработки»\",\"step\":6,\"title\":\"Дальше — «Практикум разработки»\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":6}},\"06\":{\"n\":6,\"duration\":26.7,\"chapter\":\"Дальше — «Практикум разработки»\",\"step\":6,\"title\":\"Дальше — «Практикум разработки»\",\"audio\":\"assets/vo/scene-6.mp3\",\"header\":{\"mode\":\"parts\",\"total\":6},\"audioDuration\":23.69}}",
+      "{\"0m\":{\"n\":\"0m\",\"duration\":9,\"chapter\":\"Problem and Goal\",\"step\":null,\"title\":\"Course Route\",\"audio\":\"assets/vo/scene-0m.mp3\",\"header\":{\"mode\":\"parts\",\"total\":6},\"audioDuration\":7.44},\"00\":{\"n\":0,\"duration\":26,\"chapter\":\"Problem and Goal\",\"step\":null,\"title\":\"Problem and Goal\",\"audio\":\"assets/vo/scene-0.mp3\",\"header\":{\"mode\":\"parts\",\"total\":6},\"audioDuration\":24.42},\"0b\":{\"n\":\"0b\",\"duration\":35.5,\"chapter\":\"How the Work Changes\",\"step\":null,\"title\":\"How the Work Changes\",\"audio\":\"assets/vo/scene-0b.mp3\",\"header\":{\"mode\":\"parts\",\"total\":6},\"audioDuration\":33.78},\"t1\":{\"id\":\"t1\",\"kind\":\"title\",\"of\":1,\"overlay\":true,\"duration\":2,\"chapter\":\"Inputs and Outcome\",\"step\":1,\"title\":\"Inputs and Outcome\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":6}},\"01\":{\"n\":1,\"duration\":31.9,\"chapter\":\"Inputs and Outcome\",\"step\":1,\"title\":\"Inputs and Outcome\",\"audio\":\"assets/vo/scene-1.mp3\",\"header\":{\"mode\":\"parts\",\"total\":6},\"audioDuration\":29.8},\"t2\":{\"id\":\"t2\",\"kind\":\"title\",\"of\":2,\"overlay\":true,\"duration\":2,\"chapter\":\"Empty Repository and Your Copy\",\"step\":2,\"title\":\"Empty Repository and Your Copy\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":6}},\"02\":{\"n\":2,\"duration\":22,\"chapter\":\"Empty Repository and Your Copy\",\"step\":2,\"title\":\"Empty Repository and Your Copy\",\"audio\":\"assets/vo/scene-2.mp3\",\"header\":{\"mode\":\"parts\",\"total\":6},\"audioDuration\":19.95},\"t3\":{\"id\":\"t3\",\"kind\":\"title\",\"of\":3,\"overlay\":true,\"duration\":2,\"chapter\":\"Model Environment\",\"step\":3,\"title\":\"Model Environment\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":6}},\"03\":{\"n\":3,\"duration\":26.7,\"chapter\":\"Model Environment\",\"step\":3,\"title\":\"Model Environment\",\"audio\":\"assets/vo/scene-3.mp3\",\"header\":{\"mode\":\"parts\",\"total\":6},\"audioDuration\":24.67},\"t4\":{\"id\":\"t4\",\"kind\":\"title\",\"of\":4,\"overlay\":true,\"duration\":2,\"chapter\":\"Intent and First Change\",\"step\":4,\"title\":\"Intent and First Change\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":6}},\"04\":{\"n\":4,\"duration\":50.1,\"chapter\":\"Intent and First Change\",\"step\":4,\"title\":\"Intent and First Change\",\"audio\":\"assets/vo/scene-4.mp3\",\"header\":{\"mode\":\"parts\",\"total\":6},\"audioDuration\":48.05},\"t5\":{\"id\":\"t5\",\"kind\":\"title\",\"of\":5,\"overlay\":true,\"duration\":2,\"chapter\":\"Review and Approval\",\"step\":5,\"title\":\"Review and Approval\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":6}},\"05\":{\"n\":5,\"duration\":42.4,\"chapter\":\"Review and Approval\",\"step\":5,\"title\":\"Review and Approval\",\"audio\":\"assets/vo/scene-5.mp3\",\"header\":{\"mode\":\"parts\",\"total\":6},\"audioDuration\":40.82},\"t6\":{\"id\":\"t6\",\"kind\":\"title\",\"of\":6,\"overlay\":true,\"duration\":2,\"chapter\":\"Next: Development Practice\",\"step\":6,\"title\":\"Next: Development Practice\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":6}},\"06\":{\"n\":6,\"duration\":26.7,\"chapter\":\"Next: Development Practice\",\"step\":6,\"title\":\"Next: Development Practice\",\"audio\":\"assets/vo/scene-6.mp3\",\"header\":{\"mode\":\"parts\",\"total\":6},\"audioDuration\":23.69}}"
+    ]
+  ]
+}

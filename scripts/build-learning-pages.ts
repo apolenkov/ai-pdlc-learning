@@ -43,10 +43,8 @@ import {
 } from './site-navigation-contract.ts';
 import { readPageSource } from './page-parts.ts';
 import { addSocialPreview } from './social-preview.ts';
-import { addHebrewMedia } from './i18n/hebrew/videos.ts';
 import { addHebrewRoutes } from './i18n/hebrew/routes.ts';
 import { addBilingualRoutes } from './bilingual-routes.ts';
-import { PRIMARY_LOCALE, SOURCE_LOCALE, VIDEO_LOCALES } from './bilingual-locales.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = 'docs/pages/sdlc-development';
@@ -446,28 +444,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const outputDir = await assertSafeOutputDir(process.env.PAGES_OUTPUT_DIR || 'dist/site');
   await buildLearningSite(outputDir);
   process.stdout.write(`Course site: ${outputDir}\n`);
-  const { addGuideVideos } = await import('./guide-video.ts');
-  const { addLandingVideo, LANDING_VIDEO } = await import('./landing-video.ts');
-  if (courseNavigationRow() === 'public') {
-    for (const locale of VIDEO_LOCALES) {
-      const localeOutput = resolve(outputDir, locale);
-      const embedded = await addGuideVideos(localeOutput, undefined, ROOT, locale, outputDir);
-      process.stdout.write(`Lesson videos ${locale}: ${embedded.size} added\n`);
-    }
-    process.stdout.write(
-      `Landing video EN root: ${(await addLandingVideo(outputDir, ROOT, PRIMARY_LOCALE, outputDir)) ? `added to ${LANDING_VIDEO.page}` : 'block hidden'}\n`,
-    );
-    for (const locale of VIDEO_LOCALES) {
-      const localeOutput = resolve(outputDir, locale);
-      const added = await addLandingVideo(localeOutput, ROOT, locale, outputDir);
-      process.stdout.write(`Landing video ${locale}: ${added ? 'added' : 'block hidden'}\n`);
-    }
-    await addHebrewMedia(outputDir, ROOT);
-  } else {
-    const embedded = await addGuideVideos(outputDir, undefined, ROOT, SOURCE_LOCALE);
-    process.stdout.write(`Lesson videos ru: ${embedded.size} added\n`);
-    process.stdout.write(
-      `Landing video: ${(await addLandingVideo(outputDir, ROOT, SOURCE_LOCALE)) ? `added to ${LANDING_VIDEO.page}` : 'block hidden'}\n`,
-    );
-  }
+  const { buildLearningMedia } = await import('./build-learning-media.ts');
+  await buildLearningMedia(outputDir, ROOT);
 }

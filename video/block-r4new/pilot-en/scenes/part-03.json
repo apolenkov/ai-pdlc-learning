@@ -1,0 +1,158 @@
+{
+  "compositions/scene-05.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 6 }, chapter: \"Проверка и одобрение\", step: 5, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 6 }, chapter: \"Review and Approval\", step: 5, duration: DUR,"
+    ],
+    [
+      "          html: '<div class=\"pm\"><div class=\"pm-bar\"><span class=\"ttl\">Панель модели</span><span class=\"chips\"><span class=\"ch c1\">новая задача</span><span class=\"ch c2\">история пуста</span></span></div>' +",
+      "          html: \"<div class=\\\"pm\\\"><div class=\\\"pm-bar\\\"><span class=\\\"ttl\\\">Model Panel</span><span class=\\\"chips\\\"><span class=\\\"ch c1\\\">New task</span><span class=\\\"ch c2\\\">No history</span></span></div>\" +"
+    ],
+    [
+      "            '<div class=\"pm-body\"><div class=\"pm-col\"><div class=\"cl\">читает файлы</div>' + FILES.map((f, i) => '<div class=\"fr f' + i + '\">' + DOC + \"<span>\" + f + \"</span></div>\").join(\"\") + \"</div>\" +",
+      "            \"<div class=\\\"pm-body\\\"><div class=\\\"pm-col\\\"><div class=\\\"cl\\\">Reads files</div>\" + FILES.map((f, i) => '<div class=\"fr f' + i + '\">' + DOC + \"<span>\" + f + \"</span></div>\").join(\"\") + \"</div>\" +"
+    ],
+    [
+      "            '<div class=\"pm-col\"><div class=\"cl\">замечания</div>' +",
+      "            \"<div class=\\\"pm-col\\\"><div class=\\\"cl\\\">Findings</div>\" +"
+    ],
+    [
+      "            '<div class=\"rm m1\"><b>требование без источника</b><span>файл · строка</span></div>' +",
+      "            \"<div class=\\\"rm m1\\\"><b>Requirement has no source</b><span>File · Line</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"rm m2\"><b>вопрос без ответа</b><span>файл · строка</span></div></div></div></div>' });",
+      "            \"<div class=\\\"rm m2\\\"><b>Unanswered question</b><span>File · Line</span></div></div></div></div>\" });"
+    ],
+    [
+      "        read(\"Панель модели новая задача\", 2.0, T_OUT1); read(\"история пуста\", t(\"без истории\"), T_OUT1);",
+      "        read(\"Model panel, new task\", 2.0, T_OUT1); read(\"No history\", t(\"без истории\"), T_OUT1);"
+    ],
+    [
+      "        read(\"читает файлы\", T_RD, T_OUT1);",
+      "        read(\"Reads files\", T_RD, T_OUT1);"
+    ],
+    [
+      "        read(\"замечания\", T_R1 - 0.2, T_OUT1); read(\"требование без источника файл строка\", T_R1, T_OUT1); read(\"вопрос без ответа файл строка\", T_R2, T_OUT1);",
+      "        read(\"Findings\", T_R1 - 0.2, T_OUT1); read(\"Requirement has no source, file and line\", T_R1, T_OUT1); read(\"Unanswered question, file and line\", T_R2, T_OUT1);"
+    ],
+    [
+      "          html: '<div class=\"lp\"><span class=\"p a1\">исправить в исходной задаче</span><span class=\"a a2\">→</span><span class=\"p b b1\">повторить проверку</span>' + LOOP + \"</div>\" });",
+      "          html: \"<div class=\\\"lp\\\"><span class=\\\"p a1\\\">Fix in the original task</span><span class=\\\"a a2\\\">→</span><span class=\\\"p b b1\\\">Check again</span>\" + LOOP + \"</div>\" });"
+    ],
+    [
+      "        read(\"исправить в исходной задаче\", T_FX, T_OUT1); read(\"повторить проверку\", T_RE, T_OUT1);",
+      "        read(\"Fix in the original task\", T_FX, T_OUT1); read(\"Check again\", T_RE, T_OUT1);"
+    ],
+    [
+      "          html: '<div class=\"no\"><span>проверка модели<i></i></span></div>' });",
+      "          html: \"<div class=\\\"no\\\"><span>Model review<i></i></span></div>\" });"
+    ],
+    [
+      "        read(\"проверка модели\", T_NM, T_OUT1);",
+      "        read(\"Model review\", T_NM, T_OUT1);"
+    ],
+    [
+      "          html: '<div class=\"ver\">' + TAG + \"<span>на актуальной версии</span></div>\" });",
+      "          html: '<div class=\"ver\">' + TAG + \"<span>On the latest revision</span></div>\" });"
+    ],
+    [
+      "        read(\"на актуальной версии\", T_IN2 + 0.05, DUR);",
+      "        read(\"On the latest revision\", T_IN2 + 0.05, DUR);"
+    ],
+    [
+      "          { n: 1, role: \"владелец продукта\", act: \"подтверждает запрос\", shell: t(\"комментарии\"), at: t(\"владельца продукта\"), tick: t(\"запрос,\") + 0.35 },",
+      "          { n: 1, role: \"product owner\", act: \"Confirms the request\", shell: t(\"комментарии\"), at: t(\"владельца продукта\"), tick: t(\"запрос,\") + 0.35 },"
+    ],
+    [
+      "          { n: 2, role: \"аналитик\", act: \"комментарий: смысл и полнота\", shell: t(\"комментарии\") + 0.15, at: t(\"аналитик\"), tick: t(\"полноту\") + 0.35 },",
+      "          { n: 2, role: \"analyst\", act: \"Reviews meaning and completeness\", shell: t(\"комментарии\") + 0.15, at: t(\"аналитик\"), tick: t(\"полноту\") + 0.35 },"
+    ],
+    [
+      "          { n: 3, role: \"техлид\", act: \"комментарий: реализуемость\", shell: t(\"комментарии\") + 0.3, at: t(\"техлид\"), tick: t(\"реализуемость\") + 0.3 },",
+      "          { n: 3, role: \"Tech lead\", act: \"Reviews feasibility\", shell: t(\"комментарии\") + 0.3, at: t(\"техлид\"), tick: t(\"реализуемость\") + 0.3 },"
+    ],
+    [
+      "          html: '<div class=\"ow\"><span class=\"o1\">владелец продукта в нашем примере — владелец решения</span><span class=\"oa\">→</span><span class=\"o2\">он одобряет, а код принимает техлид</span></div>' });",
+      "          html: \"<div class=\\\"ow\\\"><span class=\\\"o1\\\">The product owner owns the decision</span><span class=\\\"oa\\\">→</span><span class=\\\"o2\\\">Owner approves. Tech lead accepts the code.</span></div>\" });"
+    ],
+    [
+      "        read(\"владелец продукта в нашем примере — владелец решения\", T_OW, DUR); read(\"он одобряет, а код принимает техлид\", T_OW2, DUR);",
+      "        read(\"The product owner owns the decision\", T_OW, DUR); read(\"Owner approves. Tech lead accepts the code.\", T_OW2, DUR);"
+    ],
+    [
+      "          html: '<div class=\"ar\"><span class=\"ring\"><span class=\"n\">—</span></span><b class=\"role\">архитектор</b><span class=\"act\">по признакам или при споре</span><span class=\"nt\">здесь признаков нет</span></div>' });",
+      "          html: \"<div class=\\\"ar\\\"><span class=\\\"ring\\\"><span class=\\\"n\\\">—</span></span><b class=\\\"role\\\">Architect</b><span class=\\\"act\\\">As needed or for disputes</span><span class=\\\"nt\\\">No trigger here</span></div>\" });"
+    ],
+    [
+      "        read(\"архитектор\", T_AR, DUR); read(\"по признакам или при споре\", t(\"по признакам\"), DUR); read(\"здесь признаков нет\", t(\"здесь\"), DUR);",
+      "        read(\"Architect\", T_AR, DUR); read(\"As needed or for disputes\", t(\"по признакам\"), DUR); read(\"No trigger here\", t(\"здесь\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"rs\">' + LOOP + '<span class=\"r1\">новая правка</span><span class=\"ra\">→</span><span class=\"r2\">одобрение заново</span></div>' });",
+      "          html: '<div class=\"rs\">' + LOOP + \"<span class=\\\"r1\\\">New edit</span><span class=\\\"ra\\\">→</span><span class=\\\"r2\\\">Approve again</span></div>\" });"
+    ],
+    [
+      "        read(\"новая правка\", T_NW, DUR); read(\"одобрение заново\", t(\"одобрение и комментарии\"), DUR);",
+      "        read(\"New edit\", T_NW, DUR); read(\"Approve again\", t(\"одобрение и комментарии\"), DUR);"
+    ]
+  ],
+  "compositions/scene-06.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 6 }, chapter: \"Дальше — «Практикум разработки»\", step: null, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 6 }, chapter: \"Next: Development Practice\", step: null, duration: DUR,"
+    ],
+    [
+      "        const c1 = card(0, '<div class=\"c1\"><div class=\"hd\">принятое изменение</div><div class=\"mono\">add-monthly-payment</div></div>', T_C1, OK);",
+      "        const c1 = card(0, \"<div class=\\\"c1\\\"><div class=\\\"hd\\\">Accepted Change</div><div class=\\\"mono\\\">add-monthly-payment</div></div>\", T_C1, OK);"
+    ],
+    [
+      "        read(\"принятое изменение add-monthly-payment\", T_C1, DUR, 0.8);",
+      "        read(\"Accepted change add-monthly-payment\", T_C1, DUR, 0.8);"
+    ],
+    [
+      "        const c2 = card(1, '<div class=\"c2\"><div class=\"hd\">разработчик</div><div class=\"st\"><div class=\"dv d1\">код</div><div class=\"dv d2\">приёмка</div><div class=\"dv d3\">архив</div></div><div class=\"tg\">этап разработки</div></div>', T_C2);",
+      "        const c2 = card(1, \"<div class=\\\"c2\\\"><div class=\\\"hd\\\">Developer</div><div class=\\\"st\\\"><div class=\\\"dv d1\\\">Code</div><div class=\\\"dv d2\\\">Acceptance</div><div class=\\\"dv d3\\\">Archive</div></div><div class=\\\"tg\\\">Development stage</div></div>\", T_C2);"
+    ],
+    [
+      "        const DV = [[\"код\", t(\"код,\")], [\"приёмка\", t(\"приёмка\")], [\"архив\", t(\"архив\")]];",
+      "        const DV = [[\"Code\", t(\"код,\")], [\"Acceptance\", t(\"приёмка\")], [\"Archive\", t(\"архив\")]];"
+    ],
+    [
+      "        rev(q2(\".tg\"), T_TG, 0.45); read(\"этап разработки\", T_TG, DUR);",
+      "        rev(q2(\".tg\"), T_TG, 0.45); read(\"Development stage\", T_TG, DUR);"
+    ],
+    [
+      "        read(\"разработчик\", T_C2, DUR);",
+      "        read(\"Developer\", T_C2, DUR);"
+    ],
+    [
+      "        const c3 = card(2, '<div class=\"c3\"><div class=\"hd\">главная спецификация</div><div class=\"mono\">openspec/specs/<br>credit-calculator/<br>spec.md</div><div class=\"tg ok\">с историей</div></div>', T_C3, ACC);",
+      "        const c3 = card(2, \"<div class=\\\"c3\\\"><div class=\\\"hd\\\">Main Specification</div><div class=\\\"mono\\\">openspec/specs/<br>credit-calculator/<br>spec.md</div><div class=\\\"tg ok\\\">With history</div></div>\", T_C3, ACC);"
+    ],
+    [
+      "        read(\"главная спецификация openspec specs credit-calculator spec.md\", T_C3, DUR); read(\"с историей\", T_HI, DUR);",
+      "        read(\"Main specification openspec specs credit-calculator spec.md\", T_C3, DUR); read(\"With history\", T_HI, DUR);"
+    ],
+    [
+      "          html: '<div class=\"nx\"><div><div class=\"lab\">Дальше</div><div class=\"nm\">Практика разработки по согласованным требованиям</div></div><div class=\"df\">Отличие только в старте</div></div>' });",
+      "          html: \"<div class=\\\"nx\\\"><div><div class=\\\"lab\\\">Next</div><div class=\\\"nm\\\">Development Practice with Agreed Requirements</div></div><div class=\\\"df\\\">Only the starting point differs</div></div>\" });"
+    ],
+    [
+      "        read(\"Дальше Практика разработки по согласованным требованиям\", t(\"Практика\"), DUR); read(\"Отличие только в старте\", T_DF, DUR);",
+      "        read(\"Next: Development Practice with Agreed Requirements\", t(\"Практика\"), DUR); read(\"Only the starting point differs\", T_DF, DUR);"
+    ],
+    [
+      "          html: '<div class=\"cp was\"><span class=\"k\">шаг 5</span><span>базу выдал организатор</span></div>' });",
+      "          html: \"<div class=\\\"cp was\\\"><span class=\\\"k\\\">Step 5</span><span>Organizer provided the base</span></div>\" });"
+    ],
+    [
+      "          html: '<div class=\"cp now\"><span class=\"k\">шаг 6а</span><span>вы создали её сами</span></div>' });",
+      "          html: \"<div class=\\\"cp now\\\"><span class=\\\"k\\\">Step 6a</span><span>You created the base</span></div>\" });"
+    ],
+    [
+      "        read(\"шаг 5 базу выдал организатор\", T_WAS, DUR); read(\"шаг 6а вы создали её сами продукта ещё нет — начинаем с замысла владельца продукта\", T_NOW, DUR);",
+      "        read(\"Step 5: organizer provided the base\", T_WAS, DUR); read(\"Step 6a: you created the base. Start from the product owner’s intent.\", T_NOW, DUR);"
+    ]
+  ]
+}

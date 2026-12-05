@@ -1,0 +1,192 @@
+{
+  "compositions/scene-09.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Что дальше\", step: null, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"What’s Next\", step: null, duration: DUR,"
+    ],
+    [
+      "        const g1 = mk(0, '<div class=\"g-t\">Файлы по назначению</div><div class=\"g-s\">предложение, разница требований, план задач</div>');",
+      "        const g1 = mk(0, \"<div class=\\\"g-t\\\">Three files, three roles</div><div class=\\\"g-s\\\">Proposal, requirements delta, task plan</div>\");"
+    ],
+    [
+      "        read(\"Файлы по назначению\", t(\"по назначению\") + 0.45, DUR, 0);",
+      "        read(\"Three files, three roles\", t(\"по назначению\") + 0.45, DUR, 0);"
+    ],
+    [
+      "        read(\"предложение разница требований план задач\", t(\"файлов,\") + 0.55, DUR, 0);",
+      "        read(\"Proposal, requirements delta, task plan\", t(\"файлов,\") + 0.55, DUR, 0);"
+    ],
+    [
+      "        const g2 = mk(1, '<div class=\"g-t\">Перенос</div><div class=\"g-n\">8/8</div><div class=\"g-s\">+ срок в годах</div>');",
+      "        const g2 = mk(1, \"<div class=\\\"g-t\\\">Migration</div><div class=\\\"g-n\\\">8/8</div><div class=\\\"g-s\\\">+ Term in years</div>\");"
+    ],
+    [
+      "        read(\"Перенос 8/8\", t(\"восемь\") + 0.5, DUR, 0);",
+      "        read(\"Migration 8/8\", t(\"восемь\") + 0.5, DUR, 0);"
+    ],
+    [
+      "        read(\"срок в годах\", t(\"срок\") + 0.45, DUR, 0);",
+      "        read(\"Term in years\", t(\"срок\") + 0.45, DUR, 0);"
+    ],
+    [
+      "        const g3 = mk(2, '<div class=\"g-t\">Ревью и одобрение</div><div class=\"g-s\" style=\"font-size:28px;line-height:1.25\">одобряет владелец продукта; аналитик и техлид — комментарии</div>');",
+      "        const g3 = mk(2, \"<div class=\\\"g-t\\\">Review and Approval</div><div class=\\\"g-s\\\" style=\\\"font-size:28px;line-height:1.25\\\">Product Owner approves. Analyst and Tech Lead comment.</div>\");"
+    ],
+    [
+      "        read(\"Ревью и одобрение\", t(\"одобрение\") + 0.45, DUR, 0);",
+      "        read(\"Review and Approval\", t(\"одобрение\") + 0.45, DUR, 0);"
+    ],
+    [
+      "        read(\"одобряет владелец продукта аналитик и техлид комментарии\", t(\"людей.\") + 0.45, DUR, 0);",
+      "        read(\"Product Owner approves. Analyst and Tech Lead comment.\", t(\"людей.\") + 0.45, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"nt\">' + LOCK + '<span>код не менялся</span></div>' });",
+      "          html: '<div class=\"nt\">' + LOCK + \"<span>Code unchanged</span></div>\" });"
+    ],
+    [
+      "        read(\"код не менялся\", t(\"людей.\") + 0.5, DUR, 0);",
+      "        read(\"Code unchanged\", t(\"людей.\") + 0.5, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"nt\"><i></i><span>12 задач открыто</span></div>' });",
+      "          html: \"<div class=\\\"nt\\\"><i></i><span>12 open tasks</span></div>\" });"
+    ],
+    [
+      "        read(\"12 задач открыто\", t(\"задачи\") + 0.55, DUR, 0);",
+      "        read(\"12 open tasks\", t(\"задачи\") + 0.55, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"sc-next\"><div><div class=\"lab\">Дальше</div><div class=\"nm\">Как работает команда продукта</div></div>' + ARR(acc).replace('<svg ', '<svg class=\"go\" ') + \"</div>\" });",
+      "          html: \"<div class=\\\"sc-next\\\"><div><div class=\\\"lab\\\">Next</div><div class=\\\"nm\\\">How the Product Team Works</div></div>\" + ARR(acc).replace('<svg ', '<svg class=\"go\" ') + \"</div>\" });"
+    ],
+    [
+      "        read(\"Дальше Как работает команда продукта\", T_NEXT + 0.65, DUR, 0);",
+      "        read(\"Next: How the Product Team Works\", T_NEXT + 0.65, DUR, 0);"
+    ]
+  ],
+  "compositions/scene-0b.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Как меняется работа\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"How the Work Changes\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const an = div(\"k-card rb-abs rb-an\", `<div class=\"rb-who\">Аналитик<span class=\"rb-hand\">вручную</span></div><div class=\"rb-chips\"><span class=\"rb-chip a\">читает подсказки OpenSpec</span><span class=\"rb-chip b\">пишет требования и план</span></div>`, s1);",
+      "        const an = div(\"k-card rb-abs rb-an\", `<div class=\"rb-who\">Analyst<span class=\"rb-hand\">By hand</span></div><div class=\"rb-chips\"><span class=\"rb-chip a\">Reads OpenSpec guidance</span><span class=\"rb-chip b\">Writes requirements and plan</span></div>`, s1);"
+    ],
+    [
+      "        read(\"Аналитик вручную\", t(\"аналитик\"), DUR);",
+      "        read(\"Analyst works by hand\", t(\"аналитик\"), DUR);"
+    ],
+    [
+      "        read(\"читает подсказки OpenSpec\", t(\"читает\"), DUR);",
+      "        read(\"Reads OpenSpec guidance\", t(\"читает\"), DUR);"
+    ],
+    [
+      "        read(\"пишет требования и план\", t(\"пишет\"), DUR);",
+      "        read(\"Writes requirements and plan\", t(\"пишет\"), DUR);"
+    ],
+    [
+      "        const md = div(\"k-card rb-abs rb-md\", `<div class=\"rb-who\"><span>Модель</span></div><span class=\"rb-lock\">${LOCK}</span>`, s1);",
+      "        const md = div(\"k-card rb-abs rb-md\", `<div class=\"rb-who\"><span>Model</span></div><span class=\"rb-lock\">${LOCK}</span>`, s1);"
+    ],
+    [
+      "        read(\"Модель\", t(\"Модель\"), DUR);",
+      "        read(\"Model\", t(\"Модель\"), DUR);"
+    ],
+    [
+      "        const lab = div(\"rb-abs rb-lab\", \"На выходе\", s1); hide(lab);",
+      "        const lab = div(\"rb-abs rb-lab\", \"Outcome\", s1); hide(lab);"
+    ],
+    [
+      "        const o1 = div(\"k-card rb-abs rb-o1\", `<div><small>принятое изменение</small><span class=\"a\">8 сценариев шага 2</span> <span class=\"pl b\">+ срок в годах</span></div>`, s1);",
+      "        const o1 = div(\"k-card rb-abs rb-o1\", `<div><small>Accepted change</small><span class=\"a\">8 Step 2 scenarios</span> <span class=\"pl b\">+ Term in years</span></div>`, s1);"
+    ],
+    [
+      "        const o2 = div(\"k-card rb-abs rb-o2\", `${LOCK}код не менялся`, s1); hide(o2);",
+      "        const o2 = div(\"k-card rb-abs rb-o2\", `${LOCK}Code unchanged`, s1); hide(o2);"
+    ],
+    [
+      "        read(\"принятое изменение 8 сценариев шага 2\", t(\"восемь\"), DUR);",
+      "        read(\"Accepted change, eight Step 2 scenarios\", t(\"восемь\"), DUR);"
+    ],
+    [
+      "        read(\"срок в годах\", t(\"срок\"), DUR);",
+      "        read(\"Term in years\", t(\"срок\"), DUR);"
+    ],
+    [
+      "        read(\"код не менялся\", t(\"без кода\"), DUR);",
+      "        read(\"Code unchanged\", t(\"без кода\"), DUR);"
+    ]
+  ],
+  "compositions/scene-0m.html": [
+    [
+      "        const D = {\"version\":2,\"steps\":[{\"id\":\"0\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Зачем меняем процесс\",\"label\":\"Зачем меняем процесс\",\"group\":\"prep\"},{\"id\":\"0a\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Markdown, Git, GitLab\",\"label\":\"Markdown, Git, GitLab\",\"group\":\"prep\"},{\"id\":\"sdd\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"SDD и OpenSpec\",\"label\":\"SDD и OpenSpec\",\"group\":\"prep\"},{\"id\":\"metarepo\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Мета-репозиторий\",\"label\":\"Мета-репозиторий\",\"group\":\"prep\"},{\"id\":\"1\",\"num\":\"1\",\"code\":\"Шаг 1\",\"title\":\"Требования в Git\",\"label\":\"Требования в Git\",\"group\":\"practice\"},{\"id\":\"2\",\"num\":\"2\",\"code\":\"Шаг 2\",\"title\":\"Проверяем и согласуем\",\"label\":\"Проверяем и согласуем\",\"group\":\"practice\"},{\"id\":\"3\",\"num\":\"3\",\"code\":\"Шаг 3\",\"title\":\"Изменение в OpenSpec\",\"label\":\"Изменение в OpenSpec\",\"group\":\"practice\"},{\"id\":\"4-team\",\"num\":\"4\",\"code\":\"Шаг 4\",\"title\":\"Команда продукта\",\"label\":\"Команда продукта\",\"group\":\"practice\"},{\"id\":\"3-star\",\"num\":\"5\",\"code\":\"Шаг 5\",\"title\":\"Контекст продукта\",\"label\":\"Контекст продукта\",\"group\":\"practice\"},{\"id\":\"delivery\",\"num\":\"7\",\"code\":\"Шаг 7\",\"title\":\"Практикум разработки\",\"label\":\"Практикум разработки\",\"group\":\"after\"}],\"branches\":[{\"id\":\"4-new\",\"num\":\"6а\",\"code\":\"Шаг 6а\",\"title\":\"Начинаем требования для нового продукта\",\"label\":\"Начинаем требования для нового продукта\",\"group\":\"practice\",\"parent\":\"3-star\"},{\"id\":\"4-legacy\",\"num\":\"6б\",\"code\":\"Шаг 6б\",\"title\":\"Описываем действующий продукт\",\"label\":\"Описываем действующий продукт\",\"group\":\"practice\",\"parent\":\"3-star\"}],\"groups\":{\"prep\":\"Подготовка\",\"practice\":\"Шаги курса\",\"after\":\"Разработка\"},\"here\":\"3\",\"goal\":\"Принятое изменение в OpenSpec, готовое к работе в контексте продукта\",\"goalAnchor\":\"Вы\"};",
+      "        const D = {\"version\":2,\"steps\":[{\"id\":\"0\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Why Change the Process\",\"label\":\"Why Change the Process\",\"group\":\"prep\"},{\"id\":\"0a\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Markdown, Git, GitLab\",\"label\":\"Markdown, Git, GitLab\",\"group\":\"prep\"},{\"id\":\"sdd\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"SDD and OpenSpec\",\"label\":\"SDD and OpenSpec\",\"group\":\"prep\"},{\"id\":\"metarepo\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Meta-repository\",\"label\":\"Meta-repository\",\"group\":\"prep\"},{\"id\":\"1\",\"num\":\"1\",\"code\":\"Step 1\",\"title\":\"Requirements in Git\",\"label\":\"Requirements in Git\",\"group\":\"practice\"},{\"id\":\"2\",\"num\":\"2\",\"code\":\"Step 2\",\"title\":\"Review and Approve\",\"label\":\"Review and Approve\",\"group\":\"practice\"},{\"id\":\"3\",\"num\":\"3\",\"code\":\"Step 3\",\"title\":\"Change in OpenSpec\",\"label\":\"Change in OpenSpec\",\"group\":\"practice\"},{\"id\":\"4-team\",\"num\":\"4\",\"code\":\"Step 4\",\"title\":\"Product Team\",\"label\":\"Product Team\",\"group\":\"practice\"},{\"id\":\"3-star\",\"num\":\"5\",\"code\":\"Step 5\",\"title\":\"Product Context\",\"label\":\"Product Context\",\"group\":\"practice\"},{\"id\":\"delivery\",\"num\":\"7\",\"code\":\"Step 7\",\"title\":\"Development Practice\",\"label\":\"Development Practice\",\"group\":\"after\"}],\"branches\":[{\"id\":\"4-new\",\"num\":\"6a\",\"code\":\"Step 6a\",\"title\":\"Start Requirements for a New Product\",\"label\":\"Start Requirements for a New Product\",\"group\":\"practice\",\"parent\":\"3-star\"},{\"id\":\"4-legacy\",\"num\":\"6b\",\"code\":\"Step 6b\",\"title\":\"Document an Existing Product\",\"label\":\"Document an Existing Product\",\"group\":\"practice\",\"parent\":\"3-star\"}],\"groups\":{\"prep\":\"Preparation\",\"practice\":\"Course Steps\",\"after\":\"Development\"},\"here\":\"3\",\"goal\":\"Accepted OpenSpec change, ready for work in Product Context\",\"goalAnchor\":\"Вы\"};"
+    ],
+    [
+      "        title.textContent = \"Маршрут курса\";",
+      "        title.textContent = \"Course Route\";"
+    ],
+    [
+      "          show(el(\"mp-grp\", g === \"prep\" ? \"Подготовка\" : (D.groups[g] ?? g), { left: mid - w / 2 + \"px\", width: w + \"px\" }), 0.05, 0.25);",
+      "          show(el(\"mp-grp\", g === \"prep\" ? \"Preparation\" : (D.groups[g] ?? g), { left: mid - w / 2 + \"px\", width: w + \"px\" }), 0.05, 0.25);"
+    ],
+    [
+      "        show(el(\"mp-prep\", \"Подготовка — если ещё не работали с Markdown, Git и SDD\", { position: \"absolute\", left: \"96px\", top: \"100px\", fontSize: \"26px\", color: \"var(--k-text-2)\" }), 0.05, 0.25, 0);",
+      "        show(el(\"mp-prep\", \"Preparation: start here if Markdown, Git or SDD is new to you\", { position: \"absolute\", left: \"96px\", top: \"100px\", fontSize: \"26px\", color: \"var(--k-text-2)\" }), 0.05, 0.25, 0);"
+    ],
+    [
+      "        const pin = el(\"mp-pin\", hereBranch ? \"\" : \"вы здесь\", { left: cx(focus) - 80 + \"px\" });",
+      "        const pin = el(\"mp-pin\", hereBranch ? \"\" : \"You are here\", { left: cx(focus) - 80 + \"px\" });"
+    ],
+    [
+      "              const bp = el(\"mp-pin\", \"вы здесь\", { left: bx + 12 + \"px\", top: \"482px\", textAlign: \"left\", width: \"123px\", fontSize: \"24px\" }); show(bp, t(\"Тема\") + 0.6, 0.4, 10);",
+      "              const bp = el(\"mp-pin\", \"You are here\", { left: bx + 12 + \"px\", top: \"482px\", textAlign: \"left\", width: \"123px\", fontSize: \"24px\" }); show(bp, t(\"Тема\") + 0.6, 0.4, 10);"
+    ],
+    [
+      "        show(el(\"mp-goal\", \"<b>Что получите:</b> \" + D.goal, D.goal.length > 62 ? { fontSize: \"30px\" } : {}), t(D.goalAnchor), 0.5, 0);   // без сдвига: строка не заходит в зону субтитров во время появления",
+      "        show(el(\"mp-goal\", \"<b>Outcome:</b> \" + D.goal, D.goal.length > 62 ? { fontSize: \"30px\" } : {}), t(D.goalAnchor), 0.5, 0);   // без сдвига: строка не заходит в зону субтитров во время появления"
+    ],
+    [
+      "top: 196px; width: 160px; text-align: center; font-size: 28px;",
+      "top: 204px; width: 180px; text-align: center; white-space: nowrap; font-size: 25px;"
+    ],
+    [
+      "left: cx(focus) - 80 + \"px\"",
+      "left: cx(focus) - 90 + \"px\""
+    ]
+  ],
+  "compositions/scene-poster.html": [
+    [
+      "        el(\"p-kicker\", \"Курс анализа · Шаги курса\"); el(\"p-rule\");",
+      "        el(\"p-kicker\", \"Requirements Analysis · Course Steps\"); el(\"p-rule\");"
+    ],
+    [
+      "        el(\"p-title\", \"Оформляем изменение в OpenSpec\");",
+      "        el(\"p-title\", \"Record the Change in OpenSpec\");"
+    ],
+    [
+      "        const sk = el(\"p-sketch\"); sk.innerHTML = (window.SKETCHES || {})[\"merge\"] || \"\"; if (!sk.innerHTML) throw new Error(\"scene-poster: нет скетча merge\");",
+      "        const sk = el(\"p-sketch\"); sk.innerHTML = (window.SKETCHES || {})[\"merge\"] || \"\"; if (!sk.innerHTML) throw new Error(\"scene-poster: missing merge visual\");"
+    ]
+  ],
+  "compositions/scene-t1.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 1\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 1\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Вход и ветка\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Inputs and Branch\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Принято, личная ветка\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Accepted Work and Your Branch\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ]
+}

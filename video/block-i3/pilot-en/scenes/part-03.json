@@ -1,0 +1,260 @@
+{
+  "compositions/scene-03.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Риски с запасным ходом\", step: 3, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Risks and Fallbacks\", step: 3, duration: DUR,"
+    ],
+    [
+      "          html: '<div class=\"sc-def\"><span class=\"k\">риск</span><span>событие, которое мешает эффекту <i>+ запасной ход: что делаем, если сбывается</i></span></div>' });",
+      "          html: \"<div class=\\\"sc-def\\\"><span class=\\\"k\\\">Risk</span><span>Something that could prevent the outcome. <i>A fallback sets what to do if it happens.</i></span></div>\" });"
+    ],
+    [
+      "        read(\"риск событие которое мешает эффекту запасной ход что делаем если сбывается\", 2.05, DUR);",
+      "        read(\"A risk can prevent the outcome. A fallback sets what to do if it happens.\", 2.05, DUR);"
+    ],
+    [
+      "        const ed = Kit.editor(S, { parent: s1, x: 96, y: 315, w: 1180, h: 470, crumb: \"калькулятор · учебный пример\", visible: false,",
+      "        const ed = Kit.editor(S, { parent: s1, x: 96, y: 315, w: 1180, h: 470, crumb: \"Calculator · Training Example\", visible: false,"
+    ],
+    [
+      "            \"## Риски\",",
+      "            \"## Risks\","
+    ],
+    [
+      "            \"текст сообщения непонятен →\",",
+      "            \"unclear error message →\","
+    ],
+    [
+      "            \"уточнить с поддержкой\",",
+      "            \"check with support\","
+    ],
+    [
+      "            \"срок в годах понимают иначе →\",",
+      "            \"term in years means something different →\","
+    ],
+    [
+      "            \"подтверждает владелец продукта\",",
+      "            \"ask the product owner to confirm\","
+    ],
+    [
+      "            \"эффект к марту не подтверждается →\",",
+      "            \"outcome unproven by March →\","
+    ],
+    [
+      "            \"способ измерения: 42 → 25/нед.\",",
+      "            \"measure 42 → 25 requests/week\","
+    ],
+    [
+      "        read(\"Риски\", 2.1, DUR, 0);",
+      "        read(\"Risks\", 2.1, DUR, 0);"
+    ],
+    [
+      "        read(\"текст сообщения непонятен уточнить с поддержкой\", t(\"Первый риск\") - 0.2, DUR);",
+      "        read(\"unclear error message: check with support\", t(\"Первый риск\") - 0.2, DUR);"
+    ],
+    [
+      "        read(\"срок в годах понимают иначе подтверждает владелец продукта\", t(\"Второй\") - 0.2, DUR);",
+      "        read(\"term in years means something different: ask the product owner\", t(\"Второй\") - 0.2, DUR);"
+    ],
+    [
+      "        read(\"эффект к марту не подтверждается способ измерения 42 25 нед\", t(\"Третий\") - 0.2, DUR);",
+      "        read(\"outcome unproven by March: measure 42 → 25 requests/week\", t(\"Третий\") - 0.2, DUR);"
+    ],
+    [
+      "          html: risk(\"1\", \"текст сообщения непонятен\", \"уточняем с поддержкой\", \"связь: открытые вопросы\") });",
+      "          html: risk(\"1\", \"unclear error message\", \"check with support\", \"See Open Questions\") });"
+    ],
+    [
+      "        read(\"текст сообщения непонятен уточняем с поддержкой\", t(\"Первый риск\"), DUR);",
+      "        read(\"unclear error message: check with support\", t(\"Первый риск\"), DUR);"
+    ],
+    [
+      "        read(\"связь открытые вопросы\", t(\"открытых вопросах\") - 0.3, DUR, 0);",
+      "        read(\"See Open Questions\", t(\"открытых вопросах\") - 0.3, DUR, 0);"
+    ],
+    [
+      "          html: risk(\"2\", \"срок в годах ≠ месяцы\", \"решение подтверждает владелец продукта\", \"связь: шапка · владелец\") });",
+      "          html: risk(\"2\", \"year and month terms differ\", \"product owner confirms\", \"See Header: Owner\") });"
+    ],
+    [
+      "        read(\"срок в годах месяцы решение подтверждает владелец продукта\", t(\"Второй\"), DUR);",
+      "        read(\"year and month terms differ: product owner confirms\", t(\"Второй\"), DUR);"
+    ],
+    [
+      "        read(\"связь шапка владелец\", t(\"подтверждает владелец\"), DUR, 0);",
+      "        read(\"See Header: Owner\", t(\"подтверждает владелец\"), DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"sc-risk\"><div class=\"cap\"><span class=\"n\">3</span>эффект к марту не подтверждается</div>' +",
+      "          html: \"<div class=\\\"sc-risk\\\"><div class=\\\"cap\\\"><span class=\\\"n\\\">3</span>Outcome Unproven by March</div>\" +"
+    ],
+    [
+      "            '<div class=\"how\"><b>→</b> способ измерения из признаков успеха</div>' +",
+      "            \"<div class=\\\"how\\\"><b>→</b> Use the success metric</div>\" +"
+    ],
+    [
+      "            '<div class=\"nums\"><span class=\"b\">42 → 25</span><span class=\"cap2\">обращений в неделю</span></div>' +",
+      "            \"<div class=\\\"nums\\\"><span class=\\\"b\\\">42 → 25</span><span class=\\\"cap2\\\">requests per week</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"chips\"><span class=\"un\">учебные значения</span><span class=\"link\">связь: признаки успеха</span></div></div>' });",
+      "            \"<div class=\\\"chips\\\"><span class=\\\"un\\\">example figures</span><span class=\\\"link\\\">see success criteria</span></div></div>\" });"
+    ],
+    [
+      "        read(\"эффект к марту не подтверждается способ измерения из признаков успеха\", t(\"Третий\"), DUR);",
+      "        read(\"Outcome unproven by March: use the success metric\", t(\"Третий\"), DUR);"
+    ],
+    [
+      "        read(\"42 25 обращений в неделю учебные значения\", t(\"42 обращения\") - 0.3, DUR);",
+      "        read(\"42 to 25 requests per week, example figures\", t(\"42 обращения\") - 0.3, DUR);"
+    ],
+    [
+      "        read(\"связь признаки успеха\", t(\"связь\") - 0.2, DUR, 0);",
+      "        read(\"see success criteria\", t(\"связь\") - 0.2, DUR, 0);"
+    ]
+  ],
+  "compositions/scene-04.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"План готов\", step: null, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"The Plan Is Ready\", step: null, duration: DUR,"
+    ],
+    [
+      "          { html: \"«План изменений» <i>заполнен</i>\", at: 2.05, tick: 2.35 },",
+      "          { html: \"Change Plan <i>complete</i>\", at: 2.05, tick: 2.35 },"
+    ],
+    [
+      "          { html: \"три изменения <i>с идентификаторами</i>\", at: t(\"идентификаторами\") - 0.3, tick: t(\"идентификаторами\") + 0.6 },",
+      "          { html: \"three changes <i>with IDs</i>\", at: t(\"идентификаторами\") - 0.3, tick: t(\"идентификаторами\") + 0.6 },"
+    ],
+    [
+      "          { html: \"у каждого — результат и признак готовности\", at: t(\"результат и признак\") - 0.3, tick: t(\"результат и признак\") + 1.0 },",
+      "          { html: \"each has an outcome and done criterion\", at: t(\"результат и признак\") - 0.3, tick: t(\"результат и признак\") + 1.0 },"
+    ],
+    [
+      "          read(\"План изменений заполнен три изменения с идентификаторами у каждого результат и признак готовности\", r.at, DUR);",
+      "          read(\"Change plan complete: three changes with IDs, outcomes, and done criteria\", r.at, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-gd\"><div class=\"cap\">Проверьте документ <span class=\"pin\">по списку гайда</span></div>' +",
+      "          html: \"<div class=\\\"sc-gd\\\"><div class=\\\"cap\\\">Check the Record <span class=\\\"pin\\\">with the guide checklist</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"items\"><div class=\"sc-gi g1\"><span class=\"ok\">' + CHECK + '</span>каждая строка опирается на источник</div>' +",
+      "            '<div class=\"items\"><div class=\"sc-gi g1\"><span class=\"ok\">' + CHECK + \"</span>each row has a source</div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-gi g2\"><span class=\"ok\">' + CHECK + '</span>зависимости названы честно</div></div></div>' });",
+      "            '<div class=\"sc-gi g2\"><span class=\"ok\">' + CHECK + \"</span>dependencies are explicit</div></div></div>\" });"
+    ],
+    [
+      "        read(\"Проверьте документ по списку гайда каждая строка опирается на источник зависимости названы честно\", t(\"списку гайда\"), DUR);",
+      "        read(\"Guide checklist: each row has a source and names its dependencies\", t(\"списку гайда\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-miss\"><span class=\"q\">!</span><span>документ полон — <i>но пока не проверен и не одобрен</i></span></div>' });",
+      "          html: \"<div class=\\\"sc-miss\\\"><span class=\\\"q\\\">!</span><span>Full draft, <i>ready for review and approval</i></span></div>\" });"
+    ],
+    [
+      "        read(\"документ полон но пока не проверен и не одобрен\", t(\"не проверен\") - 0.5, DUR);",
+      "        read(\"Full draft, ready for review and approval\", t(\"не проверен\") - 0.5, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-next\"><span class=\"lab\">Дальше:</span><span class=\"nm\">«Проверка и одобрение»</span>' +",
+      "          html: \"<div class=\\\"sc-next\\\"><span class=\\\"lab\\\">Next:</span><span class=\\\"nm\\\">Review and Approval</span>\" +"
+    ],
+    [
+      "        read(\"Дальше Проверка и одобрение\", t(\"Дальше\"), DUR, 0);",
+      "        read(\"Next: Review and Approval\", t(\"Дальше\"), DUR, 0);"
+    ]
+  ],
+  "compositions/scene-t1.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 1\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 1\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Что такое план изменений\", at: 0, stagger: 0, dur: 0 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"What Is a Change Plan?\", at: 0, stagger: 0, dur: 0 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Состав и порядок, дат нет\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Scope and Order, Dates Come Later\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t2.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 2\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 2\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Три изменения калькулятора\", at: 0, stagger: 0, dur: 0 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Three Calculator Changes\", at: 0, stagger: 0, dur: 0 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Ошибка ввода, сброс, срок\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Invalid Input, Reset, Term\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t3.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 3\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 3\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Риски с запасным ходом\", at: 0, stagger: 0, dur: 0 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Risks and Fallbacks\", at: 0, stagger: 0, dur: 0 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Событие и запасной ход\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Event and Fallback\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t4.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 4\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Recap\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"План готов\", at: 0, stagger: 0, dur: 0 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"The Plan Is Ready\", at: 0, stagger: 0, dur: 0 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "kit/kit.js": [
+    [
+      "${total} частей",
+      "${total} parts"
+    ],
+    [
+      "<b>Готово</b>",
+      "<b>Complete</b>"
+    ],
+    [
+      "<b>Готово: ${total} из ${total}</b>",
+      "<b>Complete: ${total} of ${total}</b>"
+    ],
+    [
+      "Часть ${n}",
+      "Part ${n}"
+    ],
+    [
+      "Часть ${p.n}",
+      "Part ${p.n}"
+    ]
+  ]
+}

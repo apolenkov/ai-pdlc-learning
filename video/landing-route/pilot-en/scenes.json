@@ -1,0 +1,128 @@
+{
+  "work/scenes/01.js": [
+    [
+      "const poster = People.poster(S, { kicker: \"Главная · AI PDLC\", title: \"Один маршрут от&nbsp;намерения до&nbsp;работающего результата\", sketch: { name: \"intro-idea\", x: 1010, y: 270, w: 760 }, until: 1.2, fade: 0.55 });",
+      "const poster = People.poster(S, { kicker: \"Home · AI PDLC\", title: \"Один маршрут от&nbsp;намерения до&nbsp;работающего результата\", sketch: { name: \"intro-idea\", x: 1010, y: 270, w: 760 }, until: 1.2, fade: 0.55 });"
+    ],
+    [
+      "const poster = People.poster(S, { kicker: \"Home · AI PDLC\", title: \"Один маршрут от&nbsp;намерения до&nbsp;работающего результата\", sketch: { name: \"intro-idea\", x: 1010, y: 270, w: 760 }, until: 1.2, fade: 0.55 });",
+      "const poster = People.poster(S, { kicker: \"Home · AI PDLC\", title: \"One path from intent to a working product\", sketch: { name: \"intro-idea\", x: 1010, y: 270, w: 760 }, until: 1.2, fade: 0.55 });"
+    ],
+    [
+      "W.call(\"Главная страница\", { to: [H.x, H.y], side: \"above\", align: \"l\", gap: 14, at: a + 0.1, until: t(\"Один\") - 0.3 });",
+      "W.call(\"Course home\", { to: [H.x, H.y], side: \"above\", align: \"l\", gap: 14, at: a + 0.1, until: t(\"Один\") - 0.3 });"
+    ],
+    [
+      "W.call(\"Один маршрут\", { to: [H.x + H.w / 2, H.y], side: \"above\", gap: 14, at: m, until: t(\"работающего\") - 0.4 });   // гаснет 0,3 с и уходит до «До результата»: плашки рядом",
+      "W.call(\"One path\", { to: [H.x + H.w / 2, H.y], side: \"above\", gap: 14, at: m, until: t(\"работающего\") - 0.4 });   // гаснет 0,3 с и уходит до «До результата»: плашки рядом"
+    ],
+    [
+      "W.call(\"До результата\", { to: [H.x + H.w, H.y], side: \"above\", align: \"r\", gap: 14, at: w, until: t(\"Выберите\") - 0.25 });",
+      "W.call(\"To a working product\", { to: [H.x + H.w, H.y], side: \"above\", align: \"r\", gap: 14, at: w, until: t(\"Выберите\") - 0.25 });"
+    ],
+    [
+      "W.call(\"Справка\", { to: [NAV[1].x + NAV[1].w, NAV[1].y + NAV[1].h / 2], side: \"right\", gap: 40, at: s, until: out });",
+      "W.call(\"Reference\", { to: [NAV[1].x + NAV[1].w, NAV[1].y + NAV[1].h / 2], side: \"right\", gap: 40, at: s, until: out });"
+    ]
+  ],
+  "work/scenes/02.js": [
+    [
+      "W.call(\"Карта PDLC\", { to: HDR, side: \"center\", at: t(\"карта\") - 0.1, until: t(\"Семь\") - 0.3 });",
+      "W.call(\"PDLC map\", { to: HDR, side: \"center\", at: t(\"карта\") - 0.1, until: t(\"Семь\") - 0.3 });"
+    ],
+    [
+      "W.call(\"7 этапов\", { to: HDR, side: \"center\", at: w0, until: na - 0.25 });",
+      "W.call(\"7 stages\", { to: HDR, side: \"center\", at: w0, until: na - 0.25 });"
+    ],
+    [
+      "W.call(\"Намерение\", { to: HDR, side: \"center\", at: na + 0.05, until: nb - 0.3 });",
+      "W.call(\"Intent\", { to: HDR, side: \"center\", at: na + 0.05, until: nb - 0.3 });"
+    ],
+    [
+      "W.call(\"Наблюдение\", { to: HDR, side: \"center\", at: nb, until: t(\"агент\") - 0.25 });",
+      "W.call(\"Monitoring\", { to: HDR, side: \"center\", at: nb, until: t(\"агент\") - 0.25 });"
+    ],
+    [
+      "W.call(\"Агент готовит\", { to: HDR, side: \"center\", at: ag + 0.05, until: hu - 0.25 });",
+      "W.call(\"Agent prepares\", { to: HDR, side: \"center\", at: ag + 0.05, until: hu - 0.25 });"
+    ],
+    [
+      "W.call(\"Человек решает\", { to: HDR, side: \"center\", at: hu + 0.05, until: t(\"артефакт\") - 0.3 });",
+      "W.call(\"Person decides\", { to: HDR, side: \"center\", at: hu + 0.05, until: t(\"артефакт\") - 0.3 });"
+    ],
+    [
+      "W.call(\"Артефакт этапа\", { to: HDR, side: \"center\", at: ar, until: cu - 0.25 });",
+      "W.call(\"Stage artifact\", { to: HDR, side: \"center\", at: ar, until: cu - 0.25 });"
+    ],
+    [
+      "W.call(\"Есть курс\", { to: HDR, side: \"center\", at: cu + 0.1, until: pr - 0.25 });",
+      "W.call(\"Course available\", { to: HDR, side: \"center\", at: cu + 0.1, until: pr - 0.25 });"
+    ],
+    [
+      "W.call(\"Практикум\", { to: HDR, side: \"center\", at: pr + 0.05, until: ot - 0.3 });",
+      "W.call(\"Workshop\", { to: HDR, side: \"center\", at: pr + 0.05, until: ot - 0.3 });"
+    ],
+    [
+      "W.call(\"В работе\", { to: HDR, side: \"center\", at: ot, until: DUR - 1.4 });",
+      "W.call(\"In progress\", { to: HDR, side: \"center\", at: ot, until: DUR - 1.4 });"
+    ]
+  ],
+  "work/scenes/03.js": [
+    [
+      "W.call(\"Намерение и план\", { to: HDR, side: \"center\", at: t(\"Первый\"), until: t(\"Карта\") - 0.25 });",
+      "W.call(\"Intent and planning\", { to: HDR, side: \"center\", at: t(\"Первый\"), until: t(\"Карта\") - 0.25 });"
+    ],
+    [
+      "W.call(\"Карта зрелости\", { to: HDR, side: \"center\", at: k + 0.05, until: c - 0.25 });",
+      "W.call(\"Maturity map\", { to: HDR, side: \"center\", at: k + 0.05, until: c - 0.25 });"
+    ],
+    [
+      "W.call(\"Курс\", { to: HDR, side: \"center\", at: c + 0.05, until: f - 0.3 });",
+      "W.call(\"Course\", { to: HDR, side: \"center\", at: c + 0.05, until: f - 0.3 });"
+    ],
+    [
+      "W.call(\"Четыре шага\", { to: HDR, side: \"center\", at: f, until: DUR - 1.4 });",
+      "W.call(\"Four steps\", { to: HDR, side: \"center\", at: f, until: DUR - 1.4 });"
+    ]
+  ],
+  "work/scenes/04.js": [
+    [
+      "W.call(\"Анализ\", { to: HDR, side: \"center\", at: t(\"Второй\"), until: t(\"Карта\") - 0.25 });",
+      "W.call(\"Analysis\", { to: HDR, side: \"center\", at: t(\"Второй\"), until: t(\"Карта\") - 0.25 });"
+    ],
+    [
+      "W.call(\"Ступени зрелости\", { to: HDR, side: \"center\", at: k + 0.05, until: u - 0.25 });   // выноска — по названию карточки на странице, голос v1 говорит «Карта зрелости анализа»",
+      "W.call(\"Maturity levels\", { to: HDR, side: \"center\", at: k + 0.05, until: u - 0.25 });   // выноска — по названию карточки на странице, голос v1 говорит «Карта зрелости анализа»"
+    ],
+    [
+      "W.call(\"Учебный маршрут\", { to: HDR, side: \"center\", at: u + 0.05, until: DUR - 1.4 });",
+      "W.call(\"Learning path\", { to: HDR, side: \"center\", at: u + 0.05, until: DUR - 1.4 });"
+    ]
+  ],
+  "work/scenes/05.js": [
+    [
+      "W.call(\"Справка\", { to: HDR, side: \"center\", at: t(\"справка\"), until: t(\"маркдаун\") - 0.25 });",
+      "W.call(\"Reference\", { to: HDR, side: \"center\", at: t(\"справка\"), until: t(\"маркдаун\") - 0.25 });"
+    ],
+    [
+      "const STEPS = [[\"маркдаун\", \"Git с нуля\"], [\"роли\", \"Роли\"], [\"глоссарий\", \"Глоссарий\"], [\"ресурсы\", \"Ресурсы\"]];",
+      "const STEPS = [[\"маркдаун\", \"Git basics\"], [\"роли\", \"Роли\"], [\"глоссарий\", \"Глоссарий\"], [\"ресурсы\", \"Ресурсы\"]];"
+    ],
+    [
+      "const STEPS = [[\"маркдаун\", \"Git basics\"], [\"роли\", \"Роли\"], [\"глоссарий\", \"Глоссарий\"], [\"ресурсы\", \"Ресурсы\"]];",
+      "const STEPS = [[\"маркдаун\", \"Git basics\"], [\"роли\", \"Roles\"], [\"глоссарий\", \"Глоссарий\"], [\"ресурсы\", \"Ресурсы\"]];"
+    ],
+    [
+      "const STEPS = [[\"маркдаун\", \"Git basics\"], [\"роли\", \"Roles\"], [\"глоссарий\", \"Глоссарий\"], [\"ресурсы\", \"Ресурсы\"]];",
+      "const STEPS = [[\"маркдаун\", \"Git basics\"], [\"роли\", \"Roles\"], [\"глоссарий\", \"Glossary\"], [\"ресурсы\", \"Ресурсы\"]];"
+    ],
+    [
+      "const STEPS = [[\"маркдаун\", \"Git basics\"], [\"роли\", \"Roles\"], [\"глоссарий\", \"Glossary\"], [\"ресурсы\", \"Ресурсы\"]];",
+      "const STEPS = [[\"маркдаун\", \"Git basics\"], [\"роли\", \"Roles\"], [\"глоссарий\", \"Glossary\"], [\"ресурсы\", \"Resources\"]];"
+    ],
+    [
+      "W.call(\"Найдите свой этап\", { to: [1420, R.sdlc.y + 32], side: \"center\", at: go + 1.2 });",
+      "W.call(\"Find your stage\", { to: [1420, R.sdlc.y + 32], side: \"center\", at: go + 1.2 });"
+    ]
+  ]
+}

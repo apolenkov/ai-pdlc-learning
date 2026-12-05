@@ -1,0 +1,292 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.993
+Topic: reviewing and approving requirements.
+
+00:00:03.193 --> 00:00:07.380
+Colleagues will read your requirement,
+and you'll get their comments and approval.
+
+00:00:07.580 --> 00:00:10.479
+Before this, watch
+the "Requirements in Git" lesson.
+
+00:00:10.746 --> 00:00:14.002
+The model wrote a reset rule for
+the calculator in a few seconds.
+
+00:00:14.202 --> 00:00:17.497
+The text reads smoothly, but it has five errors.
+
+00:00:17.697 --> 00:00:22.868
+"Reset" should restore sixteen
+percent, but the draft says fifteen.
+
+00:00:23.068 --> 00:00:24.548
+You can't catch this by eye.
+
+00:00:24.748 --> 00:00:28.681
+Analysts used to ask in a chat:
+"Take a look, is everything right?"
+
+00:00:28.881 --> 00:00:33.800
+Nobody said what exactly to check,
+and errors surfaced only once work began.
+
+00:00:34.000 --> 00:00:37.377
+We'll show how to check the draft
+and get approval from those
+
+00:00:37.577 --> 00:00:39.519
+who are responsible for the result.
+
+00:00:41.585 --> 00:00:43.406
+The review goes step by step.
+
+00:00:43.606 --> 00:00:47.986
+The model prepares a draft:
+fast, but confidently wrong.
+
+00:00:48.186 --> 00:00:49.897
+You check it against five questions.
+
+00:00:50.097 --> 00:00:55.470
+Then the changes go into a merge request,
+a Merge Request, or MR for short.
+
+00:00:55.670 --> 00:01:00.769
+People read it and leave comments
+and approval; the model can't approve.
+
+00:01:00.969 --> 00:01:02.947
+You'll do this with a single rule
+
+00:01:03.147 --> 00:01:07.780
+(what the "Reset" button does)
+and finish with an accepted version.
+
+00:01:09.920 --> 00:01:12.795
+Start where the
+"Requirements in Git" lesson ended:
+
+00:01:13.165 --> 00:01:16.145
+your branch with the error rule
+and five scenarios.
+
+00:01:16.515 --> 00:01:18.942
+We take the new expectation from the same Intent.
+
+00:01:19.312 --> 00:01:21.775
+"Reset" restores three million rubles,
+
+00:01:22.145 --> 00:01:26.010
+sixteen percent
+and two hundred forty months,
+
+00:01:26.380 --> 00:01:29.328
+clears errors and shows
+a dash instead of the result.
+
+00:01:29.697 --> 00:01:31.126
+The calculation doesn't run.
+
+00:01:31.495 --> 00:01:34.280
+Create a new branch from your own,
+not from main:
+
+00:01:34.649 --> 00:01:37.283
+your five earlier scenarios stay with you.
+
+00:01:39.487 --> 00:01:43.922
+Paste the training draft into the spec file
+and don't save a version yet.
+
+00:01:44.364 --> 00:01:47.875
+The model may add
+extra content, skip a case,
+
+screen-unsaved-draft
+00:01:45.067 --> 00:01:48.967 line:8%
+On screen: Changes not saved
+
+00:01:48.318 --> 00:01:51.017
+swap a number, or erase what was accepted.
+
+00:01:51.459 --> 00:01:53.564
+So review is the key skill.
+
+00:01:55.753 --> 00:01:58.517
+Keep the Intent at hand and ask
+the draft five questions.
+
+00:01:58.717 --> 00:02:00.739
+First: is there anything extra?
+
+00:02:00.939 --> 00:02:03.136
+The draft asks for
+confirmation before resetting,
+
+00:02:03.336 --> 00:02:05.614
+but the Intent didn't ask for that — delete it.
+
+00:02:05.814 --> 00:02:07.401
+Second: is anything missing?
+
+00:02:07.601 --> 00:02:11.203
+There's no scenario for resetting
+after an error — add one.
+
+00:02:11.403 --> 00:02:13.261
+Third: do the numbers match?
+
+00:02:13.461 --> 00:02:18.027
+The rule says fifteen percent,
+the Intent says sixteen — fix it.
+
+00:02:18.227 --> 00:02:20.406
+Fourth: are there any contradictions?
+
+00:02:20.606 --> 00:02:24.396
+The draft calculates the payment right away,
+but the Intent promises a dash.
+
+00:02:24.596 --> 00:02:27.722
+Fifth: is everything agreed earlier intact?
+
+00:02:27.922 --> 00:02:32.621
+The model moved the term error to the amount
+field — move it back to the term field.
+
+00:02:32.821 --> 00:02:36.982
+The file now has eight scenarios:
+five old ones and three about resetting.
+
+00:02:39.020 --> 00:02:41.180
+Open Source Control
+and read the diff:
+
+00:02:41.780 --> 00:02:46.874
+a reset rule and three scenarios
+were added, the old ones are still there.
+
+00:02:47.474 --> 00:02:52.116
+Commit with the message “describe
+form reset” and click Publish Branch
+
+00:02:52.716 --> 00:02:54.221
+— the branch goes to your fork.
+
+00:02:56.787 --> 00:03:00.257
+Now others need to see the changes.
+
+00:03:00.457 --> 00:03:04.825
+Open a merge request from the new branch
+to the original one you started from,
+
+00:03:05.025 --> 00:03:08.540
+not to main: then the Changes tab
+shows only what's new.
+
+00:03:08.740 --> 00:03:11.964
+Add a link to the Jira issue
+and the eight expected scenarios.
+
+00:03:12.164 --> 00:03:15.251
+The reviewer reads the whole file
+and comments on a line:
+
+00:03:15.451 --> 00:03:18.104
+what's unclear and what to clarify.
+
+00:03:18.304 --> 00:03:22.824
+You reply with a fix in the same
+branch, and the request updates itself.
+
+00:03:23.024 --> 00:03:25.645
+And move any agreement from a comment
+into the file.
+
+00:03:27.753 --> 00:03:30.263
+The analyst and the tech lead review with comments.
+
+00:03:30.463 --> 00:03:35.003
+The analyst checks meaning and completeness,
+the tech lead checks feasibility and testability.
+
+00:03:35.203 --> 00:03:37.534
+The product owner confirms: “this is
+
+00:03:37.735 --> 00:03:41.757
+what I asked for,” and approves
+— one approval.
+
+00:03:41.957 --> 00:03:45.248
+In our example, the product owner
+is the decision owner.
+
+00:03:45.448 --> 00:03:48.915
+Only they give approval;
+the tech lead accepts the code later.
+
+00:03:49.115 --> 00:03:50.641
+These are three different people,
+
+00:03:50.841 --> 00:03:54.243
+and after every edit, comments and
+approval are renewed on the latest version:
+
+00:03:54.443 --> 00:03:55.938
+older ones don't cover it.
+
+00:03:56.138 --> 00:03:59.485
+The fourth is the architect, but not always.
+
+00:03:59.685 --> 00:04:02.867
+They're needed if data or links
+to other systems are affected,
+
+00:04:03.067 --> 00:04:07.504
+or security or speed, or if the analyst
+and tech lead can't agree.
+
+00:04:07.704 --> 00:04:13.004
+They write an ADR in design.md,
+a record of an architecture decision.
+
+00:04:13.204 --> 00:04:16.033
+The form reset has none of these signs.
+
+00:04:18.120 --> 00:04:21.143
+Once approval is on the latest
+version, click Merge
+
+00:04:21.743 --> 00:04:24.471
+— merging: the edits go
+into the original branch.
+
+00:04:25.071 --> 00:04:29.490
+Clear the Delete source branch
+checkbox — you'll need the new branch.
+
+00:04:30.090 --> 00:04:33.445
+In Jira, leave a single link
+to the merged request.
+
+00:04:34.312 --> 00:04:38.802
+You checked the model's draft against five
+questions, sent edits for review,
+
+00:04:39.402 --> 00:04:42.566
+gathered people's comments and approval,
+and accepted the version.
+
+00:04:43.166 --> 00:04:48.606
+You have a specification with eight scenarios,
+backed by people, not just the model.
+
+00:04:49.206 --> 00:04:52.094
+Next: “Shaping a change in OpenSpec”:
+
+00:04:52.694 --> 00:04:55.877
+how to shape such a change
+so the team can review it.

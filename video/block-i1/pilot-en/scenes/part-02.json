@@ -1,0 +1,278 @@
+{
+  "compositions/scene-03.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 4 }, chapter: \"Проблема и эффект с числом\", step: 3, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 4 }, chapter: \"Describe the Problem and Measure the Outcome\", step: 3, duration: DUR,"
+    ],
+    [
+      "        const ed = Kit.editor(S, { parent: s1, x: 96, y: 215, w: 1180, h: 596, crumb: \"калькулятор · учебный пример\", visible: false,",
+      "        const ed = Kit.editor(S, { parent: s1, x: 96, y: 215, w: 1180, h: 596, crumb: \"Calculator · Training Example\", visible: false,"
+    ],
+    [
+      "            \"# Запись намерения\",",
+      "            \"# Intent Record\","
+    ],
+    [
+      "            \"Проблема: после неверного ввода\",",
+      "            \"Problem: after invalid input,\","
+    ],
+    [
+      "            \"клиент видит старый платёж и путается\",",
+      "            \"the customer sees the old payment and gets confused\","
+    ],
+    [
+      "            \"Результат: расчёт не выполнен —\",",
+      "            \"Outcome: when calculation fails,\","
+    ],
+    [
+      "            \"видно, какое поле исправить\",",
+      "            \"the customer can see which field to fix\","
+    ],
+    [
+      "            \"Признаки успеха: 42 → 25 обращений\",",
+      "            \"Success criteria: from 42 to 25 requests\","
+    ],
+    [
+      "            \"в неделю, проверка — март\",",
+      "            \"per week, measured in March\","
+    ],
+    [
+      "        read(\"Запись намерения Проблема после неверного ввода клиент видит старый платёж и путается\", 2.05, DUR);",
+      "        read(\"Intent record: after invalid input, the customer sees the old payment and gets confused.\", 2.05, DUR);"
+    ],
+    [
+      "        read(\"Результат расчёт не выполнен видно какое поле исправить\", T_RES, DUR);",
+      "        read(\"When calculation fails, show which field to fix.\", T_RES, DUR);"
+    ],
+    [
+      "        read(\"Признаки успеха 42 25 обращений в неделю проверка март\", T_EFF, DUR);",
+      "        read(\"Success criteria: from 42 to 25 requests per week by the March check.\", T_EFF, DUR);"
+    ],
+    [
+      "                '<div class=\"sc-per\">обращения в неделю</div><span class=\"sc-chip\">учебные значения</span></div>' });",
+      "                \"<div class=\\\"sc-per\\\">requests per week</div><span class=\\\"sc-chip\\\">example figures</span></div>\" });"
+    ],
+    [
+      "        read(\"42 25 обращения в неделю учебные значения\", T_EFF, DUR);",
+      "        read(\"42 to 25 requests per week, example figures\", T_EFF, DUR);"
+    ],
+    [
+      "          { text: \"Решение в проблему не включаем\", at: t(\"Решение в проблему\") },",
+      "          { text: \"State the problem without a solution\", at: t(\"Решение в проблему\") },"
+    ],
+    [
+      "          { text: \"срок проверки · способ измерения\", at: t(\"У числа указаны\") },",
+      "          { text: \"review date · measurement method\", at: t(\"У числа указаны\") },"
+    ],
+    [
+      "          { text: \"Нет числа — способ, ответственный, срок\", at: t(\"Нет числа\") },",
+      "          { text: \"No target? Name the method, owner, and date.\", at: t(\"Нет числа\") },"
+    ],
+    [
+      "          { text: \"условие одобрения\", at: t(\"условием одобрения\") },",
+      "          { text: \"approval condition\", at: t(\"условием одобрения\") },"
+    ],
+    [
+      "          html: '<div class=\"sc-diff\"><div class=\"cap\">Второй слабый вариант — перепишите по правилу</div>' +",
+      "          html: \"<div class=\\\"sc-diff\\\"><div class=\\\"cap\\\">Second Example: Rewrite the Request</div>\" +"
+    ],
+    [
+      "                '<div class=\"was\">«Добавьте поле „срок в годах“»<span class=\"tag\">пример</span></div>' +",
+      "                \"<div class=\\\"was\\\">“Add a Term in Years field.”<span class=\\\"tag\\\">example</span></div>\" +"
+    ],
+    [
+      "                '<div class=\"row\"><div class=\"cell\">проблема</div><div class=\"cell\">число со сроком</div><div class=\"cell\">граница</div></div></div>' });",
+      "                \"<div class=\\\"row\\\"><div class=\\\"cell\\\">Problem</div><div class=\\\"cell\\\">Target &amp; Date</div><div class=\\\"cell\\\">Scope</div></div></div>\" });"
+    ],
+    [
+      "        read(\"Второй слабый вариант перепишите по правилу Добавьте поле срок в годах пример\", T_S2 + 0.1, DUR);",
+      "        read(\"Second example: rewrite “Add a Term in Years field.”\", T_S2 + 0.1, DUR);"
+    ],
+    [
+      "        read(\"проблема число со сроком граница\", t(\"проблема, число\"), DUR, 0);",
+      "        read(\"problem, target and date, scope\", t(\"проблема, число\"), DUR, 0);"
+    ]
+  ],
+  "compositions/scene-04.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 4 }, chapter: \"Кто пишет и одобряет\", step: 4, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 4 }, chapter: \"Who Writes and Approves\", step: 4, duration: DUR,"
+    ],
+    [
+      "          { verb: \"пишет\", who: \"владелец продукта\", at: t(\"пишет запись\") },",
+      "          { verb: \"Writes\", who: \"product owner\", at: t(\"пишет запись\") },"
+    ],
+    [
+      "          { verb: \"одобряет\", who: \"владелец продукта\", at: t(\"одобряет\") },",
+      "          { verb: \"Approves\", who: \"product owner\", at: t(\"одобряет\") },"
+    ],
+    [
+      "          { verb: \"помогает\", who: \"аналитик\", at: t(\"Аналитик помогает\") },",
+      "          { verb: \"Helps\", who: \"analyst\", at: t(\"Аналитик помогает\") },"
+    ],
+    [
+      "          { verb: \"проверяет\", who: \"аналитик · измеримость\", at: t(\"проверяет измеримость\") },",
+      "          { verb: \"Reviews\", who: \"analyst · measurement\", at: t(\"проверяет измеримость\") },"
+    ],
+    [
+      "          html: '<div class=\"sc-mr\"><div class=\"bar\">Запрос на слияние · учебный макет <span class=\"tag\">пример</span></div>' +",
+      "          html: \"<div class=\\\"sc-mr\\\"><div class=\\\"bar\\\">Merge Request · Training Mockup <span class=\\\"tag\\\">example</span></div>\" +"
+    ],
+    [
+      "                '<div class=\"cmt c1\"><b>Н. Примерова · аналитик</b>Границы уточнены, измеримость проверена.</div>' +",
+      "                \"<div class=\\\"cmt c1\\\"><b>N. Example · Analyst</b>Scope is clear and the outcome can be measured.</div>\" +"
+    ],
+    [
+      "                '<div class=\"cmt c2\"><b>П. Примеров · владелец продукта</b>Смысл подтверждаю.</div>' +",
+      "                \"<div class=\\\"cmt c2\\\"><b>P. Example · Product Owner</b>This matches the intended change.</div>\" +"
+    ],
+    [
+      "                '<div class=\"foot\"><span class=\"btn\">Одобрить</span><span class=\"own\">владелец продукта</span></div></div>' });",
+      "                \"<div class=\\\"foot\\\"><span class=\\\"btn\\\">Approve</span><span class=\\\"own\\\">Product Owner</span></div></div>\" });"
+    ],
+    [
+      "        read(\"Запрос на слияние учебный макет пример\", T_S2 + 0.1, DUR);",
+      "        read(\"Merge request training mockup\", T_S2 + 0.1, DUR);"
+    ],
+    [
+      "        read(\"Границы уточнены измеримость проверена\", t(\"черновики\") + 0.1, DUR, 0);",
+      "        read(\"Scope is clear and the outcome can be measured\", t(\"черновики\") + 0.1, DUR, 0);"
+    ],
+    [
+      "        read(\"Смысл подтверждаю\", t(\"смысл подтверждает\") + 0.1, DUR, 0);",
+      "        read(\"This matches the intended change\", t(\"смысл подтверждает\") + 0.1, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"sc-agent\"><span class=\"k\">Агент</span><span>решений не принимает</span></div>' });",
+      "          html: \"<div class=\\\"sc-agent\\\"><span class=\\\"k\\\">Agent</span><span>People make the decisions</span></div>\" });"
+    ],
+    [
+      "        read(\"Агент решений не принимает\", t(\"Агент решений\"), DUR);",
+      "        read(\"People make the decisions\", t(\"Агент решений\"), DUR);"
+    ],
+    [
+      "        read(\"Одобрить владелец продукта\", t(\"одобрение одно\") + 0.15, DUR);",
+      "        read(\"Approve: product owner\", t(\"одобрение одно\") + 0.15, DUR);"
+    ]
+  ],
+  "compositions/scene-05.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 4 }, chapter: \"Начало готово\", step: null, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 4 }, chapter: \"The First Part Is Ready\", step: null, duration: DUR,"
+    ],
+    [
+      "          { html: \"проблема без решения\", at: t(\"Начало записи готово\") + 0.2, tick: T_SAVE },",
+      "          { html: \"problem without a proposed solution\", at: t(\"Начало записи готово\") + 0.2, tick: T_SAVE },"
+    ],
+    [
+      "          { html: \"результат\", at: t(\"результат\") - 0.1, tick: T_SAVE + 0.2 },",
+      "          { html: \"outcome\", at: t(\"результат\") - 0.1, tick: T_SAVE + 0.2 },"
+    ],
+    [
+      "          { html: \"эффект с числом и сроком проверки\", at: t(\"эффект с числом\") - 0.1, tick: T_SAVE + 0.4 },",
+      "          { html: \"measurable outcome and review date\", at: t(\"эффект с числом\") - 0.1, tick: T_SAVE + 0.4 },"
+    ],
+    [
+      "          html: '<div class=\"sc-next\"><div><div class=\"lab\">Дальше</div><div class=\"nm\">«Границы и вопросы»</div></div>' +",
+      "          html: \"<div class=\\\"sc-next\\\"><div><div class=\\\"lab\\\">Next</div><div class=\\\"nm\\\">Scope and Questions</div></div>\" +"
+    ],
+    [
+      "        read(\"Дальше Границы и вопросы\", T_NEXT, DUR);",
+      "        read(\"Next: Scope and Questions\", T_NEXT, DUR);"
+    ]
+  ],
+  "compositions/scene-t1.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 1\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 1\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Три вопроса до работы\", at: 0, stagger: 0, dur: 0 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Three Questions Before Starting\", at: 0, stagger: 0, dur: 0 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Проблема, эффект, границы\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Problem, Outcome, Scope\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t2.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 2\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 2\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Что не так с письмом\", at: 0, stagger: 0, dur: 0 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"What the Email Misses\", at: 0, stagger: 0, dur: 0 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Готовое решение и три пропуска\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"A Proposed Solution and Three Gaps\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t3.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 3\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 3\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Проблема и эффект с числом\", at: 0, stagger: 0, dur: 0 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Describe the Problem and Measure the Outcome\", at: 0, stagger: 0, dur: 0 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Слова пользователя, срок проверки\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"User’s Words and a Review Date\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t4.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 4\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 4\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Кто пишет и одобряет\", at: 0, stagger: 0, dur: 0 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Who Writes and Approves\", at: 0, stagger: 0, dur: 0 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Пишет владелец, одобрение одно\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"The Owner Writes and Approves\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "kit/kit.js": [
+    [
+      "const partWord = total % 10 === 1 && total % 100 !== 11 ? \"часть\" : [2, 3, 4].includes(total % 10) && ![12, 13, 14].includes(total % 100) ? \"части\" : \"частей\";",
+      "const partWord = total === 1 ? \"part\" : \"parts\";"
+    ],
+    [
+      "<b>Готово</b>",
+      "<b>Complete</b>"
+    ],
+    [
+      "<b>Готово: ${total} из ${total}</b>",
+      "<b>Complete: ${total} of ${total}</b>"
+    ],
+    [
+      "Часть ${n}",
+      "Part ${n}"
+    ],
+    [
+      "Часть ${p.n}",
+      "Part ${p.n}"
+    ]
+  ]
+}

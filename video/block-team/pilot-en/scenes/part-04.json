@@ -1,0 +1,68 @@
+{
+  "compositions/scene-t5.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 5\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 5\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Три этапа, четыре запроса\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Three Stages, Four Merge Requests\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Планирование · реализация · архив\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Planning, Implementation and Archive\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "kit/kit.js": [
+    [
+      "${total} частей",
+      "${total} Parts"
+    ],
+    [
+      "<b>Готово</b>",
+      "<b>Complete</b>"
+    ],
+    [
+      "Часть ${n} ·",
+      "Part ${n}"
+    ],
+    [
+      "На компьютере",
+      "On Your Computer"
+    ],
+    [
+      "В GitLab",
+      "In GitLab"
+    ],
+    [
+      "последний шаг",
+      "Last Step"
+    ],
+    [
+      "осталось ${total - n}",
+      "${total - n} left"
+    ],
+    [
+      "Шаг ${n}",
+      "Step ${n}"
+    ],
+    [
+      "${total} шагов в двух частях",
+      "${total} Steps in Two Parts"
+    ],
+    [
+      "Часть ${p.n}",
+      "Part ${p.n}"
+    ]
+  ],
+  "index.html": [
+    [
+      "{\"0m\":{\"n\":\"0m\",\"duration\":9.7,\"chapter\":\"Проблема → цель\",\"step\":null,\"title\":\"Карта маршрута\",\"audio\":\"assets/vo/scene-0m.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":8.12,\"audioHead\":0.1},\"00\":{\"n\":0,\"duration\":25.8,\"chapter\":\"Проблема → цель\",\"step\":null,\"title\":\"Проблема → цель\",\"audio\":\"assets/vo/scene-0.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":24.27},\"0b\":{\"n\":\"0b\",\"duration\":33.5,\"chapter\":\"Как меняется работа\",\"step\":null,\"title\":\"Как меняется работа\",\"audio\":\"assets/vo/scene-0b.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":31.92},\"t1\":{\"id\":\"t1\",\"kind\":\"title\",\"of\":1,\"overlay\":true,\"duration\":2,\"chapter\":\"Зачем нам такая картина\",\"step\":1,\"title\":\"Зачем нам такая картина\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":5}},\"01\":{\"n\":1,\"duration\":22.7,\"chapter\":\"Зачем нам такая картина\",\"step\":1,\"title\":\"Зачем нам такая картина\",\"audio\":\"assets/vo/scene-1.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":20.61},\"t2\":{\"id\":\"t2\",\"kind\":\"title\",\"of\":2,\"overlay\":true,\"duration\":2,\"chapter\":\"День команды по ролям\",\"step\":2,\"title\":\"День команды по ролям\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":5}},\"02\":{\"n\":2,\"duration\":37.8,\"chapter\":\"День команды по ролям\",\"step\":2,\"title\":\"День команды по ролям\",\"audio\":\"assets/vo/scene-2.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":36.14},\"t3\":{\"id\":\"t3\",\"kind\":\"title\",\"of\":3,\"overlay\":true,\"duration\":2,\"chapter\":\"Один репозиторий или несколько\",\"step\":3,\"title\":\"Один репозиторий или несколько\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":5}},\"03\":{\"n\":3,\"duration\":35.4,\"chapter\":\"Один репозиторий или несколько\",\"step\":3,\"title\":\"Один репозиторий или несколько\",\"audio\":\"assets/vo/scene-3.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":33.34},\"t4\":{\"id\":\"t4\",\"kind\":\"title\",\"of\":4,\"overlay\":true,\"duration\":2,\"chapter\":\"Как настроить GitLab\",\"step\":4,\"title\":\"Как настроить GitLab\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":5}},\"04\":{\"n\":4,\"duration\":45.5,\"chapter\":\"Как настроить GitLab\",\"step\":4,\"title\":\"Как настроить GitLab\",\"audio\":\"assets/vo/scene-4.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":43.46},\"t5\":{\"id\":\"t5\",\"kind\":\"title\",\"of\":5,\"overlay\":true,\"duration\":2,\"chapter\":\"Три этапа, четыре запроса\",\"step\":5,\"title\":\"Три этапа, четыре запроса\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":5}},\"05\":{\"n\":5,\"duration\":37,\"chapter\":\"Три этапа, четыре запроса\",\"step\":5,\"title\":\"Три этапа, четыре запроса\",\"audio\":\"assets/vo/scene-5.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":32.78},\"06\":{\"n\":6,\"duration\":25.8,\"chapter\":\"Что дальше\",\"step\":null,\"title\":\"Что дальше\",\"audio\":\"assets/vo/scene-6.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":22.65}}",
+      "{\"0m\":{\"n\":\"0m\",\"duration\":9.7,\"chapter\":\"Problem and Goal\",\"step\":null,\"title\":\"Course Route\",\"audio\":\"assets/vo/scene-0m.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":8.12,\"audioHead\":0.1},\"00\":{\"n\":0,\"duration\":25.8,\"chapter\":\"Problem and Goal\",\"step\":null,\"title\":\"Problem and Goal\",\"audio\":\"assets/vo/scene-0.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":24.27},\"0b\":{\"n\":\"0b\",\"duration\":33.5,\"chapter\":\"How the Work Changes\",\"step\":null,\"title\":\"How the Work Changes\",\"audio\":\"assets/vo/scene-0b.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":31.92},\"t1\":{\"id\":\"t1\",\"kind\":\"title\",\"of\":1,\"overlay\":true,\"duration\":2,\"chapter\":\"Why Use This Setup?\",\"step\":1,\"title\":\"Why Use This Setup?\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":5}},\"01\":{\"n\":1,\"duration\":22.7,\"chapter\":\"Why Use This Setup?\",\"step\":1,\"title\":\"Why Use This Setup?\",\"audio\":\"assets/vo/scene-1.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":20.61},\"t2\":{\"id\":\"t2\",\"kind\":\"title\",\"of\":2,\"overlay\":true,\"duration\":2,\"chapter\":\"Team Roles\",\"step\":2,\"title\":\"Team Roles\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":5}},\"02\":{\"n\":2,\"duration\":37.8,\"chapter\":\"Team Roles\",\"step\":2,\"title\":\"Team Roles\",\"audio\":\"assets/vo/scene-2.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":36.14},\"t3\":{\"id\":\"t3\",\"kind\":\"title\",\"of\":3,\"overlay\":true,\"duration\":2,\"chapter\":\"One Repository or Several\",\"step\":3,\"title\":\"One Repository or Several\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":5}},\"03\":{\"n\":3,\"duration\":35.4,\"chapter\":\"One Repository or Several\",\"step\":3,\"title\":\"One Repository or Several\",\"audio\":\"assets/vo/scene-3.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":33.34},\"t4\":{\"id\":\"t4\",\"kind\":\"title\",\"of\":4,\"overlay\":true,\"duration\":2,\"chapter\":\"Configure GitLab\",\"step\":4,\"title\":\"Configure GitLab\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":5}},\"04\":{\"n\":4,\"duration\":45.5,\"chapter\":\"Configure GitLab\",\"step\":4,\"title\":\"Configure GitLab\",\"audio\":\"assets/vo/scene-4.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":43.46},\"t5\":{\"id\":\"t5\",\"kind\":\"title\",\"of\":5,\"overlay\":true,\"duration\":2,\"chapter\":\"Three Stages, Four Merge Requests\",\"step\":5,\"title\":\"Three Stages, Four Merge Requests\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":5}},\"05\":{\"n\":5,\"duration\":37,\"chapter\":\"Three Stages, Four Merge Requests\",\"step\":5,\"title\":\"Three Stages, Four Merge Requests\",\"audio\":\"assets/vo/scene-5.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":32.78},\"06\":{\"n\":6,\"duration\":25.8,\"chapter\":\"What’s Next\",\"step\":null,\"title\":\"What’s Next\",\"audio\":\"assets/vo/scene-6.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":22.65}}"
+    ]
+  ]
+}

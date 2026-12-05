@@ -1,0 +1,70 @@
+{
+  "selector": "#lesson-video-dark video",
+  "poster": {
+    "file": "poster.jpg",
+    "size": 117910,
+    "sha256": "4c2ae4a964efe55b204cc8e8b127706f8199a68c66a2681cb2d5787fb6e8d18e"
+  },
+  "editions": {
+    "ru": {
+      "video": {
+        "file": "block-dark-factory.ru.mp4",
+        "size": 10931483,
+        "sha256": "922104d44e1698e65dec81d6c3e44d100147079519d025694fb90b0da7a76c16"
+      },
+      "captions": {
+        "en": {
+          "file": "ru-audio.en.vtt",
+          "size": 3795,
+          "sha256": "5e907e69cf35e6805b6c05f155fa44a4dd631a9f7498fba09e60d830ecf89f26"
+        },
+        "ru": {
+          "file": "ru-audio.ru.vtt",
+          "size": 5648,
+          "sha256": "69f89d54c358a16bd46cf031050fe61ea982da5f2ff587783b20c59c2765ac23"
+        },
+        "he": {
+          "file": "ru-audio.he.vtt",
+          "size": 4937,
+          "sha256": "7d1305ecea25d11f51c9f9b0fbd22fe15952249d9854a84b20e0662ef3eb455e"
+        }
+      }
+    },
+    "en": {
+      "video": {
+        "file": "block-dark-factory.en.mp4",
+        "size": 11222427,
+        "sha256": "ca8e9b7cf1d18fe8a622090f653c39207e06e6daf1e652d637fb79435cf884a9"
+      },
+      "captions": {
+        "en": {
+          "file": "en-audio.en.vtt",
+          "size": 3795,
+          "sha256": "f3b66ad74c3f25ce762300b5e0bb11632af0feb2ca03efe217421166edc3fb5d"
+        },
+        "ru": {
+          "file": "en-audio.ru.vtt",
+          "size": 5648,
+          "sha256": "4976165e777f25897f190a47202660bfd9fd7f215b90255f7583b3793e9414f3"
+        },
+        "he": {
+          "file": "en-audio.he.vtt",
+          "size": 4937,
+          "sha256": "002458e5dbf28b7bb306084fc6373442690df835cf5b20f7bb1ef3b198a07f94"
+        }
+      }
+    }
+  },
+  "chapters": {
+    "en": {
+      "file": "chapters.en.json",
+      "size": 1591,
+      "sha256": "79647e433f4c32b4ba77747130f40d35501f11837e27dd572d6def21cb12f8c7"
+    },
+    "he": {
+      "file": "chapters.he.json",
+      "size": 1753,
+      "sha256": "b1c8dc3f6fe8499e4df65eea52620152c3965f23bca2a2d0fad02fe2afd1ca50"
+    }
+  }
+}

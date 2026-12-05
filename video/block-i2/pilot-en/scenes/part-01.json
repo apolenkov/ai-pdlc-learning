@@ -1,0 +1,202 @@
+{
+  "compositions/scene-00.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Спорная зона\", step: null, mode: \"intro\", duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Where Disagreements Start\", step: null, mode: \"intro\", duration: DUR,"
+    ],
+    [
+      "        cover.innerHTML = '<div class=\"poster-card\"><div class=\"poster-copy\"><div class=\"poster-kicker\">Шаг 2</div><div class=\"poster-rule\"></div><div class=\"poster-heading\">Намерение и план</div><div class=\"poster-sub\">Границы и вопросы</div></div><div class=\"poster-prev\"><b>Перед этим</b> посмотрите «Проблема и эффект»</div><div class=\"poster-art\"></div></div>';",
+      "        cover.innerHTML = \"<div class=\\\"poster-card\\\"><div class=\\\"poster-copy\\\"><div class=\\\"poster-kicker\\\">Step 2</div><div class=\\\"poster-rule\\\"></div><div class=\\\"poster-heading\\\">Intent and Plan</div><div class=\\\"poster-sub\\\">Scope and Questions</div></div><div class=\\\"poster-prev\\\"><b>Before This</b> watch “Problem and Outcome”</div><div class=\\\"poster-art\\\"></div></div>\";"
+    ],
+    [
+      "          html: '<div class=\"sc-doc\"><div class=\"cap\">Запись намерения <span class=\"tag\">черновик</span></div>' +",
+      "          html: \"<div class=\\\"sc-doc\\\"><div class=\\\"cap\\\">Intent Record <span class=\\\"tag\\\">Draft</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-row f1\"><span class=\"ok\">' + CHECK + '</span>проблема</div>' +",
+      "            '<div class=\"sc-row f1\"><span class=\"ok\">' + CHECK + \"</span>problem</div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-row f2\"><span class=\"ok\">' + CHECK + '</span>результат</div>' +",
+      "            '<div class=\"sc-row f2\"><span class=\"ok\">' + CHECK + \"</span>outcome</div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-row f3\"><span class=\"ok\">' + CHECK + '</span>признаки успеха</div>' +",
+      "            '<div class=\"sc-row f3\"><span class=\"ok\">' + CHECK + \"</span>success criteria</div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-row gap g1\"><span class=\"q\">?</span>границы<span class=\"first\">сначала здесь</span></div>' +",
+      "            \"<div class=\\\"sc-row gap g1\\\"><span class=\\\"q\\\">?</span>scope<span class=\\\"first\\\">start here</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-row gap g2\"><span class=\"q\">?</span>открытые вопросы</div>' +",
+      "            \"<div class=\\\"sc-row gap g2\\\"><span class=\\\"q\\\">?</span>open questions</div>\" +"
+    ],
+    [
+      "            '<span class=\"sc-next-tag\">затем — план изменений</span></div>' });",
+      "            \"<span class=\\\"sc-next-tag\\\">next: change plan</span></div>\" });"
+    ],
+    [
+      "        read(\"Запись намерения черновик проблема результат признаки успеха\", T_OPEN, DUR);",
+      "        read(\"Intent record draft: problem, outcome, success criteria\", T_OPEN, DUR);"
+    ],
+    [
+      "        read(\"границы открытые вопросы\", T_GAP, DUR);",
+      "        read(\"scope and open questions\", T_GAP, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-zone\"><div class=\"cap\">Этот ролик закрывает зону</div>' +",
+      "          html: \"<div class=\\\"sc-zone\\\"><div class=\\\"cap\\\">What This Video Covers</div>\" +"
+    ],
+    [
+      "            '<div class=\"row\"><div class=\"cell c1\">назовём затронутых людей и системы</div>' +",
+      "            \"<div class=\\\"row\\\"><div class=\\\"cell c1\\\">name the people and systems affected</div>\" +"
+    ],
+    [
+      "            '<div class=\"cell c2\">запишем исключения и ограничения</div>' +",
+      "            \"<div class=\\\"cell c2\\\">record exclusions and constraints</div>\" +"
+    ],
+    [
+      "            '<div class=\"cell c3\">оформим открытые вопросы</div></div></div>' });",
+      "            \"<div class=\\\"cell c3\\\">write down open questions</div></div></div>\" });"
+    ],
+    [
+      "        read(\"Этот ролик закрывает зону\", t(\"Этот ролик\"), DUR);",
+      "        read(\"What this video covers\", t(\"Этот ролик\"), DUR);"
+    ],
+    [
+      "        read(\"назовём затронутых людей и системы\", t(\"затронутых\"), DUR);",
+      "        read(\"name the people and systems affected\", t(\"затронутых\"), DUR);"
+    ],
+    [
+      "        read(\"запишем исключения и ограничения\", t(\"исключения\"), DUR);",
+      "        read(\"record exclusions and constraints\", t(\"исключения\"), DUR);"
+    ],
+    [
+      "        read(\"оформим открытые вопросы\", t(\"открытые вопросы\"), DUR);",
+      "        read(\"write down open questions\", t(\"открытые вопросы\"), DUR);"
+    ],
+    [
+      "        read(\"затем план изменений\", t(\"Полный документ\"), DUR, 0);",
+      "        read(\"next: change plan\", t(\"Полный документ\"), DUR, 0);"
+    ],
+    [
+      "        read(\"сначала здесь\", T_GO + 0.15, DUR, 0);",
+      "        read(\"start here\", T_GO + 0.15, DUR, 0);"
+    ]
+  ],
+  "compositions/scene-01.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Кто затронут и что не меняем\", step: 1, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Who Is Affected and What Stays\", step: 1, duration: DUR,"
+    ],
+    [
+      "        const ed = Kit.editor(S, { parent: s1, x: 96, y: 215, w: 1180, h: 450, crumb: \"калькулятор · учебный пример\", visible: false,",
+      "        const ed = Kit.editor(S, { parent: s1, x: 96, y: 215, w: 1180, h: 450, crumb: \"Calculator · Training Example\", visible: false,"
+    ],
+    [
+      "            \"## Границы\",",
+      "            \"## Scope\","
+    ],
+    [
+      "            \"Затронуты: клиенты сайта,\",",
+      "            \"Affected: website customers,\","
+    ],
+    [
+      "            \"поддержка, экран калькулятора\",",
+      "            \"support, and the calculator screen\","
+    ],
+    [
+      "            \"Не меняем: формулу, комиссии,\",",
+      "            \"Keep: the formula, fees,\","
+    ],
+    [
+      "            \"соседние продукты банка\",",
+      "            \"and other bank products\","
+    ],
+    [
+      "            \"Ограничение: расчёт в браузере,\",",
+      "            \"Constraint: calculate in the browser.\","
+    ],
+    [
+      "            \"данные никуда не отправляем\",",
+      "            \"The browser keeps all data local.\","
+    ],
+    [
+      "        read(\"Границы\", 2.05, DUR, 0);",
+      "        read(\"Scope\", 2.05, DUR, 0);"
+    ],
+    [
+      "        read(\"Затронуты клиенты сайта поддержка экран калькулятора\", T_A, DUR);",
+      "        read(\"Affected: website customers, support, calculator screen\", T_A, DUR);"
+    ],
+    [
+      "        read(\"Не меняем формулу комиссии соседние продукты банка\", T_N, DUR);",
+      "        read(\"Keep the formula, fees, and other bank products\", T_N, DUR);"
+    ],
+    [
+      "        read(\"Ограничение расчёт в браузере данные никуда не отправляем\", T_O, DUR);",
+      "        read(\"Constraint: calculate in the browser without sending data\", T_O, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-note\"><span class=\"a\">неясная граница → вопрос владельцу продукта, а не выдуманный ответ</span><span class=\"b\">спор «мы это не просили» закрыт заранее</span></div>' });",
+      "          html: \"<div class=\\\"sc-note\\\"><span class=\\\"a\\\">Unclear scope? Ask the product owner.</span><span class=\\\"b\\\">Confirm scope up front.</span></div>\" });"
+    ],
+    [
+      "        read(\"неясная граница вопрос владельцу продукта а не выдуманный ответ\", T_UNCLEAR, T_DONE);",
+      "        read(\"Unclear scope? Ask the product owner.\", T_UNCLEAR, T_DONE);"
+    ],
+    [
+      "        read(\"спор мы это не просили закрыт заранее\", T_DONE, DUR, 0);",
+      "        read(\"Confirm scope up front.\", T_DONE, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"sc-grp\"><div class=\"cap\"><span class=\"n\">1</span>Затронуты</div>' +",
+      "          html: \"<div class=\\\"sc-grp\\\"><div class=\\\"cap\\\"><span class=\\\"n\\\">1</span>Affected</div>\" +"
+    ],
+    [
+      "            row(\"клиенты сайта\", \"обращение\") + row(\"поддержка\", \"ответ\") + row(\"экран калькулятора\", \"обращение\") +",
+      "            row(\"website customers\", \"request\") + row(\"support\", \"response\") + row(\"calculator screen\", \"request\") +"
+    ],
+    [
+      "            '<div class=\"sc-sub\">включая тех, чья работа меняется</div></div>' });",
+      "            \"<div class=\\\"sc-sub\\\">include people whose work changes</div></div>\" });"
+    ],
+    [
+      "        read(\"Затронуты клиенты сайта поддержка экран калькулятора обращение ответ\", Math.max(T_A, 2.1), DUR);",
+      "        read(\"Affected: website customers, support, calculator screen, request, response\", Math.max(T_A, 2.1), DUR);"
+    ],
+    [
+      "        read(\"включая тех чья работа меняется\", t(\"чья работа меняется\"), DUR, 0);",
+      "        read(\"include people whose work changes\", t(\"чья работа меняется\"), DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"sc-grp\"><div class=\"cap\"><span class=\"n\">2</span>Не меняем</div>' +",
+      "          html: \"<div class=\\\"sc-grp\\\"><div class=\\\"cap\\\"><span class=\\\"n\\\">2</span> Out of Scope</div>\" +"
+    ],
+    [
+      "            row(\"формулу\", \"обращение\") + row(\"комиссии\", \"обращение\") + row(\"соседние продукты банка\", \"обращение\") + \"</div>\" });",
+      "            row(\"formula\", \"request\") + row(\"fees\", \"request\") + row(\"and other bank products\", \"request\") + \"</div>\" });"
+    ],
+    [
+      "        read(\"Не меняем формулу комиссии соседние продукты банка обращение\", T_N, DUR);",
+      "        read(\"Keep the formula, fees, other bank products\", T_N, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-grp\"><div class=\"cap\"><span class=\"n\">3</span>Ограничение</div>' +",
+      "          html: \"<div class=\\\"sc-grp\\\"><div class=\\\"cap\\\"><span class=\\\"n\\\">3</span>Constraint</div>\" +"
+    ],
+    [
+      "            row(\"расчёт в браузере\", \"ответ\") + row(\"данные не отправляем\", \"ответ\") + \"</div>\" });",
+      "            row(\"calculation stays in the browser\", \"response\") + row(\"keep all data local\", \"response\") + \"</div>\" });"
+    ],
+    [
+      "        read(\"Ограничение расчёт в браузере данные не отправляем ответ\", T_O, DUR);",
+      "        read(\"Calculate in the browser and keep all data local\", T_O, DUR);"
+    ],
+    [
+      "x: 1304, y: 664, w: 520, h: 142",
+      "x: 1304, y: 664, w: 520, h: 164"
+    ]
+  ]
+}

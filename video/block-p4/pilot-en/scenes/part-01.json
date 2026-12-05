@@ -1,0 +1,244 @@
+{
+  "compositions/scene-00.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Зачем это нужно\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Why It Matters\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const plate = Kit.aside(S, { parent: s1, x: 96, y: 400, w: 1500, tail: false, title: \"Перед этим\", text: \"Что такое SDD и OpenSpec\" });",
+      "        const plate = Kit.aside(S, { parent: s1, x: 96, y: 400, w: 1500, tail: false, title: \"Before this\", text: \"What Are SDD and OpenSpec?\" });"
+    ],
+    [
+      "        read(\"Перед этим Что такое SDD и OpenSpec\", 0.2, T_HOOK - 0.2);",
+      "        read(\"Before this: What Are SDD and OpenSpec?\", 0.2, T_HOOK - 0.2);"
+    ],
+    [
+      "        line(\"pr-title\", \"Агент получил задачу и не знает\", s2, T_HOOK + 0.1, DUR);",
+      "        line(\"pr-title\", \"The Agent Gets a Task but Lacks Context\", s2, T_HOOK + 0.1, DUR);"
+    ],
+    [
+      "        tile(q, t(\"продукт\"), \"Какой продукт?\", \"\", DUR);",
+      "        tile(q, t(\"продукт\"), \"Which product?\", \"\", DUR);"
+    ],
+    [
+      "        tile(q, t(\"требования\"), \"Где требования?\", \"\", DUR);",
+      "        tile(q, t(\"требования\"), \"Where are the requirements?\", \"\", DUR);"
+    ],
+    [
+      "        tile(q, t(\"версию кода\"), \"Какая версия кода?\", \"\", DUR);",
+      "        tile(q, t(\"версию кода\"), \"Which code revision?\", \"\", DUR);"
+    ],
+    [
+      "        line(\"pr-sub\", \"Контекст разбросан\", s2, t(\"Контекст\"), DUR).style.top = \"470px\";",
+      "        line(\"pr-sub\", \"Scattered Context\", s2, t(\"Контекст\"), DUR).style.top = \"470px\";"
+    ],
+    [
+      "        tile(src, t(\"чатам\"), \"Чаты\", \"\", DUR);",
+      "        tile(src, t(\"чатам\"), \"Chats\", \"\", DUR);"
+    ],
+    [
+      "        tile(src, t(\"заметкам\"), \"Заметки\", \"\", DUR);",
+      "        tile(src, t(\"заметкам\"), \"Notes\", \"\", DUR);"
+    ],
+    [
+      "        tile(src, t(\"репозиториям\"), \"Репозитории\", \"\", DUR);",
+      "        tile(src, t(\"репозиториям\"), \"Repositories\", \"\", DUR);"
+    ],
+    [
+      "        const late = Kit.aside(S, { parent: s2, x: 96, y: 700, w: 1728, tail: false, html: '<div class=\"pr-t\">Агент угадывает — ошибка на приёмке</div>' });",
+      "        const late = Kit.aside(S, { parent: s2, x: 96, y: 700, w: 1728, tail: false, html: \"<div class=\\\"pr-t\\\">The agent guesses. The error surfaces at acceptance.</div>\" });"
+    ],
+    [
+      "        late.show(t(\"Агент угадывает\")); read(\"Агент угадывает — ошибка на приёмке\", t(\"Агент угадывает\"), DUR);",
+      "        late.show(t(\"Агент угадывает\")); read(\"The agent guesses. The error surfaces at acceptance.\", t(\"Агент угадывает\"), DUR);"
+    ]
+  ],
+  "compositions/scene-01.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Пять понятий\", step: 1, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Five Concepts\", step: 1, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        tile(first, t(\"Продукт:\"), \"Продукт a\", \"web и api вместе\", COVER);",
+      "        tile(first, t(\"Продукт:\"), \"Product A\", \"Web and API together\", COVER);"
+    ],
+    [
+      "        tile(first, t(\"Репозиторий кода\"), \"Репозиторий кода\", \"исходники сервиса: web или api\", COVER);",
+      "        tile(first, t(\"Репозиторий кода\"), \"Code repository\", \"Service source: web or API\", COVER);"
+    ],
+    [
+      "        tile(first, t(\"Метарепозиторий хранит\"), \"Метарепозиторий\", \"контекст, правила и ссылки\", COVER, \"pr-ok\");",
+      "        tile(first, t(\"Метарепозиторий хранит\"), \"Meta-repository\", \"Context, rules and links\", COVER, \"pr-ok\");"
+    ],
+    [
+      "        tile(second, t(\"Store:\"), \"Store product-specs\", \"общие требования и изменения, отдельно от метарепозитория\", COVER);",
+      "        tile(second, t(\"Store:\"), \"Store product-specs\", \"Shared requirements and changes, separate from the meta-repository\", COVER);"
+    ],
+    [
+      "        tile(second, t(\"Рабочее пространство:\"), \"Рабочее пространство\", \"локальные папки и инструменты, прав агенту не дают\", COVER);",
+      "        tile(second, t(\"Рабочее пространство:\"), \"Workspace\", \"Local folders and tools. Permissions come from the environment.\", COVER);"
+    ]
+  ],
+  "compositions/scene-02.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Как устроен\", step: 2, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Structure\", step: 2, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        if (!(README_AT > 0)) throw new Error(\"scene-02: README pop start должен быть > 0 local\");",
+      "        if (!(README_AT > 0)) throw new Error(\"scene-02: README pop start must be positive in local time\");"
+    ],
+    [
+      "        tile(R, README_AT, \"README.md\", \"куда идти и как начать\", OUT1);",
+      "        tile(R, README_AT, \"README.md\", \"Where to go and how to start\", OUT1);"
+    ],
+    [
+      "        tile(R, t(\"эйджентс\"), \"AGENTS.md\", \"порядок работы, границы контекста\", OUT1);",
+      "        tile(R, t(\"эйджентс\"), \"AGENTS.md\", \"Workflow and context boundaries\", OUT1);"
+    ],
+    [
+      "        tile(R, t(\"Это правила\"), \"Правила, а не защита\", \"доступ задают права среды\", OUT1);",
+      "        tile(R, t(\"Это правила\"), \"Rules Guide the Model\", \"Environment permissions control access\", OUT1);"
+    ],
+    [
+      "          [\"Требования\", \"store product-specs\", \"Требования —\"],",
+      "          [\"Requirements\", \"store product-specs\", \"Требования —\"],"
+    ],
+    [
+      "          [\"Код и указатель на store\", \"web и api: openspec/config.yaml\", \"в репозиториях кода\"],",
+      "          [\"Code and a Store Reference\", \"Web and API: openspec/config.yaml\", \"в репозиториях кода\"],"
+    ],
+    [
+      "          [\"Запрос и статус\", \"Jira\", \"Запрос и статус\"],",
+      "          [\"Request and status\", \"Jira\", \"Запрос и статус\"],"
+    ],
+    [
+      "          [\"Тесты и MR\", \"у сервиса: web или api\", \"тесты и эм-эр\"],",
+      "          [\"Tests and MR\", \"For the service: web or API\", \"тесты и эм-эр\"],"
+    ],
+    [
+      "          [\"Выпуск\", \"система выпуска\", \"выпуск —\"],",
+      "          [\"Release\", \"Release system\", \"выпуск —\"],"
+    ],
+    [
+      "        const refs = line(\"pr-c\", \"В метарепозитории — ссылки и версии, не копии\", s0, t(\"В метарепозитории\"), DUR);",
+      "        const refs = line(\"pr-c\", \"Meta-repository keeps links and revisions\", s0, t(\"В метарепозитории\"), DUR);"
+    ]
+  ],
+  "compositions/scene-03.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Store шаг за шагом\", step: 3, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Store Step by Step\", step: 3, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const STEPS = [[\"создать\", t(\"Сначала один человек\")], [\"отправить\", t(\"В гитлабе\")], [\"подключить\", t(\"На другой машине\")],",
+      "        const STEPS = [[\"Create\", t(\"Сначала один человек\")], [\"Push\", t(\"В гитлабе\")], [\"Connect\", t(\"На другой машине\")],"
+    ],
+    [
+      "          [\"связать\", t(\"В репозитории кода\")], [\"изменить\", t(\"Команда new change\")], [\"проверить\", t(\"Команда store doctor\")]];",
+      "          [\"Link\", t(\"В репозитории кода\")], [\"Change\", t(\"Команда new change\")], [\"review\", t(\"Команда store doctor\")]];"
+    ],
+    [
+      "        const m1 = terminal(\"Машина 1 · терминал\");",
+      "        const m1 = terminal(\"Computer 1 · Terminal\");"
+    ],
+    [
+      "        add(m1, \"ui\", \"В GitLab: пустой проект\", GL + 0.05);",
+      "        add(m1, \"ui\", \"In GitLab: Empty project\", GL + 0.05);"
+    ],
+    [
+      "        add(m1, \"ui\", \"В терминале:\", GL + 0.45);",
+      "        add(m1, \"ui\", \"In the terminal:\", GL + 0.45);"
+    ],
+    [
+      "        add(m1, \"cmd\", \"~ $ git -C ~/openspec/product-specs remote add origin <адрес>\", GL + 0.6);",
+      "        add(m1, \"cmd\", \"~ $ git -C ~/openspec/product-specs remote add origin <url>\", GL + 0.6);"
+    ],
+    [
+      "        const m2 = terminal(\"Машина 2 · терминал\");",
+      "        const m2 = terminal(\"Computer 2 · Terminal\");"
+    ],
+    [
+      "        add(m2, \"cmd\", \"~ $ git clone <адрес> ~/openspec/product-specs\", M2_IN + 0.3);",
+      "        add(m2, \"cmd\", \"~ $ git clone <url> ~/openspec/product-specs\", M2_IN + 0.3);"
+    ],
+    [
+      "        gtTile(GIT_IN, \"Ветка Store\", \"В VS Code: Create Branch<br>В терминале: switch -c\");",
+      "        gtTile(GIT_IN, \"Store Branch\", \"In VS Code: Create Branch<br>In terminal: switch -c\");"
+    ],
+    [
+      "        gtTile(t(\"сохраняем\"), \"Commit и push\", \"В VS Code: Stage, Commit, Publish<br>В терминале: add, commit, push\");",
+      "        gtTile(t(\"сохраняем\"), \"Commit and Push\", \"In VS Code: Stage, Commit, Publish<br>In terminal: add, commit, push\");"
+    ],
+    [
+      "        gtTile(t(\"на ревью\"), \"MR в Store\", \"В GitLab\");",
+      "        gtTile(t(\"на ревью\"), \"Merge Request in Store\", \"In GitLab\");"
+    ],
+    [
+      "        const gtNote = div(\"pr-sub\", \"Раньше кода · команды в гайде\", s1);",
+      "        const gtNote = div(\"pr-sub\", \"Commands in the guide\", s1);"
+    ],
+    [
+      "        gtNote.style.top = \"640px\"; hide(gtNote); Kit.popIn(S, gtNote, t(\"Это не отправка кода\")); read(\"Раньше кода · команды в гайде\", t(\"Это не отправка кода\"), GIT_OUT); S.tl.to(gtNote, { autoAlpha: 0, duration: 0.25 }, GIT_OUT);",
+      "        gtNote.style.top = \"640px\"; hide(gtNote); Kit.popIn(S, gtNote, t(\"Это не отправка кода\")); read(\"Commands in the guide\", t(\"Это не отправка кода\"), GIT_OUT); S.tl.to(gtNote, { autoAlpha: 0, duration: 0.25 }, GIT_OUT);"
+    ],
+    [
+      "        const m3 = terminal(\"Машина 2 · терминал\");",
+      "        const m3 = terminal(\"Computer 2 · Terminal\");"
+    ]
+  ],
+  "compositions/scene-04.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Версия кода\", step: 4, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Code Revision\", step: 4, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const branch = Kit.aside(S, { parent: chain, tail: false, html: '<div class=\"pr-t\">Ветка main</div><div class=\"pr-c\">меняется</div>' });",
+      "        const branch = Kit.aside(S, { parent: chain, tail: false, html: \"<div class=\\\"pr-t\\\">main Branch</div><div class=\\\"pr-c\\\">Changes over time</div>\" });"
+    ],
+    [
+      "        read(\"Ветка main меняется\", 0, DUR);",
+      "        read(\"main changes over time\", 0, DUR);"
+    ],
+    [
+      "        tile(chain, t(\"конкретный\"), \"Коммит\", \"свой полный SHA у web и api\", DUR, \"pr-ok\");",
+      "        tile(chain, t(\"конкретный\"), \"Commit\", \"Full SHA for web and for API\", DUR, \"pr-ok\");"
+    ],
+    [
+      "        tile(chain, t(\"для работы\"), \"Рабочая копия\", \"внутри репозитория кода\", DUR);",
+      "        tile(chain, t(\"для работы\"), \"Working Copy\", \"In the code repository\", DUR);"
+    ],
+    [
+      "        tile(two, t(\"Для анализа\"), \"Анализ\", \"снимок только для чтения\", DUR);",
+      "        tile(two, t(\"Для анализа\"), \"Analysis\", \"Read-only snapshot\", DUR);"
+    ],
+    [
+      "        tile(two, t(\"отдельную\"), \"Работа\", \"отдельная копия в web или api\", DUR);",
+      "        tile(two, t(\"отдельную\"), \"Work\", \"Separate copy in web or API\", DUR);"
+    ],
+    [
+      "        tile(chk, t(\"Номер\"), \"SHA копии = записанный SHA\", \"\", DUR, \"pr-ok\");",
+      "        tile(chk, t(\"Номер\"), \"Copy SHA = recorded SHA\", \"\", DUR, \"pr-ok\");"
+    ]
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "compositions/scene-04.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Код проверяет другая модель\", step: 4, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Another Model Reviews the Code\", step: 4, duration: DUR,"
+    ],
+    [
+      "          html: '<div class=\"w-hd\"><span class=\"w-ttl\">Новая задача</span><span class=\"w-lock\">' + LOCK + 'только чтение</span></div>' +",
+      "          html: \"<div class=\\\"w-hd\\\"><span class=\\\"w-ttl\\\">New Task</span><span class=\\\"w-lock\\\">\" + LOCK + \"Read-only</span></div>\" +"
+    ],
+    [
+      "                '<div class=\"w-hist\"><i></i>нет истории реализации</div>' +",
+      "                \"<div class=\\\"w-hist\\\"><i></i>No implementation history</div>\" +"
+    ],
+    [
+      "                '<div class=\"w-rc\"><span class=\"w-chip a\">сценарий</span>' + LINK + '<span class=\"w-chip b\">тест или проверка</span></div>' });",
+      "                \"<div class=\\\"w-rc\\\"><span class=\\\"w-chip a\\\">Scenario</span>\" + LINK + \"<span class=\\\"w-chip b\\\">Test or check</span></div>\" });"
+    ],
+    [
+      "        read(\"Новая задача нет истории реализации\", 2.2, DUR);",
+      "        read(\"New task with no implementation history\", 2.2, DUR);"
+    ],
+    [
+      "        read(\"только чтение\", t(\"только\") + 0.6, DUR, 0);",
+      "        read(\"Read-only\", t(\"только\") + 0.6, DUR, 0);"
+    ],
+    [
+      "        read(\"каждый сценарий тест или проверка\", t(\"тестом\") + 0.6, DUR, 0);",
+      "        read(\"Every scenario has a test or check\", t(\"тестом\") + 0.6, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"o-row\"><div><div class=\"ttl\">Исходная задача</div><div class=\"sub\">с историей реализации</div></div><span class=\"o-who\">разработчик</span></div>' });",
+      "          html: \"<div class=\\\"o-row\\\"><div><div class=\\\"ttl\\\">Original Task</div><div class=\\\"sub\\\">Implementation history</div></div><span class=\\\"o-who\\\">Developer</span></div>\" });"
+    ],
+    [
+      "        read(\"Исходная задача с историей реализации\", 2.35, DUR);",
+      "        read(\"Original task has implementation history\", 2.35, DUR);"
+    ],
+    [
+      "        const kinds = [\"код без требования\", \"требование без кода\", \"отметка без доказательства\"];",
+      "        const kinds = [\"Code without a requirement\", \"Requirement without code\", \"Done without evidence\"];"
+    ],
+    [
+      "          html: '<div class=\"f-row\"><span class=\"tx\">' + k + '</span><span class=\"f-loc\">файл · строка</span></div>' }));",
+      "          html: '<div class=\"f-row\"><span class=\"tx\">' + k + \"</span><span class=\\\"f-loc\\\">File · Line</span></div>\" }));"
+    ],
+    [
+      "        read(\"код без требования\", t(\"код без требования,\") + 0.6, DUR, 0);",
+      "        read(\"Code without a requirement\", t(\"код без требования,\") + 0.6, DUR, 0);"
+    ],
+    [
+      "        read(\"требование без кода\", t(\"требования без кода\") + 0.6, DUR, 0);",
+      "        read(\"Requirement without code\", t(\"требования без кода\") + 0.6, DUR, 0);"
+    ],
+    [
+      "        read(\"отметка без доказательства\", t(\"закрытые задачи\") + 0.3, DUR, 0);",
+      "        read(\"Done without evidence\", t(\"закрытые задачи\") + 0.3, DUR, 0);"
+    ],
+    [
+      "        read(\"файл строка\", t(\"строкой\") + 0.5, DUR, 0);",
+      "        read(\"File and line\", t(\"строкой\") + 0.5, DUR, 0);"
+    ],
+    [
+      "        read(\"разработчик\", t(\"разработчик\") + 0.55, DUR, 0);",
+      "        read(\"Developer\", t(\"разработчик\") + 0.55, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"n-row\"><span class=\"c m\">проверка модели</span>' + NEQ + '<span class=\"c p\">проверка людей</span></div>' });",
+      "          html: \"<div class=\\\"n-row\\\"><span class=\\\"c m\\\">Model review</span>\" + NEQ + \"<span class=\\\"c p\\\">Human review</span></div>\" });"
+    ],
+    [
+      "        read(\"проверка модели проверка людей\", t(\"проверку людей\") + 0.6, DUR, 0);",
+      "        read(\"Model and human review\", t(\"проверку людей\") + 0.6, DUR, 0);"
+    ]
+  ],
+  "compositions/scene-05.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Проверяют люди\", step: 5, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"People Verify\", step: 5, duration: DUR,"
+    ],
+    [
+      "          html: '<div class=\"st-row\"><span class=\"st-c a\"><i></i>тесты зелёные</span>' + NEQ + '<span class=\"st-c b\">приёмка</span></div>' });",
+      "          html: \"<div class=\\\"st-row\\\"><span class=\\\"st-c a\\\"><i></i>Tests pass</span>\" + NEQ + \"<span class=\\\"st-c b\\\">Acceptance</span></div>\" });"
+    ],
+    [
+      "        read(\"тесты зелёные приёмка\", 2.7, DUR);",
+      "        read(\"Tests pass, acceptance\", 2.7, DUR);"
+    ],
+    [
+      "          html: '<div class=\"rl-lab\">Разработчик</div><div class=\"rl-chips\"><span class=\"rl-chip d1\">разница</span><span class=\"rl-chip d2\">проверка кода</span></div>' });",
+      "          html: \"<div class=\\\"rl-lab\\\">Developer</div><div class=\\\"rl-chips\\\"><span class=\\\"rl-chip d1\\\">Diff</span><span class=\\\"rl-chip d2\\\">Code review</span></div>\" });"
+    ],
+    [
+      "        read(\"Разработчик разница проверка кода\", t(\"проверку\") + 0.5, t(\"Сценарий не\") - 0.3);",
+      "        read(\"Developer, diff, code review\", t(\"проверку\") + 0.5, t(\"Сценарий не\") - 0.3);"
+    ],
+    [
+      "          html: '<div class=\"rl-lab\">Аналитик · браузер</div><div class=\"calc\">' +",
+      "          html: \"<div class=\\\"rl-lab\\\">Analyst · Browser</div><div class=\\\"calc\\\">\" +"
+    ],
+    [
+      "                '<div class=\"cr r1\"><span class=\"l\">Сумма</span><span class=\"f sum\">' + SUMS.map((s) => \"<span>\" + s + \"</span>\").join(\"\") + '</span></div>' +",
+      "                \"<div class=\\\"cr r1\\\"><span class=\\\"l\\\">Amount</span><span class=\\\"f sum\\\">\" + SUMS.map((s) => \"<span>\" + s + \"</span>\").join(\"\") + '</span></div>' +"
+    ],
+    [
+      "                '<div class=\"cr r4\"><span class=\"l\">Результат</span><span class=\"f res\"><span class=\"rk a\">принято</span><span class=\"re b\">ошибка</span><span class=\"rk c\">принято</span><span class=\"rd d\">—</span></span></div></div>' });",
+      "                \"<div class=\\\"cr r4\\\"><span class=\\\"l\\\">Result</span><span class=\\\"f res\\\"><span class=\\\"rk a\\\">Accepted</span><span class=\\\"re b\\\">Error</span><span class=\\\"rk c\\\">Accepted</span><span class=\\\"rd d\\\">—</span></span></div></div>\" });"
+    ],
+    [
+      "        read(\"Аналитик браузер Сумма Результат\", t(\"калькулятор\") + 0.6 + 0.6, t(\"Сценарий не\") - 0.3);",
+      "        read(\"Analyst, browser, amount, result\", t(\"калькулятор\") + 0.6 + 0.6, t(\"Сценарий не\") - 0.3);"
+    ],
+    [
+      "          html: '<div class=\"tb-h\"><span class=\"g1\">сценарий</span><span class=\"g2\"></span><span class=\"g3\">проверка</span><span class=\"g4\">подтвердил</span></div>' +",
+      "          html: \"<div class=\\\"tb-h\\\"><span class=\\\"g1\\\">Scenario</span><span class=\\\"g2\\\"></span><span class=\\\"g3\\\">Check</span><span class=\\\"g4\\\">Confirmed by</span></div>\" +"
+    ],
+    [
+      "                row(\"r1\", \"10 000 ₽\", '<span class=\"ok\">принято</span>', \"тест\") +",
+      "                row(\"r1\", \"10 000 ₽\", \"<span class=\\\"ok\\\">Accepted</span>\", \"Test\") +"
+    ],
+    [
+      "                row(\"r2\", \"100 000 000 ₽\", '<span class=\"ok\">принято</span>', \"тест\") +",
+      "                row(\"r2\", \"100 000 000 ₽\", \"<span class=\\\"ok\\\">Accepted</span>\", \"Test\") +"
+    ],
+    [
+      "                row(\"r3\", \"9 999 ₽\", '<span class=\"er\">ошибка</span>', \"тест\") +",
+      "                row(\"r3\", \"9 999 ₽\", \"<span class=\\\"er\\\">Error</span>\", \"Test\") +"
+    ],
+    [
+      "                row(\"r4\", \"100 000 001 ₽\", '<span class=\"er\">ошибка</span>', \"тест\") +",
+      "                row(\"r4\", \"100 000 001 ₽\", \"<span class=\\\"er\\\">Error</span>\", \"Test\") +"
+    ],
+    [
+      "                row(\"r5 bad\", \"после ошибки\", '<span class=\"dash\">результат —</span>', \"вручную\") });",
+      "                row(\"r5 bad\", \"After error\", \"<span class=\\\"dash\\\">Result: —</span>\", \"Manual\") });"
+    ],
+    [
+      "        read(\"10 000 ₽ принято\", t(\"принимаются\") + 0.5, DUR);",
+      "        read(\"₽10,000 accepted\", t(\"принимаются\") + 0.5, DUR);"
+    ],
+    [
+      "        read(\"100 000 000 ₽ принято\", t(\"принимаются\") + 0.7, DUR);",
+      "        read(\"₽100,000,000 accepted\", t(\"принимаются\") + 0.7, DUR);"
+    ],
+    [
+      "        read(\"9 999 ₽ ошибка\", t(\"нет,\") + 0.5, DUR);",
+      "        read(\"₽9,999 error\", t(\"нет,\") + 0.5, DUR);"
+    ],
+    [
+      "        read(\"100 000 001 ₽ ошибка\", t(\"нет,\") + 0.7, DUR);",
+      "        read(\"₽100,000,001 error\", t(\"нет,\") + 0.7, DUR);"
+    ],
+    [
+      "        read(\"после ошибки результат —\", t(\"прочерк\") + 0.5, DUR);",
+      "        read(\"After error, result is a dash\", t(\"прочерк\") + 0.5, DUR);"
+    ],
+    [
+      "        read(\"тест тест тест тест вручную\", t(\"проверкой\") + 0.5, DUR, 0);",
+      "        read(\"Four tests and one manual check\", t(\"проверкой\") + 0.5, DUR, 0);"
+    ],
+    [
+      "        read(\"подтвердил\", t(\"Решение\") + 0.5, DUR, 0);",
+      "        read(\"Confirmed by\", t(\"Решение\") + 0.5, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"rl-lab\">Инженер качества</div><div class=\"rl-chips\"><span class=\"rl-chip q1\">решение по тестированию</span></div>' });",
+      "          html: \"<div class=\\\"rl-lab\\\">Quality Engineer</div><div class=\\\"rl-chips\\\"><span class=\\\"rl-chip q1\\\">Testing decision</span></div>\" });"
+    ],
+    [
+      "        read(\"Инженер качества решение по тестированию\", t(\"качества\") + 0.5, t(\"Слияние\") - 0.8);",
+      "        read(\"Quality engineer decides on testing\", t(\"качества\") + 0.5, t(\"Слияние\") - 0.8);"
+    ],
+    [
+      "          html: '<div class=\"tk-row\"><div><div class=\"l\">Задача</div><div class=\"v\">отметка не ставится</div></div><span class=\"tk-st\">открыта</span></div>' });",
+      "          html: \"<div class=\\\"tk-row\\\"><div><div class=\\\"l\\\">Task</div><div class=\\\"v\\\">Leave unchecked</div></div><span class=\\\"tk-st\\\">Open</span></div>\" });"
+    ],
+    [
+      "        read(\"Задача отметка не ставится\", t(\"задача остаётся\") + 0.45, DUR);",
+      "        read(\"Leave the task unchecked\", t(\"задача остаётся\") + 0.45, DUR);"
+    ],
+    [
+      "        read(\"открыта\", t(\"открытой\") + 0.5, DUR, 0);",
+      "        read(\"Open\", t(\"открытой\") + 0.5, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"tk-row\"><div><div class=\"l\">Вернуть в</div><div class=\"v\">исходную задачу</div></div></div>' });",
+      "          html: \"<div class=\\\"tk-row\\\"><div><div class=\\\"l\\\">Return to</div><div class=\\\"v\\\">Original task</div></div></div>\" });"
+    ],
+    [
+      "        read(\"Вернуть в исходную задачу\", t(\"исходную\") + 0.5, DUR);",
+      "        read(\"Return to the original task\", t(\"исходную\") + 0.5, DUR);"
+    ],
+    [
+      "          html: '<div class=\"mg-row\">' + LOCK + '<span>слияние</span><span class=\"mg-w\">ждёт людей</span></div>' });",
+      "          html: '<div class=\"mg-row\">' + LOCK + \"<span>Merge</span><span class=\\\"mg-w\\\">Waiting for People</span></div>\" });"
+    ],
+    [
+      "        read(\"слияние ждёт людей\", t(\"людей.\") + 0.4, DUR, 0);",
+      "        read(\"People merge\", t(\"людей.\") + 0.4, DUR, 0);"
+    ]
+  ]
+}
