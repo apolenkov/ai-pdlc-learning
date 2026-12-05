@@ -1,6 +1,7 @@
 # The course site on GitHub Pages (https://apolenkov.github.io/ai-pdlc-learning/).
-# Quality gates run locally in pre-push (lefthook.yml); this workflow builds the site with the lesson
-# videos and publishes it. Pull requests build and check the same site without publishing.
+# Source checks run in checks.yml and in the local pre-push hook (lefthook.yml); this workflow builds
+# the site with the lesson videos and publishes it. Pull requests build and check the same site
+# without publishing.
 # Repository setting: Settings -> Pages -> Source: GitHub Actions.
 name: pages
 

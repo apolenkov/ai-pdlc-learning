@@ -1,0 +1,72 @@
+# Source checks for every pull request and for main: the "source-checks job" of the source-quality
+# spec. The same commands run locally in the pre-push hook (lefthook.yml); here they also cover a
+# change made in the web editor or from a fork, where no local hook runs.
+# The three mutation gates take longer than a review cycle, so they run weekly and on demand.
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GITLEAKS_VERSION: 8.30.1
+  GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+
+jobs:
+  source-checks:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history: gitleaks scans every commit and commitlint reads the pull request range.
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - run: npx --yes npm@12.2.0 ci --ignore-scripts --no-audit --no-fund
+      - name: Commit messages (Conventional Commits)
+        if: github.event_name == 'pull_request'
+        run: npx commitlint --from "${{ github.event.pull_request.base.sha }}" --to "${{ github.event.pull_request.head.sha }}" --verbose
+      - name: Secrets in history and tree (gitleaks)
+        run: |
+          curl -fsSL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum --check --strict
+          tar -xzf gitleaks.tar.gz -C "${RUNNER_TEMP}" gitleaks
+          rm gitleaks.tar.gz
+          "${RUNNER_TEMP}/gitleaks" git --no-banner --redact
+          "${RUNNER_TEMP}/gitleaks" dir --no-banner --redact .
+      - run: npm run audit:high
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm run boundaries
+      - run: npm run spec:check
+      # Unit, contract and browser tests (system Chrome of the runner) with the coverage thresholds of .c8rc.json.
+      - run: npm run test:coverage
+
+  mutation:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - run: npx --yes npm@12.2.0 ci --ignore-scripts --no-audit --no-fund
+      - run: npm run mutation:credit
+      - run: npm run mutation:guard
+      - run: npm run mutation:course-map
