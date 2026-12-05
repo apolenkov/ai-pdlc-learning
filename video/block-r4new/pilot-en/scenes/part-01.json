@@ -1,0 +1,220 @@
+{
+  "compositions/scene-00.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 6 }, chapter: \"Проблема → цель\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 6 }, chapter: \"Problem and Goal\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const plate = Kit.aside(S, { parent: sA, x: 96, y: 400, w: 1300, tail: false, title: \"Перед этим\", text: \"Требования в контексте продукта\" });",
+      "        const plate = Kit.aside(S, { parent: sA, x: 96, y: 400, w: 1300, tail: false, title: \"Before this\", text: \"Requirements in Product Context\" });"
+    ],
+    [
+      "        read(\"Перед этим Требования в контексте продукта\", 0, T0 - 0.1, 0.2);",
+      "        read(\"Before this: Requirements in Product Context\", 0, T0 - 0.1, 0.2);"
+    ],
+    [
+      "          '<div class=\"tab\">Пустой репозиторий</div>' + `<div class=\"fl\">${FILE}README.md</div>`, sA);",
+      "          \"<div class=\\\"tab\\\">Empty repository</div>\" + `<div class=\"fl\">${FILE}README.md</div>`, sA);"
+    ],
+    [
+      "        read(\"Пустой репозиторий\", T_EMPTY, DUR);",
+      "        read(\"Empty repository\", T_EMPTY, DUR);"
+    ],
+    [
+      "          '<div class=\"rq-c\">Запрос владельца продукта</div><div class=\"rq-t\">Нужен калькулятор ежемесячного платежа</div>' });",
+      "          \"<div class=\\\"rq-c\\\">Product Owner Request</div><div class=\\\"rq-t\\\">We need a monthly payment calculator</div>\" });"
+    ],
+    [
+      "        read(\"Запрос владельца продукта Нужен калькулятор ежемесячного платежа\", T_REQ, DUR);",
+      "        read(\"Product owner request: We need a monthly payment calculator\", T_REQ, DUR);"
+    ],
+    [
+      "        const G = [[\"проценты\", t(\"проценты\")], [\"сроки\", t(\"сроки\")], [\"округление\", t(\"округление\")]];",
+      "        const G = [[\"Interest rates\", t(\"проценты\")], [\"Terms\", t(\"сроки\")], [\"Rounding\", t(\"округление\")]];"
+    ],
+    [
+      "            `<div class=\"gs-t\">${word}<i class=\"gs-l\"></i></div><div class=\"gs-s\">придумает модель</div>` });",
+      "            `<div class=\"gs-t\">${word}<i class=\"gs-l\"></i></div><div class=\"gs-s\">Model guesses</div>` });"
+    ],
+    [
+      "          read(word + \" придумает модель\", at, DUR);",
+      "          read(word + \" Model guesses\", at, DUR);"
+    ],
+    [
+      "        const fnA = Kit.aside(S, { parent: sA, x: 96, y: 694, w: 800, h: 96, tail: false, html: '<div class=\"fn-t\">слова владельца продукта</div>' });",
+      "        const fnA = Kit.aside(S, { parent: sA, x: 96, y: 694, w: 800, h: 96, tail: false, html: \"<div class=\\\"fn-t\\\">Product owner’s words</div>\" });"
+    ],
+    [
+      "        const fnB = Kit.aside(S, { parent: sA, x: 1024, y: 694, w: 800, h: 96, tail: false, html: '<div class=\"fn-t\">догадка модели</div>' });",
+      "        const fnB = Kit.aside(S, { parent: sA, x: 1024, y: 694, w: 800, h: 96, tail: false, html: \"<div class=\\\"fn-t\\\">Model guess</div>\" });"
+    ],
+    [
+      "        read(\"слова владельца продукта\", t(\"слова\"), DUR); read(\"догадка модели\", t(\"догадку\"), DUR);",
+      "        read(\"Product owner’s words\", t(\"слова\"), DUR); read(\"Model guess\", t(\"догадку\"), DUR);"
+    ]
+  ],
+  "compositions/scene-01.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 6 }, chapter: \"Вход и выход\", step: 1, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 6 }, chapter: \"Inputs and Outcome\", step: 1, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const hIn = div(\"io-h\", \"Вход\", sA); hIn.style.left = \"96px\"; hide(hIn); Kit.popIn(S, hIn, 0.1);",
+      "        const hIn = div(\"io-h\", \"Inputs\", sA); hIn.style.left = \"96px\"; hide(hIn); Kit.popIn(S, hIn, 0.1);"
+    ],
+    [
+      "        const hOut = div(\"io-h\", \"Выход\", sA); hOut.style.left = \"1044px\"; hide(hOut); Kit.popIn(S, hOut, t(\"Выход\"));",
+      "        const hOut = div(\"io-h\", \"Outcome\", sA); hOut.style.left = \"1044px\"; hide(hOut); Kit.popIn(S, hOut, t(\"Выход\"));"
+    ],
+    [
+      "        tile(96, 262, \"Пустой репозиторий\", \"README.md\", 0.1);   // первые 2 с закрыты заставкой части: плитка стоит уже к её уходу",
+      "        tile(96, 262, \"Empty repository\", \"README.md\", 0.1);   // первые 2 с закрыты заставкой части: плитка стоит уже к её уходу"
+    ],
+    [
+      "        tile(96, 442, \"Запрос владельца продукта\", \"\", t(\"владелец\"));",
+      "        tile(96, 442, \"Product Owner Request\", \"\", t(\"владелец\"));"
+    ],
+    [
+      "        tile(96, 622, \"Редактор с моделью\", \"\", t(\"редактор\"));",
+      "        tile(96, 622, \"Editor with a Model\", \"\", t(\"редактор\"));"
+    ],
+    [
+      "        tile(1044, 262, \"Окружение метарепозитория\", \"\", t(\"окружение\"), true);",
+      "        tile(1044, 262, \"Meta-repository Environment\", \"\", t(\"окружение\"), true);"
+    ],
+    [
+      "        tile(1044, 442, \"Принятое изменение\", \"add-monthly-payment\", t(\"принятое\") - 0.4, true);",
+      "        tile(1044, 442, \"Accepted Change\", \"add-monthly-payment\", t(\"принятое\") - 0.4, true);"
+    ],
+    [
+      "          '<div class=\"sp-t\">Главную спецификацию руками не правят</div>' +",
+      "          \"<div class=\\\"sp-t\\\">Keep the main spec read-only</div>\" +"
+    ],
+    [
+      "          '<div class=\"sp-r\"><div class=\"sp-p\">openspec/specs/credit-calculator/spec.md<i class=\"sp-l\"></i></div><div class=\"sp-c\">даже первую</div></div>' });",
+      "          \"<div class=\\\"sp-r\\\"><div class=\\\"sp-p\\\">openspec/specs/credit-calculator/spec.md<i class=\\\"sp-l\\\"></i></div><div class=\\\"sp-c\\\">Even the first one</div></div>\" });"
+    ],
+    [
+      "        read(\"Главную спецификацию руками не правят openspec specs credit-calculator spec.md\", T_IN + 0.1, DUR);",
+      "        read(\"Keep openspec specs credit-calculator spec.md read-only\", T_IN + 0.1, DUR);"
+    ],
+    [
+      "        read(\"даже первую\", t(\"даже первую\"), DUR);",
+      "        read(\"Even the first one\", t(\"даже первую\"), DUR);"
+    ],
+    [
+      "          '<div class=\"mk-t\">создаст OpenSpec после реализации и архива — на этапе разработки</div>' });",
+      "          \"<div class=\\\"mk-t\\\">OpenSpec creates it after implementation and archiving, during development</div>\" });"
+    ],
+    [
+      "        read(\"создаст OpenSpec после реализации и архива на этапе разработки\", t(\"опенспек\"), DUR);",
+      "        read(\"OpenSpec creates it after implementation and archiving, during development\", t(\"опенспек\"), DUR);"
+    ],
+    [
+      "          '<div class=\"ot-h\">Другой шаг?</div>' +",
+      "          \"<div class=\\\"ot-h\\\">Which Step Applies?</div>\" +"
+    ],
+    [
+      "          '<div class=\"ot-r\"><div class=\"ot-a\">работающий продукт со старыми документами</div><div class=\"ot-b\">→ Шаг 6б<br>действующий продукт</div></div>' +",
+      "          \"<div class=\\\"ot-r\\\"><div class=\\\"ot-a\\\">Working product with older documents</div><div class=\\\"ot-b\\\">→ Step 6b<br>Existing product</div></div>\" +"
+    ],
+    [
+      "          '<div class=\"ot-r\"><div class=\"ot-a\">главная спецификация уже есть</div><div class=\"ot-b\">→ Шаг 5<br>Контекст продукта</div></div>' });",
+      "          \"<div class=\\\"ot-r\\\"><div class=\\\"ot-a\\\">Main specification already exists</div><div class=\\\"ot-b\\\">→ Step 5<br>Product Context</div></div>\" });"
+    ],
+    [
+      "        read(\"Другой шаг?\", t(\"Если вам\"), DUR);",
+      "        read(\"Which step applies?\", t(\"Если вам\"), DUR);"
+    ],
+    [
+      "        read(\"работающий продукт со старыми документами\", t(\"работающий\"), DUR);",
+      "        read(\"Working product with older documents\", t(\"работающий\"), DUR);"
+    ],
+    [
+      "        read(\"Шаг 6б действующий продукт\", t(\"выберите\"), DUR);",
+      "        read(\"Step 6b: Existing Product\", t(\"выберите\"), DUR);"
+    ],
+    [
+      "        read(\"главная спецификация уже есть\", t(\"если главная\"), DUR);",
+      "        read(\"Main specification already exists\", t(\"если главная\"), DUR);"
+    ],
+    [
+      "        read(\"Шаг 5 Контекст продукта\", t(\"шаг пять\"), DUR);",
+      "        read(\"Step 5: Product Context\", t(\"шаг пять\"), DUR);"
+    ]
+  ],
+  "compositions/scene-02.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 6 }, chapter: \"Пустой репозиторий и копия\", step: 2, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 6 }, chapter: \"Empty Repository and Your Copy\", step: 2, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "          { t: \"Пустой репозиторий\", s: \"выдал организатор\", at: 0.1 },   // первые 2 с закрыты заставкой части",
+      "          { t: \"Empty repository\", s: \"Assigned by the organizer\", at: 0.1 },   // первые 2 с закрыты заставкой части"
+    ],
+    [
+      "          { t: \"Ваш форк\", s: \"ваша копия на сервере\", at: t(\"свой\") },",
+      "          { t: \"Your fork\", s: \"Your copy on the server\", at: t(\"свой\") },"
+    ],
+    [
+      "          { t: \"Копия на компьютере\", s: \"открыта в редакторе\", at: t(\"скопируйте\"), sAt: t(\"откройте\") },",
+      "          { t: \"Local copy\", s: \"Open in the editor\", at: t(\"скопируйте\"), sAt: t(\"откройте\") },"
+    ],
+    [
+      "          { t: \"Личная ветка\", s: \"course/&lt;LOGIN&gt;/<wbr>stage-4-new\", mono: true, at: t(\"Работайте\") + 0.1 },",
+      "          { t: \"Your branch\", s: \"course/&lt;LOGIN&gt;/<wbr>stage-4-new\", mono: true, at: t(\"Работайте\") + 0.1 },"
+    ],
+    [
+      "        const gh = div(\"ch-gh\", \"будет создана\", s1); gh.style.left = X(3) + \"px\"; hide(gh);",
+      "        const gh = div(\"ch-gh\", \"To be created\", s1); gh.style.left = X(3) + \"px\"; hide(gh);"
+    ],
+    [
+      "        const nx = Kit.aside(S, { parent: s1, x: 96, y: 462, w: 640, h: 70, tail: false, html: \"выдуманный адрес — нельзя\" });",
+      "        const nx = Kit.aside(S, { parent: s1, x: 96, y: 462, w: 640, h: 70, tail: false, html: \"Use the assigned address\" });"
+    ],
+    [
+      "        read(\"выдуманный адрес нельзя\", t(\"выдуманный\"), DUR);",
+      "        read(\"Use the assigned address\", t(\"выдуманный\"), DUR);"
+    ],
+    [
+      "          '<div class=\"ck-h\">Проверьте</div>' +",
+      "          \"<div class=\\\"ck-h\\\">Verify</div>\" +"
+    ],
+    [
+      "          `<div class=\"ck-r\">${TICK}<span><span class=\"m\">origin</span> → ваш форк</span></div>` +",
+      "          `<div class=\"ck-r\">${TICK}<span><span class=\"m\">origin</span> → Your fork</span></div>` +"
+    ],
+    [
+      "          `<div class=\"ck-r\">${TICK}<span>Source Control: изменений нет</span></div>` });",
+      "          `<div class=\"ck-r\">${TICK}<span>Source Control: No changes</span></div>` });"
+    ],
+    [
+      "        read(\"Проверьте\", T_CHECK, DUR);",
+      "        read(\"Verify\", T_CHECK, DUR);"
+    ],
+    [
+      "        read(\"origin ваш форк\", t(\"адрес «ориджин\"), DUR);",
+      "        read(\"origin points to your fork\", t(\"адрес «ориджин\"), DUR);"
+    ],
+    [
+      "        read(\"Source Control изменений нет\", t(\"сорс\"), DUR);",
+      "        read(\"Source Control: no changes\", t(\"сорс\"), DUR);"
+    ],
+    [
+      "          '<div class=\"mn-c\">Общая главная ветка</div>' +",
+      "          \"<div class=\\\"mn-c\\\">Shared Main Branch</div>\" +"
+    ],
+    [
+      "          `<div class=\"mn-r\"><div class=\"mn-b\">main</div><div class=\"mn-k\">${LOCK}защищена</div></div>` });",
+      "          `<div class=\"mn-r\"><div class=\"mn-b\">main</div><div class=\"mn-k\">${LOCK}Protected</div></div>` });"
+    ],
+    [
+      "        read(\"Общая главная ветка main\", t(\"общая\"), DUR);",
+      "        read(\"Shared main branch\", t(\"общая\"), DUR);"
+    ],
+    [
+      "        read(\"защищена\", t(\"защищена\"), DUR);",
+      "        read(\"Protected\", t(\"защищена\"), DUR);"
+    ]
+  ]
+}

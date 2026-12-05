@@ -1,0 +1,166 @@
+{
+  "compositions/scene-04.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Черновик модели\", step: 4, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Model Draft\", step: 4, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "          '<div class=\"pm-h\">Панель модели</div><div class=\"pm-c\">Запрос</div>' +",
+      "          \"<div class=\\\"pm-h\\\">Model Panel</div><div class=\\\"pm-c\\\">Request</div>\" +"
+    ],
+    [
+      "          '<div class=\"pm-q\">Создай изменение <code>baseline-current-state</code></div>' +",
+      "          \"<div class=\\\"pm-q\\\">Create a change named <code>baseline-current-state</code></div>\" +"
+    ],
+    [
+      "          '<div class=\"pm-q\">используй только документы и наблюдения</div>' +",
+      "          \"<div class=\\\"pm-q\\\">Use only documents and observations</div>\" +"
+    ],
+    [
+      "          '<div class=\"pm-q\">опиши только текущее состояние, включая известные дефекты</div>' +",
+      "          \"<div class=\\\"pm-q\\\">Describe the current state, including known defects</div>\" +"
+    ],
+    [
+      "          '<div class=\"pm-q\">на каждое требование — источник</div>' +",
+      "          \"<div class=\\\"pm-q\\\">Give a source for each requirement</div>\" +"
+    ],
+    [
+      "          '<div class=\"pm-q\">расхождения не решай</div>' });",
+      "          \"<div class=\\\"pm-q\\\">Leave discrepancies open</div>\" });"
+    ],
+    [
+      "        read(\"Панель модели Запрос Создай изменение baseline-current-state используй только документы и наблюдения\", 2.1, T_C);",
+      "        read(\"Model request: create baseline-current-state using only documents and observations\", 2.1, T_C);"
+    ],
+    [
+      "          '<div class=\"pm-h\">Результат</div>' +",
+      "          \"<div class=\\\"pm-h\\\">Result</div>\" +"
+    ],
+    [
+      "          '<div class=\"fr\"><div class=\"fr-n\">proposal.md</div><div class=\"fr-d\">предложение</div></div>' +",
+      "          \"<div class=\\\"fr\\\"><div class=\\\"fr-n\\\">proposal.md</div><div class=\\\"fr-d\\\">Proposal</div></div>\" +"
+    ],
+    [
+      "          '<div class=\"fr\"><div class=\"fr-n\">tasks.md</div><div class=\"fr-d\">задачи</div></div>' +",
+      "          \"<div class=\\\"fr\\\"><div class=\\\"fr-n\\\">tasks.md</div><div class=\\\"fr-d\\\">Tasks</div></div>\" +"
+    ],
+    [
+      "          '<div class=\"fr\"><div class=\"fr-n\">specs/&lt;компонент&gt;/spec.md</div><div class=\"fr-d\">новые требования (ADDED)</div></div>' +",
+      "          \"<div class=\\\"fr\\\"><div class=\\\"fr-n\\\">specs/&lt;component&gt;/spec.md</div><div class=\\\"fr-d\\\">ADDED requirements</div></div>\" +"
+    ],
+    [
+      "          '<div class=\"pm-c\" style=\"margin-top:6px\"><code>proposal.md</code> · таблица расхождений</div>' +",
+      "          \"<div class=\\\"pm-c\\\" style=\\\"margin-top:6px\\\"><code>proposal.md</code> · Discrepancy table</div>\" +"
+    ],
+    [
+      "          '<div class=\"tb\"><div class=\"th\">ТЗ</div><div class=\"th\">Confluence</div><div class=\"th\">наблюдения</div><div class=\"th\">решение</div>' +",
+      "          \"<div class=\\\"tb\\\"><div class=\\\"th\\\">Requirements</div><div class=\\\"th\\\">Confluence</div><div class=\\\"th\\\">Observations</div><div class=\\\"th\\\">Decision</div>\" +"
+    ],
+    [
+      "          '<div>ФТ-7: без ограничений</div><div>комментарий: минимум 10&nbsp;000&nbsp;₽</div><div>считается и 500&nbsp;₽</div><div class=\"q\">?</div></div>' });",
+      "          \"<div>FR-7: No limit</div><div>Comment: ₽10,000 minimum</div><div>₽500 works</div><div class=\\\"q\\\">?</div></div>\" });"
+    ],
+    [
+      "        read(\"Результат proposal.md предложение\", T_P - 0.1, DUR); read(\"tasks.md задачи\", T_T, DUR);",
+      "        read(\"Result: proposal.md, proposal\", T_P - 0.1, DUR); read(\"tasks.md, tasks\", T_T, DUR);"
+    ],
+    [
+      "        read(\"specs компонент spec.md новые требования ADDED\", T_S, DUR);",
+      "        read(\"specs component spec.md, ADDED requirements\", T_S, DUR);"
+    ],
+    [
+      "        read(\"proposal.md таблица расхождений ТЗ Confluence наблюдения решение ФТ-7 без ограничений комментарий минимум 10 000 ₽ считается и 500 ₽\", T_TB, DUR);",
+      "        read(\"proposal.md discrepancy table. Requirements: no limits. Confluence comment: ₽10,000 minimum. Observed: ₽500 works.\", T_TB, DUR);"
+    ],
+    [
+      "        const rd = Kit.aside(S, { parent: s1, x: 96, y: 728, w: 1728, h: 88, tail: false, html: \"модель сама решила расхождение или исправила дефект → вернуть к исходникам\" });",
+      "        const rd = Kit.aside(S, { parent: s1, x: 96, y: 728, w: 1728, h: 88, tail: false, html: \"If the model resolves a discrepancy or fixes a defect, return to the sources\" });"
+    ],
+    [
+      "        read(\"модель сама решила расхождение или исправила дефект вернуть к исходникам\", t(\"Если модель\"), DUR);",
+      "        read(\"If the model resolves a discrepancy or fixes a defect, return to the sources\", t(\"Если модель\"), DUR);"
+    ]
+  ],
+  "compositions/scene-05.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Шесть расхождений\", step: 5, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Six Discrepancies\", step: 5, duration: DUR,"
+    ],
+    [
+      "        const lA = document.createElement(\"div\"); lA.className = \"lbl acc\"; lA.style.left = \"96px\"; lA.style.top = \"205px\"; lA.textContent = \"Четыре правила\";",
+      "        const lA = document.createElement(\"div\"); lA.className = \"lbl acc\"; lA.style.left = \"96px\"; lA.style.top = \"205px\"; lA.textContent = \"Four Rules\";"
+    ],
+    [
+      "          { tx: \"Сначала зафиксируйте проверенное поведение продукта.\", at: t(\"Сначала\") },",
+      "          { tx: \"Start with verified product behavior.\", at: t(\"Сначала\") },"
+    ],
+    [
+      "          { tx: \"Из документов выбирайте последнее датированное решение, а не просто страницу с более новой датой изменения.\", at: t(\"Из документов\") },",
+      "          { tx: \"Use the latest dated decision. A newer page edit alone proves nothing.\", at: t(\"Из документов\") },"
+    ],
+    [
+      "          { tx: \"Комментарий — не решение, пока договорённость не попала в текст страницы или в продукт.\", at: t(\"Комментарий\") },",
+      "          { tx: \"Treat a comment as a decision once it appears on the page or in the product.\", at: t(\"Комментарий\") },"
+    ],
+    [
+      "          { tx: \"Если источники не позволяют решить, запишите открытый вопрос владельцу продукта.\", at: t(\"Если источники\") },",
+      "          { tx: \"Ask the product owner where sources disagree.\", at: t(\"Если источники\") },"
+    ],
+    [
+      "        const lB = document.createElement(\"div\"); lB.className = \"lbl\"; lB.style.left = \"96px\"; lB.style.top = \"205px\"; lB.style.fontSize = \"46px\"; lB.textContent = \"Минимальная сумма\";",
+      "        const lB = document.createElement(\"div\"); lB.className = \"lbl\"; lB.style.left = \"96px\"; lB.style.top = \"205px\"; lB.style.fontSize = \"46px\"; lB.textContent = \"Minimum Amount\";"
+    ],
+    [
+      "          { h: \"ТЗ\", v: \"ФТ-7: минимальная и максимальная сумма не ограничиваются\", at: t(\"задание\"), cls: \"\" },",
+      "          { h: \"Requirements\", v: \"FR-7: No minimum or maximum amount\", at: t(\"задание\"), cls: \"\" },"
+    ],
+    [
+      "          { h: \"Confluence\", v: \"Текст: сумма не ограничена; комментарий 14.03.2023: «договорились: минимум 10 000 ₽» — в текст не внесён\", at: t(\"комментарий обещает\"), cls: \"\" },",
+      "          { h: \"Confluence\", v: \"Page: no limits. 14 Mar 2023 comment agrees on ₽10,000 as the minimum. Page unchanged.\", at: t(\"комментарий обещает\"), cls: \"\" },"
+    ],
+    [
+      "          { h: \"Наблюдения\", v: \"Минимум не проверяется: считаются и 500 ₽, и 5 000 000 000 ₽\", at: t(\"экран считает\"), cls: \"\" },",
+      "          { h: \"Observations\", v: \"Both ₽500 and ₽5,000,000,000 calculate successfully\", at: t(\"экран считает\"), cls: \"\" },"
+    ],
+    [
+      "          { h: \"Пишем\", v: \"Требование «Сумма без ограничений»; минимум — вход следующего изменения\", at: t(\"Пишем\") - 0.1, cls: \"ok\" },",
+      "          { h: \"Record\", v: \"No amount limits. Set minimum separately.\", at: t(\"Пишем\") - 0.1, cls: \"ok\" },"
+    ],
+    [
+      "          html: '<div class=\"why\"><b>Правило 3</b><span>комментарий — не решение, пока не попал в текст страницы или в продукт</span></div>' });",
+      "          html: \"<div class=\\\"why\\\"><b>Rule 3</b><span>A comment becomes a decision once the page or product reflects it</span></div>\" });"
+    ],
+    [
+      "        read(\"Правило 3 комментарий — не решение, пока не попал в текст страницы или в продукт\", T_WHY, T_OUT2);",
+      "        read(\"Rule 3: A comment becomes a decision once the page or product reflects it\", T_WHY, T_OUT2);"
+    ],
+    [
+      "          html: '<div class=\"rw\"><div class=\"m\"><span class=\"tg\">Ошибка:</span> общее сообщение, прежний результат остаётся</div><div class=\"d\">известный дефект, исправит отдельное изменение</div></div>' });",
+      "          html: \"<div class=\\\"rw\\\"><div class=\\\"m\\\"><span class=\\\"tg\\\">Error:</span> Generic message, previous result stays</div><div class=\\\"d\\\">Known defect. Fix it in a separate change.</div></div>\" });"
+    ],
+    [
+      "        read(\"Ошибка: общее сообщение, прежний результат остаётся\", T_R1, DUR);",
+      "        read(\"Error: generic message, previous result stays\", T_R1, DUR);"
+    ],
+    [
+      "        read(\"известный дефект, исправит отдельное изменение\", T_D, DUR);",
+      "        read(\"Known defect. Fix it in a separate change.\", T_D, DUR);"
+    ],
+    [
+      "          html: '<div class=\"rw\"><div class=\"m\"><span class=\"tg q\">Назначение калькулятора:</span> открытый вопрос владельцу продукта</div></div>' });",
+      "          html: \"<div class=\\\"rw\\\"><div class=\\\"m\\\"><span class=\\\"tg q\\\">Calculator purpose:</span> Open question for the product owner</div></div>\" });"
+    ],
+    [
+      "        read(\"Назначение калькулятора: открытый вопрос владельцу продукта\", T_R2, DUR);",
+      "        read(\"Calculator purpose: open question for the product owner\", T_R2, DUR);"
+    ],
+    [
+      "          html: '<div class=\"more\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"' + OK + '\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M7.5 12.5l3 3 6-7\"/></svg><span>ещё три расхождения — срок, начальные значения, браузеры — по тем же правилам</span></div>' });",
+      "          html: '<div class=\"more\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"' + OK + \"\\\" stroke-width=\\\"2.4\\\" stroke-linecap=\\\"round\\\" stroke-linejoin=\\\"round\\\"><circle cx=\\\"12\\\" cy=\\\"12\\\" r=\\\"10\\\"/><path d=\\\"M7.5 12.5l3 3 6-7\\\"/></svg><span>Apply the same rules to term, defaults and browsers</span></div>\" });"
+    ],
+    [
+      "        read(\"ещё три расхождения — срок, начальные значения, браузеры — по тем же правилам\", T_MORE, DUR);",
+      "        read(\"Apply the same rules to term, defaults and browsers\", T_MORE, DUR);"
+    ]
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "compositions/scene-t5.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 5\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 5\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Вопросы модели\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Model Questions\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Сверка, вопросы, подтверждение\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Check, Ask, Confirm\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t6.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 6\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 6\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Изменение\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Change\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Файлы изменения\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Change Files\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t7.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 7\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 7\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Проверка и одобрение\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Review and Approval\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Модель, затем люди\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Model, Then People\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t8.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 8\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 8\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Сохранить и передать\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Save and Hand Off\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Запрос в выданную базу\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Merge Request to Assigned Base\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "kit/kit.js": [
+    [
+      "${total} частей",
+      "${total} Parts"
+    ],
+    [
+      "<b>Готово</b>",
+      "<b>Complete</b>"
+    ],
+    [
+      "Часть ${n}",
+      "Part ${n}"
+    ],
+    [
+      "На компьютере",
+      "On Your Computer"
+    ],
+    [
+      "В GitLab",
+      "In GitLab"
+    ],
+    [
+      "последний шаг",
+      "Last Step"
+    ],
+    [
+      "осталось ${total - n}",
+      "${total - n} left"
+    ],
+    [
+      "Шаг ${n}",
+      "Step ${n}"
+    ],
+    [
+      "${total} шагов в двух частях",
+      "${total} Steps in Two Parts"
+    ],
+    [
+      "Часть ${p.n}",
+      "Part ${p.n}"
+    ]
+  ],
+  "index.html": [
+    [
+      "{\"0m\":{\"n\":\"0m\",\"duration\":9.6,\"chapter\":\"Зачем это нужно\",\"step\":null,\"title\":\"Карта маршрута\",\"audio\":\"assets/vo/scene-0m.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":8.08},\"00\":{\"n\":0,\"duration\":28.8,\"chapter\":\"Зачем это нужно\",\"step\":null,\"title\":\"Зачем это нужно\",\"audio\":\"assets/vo/scene-0.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":27.28},\"0b\":{\"n\":\"0b\",\"duration\":21.5,\"chapter\":\"Как меняется процесс\",\"step\":null,\"title\":\"Как меняется процесс\",\"audio\":\"assets/vo/scene-0b.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":19.92},\"t1\":{\"id\":\"t1\",\"kind\":\"title\",\"of\":1,\"overlay\":true,\"duration\":2,\"chapter\":\"Карта метарепозитория\",\"step\":1,\"title\":\"Карта метарепозитория\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":8}},\"01\":{\"n\":1,\"duration\":22.1,\"chapter\":\"Карта метарепозитория\",\"step\":1,\"title\":\"Карта метарепозитория\",\"audio\":\"assets/vo/scene-1.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":20},\"t2\":{\"id\":\"t2\",\"kind\":\"title\",\"of\":2,\"overlay\":true,\"duration\":2,\"chapter\":\"Форк и выданная ветка\",\"step\":2,\"title\":\"Форк и выданная ветка\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":8}},\"02\":{\"n\":2,\"duration\":20.2,\"chapter\":\"Форк и выданная ветка\",\"step\":2,\"title\":\"Форк и выданная ветка\",\"audio\":\"assets/vo/scene-2.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":18.12},\"t3\":{\"id\":\"t3\",\"kind\":\"title\",\"of\":3,\"overlay\":true,\"duration\":2,\"chapter\":\"Подготовка и своя ветка\",\"step\":3,\"title\":\"Подготовка и своя ветка\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":8}},\"03\":{\"n\":3,\"duration\":18.4,\"chapter\":\"Подготовка и своя ветка\",\"step\":3,\"title\":\"Подготовка и своя ветка\",\"audio\":\"assets/vo/scene-3.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":16.31},\"t4\":{\"id\":\"t4\",\"kind\":\"title\",\"of\":4,\"overlay\":true,\"duration\":2,\"chapter\":\"Задача в Jira\",\"step\":4,\"title\":\"Задача в Jira\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":8}},\"04\":{\"n\":4,\"duration\":11.5,\"chapter\":\"Задача в Jira\",\"step\":4,\"title\":\"Задача в Jira\",\"audio\":\"assets/vo/scene-4.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":9.41},\"t5\":{\"id\":\"t5\",\"kind\":\"title\",\"of\":5,\"overlay\":true,\"duration\":2,\"chapter\":\"Вопросы модели\",\"step\":5,\"title\":\"Вопросы модели\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":8}},\"05\":{\"n\":5,\"duration\":35.9,\"chapter\":\"Вопросы модели\",\"step\":5,\"title\":\"Вопросы модели\",\"audio\":\"assets/vo/scene-5.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":33.86},\"t6\":{\"id\":\"t6\",\"kind\":\"title\",\"of\":6,\"overlay\":true,\"duration\":2,\"chapter\":\"Изменение\",\"step\":6,\"title\":\"Изменение\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":8}},\"06\":{\"n\":6,\"duration\":19.5,\"chapter\":\"Изменение\",\"step\":6,\"title\":\"Изменение\",\"audio\":\"assets/vo/scene-6.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":17.47},\"t7\":{\"id\":\"t7\",\"kind\":\"title\",\"of\":7,\"overlay\":true,\"duration\":2,\"chapter\":\"Проверка и одобрение\",\"step\":7,\"title\":\"Проверка и одобрение\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":8}},\"07\":{\"n\":7,\"duration\":60.4,\"chapter\":\"Проверка и одобрение\",\"step\":7,\"title\":\"Проверка и одобрение\",\"audio\":\"assets/vo/scene-7.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":58.32},\"t8\":{\"id\":\"t8\",\"kind\":\"title\",\"of\":8,\"overlay\":true,\"duration\":2,\"chapter\":\"Сохранить и передать\",\"step\":8,\"title\":\"Сохранить и передать\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":8}},\"08\":{\"n\":8,\"duration\":32.2,\"chapter\":\"Сохранить и передать\",\"step\":8,\"title\":\"Сохранить и передать\",\"audio\":\"assets/vo/scene-8.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":30.15},\"09\":{\"n\":9,\"duration\":24.6,\"chapter\":\"Что дальше\",\"step\":null,\"title\":\"Что дальше\",\"audio\":\"assets/vo/scene-9.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":21.5}}",
+      "{\"0m\":{\"n\":\"0m\",\"duration\":9.6,\"chapter\":\"Why It Matters\",\"step\":null,\"title\":\"Course Route\",\"audio\":\"assets/vo/scene-0m.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":8.08},\"00\":{\"n\":0,\"duration\":28.8,\"chapter\":\"Why It Matters\",\"step\":null,\"title\":\"Why It Matters\",\"audio\":\"assets/vo/scene-0.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":27.28},\"0b\":{\"n\":\"0b\",\"duration\":21.5,\"chapter\":\"How the Process Changes\",\"step\":null,\"title\":\"How the Process Changes\",\"audio\":\"assets/vo/scene-0b.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":19.92},\"t1\":{\"id\":\"t1\",\"kind\":\"title\",\"of\":1,\"overlay\":true,\"duration\":2,\"chapter\":\"Meta-repository Map\",\"step\":1,\"title\":\"Meta-repository Map\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":8}},\"01\":{\"n\":1,\"duration\":22.1,\"chapter\":\"Meta-repository Map\",\"step\":1,\"title\":\"Meta-repository Map\",\"audio\":\"assets/vo/scene-1.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":20},\"t2\":{\"id\":\"t2\",\"kind\":\"title\",\"of\":2,\"overlay\":true,\"duration\":2,\"chapter\":\"Fork and Assigned Branch\",\"step\":2,\"title\":\"Fork and Assigned Branch\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":8}},\"02\":{\"n\":2,\"duration\":20.2,\"chapter\":\"Fork and Assigned Branch\",\"step\":2,\"title\":\"Fork and Assigned Branch\",\"audio\":\"assets/vo/scene-2.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":18.12},\"t3\":{\"id\":\"t3\",\"kind\":\"title\",\"of\":3,\"overlay\":true,\"duration\":2,\"chapter\":\"Setup and Your Branch\",\"step\":3,\"title\":\"Setup and Your Branch\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":8}},\"03\":{\"n\":3,\"duration\":18.4,\"chapter\":\"Setup and Your Branch\",\"step\":3,\"title\":\"Setup and Your Branch\",\"audio\":\"assets/vo/scene-3.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":16.31},\"t4\":{\"id\":\"t4\",\"kind\":\"title\",\"of\":4,\"overlay\":true,\"duration\":2,\"chapter\":\"Jira Issue\",\"step\":4,\"title\":\"Jira Issue\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":8}},\"04\":{\"n\":4,\"duration\":11.5,\"chapter\":\"Jira Issue\",\"step\":4,\"title\":\"Jira Issue\",\"audio\":\"assets/vo/scene-4.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":9.41},\"t5\":{\"id\":\"t5\",\"kind\":\"title\",\"of\":5,\"overlay\":true,\"duration\":2,\"chapter\":\"Model Questions\",\"step\":5,\"title\":\"Model Questions\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":8}},\"05\":{\"n\":5,\"duration\":35.9,\"chapter\":\"Model Questions\",\"step\":5,\"title\":\"Model Questions\",\"audio\":\"assets/vo/scene-5.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":33.86},\"t6\":{\"id\":\"t6\",\"kind\":\"title\",\"of\":6,\"overlay\":true,\"duration\":2,\"chapter\":\"Change\",\"step\":6,\"title\":\"Change\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":8}},\"06\":{\"n\":6,\"duration\":19.5,\"chapter\":\"Change\",\"step\":6,\"title\":\"Change\",\"audio\":\"assets/vo/scene-6.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":17.47},\"t7\":{\"id\":\"t7\",\"kind\":\"title\",\"of\":7,\"overlay\":true,\"duration\":2,\"chapter\":\"Review and Approval\",\"step\":7,\"title\":\"Review and Approval\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":8}},\"07\":{\"n\":7,\"duration\":60.4,\"chapter\":\"Review and Approval\",\"step\":7,\"title\":\"Review and Approval\",\"audio\":\"assets/vo/scene-7.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":58.32},\"t8\":{\"id\":\"t8\",\"kind\":\"title\",\"of\":8,\"overlay\":true,\"duration\":2,\"chapter\":\"Save and Hand Off\",\"step\":8,\"title\":\"Save and Hand Off\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":8}},\"08\":{\"n\":8,\"duration\":32.2,\"chapter\":\"Save and Hand Off\",\"step\":8,\"title\":\"Save and Hand Off\",\"audio\":\"assets/vo/scene-8.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":30.15},\"09\":{\"n\":9,\"duration\":24.6,\"chapter\":\"What’s Next\",\"step\":null,\"title\":\"What’s Next\",\"audio\":\"assets/vo/scene-9.mp3\",\"header\":{\"mode\":\"parts\",\"total\":8},\"audioDuration\":21.5}}"
+    ]
+  ]
+}

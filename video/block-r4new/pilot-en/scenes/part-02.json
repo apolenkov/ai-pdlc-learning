@@ -1,0 +1,182 @@
+{
+  "compositions/scene-03.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 6 }, chapter: \"Окружение с моделью\", step: 3, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 6 }, chapter: \"Model Environment\", step: 3, duration: DUR,"
+    ],
+    [
+      "          html: '<div class=\"cm\"><div class=\"cm-l1\"><span class=\"cm-tag\">терминал</span><span class=\"cm-cmd\">openspec init --tools kilocode --scope project --language ru --no-animation .</span></div>' +",
+      "          html: \"<div class=\\\"cm\\\"><div class=\\\"cm-l1\\\"><span class=\\\"cm-tag\\\">Terminal</span><span class=\\\"cm-cmd\\\">openspec init --tools kilocode --scope project --language ru --no-animation .</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"cm-l2\"><span class=\"cm-lab\">создаёт</span><span class=\"cm-ch c1\">openspec/config.yaml</span><span class=\"cm-ch c2\">openspec/specs/</span><span class=\"cm-ch c3\">openspec/changes/archive/</span></div></div>' });",
+      "            \"<div class=\\\"cm-l2\\\"><span class=\\\"cm-lab\\\">Creates</span><span class=\\\"cm-ch c1\\\">openspec/config.yaml</span><span class=\\\"cm-ch c2\\\">openspec/specs/</span><span class=\\\"cm-ch c3\\\">openspec/changes/archive/</span></div></div>\" });"
+    ],
+    [
+      "        read(\"создаёт openspec/config.yaml\", T_CFG, DUR); read(\"openspec/specs/\", T_DIR, DUR); read(\"openspec/changes/archive/\", T_DIR + 0.2, DUR);",
+      "        read(\"Creates openspec/config.yaml\", T_CFG, DUR); read(\"openspec/specs/\", T_DIR, DUR); read(\"openspec/changes/archive/\", T_DIR + 0.2, DUR);"
+    ],
+    [
+      "          html: '<div class=\"rq\"><span class=\"p1\">запрос модели</span><span class=\"a\">→</span><span class=\"p2\">черновики на проверку</span></div>' });",
+      "          html: \"<div class=\\\"rq\\\"><span class=\\\"p1\\\">Model prompt</span><span class=\\\"a\\\">→</span><span class=\\\"p2\\\">Drafts for review</span></div>\" });"
+    ],
+    [
+      "        read(\"запрос модели\", T_RQ + 0.1, DUR); read(\"черновики на проверку\", t(\"готовит\"), DUR);",
+      "        read(\"Model prompt\", T_RQ + 0.1, DUR); read(\"Drafts for review\", t(\"готовит\"), DUR);"
+    ],
+    [
+      "          { fn: \"README.md\", role: \"описание продукта\", at: t(\"описание\"), who: \"владелец продукта\", verb: \"утверждает\", wat: t(\"Владелец\") },",
+      "          { fn: \"README.md\", role: \"Product description\", at: t(\"описание\"), who: \"product owner\", verb: \"Approves\", wat: t(\"Владелец\") },"
+    ],
+    [
+      "          { fn: \"CONTEXT.md\", role: \"словарь терминов\", at: t(\"словарь\"), who: \"аналитик\", verb: \"сверяет\", wat: t(\"аналитик\") },",
+      "          { fn: \"CONTEXT.md\", role: \"Glossary\", at: t(\"словарь\"), who: \"analyst\", verb: \"Checks\", wat: t(\"аналитик\") },"
+    ],
+    [
+      "          { fn: \"AGENTS.md\", role: \"правила для модели\", at: t(\"правила\"), who: \"техлид\", verb: \"утверждает\", wat: t(\"техлид\") },",
+      "          { fn: \"AGENTS.md\", role: \"Model rules\", at: t(\"правила\"), who: \"Tech lead\", verb: \"Approves\", wat: t(\"техлид\") },"
+    ],
+    [
+      "          { fn: \"intent-template.md\", role: \"шаблон замысла\", at: t(\"шаблон\"), who: \"аналитик\", verb: \"сверяет\", wat: t(\"шаблона\") },",
+      "          { fn: \"intent-template.md\", role: \"Intent template\", at: t(\"шаблон\"), who: \"analyst\", verb: \"Checks\", wat: t(\"шаблона\") },"
+    ],
+    [
+      "          html: '<div class=\"bt\"><span style=\"color:' + ACC + '\">' + Kit.icons.commit + \"</span><span>коммит: окружение</span></div>\" });",
+      "          html: '<div class=\"bt\"><span style=\"color:' + ACC + '\">' + Kit.icons.commit + \"</span><span>Commit: environment</span></div>\" });"
+    ],
+    [
+      "        read(\"коммит: окружение\", T_C, DUR);",
+      "        read(\"Commit: environment\", T_C, DUR);"
+    ],
+    [
+      "          html: '<div class=\"bt\"><span style=\"color:' + OK + '\">' + Kit.icons.check + \"</span><span>требований нет</span></div>\" });",
+      "          html: '<div class=\"bt\"><span style=\"color:' + OK + '\">' + Kit.icons.check + \"</span><span>No requirements yet</span></div>\" });"
+    ],
+    [
+      "        read(\"требований нет\", T_N, DUR);",
+      "        read(\"No requirements yet\", T_N, DUR);"
+    ]
+  ],
+  "compositions/scene-04.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 6 }, chapter: \"Замысел и первое изменение\", step: 4, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 6 }, chapter: \"Intent and First Change\", step: 4, duration: DUR,"
+    ],
+    [
+      "          \"Люди, которые выбирают кредит, хотят оценить ежемесячный платёж. Калькулятора ещё нет: чтобы оценить платёж, человеку приходится считать самостоятельно.\",",
+      "          \"People comparing loans need to estimate monthly payments. Without a calculator, they work it out themselves.\","
+    ],
+    [
+      "          \"Кредитный калькулятор: человек вводит сумму кредита, годовую ставку и срок в месяцах и получает ежемесячный платёж.\",",
+      "          \"Loan calculator: enter an amount, annual rate and term in months to get the monthly payment.\","
+    ],
+    [
+      "          \"Не вводим ограничения суммы и срока. Ничего не храним. Комиссии, страховки, график и досрочное погашение — за рамками первого изменения.\",",
+      "          \"No amount or term limits. No storage. Fees, insurance, schedule and early repayment are out of scope.\","
+    ],
+    [
+      "          \"При сумме 120 000 ₽, ставке 0% и сроке 12 месяцев платёж составит 10 000 ₽. При сумме 10 001 ₽, ставке 0% и сроке 2 месяца платёж составит 5 001 ₽. Платёж показываем в целых рублях.\",",
+      "          \"At ₽120,000, 0%, 12 months, the payment is ₽10,000. At ₽10,001, 0%, 2 months, it is ₽5,001. Show whole rubles.\","
+    ],
+    [
+      "          \"На первом изменении открытых вопросов нет.\",",
+      "          \"No open questions for the first change.\","
+    ],
+    [
+      "          \"# Замысел 0: нужен калькулятор ежемесячного платежа\", \"\",",
+      "          \"# Intent 0: Monthly payment calculator\", \"\","
+    ],
+    [
+      "          \"Автор: владелец продукта\", \"Владелец решения: владелец продукта\", \"Состояние: черновик\", \"Источник: запрос владельца продукта\", \"\",",
+      "          \"Author: Product owner\", \"Decision owner: product owner\", \"Status: draft\", \"Source: Product owner request\", \"\","
+    ],
+    [
+      "          \"## Проблема\", { t: BODY[0], add: true }, { t: \"\", add: true },",
+      "          \"## Problem\", { t: BODY[0], add: true }, { t: \"\", add: true },"
+    ],
+    [
+      "          \"## Результат\", { t: BODY[1], add: true }, { t: \"\", add: true },",
+      "          \"## Outcome\", { t: BODY[1], add: true }, { t: \"\", add: true },"
+    ],
+    [
+      "          \"## Границы\", { t: BODY[2], add: true }, { t: \"\", add: true },",
+      "          \"## Scope\", { t: BODY[2], add: true }, { t: \"\", add: true },"
+    ],
+    [
+      "          \"## Признаки успеха\", { t: BODY[3], add: true }, { t: \"\", add: true },",
+      "          \"## Success criteria\", { t: BODY[3], add: true }, { t: \"\", add: true },"
+    ],
+    [
+      "          \"## Открытые вопросы\", { t: BODY[4], add: true },",
+      "          \"## Open Questions\", { t: BODY[4], add: true },"
+    ],
+    [
+      "        read(\"Автор владелец продукта Владелец решения владелец продукта Состояние черновик Источник запрос владельца продукта\", T_ED + 0.5, DUR, 0.6);",
+      "        read(\"Author and decision owner: product owner. Status: draft. Source: product owner request.\", T_ED + 0.5, DUR, 0.6);"
+    ],
+    [
+      "            '<div class=\"qa-p q\"><span class=\"ic\">?</span><span>вопросы модели</span></div><div class=\"qa-ar\">↓</div>' +",
+      "            \"<div class=\\\"qa-p q\\\"><span class=\\\"ic\\\">?</span><span>Model asks</span></div><div class=\\\"qa-ar\\\">↓</div>\" +"
+    ],
+    [
+      "            '<div class=\"qa-p a\"><span class=\"ic\">' + Kit.icons.check + '</span><span>ответы владельца продукта</span></div><div class=\"qa-ar\">↓</div>' +",
+      "            '<div class=\"qa-p a\"><span class=\"ic\">' + Kit.icons.check + \"</span><span>Product owner answers</span></div><div class=\\\"qa-ar\\\">↓</div>\" +"
+    ],
+    [
+      "        read(\"вопросы модели\", T_Q + 0.2, T_G1_OUT); read(\"ответы владельца продукта\", T_A, T_G1_OUT); read(\"proposal.md\", T_F, T_G1_OUT);",
+      "        read(\"Model asks\", T_Q + 0.2, T_G1_OUT); read(\"Product owner answers\", T_A, T_G1_OUT); read(\"proposal.md\", T_F, T_G1_OUT);"
+    ],
+    [
+      "            '<div class=\"tb-r r1\"><div class=\"lab\">начальные значения</div><div class=\"val\"><i class=\"a\">3 000 000 ₽</i><i>·</i><i class=\"b\">16%</i><i>·</i><i class=\"c\">240 мес</i></div><div class=\"sub\">платёж — целые рубли</div></div>' +",
+      "            \"<div class=\\\"tb-r r1\\\"><div class=\\\"lab\\\">Defaults</div><div class=\\\"val\\\"><i class=\\\"a\\\">₽3,000,000</i><i>·</i><i class=\\\"b\\\">16%</i><i>·</i><i class=\\\"c\\\">240 mo</i></div><div class=\\\"sub\\\">Payment in whole rubles</div></div>\" +"
+    ],
+    [
+      "            '<div class=\"tb-r r2\"><div class=\"val\"><i class=\"a\">120 000 ₽</i><i>/</i><i class=\"b\">0%</i><i>/</i><i class=\"c\">12 мес</i></div><div class=\"res\">→ 10 000 ₽</div></div>' +",
+      "            \"<div class=\\\"tb-r r2\\\"><div class=\\\"val\\\"><i class=\\\"a\\\">₽120,000</i><i>/</i><i class=\\\"b\\\">0%</i><i>/</i><i class=\\\"c\\\">12 mo</i></div><div class=\\\"res\\\">→ ₽10,000</div></div>\" +"
+    ],
+    [
+      "            '<div class=\"tb-r r3\"><div class=\"val\"><i class=\"a\">10 001 ₽</i><i>/</i><i class=\"b\">0%</i><i>/</i><i class=\"c\">2 мес</i></div><div class=\"res\">→ 5 001 ₽ · последний платёж округлён</div></div>' +",
+      "            \"<div class=\\\"tb-r r3\\\"><div class=\\\"val\\\"><i class=\\\"a\\\">₽10,001</i><i>/</i><i class=\\\"b\\\">0%</i><i>/</i><i class=\\\"c\\\">2 mo</i></div><div class=\\\"res\\\">→ ₽5,001 · Last payment rounded</div></div>\" +"
+    ],
+    [
+      "            '<div class=\"tb-note\">ответы владельца продукта, не наблюдения</div></div>' });",
+      "            \"<div class=\\\"tb-note\\\">Source: Product owner answers</div></div>\" });"
+    ],
+    [
+      "        read(\"начальные значения 3 000 000 ₽ 16% 240 мес\", T_TB + 0.1, T_TB_OUT); read(\"платёж — целые рубли\", t(\"платёж\"), T_TB_OUT);",
+      "        read(\"Defaults: ₽3,000,000, 16%, 240 months\", T_TB + 0.1, T_TB_OUT); read(\"Payment in whole rubles\", t(\"платёж\"), T_TB_OUT);"
+    ],
+    [
+      "        read(\"120 000 ₽ 0% 12 мес 10 000 ₽\", t(\"десять тысяч\"), T_TB_OUT); read(\"10 001 ₽ 0% 2 мес 5 001 ₽\", t(\"пять тысяч\"), T_TB_OUT);",
+      "        read(\"₽120,000, 0%, 12 months → ₽10,000\", t(\"десять тысяч\"), T_TB_OUT); read(\"₽10,001, 0%, 2 months → ₽5,001\", t(\"пять тысяч\"), T_TB_OUT);"
+    ],
+    [
+      "        read(\"ответы владельца продукта, не наблюдения\", t(\"Это ответы\"), T_TB_OUT);",
+      "        read(\"Source: product owner answers\", t(\"Это ответы\"), T_TB_OUT);"
+    ],
+    [
+      "          html: '<div class=\"op\"><div class=\"op-h\"><span class=\"ic\">?</span><span>открытый вопрос</span></div><div class=\"op-t\">модель не решает сама</div></div>' });",
+      "          html: \"<div class=\\\"op\\\"><div class=\\\"op-h\\\"><span class=\\\"ic\\\">?</span><span>Open question</span></div><div class=\\\"op-t\\\">The owner decides</div></div>\" });"
+    ],
+    [
+      "        read(\"открытый вопрос\", T_OP, DUR); read(\"модель не решает сама\", t(\"модель не решает\"), DUR);",
+      "        read(\"Open question\", T_OP, DUR); read(\"The owner decides\", t(\"модель не решает\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"rs add\"><span class=\"tag\">ADDED</span><span class=\"tx\">только добавленные требования</span></div>' });",
+      "          html: \"<div class=\\\"rs add\\\"><span class=\\\"tag\\\">ADDED</span><span class=\\\"tx\\\">Only added requirements</span></div>\" });"
+    ],
+    [
+      "        read(\"ADDED только добавленные требования\", T_ADD + 0.1, DUR);",
+      "        read(\"ADDED requirements only\", T_ADD + 0.1, DUR);"
+    ],
+    [
+      "          html: '<div class=\"rs tsk\"><span class=\"tag\">tasks.md</span><span class=\"tx\">задачи реализации открыты</span></div>' });",
+      "          html: \"<div class=\\\"rs tsk\\\"><span class=\\\"tag\\\">tasks.md</span><span class=\\\"tx\\\">Implementation tasks are open</span></div>\" });"
+    ],
+    [
+      "        read(\"tasks.md задачи реализации открыты\", T_TSK + 0.1, DUR);",
+      "        read(\"tasks.md implementation tasks are open\", T_TSK + 0.1, DUR);"
+    ]
+  ]
+}

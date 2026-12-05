@@ -1,0 +1,224 @@
+{
+  "compositions/scene-07.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Проверка и одобрение\", step: 7, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Review and Approval\", step: 7, duration: DUR,"
+    ],
+    [
+      "          { cls: \"c1\", b: \"Модель готовит\", s: \"черновик изменения\", x: 96, at: t(\"черновика\") + 0.1, w: W1 },",
+      "          { cls: \"c1\", b: \"Model prepares\", s: \"Draft change\", x: 96, at: t(\"черновика\") + 0.1, w: W1 },"
+    ],
+    [
+      "          { cls: \"c2\", b: \"Независимая проверка\", s: \"только чтение и замечания\", x: 96 + W1 + GAP, at: t(\"только читает\"), w: W2 },",
+      "          { cls: \"c2\", b: \"Independent review\", s: \"Read and comment\", x: 96 + W1 + GAP, at: t(\"только читает\"), w: W2 },"
+    ],
+    [
+      "          { cls: \"c3\", b: \"Вы решаете\", s: \"принять или отклонить с причиной\", x: 96 + W1 + W2 + 2 * GAP, at: t(\"принимаете\") - 0.1, w: W3 },",
+      "          { cls: \"c3\", b: \"You decide\", s: \"Accept or reject with a reason\", x: 96 + W1 + W2 + 2 * GAP, at: t(\"принимаете\") - 0.1, w: W3 },"
+    ],
+    [
+      "          [\"«Второе ожидание 101 ₽ не заменено»\", \"Верно: принять, заменить ожиданием для 10 001 ₽.\", \"Ниже 10 000 ₽ расчёт запрещён. В коротком маршруте второго ожидания нет: такое замечание ложно. Сверяйте файлы.\"],",
+      "          [\"“The second ₽101 case is still there”\", \"Valid: Replace it with the ₽10,001 case.\", \"Below ₽10,000, calculation is blocked. The short route has no second case. Check the files.\"],"
+    ],
+    [
+      "          [\"«Что видит клиент, если система банка не ответила?»\", \"Открытый вопрос владельцу продукта…\", \"Замысел 2 об этом молчит. Пробел верный, но ответ модели сам по себе не решение.\"],",
+      "          [\"“What does the customer see if the bank system does not reply?”\", \"Open question for the product owner…\", \"Intent 2 leaves this open. The model found the gap. The product owner decides.\"],"
+    ],
+    [
+      "            \"<thead><tr><th>Замечание модели</th><th>Решение человека</th><th>Почему</th></tr></thead><tbody>\" +",
+      "            \"<thead><tr><th>Model finding</th><th>Human decision</th><th>Reason</th></tr></thead><tbody>\" +"
+    ],
+    [
+      "          html: '<div class=\"pl\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"' + ACC + '\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M6 6l12 12\"/></svg><span>Проверка моделью не считается одобрением человека</span></div>' });",
+      "          html: '<div class=\"pl\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"' + ACC + \"\\\" stroke-width=\\\"2.4\\\" stroke-linecap=\\\"round\\\" stroke-linejoin=\\\"round\\\"><circle cx=\\\"12\\\" cy=\\\"12\\\" r=\\\"10\\\"/><path d=\\\"M6 6l12 12\\\"/></svg><span>A person gives approval</span></div>\" });"
+    ],
+    [
+      "        read(\"Проверка моделью не считается одобрением человека\", T_NOT, DUR);",
+      "        read(\"A person gives approval\", T_NOT, DUR);"
+    ],
+    [
+      "          { rl: \"Владелец продукта\", tx: \"«это то, что я просил»\", at: t(\"владелец продукта\") },",
+      "          { rl: \"Product Owner\", tx: \"“That’s what I asked for”\", at: t(\"владелец продукта\") },"
+    ],
+    [
+      "          { rl: \"Аналитик\", tx: \"комментарий: смысл и полнота (не автор запроса)\", at: t(\"аналитик\") },",
+      "          { rl: \"Analyst\", tx: \"Reviews meaning and completeness\", at: t(\"аналитик\") },"
+    ],
+    [
+      "          { rl: \"Техлид\", tx: \"комментарий: реализуемость\", at: t(\"техлид\") },",
+      "          { rl: \"Tech Lead\", tx: \"Reviews feasibility\", at: t(\"техлид\") },"
+    ],
+    [
+      "          { rl: \"Архитектор\", tx: \"подключается по признакам или при споре; здесь признак — связь с системой банка\", at: t(\"Архитектор\") },",
+      "          { rl: \"Architect\", tx: \"Involve the architect for disputes or integrations like this one\", at: t(\"Архитектор\") },"
+    ],
+    [
+      "              '</div><div class=\"rl\">' + m.rl + '</div><div class=\"tx\">' + m.tx + \"</div>\" + (i === 0 ? '<span class=\"acc\">одобряет</span>' : \"\") + \"</div>\" });",
+      "              '</div><div class=\"rl\">' + m.rl + '</div><div class=\"tx\">' + m.tx + \"</div>\" + (i === 0 ? \"<span class=\\\"acc\\\">Approves</span>\" : \"\") + \"</div>\" });"
+    ],
+    [
+      "          html: '<div class=\"pl\" style=\"font-size:36px\"><span>Владелец продукта в нашем примере — владелец решения: одобрение даёт только он</span></div>' });",
+      "          html: \"<div class=\\\"pl\\\" style=\\\"font-size:36px\\\"><span>The product owner alone approves this change</span></div>\" });"
+    ],
+    [
+      "        read(\"Владелец продукта в нашем примере — владелец решения: одобрение даёт только он\", T_OWN, DUR);",
+      "        read(\"The product owner alone approves this change\", T_OWN, DUR);"
+    ],
+    [
+      "          html: '<div class=\"pl\" style=\"font-size:32px\"><span>Слияние — техлид. GitLab Community одобрения не проверяет: правило держит шаблон запроса</span></div>' });",
+      "          html: \"<div class=\\\"pl\\\" style=\\\"font-size:32px\\\"><span>The tech lead merges. In GitLab Community, the request template records the approval rule.</span></div>\" });"
+    ],
+    [
+      "        read(\"Слияние — техлид. GitLab Community одобрения не проверяет: правило держит шаблон запроса\", T_MRG, DUR);",
+      "        read(\"Tech lead merges. In GitLab Community, the request template records the approval rule.\", T_MRG, DUR);"
+    ]
+  ],
+  "compositions/scene-08.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Сохранить и передать\", step: 8, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Save and Hand Off\", step: 8, duration: DUR,"
+    ],
+    [
+      "          { nm: \"Строгая проверка изменения\", sub: \"в хранилище\", mono: false },",
+      "          { nm: \"Strict Change Check\", sub: \"In the repository\", mono: false },"
+    ],
+    [
+      "          { nm: \"Проверка проекта\", sub: \"npm run check\", mono: true },",
+      "          { nm: \"Project check\", sub: \"npm run check\", mono: true },"
+    ],
+    [
+      "          { nm: \"Проверка чистоты разницы\", sub: \"git diff --check\", mono: true },",
+      "          { nm: \"Review the diff\", sub: \"git diff --check\", mono: true },"
+    ],
+    [
+      "          html: '<div class=\"ck\"><div class=\"ttl8\">ТРИ ПРОВЕРКИ</div>' +",
+      "          html: \"<div class=\\\"ck\\\"><div class=\\\"ttl8\\\">THREE CHECKS</div>\" +"
+    ],
+    [
+      "          html: '<div class=\"mr\"><div class=\"hd\">Запрос на слияние (MR)</div><div class=\"ln\">' +",
+      "          html: \"<div class=\\\"mr\\\"><div class=\\\"hd\\\">Merge Request (MR)</div><div class=\\\"ln\\\">\" +"
+    ],
+    [
+      "        read(\"Запрос на слияние MR course LOGIN stage-4-amount-limits IMPORT_BASE_BRANCH main\", T_MR, T_OUT1);",
+      "        read(\"Merge request: course LOGIN stage-4-amount-limits to IMPORT_BASE_BRANCH\", T_MR, T_OUT1);"
+    ],
+    [
+      "          html: '<div class=\"pl8\">' + tick(ACC) + '<span>Одобрение — на последней версии; после правок — заново</span></div>' });",
+      "          html: '<div class=\"pl8\">' + tick(ACC) + \"<span>Approve the latest revision. Review again after edits.</span></div>\" });"
+    ],
+    [
+      "        read(\"Одобрение — на последней версии; после правок — заново\", T_IN2 + 0.15, DUR);",
+      "        read(\"Approve the latest revision. Review again after edits.\", T_IN2 + 0.15, DUR);"
+    ],
+    [
+      "          html: '<div class=\"tk\"><div class=\"ttl8\">ЗАДАЧА</div>' +",
+      "          html: \"<div class=\\\"tk\\\"><div class=\\\"ttl8\\\">ISSUE</div>\" +"
+    ],
+    [
+      "            '<div class=\"it i1\">' + tick(INFO) + '<span>ссылка на запрос</span></div>' +",
+      "            '<div class=\"it i1\">' + tick(INFO) + \"<span>Merge request link</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"it i2\">' + tick(INFO) + '<span>числа сценариев</span></div>' +",
+      "            '<div class=\"it i2\">' + tick(INFO) + \"<span>Scenario counts</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"it i3 no\">' + tick(OK) + '<span>реализация не выполнялась</span></div></div>' });",
+      "            '<div class=\"it i3 no\">' + tick(OK) + \"<span>Implementation pending</span></div></div>\" });"
+    ],
+    [
+      "        read(\"ссылка на запрос\", t(\"ссылку\"), DUR); read(\"числа сценариев\", t(\"числа\"), DUR); read(\"реализация не выполнялась\", t(\"реализация\"), DUR);",
+      "        read(\"Request link\", t(\"ссылку\"), DUR); read(\"Scenario counts\", t(\"числа\"), DUR); read(\"Implementation pending\", t(\"реализация\"), DUR);"
+    ],
+    [
+      "          { l: \"имя хранилища\", m: \"sdd-credit-calculator-product-meta\", at: T_MSG + 0.5 },",
+      "          { l: \"Repository name\", m: \"sdd-credit-calculator-product-meta\", at: T_MSG + 0.5 },"
+    ],
+    [
+      "          { l: \"путь папки требований\", at: T_MSG + 0.95 },",
+      "          { l: \"Requirements folder path\", at: T_MSG + 0.95 },"
+    ],
+    [
+      "          { l: \"номер версии планирования\", at: T_MSG + 1.4 },",
+      "          { l: \"Planning revision\", at: T_MSG + 1.4 },"
+    ],
+    [
+      "          { l: \"номер версии сервиса\", at: T_MSG + 1.85 },",
+      "          { l: \"Service revision\", at: T_MSG + 1.85 },"
+    ],
+    [
+      "          { l: \"список действующих изменений\", at: T_MSG + 2.3 },",
+      "          { l: \"List of active changes\", at: T_MSG + 2.3 },"
+    ],
+    [
+      "          html: '<div class=\"msg8\"><div class=\"hd\">Одно сообщение разработчику: пять полей</div>' +",
+      "          html: \"<div class=\\\"msg8\\\"><div class=\\\"hd\\\">One Developer Message: Five Fields</div>\" +"
+    ],
+    [
+      "        read(\"Одно сообщение разработчику: пять полей\", T_MSG + 0.2, DUR);",
+      "        read(\"One developer message, five fields\", T_MSG + 0.2, DUR);"
+    ]
+  ],
+  "compositions/scene-09.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Что дальше\", step: null, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"What’s Next\", step: null, duration: DUR,"
+    ],
+    [
+      "          { html: \"Форк\", at: t(\"форк\"), tick: S.end(\"форк\") },",
+      "          { html: \"Fork\", at: t(\"форк\"), tick: S.end(\"форк\") },"
+    ],
+    [
+      "          { html: \"Подготовленное окружение\", at: t(\"подготовленное\"), tick: S.end(\"окружение\") },",
+      "          { html: \"Prepared environment\", at: t(\"подготовленное\"), tick: S.end(\"окружение\") },"
+    ],
+    [
+      "          { html: \"Вопросы модели\", at: t(\"вопросы модели\"), tick: S.end(\"вопросы модели\") },",
+      "          { html: \"Model Questions\", at: t(\"вопросы модели\"), tick: S.end(\"вопросы модели\") },"
+    ],
+    [
+      "          { html: \"Независимая проверка\", at: t(\"независимая\"), tick: S.end(\"проверка\") },",
+      "          { html: \"Independent review\", at: t(\"независимая\"), tick: S.end(\"проверка\") },"
+    ],
+    [
+      "          { html: \"Одобрение\", at: t(\"одобрение людей\"), tick: S.end(\"людей\") },",
+      "          { html: \"Approval\", at: t(\"одобрение людей\"), tick: S.end(\"людей\") },"
+    ],
+    [
+      "          html: '<div class=\"out\"><div class=\"lab\">Выход анализа</div><div class=\"big\">принятое изменение</div><div class=\"cd\">limit-credit-amount</div><div class=\"by\">его подтверждает слитый запрос</div></div>' });",
+      "          html: \"<div class=\\\"out\\\"><div class=\\\"lab\\\">Analysis Outcome</div><div class=\\\"big\\\">Accepted change</div><div class=\\\"cd\\\">limit-credit-amount</div><div class=\\\"by\\\">Confirmed by the merged request</div></div>\" });"
+    ],
+    [
+      "        read(\"принятое изменение\", t(\"принятое\"), DUR); read(\"limit-credit-amount\", t(\"принятое\") + 0.5, DUR);",
+      "        read(\"Accepted change\", t(\"принятое\"), DUR); read(\"limit-credit-amount\", t(\"принятое\") + 0.5, DUR);"
+    ],
+    [
+      "        read(\"его подтверждает слитый запрос\", t(\"его подтверждает\"), DUR);",
+      "        read(\"Confirmed by the merged request\", t(\"его подтверждает\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"draft\"><span class=\"k\">Код</span><span>пока не менялся</span></div>' });",
+      "          html: \"<div class=\\\"draft\\\"><span class=\\\"k\\\">Code</span><span>Unchanged so far</span></div>\" });"
+    ],
+    [
+      "        read(\"Код пока не менялся\", T_CODE, DUR);",
+      "        read(\"Code unchanged so far\", T_CODE, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-next\"><div><div class=\"lab\">После шага 5</div><div class=\"nm\">Ветви 6а и 6б</div>' +",
+      "          html: \"<div class=\\\"sc-next\\\"><div><div class=\\\"lab\\\">After Step 5</div><div class=\\\"nm\\\">Paths 6a and 6b</div>\" +"
+    ],
+    [
+      "                '<div class=\"sb\">новый и действующий продукт; можно пройти обе</div></div>' +",
+      "                \"<div class=\\\"sb\\\">New and existing products. You can take both paths.</div></div>\" +"
+    ],
+    [
+      "        read(\"Ветви 6а и 6б\", t(\"ветви\") - 0.1, DUR);",
+      "        read(\"Paths 6a and 6b\", t(\"ветви\") - 0.1, DUR);"
+    ],
+    [
+      "        read(\"новый и действующий продукт; можно пройти обе\", t(\"новый и\"), DUR);",
+      "        read(\"New and existing products. You can take both paths.\", t(\"новый и\"), DUR);"
+    ]
+  ]
+}

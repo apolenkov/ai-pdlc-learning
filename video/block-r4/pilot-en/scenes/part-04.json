@@ -1,0 +1,172 @@
+{
+  "compositions/scene-0b.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Как меняется процесс\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"How the Process Changes\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const a = mkTile(top, '<div class=\"pr-t\">Учебная папка</div><div class=\"pr-c\">то, что вы правили раньше</div>');",
+      "        const a = mkTile(top, \"<div class=\\\"pr-t\\\">Training Folder</div><div class=\\\"pr-c\\\">What you edited earlier</div>\");"
+    ],
+    [
+      "        const b = mkTile(top, '<div class=\"pr-t\">Метарепозиторий продукта</div><div class=\"pr-c\">общая папка в Git: запросы, требования, правила для модели</div>');",
+      "        const b = mkTile(top, \"<div class=\\\"pr-t\\\">Product Meta-repository</div><div class=\\\"pr-c\\\">Shared Git folder for requests, requirements and model rules</div>\");"
+    ],
+    [
+      "        read(\"Учебная папка то, что вы правили раньше\", T_A, DUR);",
+      "        read(\"Training folder: what you edited earlier\", T_A, DUR);"
+    ],
+    [
+      "        read(\"Метарепозиторий продукта\", T_B - 0.3, DUR);",
+      "        read(\"Product Meta-repository\", T_B - 0.3, DUR);"
+    ],
+    [
+      "          [\"Модель\", \"черновик\", t(\"Модель готовит\"), t(\"независимая\") - 0.1],",
+      "          [\"Model\", \"draft\", t(\"Модель готовит\"), t(\"независимая\") - 0.1],"
+    ],
+    [
+      "          [\"Независимая проверка\", \"пробелы\", t(\"независимая\"), t(\"а решают\") - 0.1],",
+      "          [\"Independent review\", \"Gaps\", t(\"независимая\"), t(\"а решают\") - 0.1],"
+    ],
+    [
+      "          [\"Люди\", \"решают\", t(\"а решают\"), t(\"Кода здесь\") - 0.1],",
+      "          [\"People\", \"Decide\", t(\"а решают\"), t(\"Кода здесь\") - 0.1],"
+    ],
+    [
+      "        plate(\"pr-no\", 634, \"Здесь\", \"кода нет\", t(\"Кода здесь\"), \"Здесь кода нет\");",
+      "        plate(\"pr-no\", 634, \"Here\", \"No code\", t(\"Кода здесь\"), \"No code here\");"
+    ],
+    [
+      "        plate(\"pr-ok\", 732, \"На выходе\", \"принятое изменение лимита суммы\", t(\"На выходе\"), \"На выходе принятое изменение лимита суммы\");",
+      "        plate(\"pr-ok\", 732, \"Outcome\", \"Accepted amount-limit change\", t(\"На выходе\"), \"Outcome: accepted amount-limit change\");"
+    ]
+  ],
+  "compositions/scene-0m.html": [
+    [
+      "        const D = {\"version\":2,\"steps\":[{\"id\":\"0\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Зачем меняем процесс\",\"label\":\"Зачем меняем процесс\",\"group\":\"prep\"},{\"id\":\"0a\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Markdown, Git, GitLab\",\"label\":\"Markdown, Git, GitLab\",\"group\":\"prep\"},{\"id\":\"sdd\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"SDD и OpenSpec\",\"label\":\"SDD и OpenSpec\",\"group\":\"prep\"},{\"id\":\"metarepo\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Мета-репозиторий\",\"label\":\"Мета-репозиторий\",\"group\":\"prep\"},{\"id\":\"1\",\"num\":\"1\",\"code\":\"Шаг 1\",\"title\":\"Требования в Git\",\"label\":\"Требования в Git\",\"group\":\"practice\"},{\"id\":\"2\",\"num\":\"2\",\"code\":\"Шаг 2\",\"title\":\"Проверяем и согласуем\",\"label\":\"Проверяем и согласуем\",\"group\":\"practice\"},{\"id\":\"3\",\"num\":\"3\",\"code\":\"Шаг 3\",\"title\":\"Изменение в OpenSpec\",\"label\":\"Изменение в OpenSpec\",\"group\":\"practice\"},{\"id\":\"4-team\",\"num\":\"4\",\"code\":\"Шаг 4\",\"title\":\"Команда продукта\",\"label\":\"Команда продукта\",\"group\":\"practice\"},{\"id\":\"3-star\",\"num\":\"5\",\"code\":\"Шаг 5\",\"title\":\"Контекст продукта\",\"label\":\"Контекст продукта\",\"group\":\"practice\"},{\"id\":\"delivery\",\"num\":\"7\",\"code\":\"Шаг 7\",\"title\":\"Практикум разработки\",\"label\":\"Практикум разработки\",\"group\":\"after\"}],\"branches\":[{\"id\":\"4-new\",\"num\":\"6а\",\"code\":\"Шаг 6а\",\"title\":\"Начинаем требования для нового продукта\",\"label\":\"Начинаем требования для нового продукта\",\"group\":\"practice\",\"parent\":\"3-star\"},{\"id\":\"4-legacy\",\"num\":\"6б\",\"code\":\"Шаг 6б\",\"title\":\"Описываем действующий продукт\",\"label\":\"Описываем действующий продукт\",\"group\":\"practice\",\"parent\":\"3-star\"}],\"groups\":{\"prep\":\"Подготовка\",\"practice\":\"Шаги курса\",\"after\":\"Разработка\"},\"here\":\"3-star\",\"goal\":\"Принятое изменение в метарепозитории продукта\",\"goalAnchor\":\"Вы\"};",
+      "        const D = {\"version\":2,\"steps\":[{\"id\":\"0\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Why Change the Process\",\"label\":\"Why Change the Process\",\"group\":\"prep\"},{\"id\":\"0a\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Markdown, Git, GitLab\",\"label\":\"Markdown, Git, GitLab\",\"group\":\"prep\"},{\"id\":\"sdd\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"SDD and OpenSpec\",\"label\":\"SDD and OpenSpec\",\"group\":\"prep\"},{\"id\":\"metarepo\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Meta-repository\",\"label\":\"Meta-repository\",\"group\":\"prep\"},{\"id\":\"1\",\"num\":\"1\",\"code\":\"Step 1\",\"title\":\"Requirements in Git\",\"label\":\"Requirements in Git\",\"group\":\"practice\"},{\"id\":\"2\",\"num\":\"2\",\"code\":\"Step 2\",\"title\":\"Review and Approve\",\"label\":\"Review and Approve\",\"group\":\"practice\"},{\"id\":\"3\",\"num\":\"3\",\"code\":\"Step 3\",\"title\":\"Change in OpenSpec\",\"label\":\"Change in OpenSpec\",\"group\":\"practice\"},{\"id\":\"4-team\",\"num\":\"4\",\"code\":\"Step 4\",\"title\":\"Product Team\",\"label\":\"Product Team\",\"group\":\"practice\"},{\"id\":\"3-star\",\"num\":\"5\",\"code\":\"Step 5\",\"title\":\"Product Context\",\"label\":\"Product Context\",\"group\":\"practice\"},{\"id\":\"delivery\",\"num\":\"7\",\"code\":\"Step 7\",\"title\":\"Development Practice\",\"label\":\"Development Practice\",\"group\":\"after\"}],\"branches\":[{\"id\":\"4-new\",\"num\":\"6a\",\"code\":\"Step 6a\",\"title\":\"Start Requirements for a New Product\",\"label\":\"Start Requirements for a New Product\",\"group\":\"practice\",\"parent\":\"3-star\"},{\"id\":\"4-legacy\",\"num\":\"6b\",\"code\":\"Step 6b\",\"title\":\"Document an Existing Product\",\"label\":\"Document an Existing Product\",\"group\":\"practice\",\"parent\":\"3-star\"}],\"groups\":{\"prep\":\"Preparation\",\"practice\":\"Course Steps\",\"after\":\"Development\"},\"here\":\"3-star\",\"goal\":\"Accepted change in the product meta-repository\",\"goalAnchor\":\"Вы\"};"
+    ],
+    [
+      "        title.textContent = \"Маршрут курса\";",
+      "        title.textContent = \"Course Route\";"
+    ],
+    [
+      "          show(el(\"mp-grp\", g === \"prep\" ? \"Подготовка\" : (D.groups[g] ?? g), { left: mid - w / 2 + \"px\", width: w + \"px\" }), 0.05, 0.25);",
+      "          show(el(\"mp-grp\", g === \"prep\" ? \"Preparation\" : (D.groups[g] ?? g), { left: mid - w / 2 + \"px\", width: w + \"px\" }), 0.05, 0.25);"
+    ],
+    [
+      "        show(el(\"mp-prep\", \"Подготовка — если ещё не работали с Markdown, Git и SDD\", { position: \"absolute\", left: \"96px\", top: \"100px\", fontSize: \"26px\", color: \"var(--k-text-2)\" }), 0.05, 0.25, 0);",
+      "        show(el(\"mp-prep\", \"Preparation: start here if Markdown, Git or SDD is new to you\", { position: \"absolute\", left: \"96px\", top: \"100px\", fontSize: \"26px\", color: \"var(--k-text-2)\" }), 0.05, 0.25, 0);"
+    ],
+    [
+      "        const pin = el(\"mp-pin\", hereBranch ? \"\" : \"вы здесь\", { left: cx(focus) - 80 + \"px\" });",
+      "        const pin = el(\"mp-pin\", hereBranch ? \"\" : \"You are here\", { left: cx(focus) - 80 + \"px\" });"
+    ],
+    [
+      "              const bp = el(\"mp-pin\", \"вы здесь\", { left: bx + 12 + \"px\", top: \"482px\", textAlign: \"left\", width: \"123px\", fontSize: \"24px\" }); show(bp, t(\"Тема\") + 0.6, 0.4, 10);",
+      "              const bp = el(\"mp-pin\", \"You are here\", { left: bx + 12 + \"px\", top: \"482px\", textAlign: \"left\", width: \"123px\", fontSize: \"24px\" }); show(bp, t(\"Тема\") + 0.6, 0.4, 10);"
+    ],
+    [
+      "        show(el(\"mp-goal\", \"<b>Что получите:</b> \" + D.goal, D.goal.length > 62 ? { fontSize: \"30px\" } : {}), t(D.goalAnchor), 0.5, 0);   // без сдвига: строка не заходит в зону субтитров во время появления",
+      "        show(el(\"mp-goal\", \"<b>Outcome:</b> \" + D.goal, D.goal.length > 62 ? { fontSize: \"30px\" } : {}), t(D.goalAnchor), 0.5, 0);   // без сдвига: строка не заходит в зону субтитров во время появления"
+    ],
+    [
+      "top: 196px; width: 160px; text-align: center; font-size: 28px;",
+      "top: 204px; width: 180px; text-align: center; white-space: nowrap; font-size: 25px;"
+    ],
+    [
+      "left: cx(focus) - 80 + \"px\"",
+      "left: cx(focus) - 90 + \"px\""
+    ],
+    [
+      "top: \"482px\", textAlign: \"left\", width: \"123px\", fontSize: \"24px\"",
+      "top: \"482px\", textAlign: \"left\", width: \"175px\", fontSize: \"22px\""
+    ]
+  ],
+  "compositions/scene-poster.html": [
+    [
+      "        el(\"p-kicker\", \"Курс анализа · Шаги курса\"); el(\"p-rule\");",
+      "        el(\"p-kicker\", \"Requirements Analysis · Course Steps\"); el(\"p-rule\");"
+    ],
+    [
+      "        el(\"p-title\", \"Требования в контексте продукта\");",
+      "        el(\"p-title\", \"Requirements in Product Context\");"
+    ],
+    [
+      "        const sk = el(\"p-sketch\"); sk.innerHTML = (window.SKETCHES || {})[\"ch-computer\"] || \"\"; if (!sk.innerHTML) throw new Error(\"scene-poster: нет скетча ch-computer\");",
+      "        const sk = el(\"p-sketch\"); sk.innerHTML = (window.SKETCHES || {})[\"ch-computer\"] || \"\"; if (!sk.innerHTML) throw new Error(\"scene-poster: missing ch-computer visual\");"
+    ]
+  ],
+  "compositions/scene-t1.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 1\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 1\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Карта метарепозитория\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Meta-repository Map\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Где что лежит\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Where Things Live\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t2.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 2\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 2\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Форк и выданная ветка\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Fork and Assigned Branch\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Шесть полей карточки\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Six Card Fields\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t3.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 3\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 3\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Подготовка и своя ветка\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Setup and Your Branch\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Один навык, один отчёт\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"One Skill, One Report\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t4.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 4\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 4\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Задача в Jira\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Jira Issue\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Ссылка вместо диапазона\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Link to the Requirements\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ]
+}
