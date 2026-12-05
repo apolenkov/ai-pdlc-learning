@@ -36,10 +36,32 @@ async function directoryBytes(directory: string): Promise<number> {
   return total;
 }
 
-export async function checkSiteSize(output: string): Promise<void> {
+// GitHub Pages publishes a site of at most 1 GB. Sizes are decimal: 1 GB = 10^9 bytes, 1 MB = 10^6 bytes.
+export const PAGES_LIMIT_BYTES = 1_000_000_000;
+// Above this size the build still passes but warns, so the next films or languages are planned ahead.
+export const PAGES_WARNING_BYTES = 950_000_000;
+
+const megabytes = (bytes: number): string => (bytes / 1_000_000).toFixed(1);
+
+export function siteSizeWarning(bytes: number, warnAt = PAGES_WARNING_BYTES): string | undefined {
+  if (bytes <= warnAt) return undefined;
+  return `::warning title=GitHub Pages size::dist/site is ${megabytes(bytes)} MB, above the ${megabytes(warnAt)} MB warning threshold. GitHub Pages publishes at most ${megabytes(PAGES_LIMIT_BYTES)} MB.\n`;
+}
+
+export async function checkSiteSize(
+  output: string,
+  {
+    warnAt = PAGES_WARNING_BYTES,
+    limit = PAGES_LIMIT_BYTES,
+    write = (text: string): unknown => process.stdout.write(text),
+  }: { warnAt?: number; limit?: number; write?: (text: string) => unknown } = {},
+): Promise<number> {
   const bytes = await directoryBytes(output);
-  process.stdout.write(`dist/site bytes: ${bytes}\n`);
-  assert.ok(bytes <= 1_000_000_000, `Pages artifact exceeds 1 GB: ${bytes} bytes`);
+  write(`dist/site bytes: ${bytes} (${megabytes(bytes)} MB)\n`);
+  const warning = siteSizeWarning(bytes, warnAt);
+  if (warning) write(warning);
+  assert.ok(bytes <= limit, `Pages artifact exceeds 1 GB: ${bytes} bytes`);
+  return bytes;
 }
 
 async function checkBuiltAssets(media: string, film: CourseFilm): Promise<void> {
