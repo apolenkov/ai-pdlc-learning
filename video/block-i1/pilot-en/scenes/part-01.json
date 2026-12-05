@@ -1,0 +1,184 @@
+{
+  "compositions/scene-00.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 4 }, chapter: \"Письмо → запись намерения\", step: null, mode: \"intro\", duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 4 }, chapter: \"From Email to Intent\", step: null, mode: \"intro\", duration: DUR,"
+    ],
+    [
+      "        cover.innerHTML = '<div class=\"poster-card\"><div class=\"poster-copy\"><div class=\"poster-kicker\">Шаг 1</div><div class=\"poster-rule\"></div><div class=\"poster-heading\">Намерение и план</div><div class=\"poster-sub\">Проблема и эффект</div></div><div class=\"poster-art\"></div></div>';",
+      "        cover.innerHTML = \"<div class=\\\"poster-card\\\"><div class=\\\"poster-copy\\\"><div class=\\\"poster-kicker\\\">Step 1</div><div class=\\\"poster-rule\\\"></div><div class=\\\"poster-heading\\\">Intent and Plan</div><div class=\\\"poster-sub\\\">Problem and Outcome</div></div><div class=\\\"poster-art\\\"></div></div>\";"
+    ],
+    [
+      "          html: '<div class=\"sc-card\"><div class=\"sc-cap\">Письмо</div>' +",
+      "          html: \"<div class=\\\"sc-card\\\"><div class=\\\"sc-cap\\\">Email</div>\" +"
+    ],
+    [
+      "                '<div class=\"sc-quote\">«сделайте кнопку „Очистить“»</div>' +",
+      "                \"<div class=\\\"sc-quote\\\">“Add a Clear button.”</div>\" +"
+    ],
+    [
+      "                '<span class=\"sc-tag\">пример · вымышлено</span>' +",
+      "                \"<span class=\\\"sc-tag\\\">fictional example</span>\" +"
+    ],
+    [
+      "                '<div class=\"sc-miss m1\">эффект — ?</div><div class=\"sc-miss m2\">границы — ?</div></div>' });",
+      "                \"<div class=\\\"sc-miss m1\\\">Outcome?</div><div class=\\\"sc-miss m2\\\">Scope?</div></div>\" });"
+    ],
+    [
+      "        read(\"Письмо сделайте кнопку Очистить пример вымышлено\", 2.05, DUR);",
+      "        read(\"Email: Add a Clear button. Fictional example.\", 2.05, DUR);"
+    ],
+    [
+      "        read(\"эффект границы\", T_MISS, DUR);",
+      "        read(\"Outcome and scope\", T_MISS, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-card\"><div class=\"sc-cap\">Через месяц</div>' +",
+      "          html: \"<div class=\\\"sc-card\\\"><div class=\\\"sc-cap\\\">A Month Later</div>\" +"
+    ],
+    [
+      "                '<div class=\"sc-quote\">«мы это не просили»</div></div>' });",
+      "                \"<div class=\\\"sc-quote\\\">“That’s not what we asked for.”</div></div>\" });"
+    ],
+    [
+      "        read(\"Через месяц мы это не просили\", t(\"Через месяц начинается спор\"), DUR);",
+      "        read(\"A month later: That’s not what we asked for.\", t(\"Через месяц начинается спор\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-card\"><div class=\"sc-head\"><span class=\"sc-cap\">Запись намерения</span>' +",
+      "          html: \"<div class=\\\"sc-card\\\"><div class=\\\"sc-head\\\"><span class=\\\"sc-cap\\\">Intent Record</span>\" +"
+    ],
+    [
+      "                '<span class=\"sc-chip\">в общей истории версий · рядом с кодом</span></div>' +",
+      "                \"<span class=\\\"sc-chip\\\">Versioned alongside the code</span></div>\" +"
+    ],
+    [
+      "                '<div class=\"sc-cols\"><div class=\"sc-col\"><b>проблема</b>словами пользователя</div>' +",
+      "                \"<div class=\\\"sc-cols\\\"><div class=\\\"sc-col\\\"><b>Problem</b>in the user’s words</div>\" +"
+    ],
+    [
+      "                '<div class=\"sc-col\"><b>эффект</b>с числом и сроком проверки</div>' +",
+      "                \"<div class=\\\"sc-col\\\"><b>Outcome</b>with a target and review date</div>\" +"
+    ],
+    [
+      "                '<div class=\"sc-col\"><b>границы</b>что не трогаем</div></div></div>' });",
+      "                \"<div class=\\\"sc-col\\\"><b>Scope</b>what stays as is</div></div></div>\" });"
+    ],
+    [
+      "        read(\"Запись намерения проблема словами пользователя эффект с числом и сроком проверки границы\", t(\"К концу ролика\"), DUR);",
+      "        read(\"Intent record: the problem in the user’s words, a measurable outcome, and scope.\", t(\"К концу ролика\"), DUR);"
+    ],
+    [
+      "        read(\"в общей истории версий рядом с кодом\", t(\"общей истории версий\"), DUR);",
+      "        read(\"Versioned alongside the code\", t(\"общей истории версий\"), DUR);"
+    ]
+  ],
+  "compositions/scene-01.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 4 }, chapter: \"Три вопроса до работы\", step: 1, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 4 }, chapter: \"Three Questions Before Starting\", step: 1, duration: DUR,"
+    ],
+    [
+      "          { head: \"Проблема\", sub: \"в чём проблема человека\", at: t(\"проблема человека\") },",
+      "          { head: \"Problem\", sub: \"What problem does the user have?\", at: t(\"проблема человека\") },"
+    ],
+    [
+      "          { head: \"Эффект\", sub: \"какой эффект ждём\", at: t(\"какой эффект ждём\") },",
+      "          { head: \"Outcome\", sub: \"What outcome do we expect?\", at: t(\"какой эффект ждём\") },"
+    ],
+    [
+      "          { head: \"Границы\", sub: \"что не трогаем\", at: t(\"что не трогаем\") },",
+      "          { head: \"Scope\", sub: \"What stays as is?\", at: t(\"что не трогаем\") },"
+    ],
+    [
+      "          html: '<div class=\"sc-note\"><span class=\"k\">Письмо</span><span>просит готовое решение</span></div>' });",
+      "          html: \"<div class=\\\"sc-note\\\"><span class=\\\"k\\\">Email</span><span>asks for a specific solution</span></div>\" });"
+    ],
+    [
+      "          html: '<div class=\"sc-note\"><span class=\"k\">Запись</span><span>способ решения оставляет команде</span></div>' });",
+      "          html: \"<div class=\\\"sc-note\\\"><span class=\\\"k\\\">Intent</span><span>lets the team choose a solution</span></div>\" });"
+    ],
+    [
+      "        read(\"Письмо просит готовое решение\", t(\"Письмо просит\"), DUR);",
+      "        read(\"Email asks for a specific solution\", t(\"Письмо просит\"), DUR);"
+    ],
+    [
+      "        read(\"способ решения оставляет команде\", t(\"оставляет команде\"), DUR);",
+      "        read(\"the team chooses a solution\", t(\"оставляет команде\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-note\"><span class=\"k\">Общая история версий</span><span>помнит, кто и когда менял документ</span></div>' });",
+      "          html: \"<div class=\\\"sc-note\\\"><span class=\\\"k\\\">Shared Version History</span><span>shows who changed the file and when</span></div>\" });"
+    ],
+    [
+      "        read(\"помнит кто и когда менял документ\", t(\"Общая история версий помнит\"), DUR);",
+      "        read(\"shows who changed the file and when\", t(\"Общая история версий помнит\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-fill\"><div class=\"cap\">Вы заполните: начало записи</div>' +",
+      "          html: \"<div class=\\\"sc-fill\\\"><div class=\\\"cap\\\">Fill In the First Part</div>\" +"
+    ],
+    [
+      "                '<div class=\"row\"><div class=\"cell\">проблему</div><div class=\"cell\">результат</div><div class=\"cell\">признаки успеха</div></div></div>' });",
+      "                \"<div class=\\\"row\\\"><div class=\\\"cell\\\">Problem</div><div class=\\\"cell\\\">Outcome</div><div class=\\\"cell\\\">Success Criteria</div></div></div>\" });"
+    ],
+    [
+      "        read(\"Вы заполните начало записи проблему результат признаки успеха\", t(\"К концу ролика\"), DUR);",
+      "        read(\"Fill in the problem, outcome, and success criteria\", t(\"К концу ролика\"), DUR);"
+    ]
+  ],
+  "compositions/scene-02.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 4 }, chapter: \"Что не так с письмом\", step: 2, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 4 }, chapter: \"What the Email Misses\", step: 2, duration: DUR,"
+    ],
+    [
+      "          html: '<div class=\"sc-mail\"><div class=\"cap\">Обращение калькулятора <span class=\"tag\">пример</span></div>' +",
+      "          html: \"<div class=\\\"sc-mail\\\"><div class=\\\"cap\\\">Calculator Request <span class=\\\"tag\\\">example</span></div>\" +"
+    ],
+    [
+      "                '<div class=\"ln\">Здравствуйте!</div>' +",
+      "                \"<div class=\\\"ln\\\">Hello!</div>\" +"
+    ],
+    [
+      "                '<div class=\"ln sol\">В письме готовое решение — кнопка «Очистить».</div>' +",
+      "                \"<div class=\\\"ln sol\\\">Please add a Clear button.</div>\" +"
+    ],
+    [
+      "                '<div class=\"ln\">Нужно срочно, пользователи ждут.</div>' +",
+      "                \"<div class=\\\"ln\\\">It’s urgent. Users are waiting.</div>\" +"
+    ],
+    [
+      "                '<div class=\"hl-tag\">готовое решение</div></div>' });",
+      "                \"<div class=\\\"hl-tag\\\">Proposed Solution</div></div>\" });"
+    ],
+    [
+      "        read(\"Обращение калькулятора пример Здравствуйте В письме готовое решение кнопка Очистить\", Math.max(t(\"обращение калькулятора\"), 2.1), DUR);",
+      "        read(\"Calculator request example: Hello! Please add a Clear button.\", Math.max(t(\"обращение калькулятора\"), 2.1), DUR);"
+    ],
+    [
+      "        read(\"готовое решение\", T_SOL, DUR);",
+      "        read(\"proposed solution\", T_SOL, DUR);"
+    ],
+    [
+      "        const fields = [\"проблема\", \"эффект\", \"границы\"].map((f, i) => {",
+      "        const fields = [\"problem\", \"outcome\", \"scope\"].map((f, i) => {"
+    ],
+    [
+      "        read(\"проблема эффект границы\", T_NO, DUR);",
+      "        read(\"problem, outcome, scope\", T_NO, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-task\"><div class=\"cap\">Первое задание гайда: найдите в письме</div>' +",
+      "          html: \"<div class=\\\"sc-task\\\"><div class=\\\"cap\\\">First Exercise: Find These in the Email</div>\" +"
+    ],
+    [
+      "                '<div class=\"row\">готовое решение · пропущенный эффект · пропущенные границы</div></div>' });",
+      "                \"<div class=\\\"row\\\">proposed solution · missing outcome · missing scope</div></div>\" });"
+    ],
+    [
+      "        read(\"Первое задание гайда найдите в письме готовое решение пропущенный эффект пропущенные границы\", T_TASK, DUR);",
+      "        read(\"First exercise: find the solution, missing outcome, and missing scope in the email.\", T_TASK, DUR);"
+    ]
+  ]
+}

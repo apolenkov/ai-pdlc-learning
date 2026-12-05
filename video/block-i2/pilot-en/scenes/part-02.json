@@ -1,0 +1,164 @@
+{
+  "compositions/scene-02.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Открытые вопросы с адресатом и источником\", step: 2, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Open Questions, Who to Ask, and Sources\", step: 2, duration: DUR,"
+    ],
+    [
+      "        const ed = Kit.editor(S, { parent: s1, x: 96, y: 215, w: 1180, h: 596, crumb: \"калькулятор · учебный пример\", visible: false,",
+      "        const ed = Kit.editor(S, { parent: s1, x: 96, y: 215, w: 1180, h: 596, crumb: \"Calculator · Training Example\", visible: false,"
+    ],
+    [
+      "            \"## Открытые вопросы\",",
+      "            \"## Open Questions\","
+    ],
+    [
+      "            \"Срок в годах: отдельное поле\",",
+      "            \"Term in years: a separate field,\","
+    ],
+    [
+      "            \"или тот же срок в месяцах?\",",
+      "            \"or keep the term in months?\","
+    ],
+    [
+      "            \"Адресат: владелец продукта.\",",
+      "            \"Ask: product owner.\","
+    ],
+    [
+      "            \"Источник: обращение. Срок: до конца недели.\",",
+      "            \"Source: request. Due: end of week.\","
+    ],
+    [
+      "            \"Текст сообщения у неверного поля:\",",
+      "            \"Error message next to the field:\","
+    ],
+    [
+      "            \"что клиенты понимают лучше?\",",
+      "            \"what is clearest to customers?\","
+    ],
+    [
+      "            \"Адресат: поддержка.\",",
+      "            \"Ask: support.\","
+    ],
+    [
+      "        read(\"Открытые вопросы Срок в годах отдельное поле или тот же срок в месяцах Адресат владелец продукта Источник обращение Срок до конца недели\", 2.05, DUR);",
+      "        read(\"Open questions: term in years, separate field or keep the term in months? Ask the product owner. Source: request. Due: end of week.\", 2.05, DUR);"
+    ],
+    [
+      "        read(\"Текст сообщения у неверного поля что клиенты понимают лучше Адресат поддержка Источник обращение Срок до конца недели\", t(\"Адресаты учебных\") - 0.3, DUR);",
+      "        read(\"Which field error message is clearest? Ask support. Source: request. Due: end of week.\", t(\"Адресаты учебных\") - 0.3, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-def\"><div class=\"cap\">Открытый вопрос</div>' +",
+      "          html: \"<div class=\\\"sc-def\\\"><div class=\\\"cap\\\">Open Question</div>\" +"
+    ],
+    [
+      "            '<div class=\"tx\">пока <b>неизвестно</b> и <b>влияет</b> на решение</div></div>' });",
+      "            \"<div class=\\\"tx\\\">an <b>unknown</b> that <b>affects</b> a decision</div></div>\" });"
+    ],
+    [
+      "        read(\"Открытый вопрос пока неизвестно и влияет на решение\", 2.1, DUR);",
+      "        read(\"An open question is an unknown that affects a decision\", 2.1, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-chips\"><div class=\"cap\">у каждого вопроса</div>' +",
+      "          html: \"<div class=\\\"sc-chips\\\"><div class=\\\"cap\\\">For Every Question</div>\" +"
+    ],
+    [
+      "            '<div class=\"row\"><span class=\"sc-chip f1\">адресат — кто знает ответ</span></div>' +",
+      "            \"<div class=\\\"row\\\"><span class=\\\"sc-chip f1\\\">who can answer</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"row\"><span class=\"sc-chip f2\">источник — откуда взят</span><span class=\"sc-chip f3\">срок ответа</span></div></div>' });",
+      "            \"<div class=\\\"row\\\"><span class=\\\"sc-chip f2\\\">where it came from</span><span class=\\\"sc-chip f3\\\">when the answer is due</span></div></div>\" });"
+    ],
+    [
+      "        read(\"у каждого вопроса адресат кто знает ответ источник откуда взят срок ответа\", t(\"адресата\") - 0.6, DUR);",
+      "        read(\"For every question: who can answer, where it came from, and when the answer is due\", t(\"адресата\") - 0.6, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-chips\"><div class=\"cap\">адресаты учебных вопросов</div>' +",
+      "          html: \"<div class=\\\"sc-chips\\\"><div class=\\\"cap\\\">Who to Ask in This Example</div>\" +"
+    ],
+    [
+      "            '<div class=\"row\"><span class=\"sc-chip b w1\">владелец продукта</span></div>' +",
+      "            \"<div class=\\\"row\\\"><span class=\\\"sc-chip b w1\\\">product owner</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"row\"><span class=\"sc-chip b w2\">поддержка</span><span class=\"sc-chip b w3\">инициатор</span></div></div>' });",
+      "            \"<div class=\\\"row\\\"><span class=\\\"sc-chip b w2\\\">support</span><span class=\\\"sc-chip b w3\\\">requester</span></div></div>\" });"
+    ],
+    [
+      "        read(\"адресаты учебных вопросов владелец продукта поддержка инициатор\", t(\"Адресаты учебных\"), DUR);",
+      "        read(\"Who to ask: product owner, support, requester\", t(\"Адресаты учебных\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-tbl\"><div class=\"cap\">Открытые вопросы</div>' +",
+      "          html: \"<div class=\\\"sc-tbl\\\"><div class=\\\"cap\\\">Open Questions</div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-tr head\"><div class=\"sc-th\">вопрос</div><div class=\"sc-th\">адресат</div><div class=\"sc-th\">источник</div><div class=\"sc-th\">срок ответа</div></div>' +",
+      "            \"<div class=\\\"sc-tr head\\\"><div class=\\\"sc-th\\\">question</div><div class=\\\"sc-th\\\">ask</div><div class=\\\"sc-th\\\">source</div><div class=\\\"sc-th\\\">due</div></div>\" +"
+    ],
+    [
+      "            tr(\"Срок в годах: отдельное поле или тот же?\", \"владелец продукта\", \"обращение\", \"до конца недели\") +",
+      "            tr(\"Term in years: a separate field?\", \"product owner\", \"request\", \"end of week\") +"
+    ],
+    [
+      "            tr(\"Какой текст сообщения клиенты понимают лучше?\", \"поддержка\", \"обращение\", \"до конца недели\") +",
+      "            tr(\"Which error message is clearest?\", \"support\", \"request\", \"end of week\") +"
+    ],
+    [
+      "            tr(\"Подсвечивать ли поле после ошибки?\", '<span class=\"miss\">—</span><span class=\"warn\">никто не закроет</span>', \"обращение\", \"—\", \"empty\") + \"</div>\" });",
+      "            tr(\"Highlight the field after an error?\", \"<span class=\\\"miss\\\">—</span><span class=\\\"warn\\\">no one to ask</span>\", \"request\", \"—\", \"empty\") + \"</div>\" });"
+    ],
+    [
+      "        read(\"Открытые вопросы вопрос адресат источник срок ответа Срок в годах отдельное поле или тот же владелец продукта обращение до конца недели\", T_S2 + 0.1, DUR);",
+      "        read(\"Open questions: term in years, separate field? Ask the product owner. Source: request. Due: end of week.\", T_S2 + 0.1, DUR);"
+    ],
+    [
+      "        read(\"Какой текст сообщения клиенты понимают лучше поддержка обращение до конца недели\", T_S2 + 0.1, DUR);",
+      "        read(\"Which error message is clearest? Ask support. Source: request. Due: end of week.\", T_S2 + 0.1, DUR);"
+    ],
+    [
+      "        read(\"Подсвечивать ли поле после ошибки обращение\", T_S2 + 0.1, DUR);",
+      "        read(\"Highlight the field after an error? Source: request.\", T_S2 + 0.1, DUR);"
+    ],
+    [
+      "        read(\"никто не закроет\", t(\"никто не закроет\"), DUR, 0);",
+      "        read(\"no one to ask\", t(\"никто не закроет\"), DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"sc-notes\"><div class=\"nt n1\">предположение ≠ решение: неизвестное остаётся вопросом</div>' +",
+      "          html: \"<div class=\\\"sc-notes\\\"><div class=\\\"nt n1\\\">Keep assumptions as open questions</div>\" +"
+    ],
+    [
+      "            '<div class=\"nt n2\">нет ответа → пишем, что блокирует закрытие</div>' +",
+      "            \"<div class=\\\"nt n2\\\">If there's no answer, record what's blocking it</div>\" +"
+    ],
+    [
+      "            '<div class=\"nt n3\">критичный пробел → условие одобрения или возврат владельцу</div></div>' });",
+      "            \"<div class=\\\"nt n3\\\">Critical gap? Set an approval condition or ask the owner</div></div>\" });"
+    ],
+    [
+      "        read(\"предположение решение неизвестное остаётся вопросом\", t(\"Предположение решением\"), DUR);",
+      "        read(\"Keep assumptions as open questions\", t(\"Предположение решением\"), DUR);"
+    ],
+    [
+      "        read(\"нет ответа пишем что блокирует закрытие\", t(\"Ответ получить\"), DUR);",
+      "        read(\"If there is no answer, record what is blocking it\", t(\"Ответ получить\"), DUR);"
+    ],
+    [
+      "        read(\"критичный пробел условие одобрения или возврат владельцу\", t(\"Критичный пробел\"), DUR);",
+      "        read(\"Critical gap: set an approval condition or ask the owner\", t(\"Критичный пробел\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-check\"><span class=\"k\">Проверьте себя</span><span>у каждого вопроса есть адресат <span class=\"sep\">·</span> источник <span class=\"sep\">·</span> срок?</span></div>' });",
+      "          html: \"<div class=\\\"sc-check\\\"><span class=\\\"k\\\">Check Your Work</span><span>Does each question have someone to ask <span class=\\\"sep\\\">·</span> a source <span class=\\\"sep\\\">·</span> a due date?</span></div>\" });"
+    ],
+    [
+      "        read(\"Проверьте себя у каждого вопроса есть адресат источник срок\", t(\"Проверьте себя\"), DUR);",
+      "        read(\"Check every question: who can answer, source, and due date\", t(\"Проверьте себя\"), DUR);"
+    ]
+  ]
+}

@@ -32,6 +32,9 @@ const routes: Readonly<Record<string, readonly string[]>> = {
   '/guides/s1-git.html': ['block-r1'],
   '/guides/p1-zachem.html': ['block-0'],
   '/guides/p3-sdd.html': ['block-sdd', 'block-dark-factory'],
+  '/guides/i1-effect.html': ['block-i1'],
+  '/guides/i2-bounds.html': ['block-i2'],
+  '/guides/i3-plan.html': ['block-i3'],
 };
 const MIME: Readonly<Record<string, string>> = {
   '.mp4': 'video/mp4',
