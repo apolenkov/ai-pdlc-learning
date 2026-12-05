@@ -1,0 +1,194 @@
+{
+  "compositions/scene-00.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Проблема → цель\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Problem and Goal\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const plate = Kit.aside(S, { parent: sA, x: 96, y: 400, w: 1500, tail: false, title: \"Перед этим\", text: \"Оформляем изменение в OpenSpec\" });",
+      "        const plate = Kit.aside(S, { parent: sA, x: 96, y: 400, w: 1500, tail: false, title: \"Before this\", text: \"Record the Change in OpenSpec\" });"
+    ],
+    [
+      "        read(\"Перед этим Оформляем изменение в OpenSpec\", 0.2, T_THERE + 0.3, 0.2);",
+      "        read(\"Before this: Record the Change in OpenSpec\", 0.2, T_THERE + 0.3, 0.2);"
+    ],
+    [
+      "        tile(rA, T_THERE + 0.5, \"Там вы\", \"вели изменение сами\", OUT_A);",
+      "        tile(rA, T_THERE + 0.5, \"In that lesson\", \"You managed the change\", OUT_A);"
+    ],
+    [
+      "        tile(rA, t(\"В настоящей\"), \"В настоящей команде\", \"изменение читают и принимают разные люди\", OUT_A, \"pr-ok\");",
+      "        tile(rA, t(\"В настоящей\"), \"On a Team\", \"People review and accept changes\", OUT_A, \"pr-ok\");"
+    ],
+    [
+      "        const tag = div(\"k-pill mac pr-tag\", \"проблема\", sB); hide(tag); Kit.popIn(S, tag, t(\"Раньше\"));",
+      "        const tag = div(\"k-pill mac pr-tag\", \"problem\", sB); hide(tag); Kit.popIn(S, tag, t(\"Раньше\"));"
+    ],
+    [
+      "        tile(rB, t(\"уходило\"), \"Письмо разработчику\", \"требование уходит письмом\", DUR);",
+      "        tile(rB, t(\"уходило\"), \"Email to the Developer\", \"Requirements arrive by email\", DUR);"
+    ],
+    [
+      "        tile(rB, t(\"никто не знал\"), \"Никто не знал\", \"что согласовано и кто проверил\", DUR);",
+      "        tile(rB, t(\"никто не знал\"), \"Nobody knew\", \"What was agreed or who checked it\", DUR);"
+    ],
+    [
+      "        tile(promise, t(\"кто за что\"), \"Кто за что отвечает\", \"\", DUR);",
+      "        tile(promise, t(\"кто за что\"), \"Who Does What\", \"\", DUR);"
+    ],
+    [
+      "        tile(promise, t(\"где лежат\"), \"Где лежат репозитории\", \"\", DUR);",
+      "        tile(promise, t(\"где лежат\"), \"Where Repositories Live\", \"\", DUR);"
+    ],
+    [
+      "        tile(promise, t(\"что настраивает\"), \"Что настраивает техлид\", \"\", DUR);",
+      "        tile(promise, t(\"что настраивает\"), \"What the Tech Lead Configures\", \"\", DUR);"
+    ]
+  ],
+  "compositions/scene-01.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Зачем нам такая картина\", step: 1, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Why Use This Setup?\", step: 1, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const tag1 = div(\"k-pill mac pr-tag\", \"проблема\", s1); hide(tag1); Kit.popIn(S, tag1, 0.3);",
+      "        const tag1 = div(\"k-pill mac pr-tag\", \"problem\", s1); hide(tag1); Kit.popIn(S, tag1, 0.3);"
+    ],
+    [
+      "        tile(r1, t(\"Word\"), \"Документы Word\", \"\", OUT1);",
+      "        tile(r1, t(\"Word\"), \"Word documents\", \"\", OUT1);"
+    ],
+    [
+      "        tile(r1, t(\"в письмах\"), \"Письма\", \"\", OUT1);",
+      "        tile(r1, t(\"в письмах\"), \"Emails\", \"\", OUT1);"
+    ],
+    [
+      "        line(\"pr-sub\", \"Версий несколько, истории нет\", s1, t(\"Версий\"), OUT1).style.top = \"520px\";",
+      "        line(\"pr-sub\", \"Multiple versions, no history\", s1, t(\"Версий\"), OUT1).style.top = \"520px\";"
+    ],
+    [
+      "        const tag2 = div(\"k-pill mac pr-tag\", \"цель\", s2); hide(tag2); Kit.popIn(S, tag2, OUT1 + 0.5);",
+      "        const tag2 = div(\"k-pill mac pr-tag\", \"goal\", s2); hide(tag2); Kit.popIn(S, tag2, OUT1 + 0.5);"
+    ],
+    [
+      "        tile(r2, t(\"один файл\"), \"Один файл в Git\", \"с историей\", DUR, \"pr-ok\");",
+      "        tile(r2, t(\"один файл\"), \"One file in Git\", \"With history\", DUR, \"pr-ok\");"
+    ],
+    [
+      "        tile(r2, t(\"одобрение\"), \"Одобрение на версии\", \"\", DUR);",
+      "        tile(r2, t(\"одобрение\"), \"Approval tied to a revision\", \"\", DUR);"
+    ],
+    [
+      "        tile(r2, t(\"модель видит\"), \"Один контекст\", \"для людей и модели\", DUR);",
+      "        tile(r2, t(\"модель видит\"), \"One context\", \"For people and models\", DUR);"
+    ],
+    [
+      "        line(\"pr-sub\", \"Jira — только статус и ссылки\", s2, t(\"джире\"), DUR).style.top = \"560px\";",
+      "        line(\"pr-sub\", \"Jira: status and links only\", s2, t(\"джире\"), DUR).style.top = \"560px\";"
+    ]
+  ],
+  "compositions/scene-02.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"День команды по ролям\", step: 2, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Team Roles\", step: 2, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        tile(r1, t(\"Владелец продукта\"), \"Владелец продукта\", \"«это то, что я просил» — одобрение, не принятие кода\", DUR, \"pr-ok\");",
+      "        tile(r1, t(\"Владелец продукта\"), \"Product Owner\", \"“That’s what I asked for.” Approval of the request.\", DUR, \"pr-ok\");"
+    ],
+    [
+      "        tile(r1, t(\"Аналитик ведёт\"), \"Аналитик\", \"ведёт изменение и открывает запрос; проверяет другой аналитик, не автор\", DUR);",
+      "        tile(r1, t(\"Аналитик ведёт\"), \"Analyst\", \"Leads the change and opens the MR. Another analyst reviews it.\", DUR);"
+    ],
+    [
+      "        tile(r1, t(\"Техлид\"), \"Техлид\", \"реализуемость, приёмка кода и слияние\", DUR);",
+      "        tile(r1, t(\"Техлид\"), \"Tech Lead\", \"Checks feasibility, accepts code and merges\", DUR);"
+    ],
+    [
+      "        tile(r2, t(\"Архитектор\"), \"Архитектор\", \"по признакам или при споре; пишет design.md — запись об архитектурном решении\", DUR);",
+      "        tile(r2, t(\"Архитектор\"), \"Architect\", \"Joins as needed or for disputes. Records the decision in design.md.\", DUR);"
+    ],
+    [
+      "        tile(r2, t(\"Разработчик\"), \"Разработчик\", \"код — после принятия\", DUR);",
+      "        tile(r2, t(\"Разработчик\"), \"Developer\", \"Writes code after acceptance\", DUR);"
+    ],
+    [
+      "        tile(r2, t(\"Модель готовит\"), \"Модель\", \"черновики и замечания; не одобряет\", DUR);",
+      "        tile(r2, t(\"Модель готовит\"), \"Model\", \"Drafts and findings. People approve.\", DUR);"
+    ],
+    [
+      "        line(\"pr-sub\", \"Проверка моделью человека не заменяет\", s1, t(\"её проверка\"), DUR).style.top = \"740px\";",
+      "        line(\"pr-sub\", \"People make the decision\", s1, t(\"её проверка\"), DUR).style.top = \"740px\";"
+    ]
+  ],
+  "compositions/scene-03.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Один репозиторий или несколько\", step: 3, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"One Repository or Several\", step: 3, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        tile(r1, 0.3, \"Один сервис\", \"код и требования вместе\", OUT1);",
+      "        tile(r1, 0.3, \"One service\", \"Code and requirements together\", OUT1);"
+    ],
+    [
+      "        tile(r1, t(\"аналитику\") - 0.3, \"Нужен доступ на запись в код\", \"\", OUT1, \"pr-ok\");",
+      "        tile(r1, t(\"аналитику\") - 0.3, \"Code write access required\", \"\", OUT1, \"pr-ok\");"
+    ],
+    [
+      "        tile(r2, Math.max(t(\"метарепозиторий\"), IN2 + 0.2), \"product-meta/\", \"контекст · ссылки · services.lock.yaml\", DUR);",
+      "        tile(r2, Math.max(t(\"метарепозиторий\"), IN2 + 0.2), \"product-meta/\", \"Context · Links · services.lock.yaml\", DUR);"
+    ],
+    [
+      "        tile(r2, t(\"сервисы —\"), \"service-a/\", \"код и тесты · store: product-specs\", DUR);",
+      "        tile(r2, t(\"сервисы —\"), \"service-a/\", \"Code and tests · Store: product-specs\", DUR);"
+    ],
+    [
+      "        tile(r2, t(\"код и указатель\"), \"service-b/\", \"код и тесты · store: product-specs\", DUR);",
+      "        tile(r2, t(\"код и указатель\"), \"service-b/\", \"Code and tests · Store: product-specs\", DUR);"
+    ],
+    [
+      "        const cap = div(\"pr-sub\", \"Учебный пример: Store и контекст совмещены\", s2); cap.style.top = \"460px\"; hide(cap); Kit.popIn(S, cap, t(\"Учебный\")); read(cap.textContent, t(\"Учебный\"), DUR);",
+      "        const cap = div(\"pr-sub\", \"Training example: Store and context together\", s2); cap.style.top = \"460px\"; hide(cap); Kit.popIn(S, cap, t(\"Учебный\")); read(cap.textContent, t(\"Учебный\"), DUR);"
+    ],
+    [
+      "        const reg = Kit.aside(S, { parent: s2, x: 96, y: 530, w: 1728, tail: false, html: '<div class=\"pr-c\" style=\"margin:0 0 8px\">Если openspec/ уже есть</div><div class=\"pr-t pr-mono\">openspec store register &lt;путь&gt; --yes</div>' });",
+      "        const reg = Kit.aside(S, { parent: s2, x: 96, y: 530, w: 1728, tail: false, html: \"<div class=\\\"pr-c\\\" style=\\\"margin:0 0 8px\\\">If openspec/ already exists</div><div class=\\\"pr-t pr-mono\\\">openspec store register &lt;path&gt; --yes</div>\" });"
+    ],
+    [
+      "        reg.show(t(\"Если в\")); read(\"Если openspec уже есть openspec store register путь yes\", t(\"Если в\"), DUR);",
+      "        reg.show(t(\"Если в\")); read(\"If openspec already exists: openspec store register path yes\", t(\"Если в\"), DUR);"
+    ],
+    [
+      "        const warn = Kit.aside(S, { parent: s2, x: 96, y: 700, w: 1728, tail: false, html: '<div class=\"pr-t\">Перед работой: <span class=\"pr-mono\">git pull</span></div>' });",
+      "        const warn = Kit.aside(S, { parent: s2, x: 96, y: 700, w: 1728, tail: false, html: \"<div class=\\\"pr-t\\\">Before work: <span class=\\\"pr-mono\\\">git pull</span></div>\" });"
+    ],
+    [
+      "        warn.show(t(\"Синхронизации\")); read(\"Перед работой git pull\", t(\"Синхронизации\"), t(\"Архив\") - 0.3);",
+      "        warn.show(t(\"Синхронизации\")); read(\"Before work: git pull\", t(\"Синхронизации\"), t(\"Архив\") - 0.3);"
+    ],
+    [
+      "        const arch = Kit.aside(S, { parent: s2, x: 96, y: 700, w: 1728, tail: false, html: '<div class=\"pr-t\">Архив — после кода и подтверждённых задач</div>' });",
+      "        const arch = Kit.aside(S, { parent: s2, x: 96, y: 700, w: 1728, tail: false, html: \"<div class=\\\"pr-t\\\">Archive after code and verified tasks</div>\" });"
+    ],
+    [
+      "        arch.el.classList.add(\"pr-ok\"); arch.show(t(\"Архив\")); read(\"Архив после кода и подтверждённых задач\", t(\"Архив\"), DUR);",
+      "        arch.el.classList.add(\"pr-ok\"); arch.show(t(\"Архив\")); read(\"Archive after code and verified tasks\", t(\"Архив\"), DUR);"
+    ]
+  ]
+}

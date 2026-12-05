@@ -1,0 +1,234 @@
+{
+  "compositions/scene-00.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Проблема → цель\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Problem and Goal\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const plate = Kit.aside(S, { parent: sA, x: 96, y: 400, w: 1300, tail: false, title: \"Перед этим\", text: \"Требования в контексте продукта\" });",
+      "        const plate = Kit.aside(S, { parent: sA, x: 96, y: 400, w: 1300, tail: false, title: \"Before this\", text: \"Requirements in Product Context\" });"
+    ],
+    [
+      "        read(\"Перед этим Требования в контексте продукта\", 0, T0 - 0.1, 0.2);",
+      "        read(\"Before this: Requirements in Product Context\", 0, T0 - 0.1, 0.2);"
+    ],
+    [
+      "        const req = div(\"k-card d0-abs d0-req\", '<div class=\"d0-lab\">Требования</div><div class=\"big\">Минимум суммы — 10 000 ₽</div>' + `<span class=\"d0-ok\">${CHECK()}принято</span>`, sA);",
+      "        const req = div(\"k-card d0-abs d0-req\", \"<div class=\\\"d0-lab\\\">Requirements</div><div class=\\\"big\\\">Minimum amount: ₽10,000</div>\" + `<span class=\"d0-ok\">${CHECK()}Accepted</span>`, sA);"
+    ],
+    [
+      "        read(\"Требования Минимум суммы 10 000 ₽ принято\", t(\"изменение\") + 0.1, T_OUT_A);",
+      "        read(\"Requirements: minimum amount ₽10,000, accepted\", t(\"изменение\") + 0.1, T_OUT_A);"
+    ],
+    [
+      "        const calc = div(\"k-card d0-abs d0-calc\", '<div class=\"d0-lab\">Калькулятор</div><div class=\"d0-lab\" style=\"margin-top:16px\">Сумма</div><div class=\"d0-field\"><span class=\"d0-val\">9 999 ₽</span></div><div class=\"d0-lab\">Результат</div><div class=\"d0-field\"><span class=\"d0-res\">принято</span></div>', sA);",
+      "        const calc = div(\"k-card d0-abs d0-calc\", \"<div class=\\\"d0-lab\\\">Calculator</div><div class=\\\"d0-lab\\\" style=\\\"margin-top:16px\\\">Amount</div><div class=\\\"d0-field\\\"><span class=\\\"d0-val\\\">₽9,999</span></div><div class=\\\"d0-lab\\\">Result</div><div class=\\\"d0-field\\\"><span class=\\\"d0-res\\\">Accepted</span></div>\", sA);"
+    ],
+    [
+      "        read(\"9 999 принято\", t(\"девять\"), T_OUT_A);",
+      "        read(\"₽9,999 accepted\", t(\"девять\"), T_OUT_A);"
+    ],
+    [
+      "        const names = [\"Минимум суммы\", \"Максимум суммы\", \"Сообщение об ошибке\", \"Очистка результата\"];",
+      "        const names = [\"Minimum amount\", \"Maximum amount\", \"Error message\", \"Clear the result\"];"
+    ],
+    [
+      "        const tasks = div(\"k-card d0-abs d0-tasks\", '<div class=\"d0-th\"><span class=\"d0-lab\">Задачи</span><span class=\"d0-model\">отметила модель</span></div>' + names.map((n) => `<div class=\"d0-task\"><span class=\"d0-box\">${CHECK(\"#eef0f3\")}</span>${n}</div>`).join(\"\"), grp);",
+      "        const tasks = div(\"k-card d0-abs d0-tasks\", \"<div class=\\\"d0-th\\\"><span class=\\\"d0-lab\\\">Tasks</span><span class=\\\"d0-model\\\">Marked by the model</span></div>\" + names.map((n) => `<div class=\"d0-task\"><span class=\"d0-box\">${CHECK(\"#eef0f3\")}</span>${n}</div>`).join(\"\"), grp);"
+    ],
+    [
+      "        const tests = div(\"k-card d0-abs d0-tests\", `<span class=\"n\">Тесты</span><span class=\"d0-pill\">${CHECK()}все прошли</span>`, grp);",
+      "        const tests = div(\"k-card d0-abs d0-tests\", `<span class=\"n\">Tests</span><span class=\"d0-pill\">${CHECK()}All passed</span>`, grp);"
+    ],
+    [
+      "        read(\"Тесты все прошли\", t(\"зелёные\"), t(\"Покажем\"));",
+      "        read(\"All tests passed\", t(\"зелёные\"), t(\"Покажем\"));"
+    ],
+    [
+      "        const sc = div(\"k-card d0-abs d0-sc\", '<span class=\"n\" style=\"color:var(--k-text-2)\">Сценарий</span><span class=\"v\">100 000 001 ₽</span><span class=\"d0-q\">?</span>', grp);",
+      "        const sc = div(\"k-card d0-abs d0-sc\", \"<span class=\\\"n\\\" style=\\\"color:var(--k-text-2)\\\">Scenario</span><span class=\\\"v\\\">₽100,000,001</span><span class=\\\"d0-q\\\">?</span>\", grp);"
+    ],
+    [
+      "        read(\"Сценарий 100 000 001 ₽\", t(\"границу\") - 0.1, t(\"Покажем\"));",
+      "        read(\"Scenario ₽100,000,001\", t(\"границу\") - 0.1, t(\"Покажем\"));"
+    ],
+    [
+      "        const l1 = div(\"d0-cl\", \"тестов\", cols), l2 = div(\"d0-cl\", \"сценариев\", cols);",
+      "        const l1 = div(\"d0-cl\", \"tests\", cols), l2 = div(\"d0-cl\", \"scenarios\", cols);"
+    ],
+    [
+      "        read(\"тестов сценариев\", T_C1, t(\"Покажем,\") + 2);",
+      "        read(\"Tests and scenarios\", T_C1, t(\"Покажем,\") + 2);"
+    ],
+    [
+      "        const p1 = div(\"d0-abs d0-p1\", `<span class=\"d0-chip c1\">Принятое изменение</span>${ARROW}<span class=\"d0-chip c2\">Код</span>`, sB);",
+      "        const p1 = div(\"d0-abs d0-p1\", `<span class=\"d0-chip c1\">Accepted Change</span>${ARROW}<span class=\"d0-chip c2\">Code</span>`, sB);"
+    ],
+    [
+      "        const p2 = div(\"k-card d0-abs d0-p2\", \"Каждый сценарий — с проверкой?\", sB);",
+      "        const p2 = div(\"k-card d0-abs d0-p2\", \"Does every scenario have a check?\", sB);"
+    ],
+    [
+      "        read(\"Принятое изменение Код\", t(\"принятое\"), DUR);",
+      "        read(\"Accepted change and code\", t(\"принятое\"), DUR);"
+    ],
+    [
+      "        read(\"Каждый сценарий с проверкой\", T_P2, DUR);",
+      "        read(\"Check for every scenario\", T_P2, DUR);"
+    ]
+  ],
+  "compositions/scene-01.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Вход и выход\", step: 1, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Inputs and Outcome\", step: 1, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const c1 = div(\"k-card d1-abs d1-card\", '<div class=\"d1-ttl\">Принятое изменение</div><span class=\"d1-mono\">limit-credit-amount</span><br><span class=\"d1-chip\">форк требований</span>', s1);",
+      "        const c1 = div(\"k-card d1-abs d1-card\", \"<div class=\\\"d1-ttl\\\">Accepted Change</div><span class=\\\"d1-mono\\\">limit-credit-amount</span><br><span class=\\\"d1-chip\\\">Requirements fork</span>\", s1);"
+    ],
+    [
+      "        read(\"Принятое изменение limit-credit-amount форк требований\", T0, DUR);",
+      "        read(\"Accepted change limit-credit-amount, requirements fork\", T0, DUR);"
+    ],
+    [
+      "        const c2 = div(\"k-card d1-abs d1-card\", '<div class=\"d1-ttl\">Версия сервиса</div><div class=\"d1-sub\">от неё начнётся код</div>', s1);",
+      "        const c2 = div(\"k-card d1-abs d1-card\", \"<div class=\\\"d1-ttl\\\">Service Revision</div><div class=\\\"d1-sub\\\">Starting point for code</div>\", s1);"
+    ],
+    [
+      "        read(\"Версия сервиса от неё начнётся код\", t(\"отдельная\"), DUR);",
+      "        read(\"Service revision is the starting point for code\", t(\"отдельная\"), DUR);"
+    ],
+    [
+      "        const ind = div(\"d1-abs d1-ind\", \"независимые\", s1); hide(ind);",
+      "        const ind = div(\"d1-abs d1-ind\", \"Independent\", s1); hide(ind);"
+    ],
+    [
+      "        read(\"независимые\", T_NE + 0.45, DUR);",
+      "        read(\"Independent\", T_NE + 0.45, DUR);"
+    ],
+    [
+      "        const kit = div(\"d1-abs d1-kit\", `${Kit.icons.folder}комплект организатора`, s1); hide(kit);",
+      "        const kit = div(\"d1-abs d1-kit\", `${Kit.icons.folder}Organizer’s package`, s1); hide(kit);"
+    ],
+    [
+      "        read(\"комплект организатора\", t(\"организатор\"), DUR);",
+      "        read(\"Organizer’s package\", t(\"организатор\"), DUR);"
+    ],
+    [
+      "        const spec = div(\"k-card d1-abs d1-spec\", `<div class=\"ttl\">Главная спецификация</div><div class=\"d1-chips\"><span class=\"d1-lock\">${LOCK}руками не правят</span><span class=\"d1-arch\">обновит архив</span></div>`, s1);",
+      "        const spec = div(\"k-card d1-abs d1-spec\", `<div class=\"ttl\">Main Specification</div><div class=\"d1-chips\"><span class=\"d1-lock\">${LOCK}Read-only</span><span class=\"d1-arch\">Updated by archiving</span></div>`, s1);"
+    ],
+    [
+      "        read(\"Главная спецификация руками не правят\", t(\"Главную\"), DUR);",
+      "        read(\"Main specification is read-only\", t(\"Главную\"), DUR);"
+    ],
+    [
+      "        read(\"обновит архив\", t(\"обновит\"), DUR);",
+      "        read(\"Updated by archiving\", t(\"обновит\"), DUR);"
+    ]
+  ],
+  "compositions/scene-02.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Подготовка\", step: 2, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Preparation\", step: 2, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const f1 = div(\"k-card d2-abs d2-fold\", `<span class=\"d2-ic\">${Kit.icons.folder}</span>требования`, s1); f1.style.left = \"96px\";",
+      "        const f1 = div(\"k-card d2-abs d2-fold\", `<span class=\"d2-ic\">${Kit.icons.folder}</span>Requirements`, s1); f1.style.left = \"96px\";"
+    ],
+    [
+      "        const f2 = div(\"k-card d2-abs d2-fold\", `<span class=\"d2-ic\">${Kit.icons.folder}</span>код`, s1); f2.style.left = \"496px\";",
+      "        const f2 = div(\"k-card d2-abs d2-fold\", `<span class=\"d2-ic\">${Kit.icons.folder}</span>Code`, s1); f2.style.left = \"496px\";"
+    ],
+    [
+      "        read(\"требования код\", t(\"код.\"), DUR);",
+      "        read(\"Requirements and code\", t(\"код.\"), DUR);"
+    ],
+    [
+      "        const fk = div(\"k-card d2-abs d2-fork\", `<span class=\"d2-ic\">${Kit.icons.cloud}</span>форк кода`, s1); hide(fk);",
+      "        const fk = div(\"k-card d2-abs d2-fork\", `<span class=\"d2-ic\">${Kit.icons.cloud}</span>Code fork`, s1); hide(fk);"
+    ],
+    [
+      "        const send = div(\"d2-abs d2-send\", \"результат\", s1); hide(send);",
+      "        const send = div(\"d2-abs d2-send\", \"outcome\", s1); hide(send);"
+    ],
+    [
+      "        read(\"форк кода результат\", t(\"отправки\"), DUR);",
+      "        read(\"Code fork result\", t(\"отправки\"), DUR);"
+    ],
+    [
+      "          [\"Версия требований совпала с принятой\", t(\"Версия\"), t(\"принятой\")],",
+      "          [\"Requirements match the accepted revision\", t(\"Версия\"), t(\"принятой\")],"
+    ],
+    [
+      "          [\"Ветка кода создана от версии сервиса\", t(\"Ветка\"), t(\"сервиса.\")],",
+      "          [\"Code branch starts at the service revision\", t(\"Ветка\"), t(\"сервиса.\")],"
+    ],
+    [
+      "          [\"Владелец разрешил реализацию и назвал охват\", t(\"Владелец\"), t(\"охват.\")],",
+      "          [\"Owner approved implementation and set scope\", t(\"Владелец\"), t(\"охват.\")],"
+    ],
+    [
+      "          [\"Модель прочитала правила обеих папок\", t(\"Модель\"), t(\"папок.\")],",
+      "          [\"Model read the rules for both folders\", t(\"Модель\"), t(\"папок.\")],"
+    ],
+    [
+      "          [\"Обе папки чисты\", t(\"и обе папки\"), t(\"чисты\")],",
+      "          [\"Both folders are clean\", t(\"и обе папки\"), t(\"чисты\")],"
+    ],
+    [
+      "        const pl = div(\"k-card d2-abs d2-plate\", `<span class=\"lk\">${LOCK}</span><span class=\"lb\">Разрешено только</span><span class=\"ch c1\">чтение</span><span class=\"ch c2\">проверки</span>`, s1);",
+      "        const pl = div(\"k-card d2-abs d2-plate\", `<span class=\"lk\">${LOCK}</span><span class=\"lb\">Allowed</span><span class=\"ch c1\">Read</span><span class=\"ch c2\">Check</span>`, s1);"
+    ],
+    [
+      "        read(\"Разрешено только чтение проверки\", t(\"разрешены\"), DUR);",
+      "        read(\"Allowed: read and check\", t(\"разрешены\"), DUR);"
+    ]
+  ],
+  "compositions/scene-03.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Код пишет модель\", step: 3, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Model Writes Code\", step: 3, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const defs = [[\"Модель\", \"Прочитать\", t(\"читает\")], [\"Модель\", \"Изменить код\", t(\"меняет\")], [\"Модель\", \"Проверить\", t(\"проверяет\")], [\"Люди\", \"Одобрение\", t(\"Статусы\")]];",
+      "        const defs = [[\"Model\", \"Read\", t(\"читает\")], [\"Model\", \"Change the code\", t(\"меняет\")], [\"Model\", \"Review\", t(\"проверяет\")], [\"People\", \"Approval\", t(\"Статусы\")]];"
+    ],
+    [
+      "        const sub = div(\"d3-abs d3-sub\", '<span class=\"d3-chip a\">тесты</span><span class=\"d3-chip b\">браузер</span>', s1); sub.style.left = XS[2] + \"px\";",
+      "        const sub = div(\"d3-abs d3-sub\", \"<span class=\\\"d3-chip a\\\">Tests</span><span class=\\\"d3-chip b\\\">Browser</span>\", s1); sub.style.left = XS[2] + \"px\";"
+    ],
+    [
+      "        read(\"тесты браузер\", t(\"браузере\"), DUR);",
+      "        read(\"Tests and browser\", t(\"браузере\"), DUR);"
+    ],
+    [
+      "        nodes[3].insertAdjacentHTML(\"beforeend\", LOCK + '<span class=\"d3-wait\">ждёт людей</span>');",
+      "        nodes[3].insertAdjacentHTML(\"beforeend\", LOCK + \"<span class=\\\"d3-wait\\\">Waiting for People</span>\");"
+    ],
+    [
+      "        read(\"Люди Одобрение ждёт людей\", t(\"люди\"), DUR);",
+      "        read(\"People approve\", t(\"люди\"), DUR);"
+    ],
+    [
+      "        const mt = div(\"d3-abs d3-mt\", `${CHECK}галочка модели<i></i>`, s1);",
+      "        const mt = div(\"d3-abs d3-mt\", `${CHECK}Model checkmark<i></i>`, s1);"
+    ],
+    [
+      "        read(\"галочка модели\", t(\"предложение\"), DUR);",
+      "        read(\"Model checkmark\", t(\"предложение\"), DUR);"
+    ],
+    [
+      "        const pl = div(\"k-card d3-abs d3-plate\", `<span class=\"p p1\">Новое решение</span>${ARR(\"ar\")}<span class=\"p p2\">Владелец продукта</span><span class=\"not\">аналитик не решает за него</span>`, s1);",
+      "        const pl = div(\"k-card d3-abs d3-plate\", `<span class=\"p p1\">New Decision</span>${ARR(\"ar\")}<span class=\"p p2\">Product Owner</span><span class=\"not\">Owns the decision</span>`, s1);"
+    ],
+    [
+      "        read(\"Новое решение Владелец продукта\", t(\"владельцу\"), DUR);",
+      "        read(\"Product owner makes new decisions\", t(\"владельцу\"), DUR);"
+    ],
+    [
+      "        read(\"аналитик не решает за него\", t(\"ничего\"), DUR);",
+      "        read(\"The owner makes the decision\", t(\"ничего\"), DUR);"
+    ]
+  ]
+}

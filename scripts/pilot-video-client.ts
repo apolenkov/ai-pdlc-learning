@@ -20,9 +20,7 @@ function localizeEnglishChapters(video: HTMLVideoElement): void {
   }
 }
 
-function mount(video: HTMLVideoElement, options: PilotFilm): void {
-  const hebrew = document.documentElement.lang === 'he';
-  const russian = hebrew ? 'רוסית' : 'Russian';
+function addAudioSelector(video: HTMLVideoElement, hebrew: boolean, russian: string) {
   const label = document.createElement('label');
   label.append(hebrew ? 'שפת שמע ' : 'Audio language ');
   const select = document.createElement('select');
@@ -33,7 +31,13 @@ function mount(video: HTMLVideoElement, options: PilotFilm): void {
   status.setAttribute('role', 'status');
   label.append(select, status);
   video.before(label);
+  return { select, status };
+}
 
+function mount(video: HTMLVideoElement, options: PilotFilm): void {
+  const hebrew = document.documentElement.lang === 'he';
+  const russian = hebrew ? 'רוסית' : 'Russian';
+  const language = hebrew ? 'he' : 'en';
   const captions = [
     ...video.querySelectorAll<HTMLTrackElement>('track[kind="subtitles"], track[kind="captions"]'),
   ];
@@ -41,25 +45,37 @@ function mount(video: HTMLVideoElement, options: PilotFilm): void {
     if (track.srclang === 'ru') track.label = russian;
   }
   if (!hebrew) localizeEnglishChapters(video);
-  let current: Voice = 'en';
-  let transaction: Transaction | undefined;
 
-  function show(language: Voice, activeCaption: string): void {
-    const edition = options.editions[language];
+  function show(edition: PilotFilm['editions']['ru'], activeCaption: string): void {
     for (const track of captions) {
       const code = track.srclang;
       if (code !== 'en' && code !== 'ru' && code !== 'he') continue;
       track.src = edition.captions[code];
-      track.track.mode = track.srclang === activeCaption ? 'showing' : 'disabled';
+      track.track.mode = code === activeCaption ? 'showing' : 'disabled';
     }
     video.poster = options.poster;
     video.src = edition.video;
   }
 
+  const english = options.editions.en;
+  if (!english) {
+    const available = document.createElement('p');
+    available.dataset.pilotAudioAvailability = 'ru';
+    available.textContent = hebrew ? 'שמע ברוסית בלבד' : 'Russian audio only';
+    video.before(available);
+    show(options.editions.ru, language);
+    return;
+  }
+  const editions = { en: english, ru: options.editions.ru };
+  const { select, status } = addAudioSelector(video, hebrew, russian);
+
+  let current: Voice = 'en';
+  let transaction: Transaction | undefined;
+
   video.addEventListener('loadedmetadata', () => {
     if (
       !transaction ||
-      video.currentSrc !== new URL(options.editions[transaction.language].video, location.href).href
+      video.currentSrc !== new URL(editions[transaction.language].video, location.href).href
     )
       return;
     const { time, paused, rate, caption, language } = transaction;
@@ -77,16 +93,13 @@ function mount(video: HTMLVideoElement, options: PilotFilm): void {
     'error',
     (event) => {
       if (!transaction || transaction.fallback) return;
-      if (
-        video.currentSrc !==
-        new URL(options.editions[transaction.language].video, location.href).href
-      )
+      if (video.currentSrc !== new URL(editions[transaction.language].video, location.href).href)
         return;
       event.stopImmediatePropagation();
       transaction = { ...transaction, language: current, fallback: true };
       select.value = current;
       status.textContent = hebrew ? ' לא ניתן לטעון את השמע' : ' Could not load audio';
-      show(current, transaction.caption);
+      show(editions[current], transaction.caption);
     },
     true,
   );
@@ -103,10 +116,9 @@ function mount(video: HTMLVideoElement, options: PilotFilm): void {
     const language = select.value;
     if (language !== 'en' && language !== 'ru') return;
     transaction = { ...state, language, fallback: false };
-    show(transaction.language, transaction.caption);
+    show(editions[language], transaction.caption);
   });
 
-  const language = document.documentElement.lang === 'he' ? 'he' : 'en';
   transaction = {
     time: 0,
     rate: video.playbackRate,
@@ -115,7 +127,7 @@ function mount(video: HTMLVideoElement, options: PilotFilm): void {
     language: 'en',
     fallback: false,
   };
-  show('en', language);
+  show(english, language);
 }
 
 const data = document.getElementById('course-film-pilot')?.textContent;

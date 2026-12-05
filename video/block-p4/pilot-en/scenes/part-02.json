@@ -1,0 +1,210 @@
+{
+  "compositions/scene-05.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Контракт и запросы изменения\", step: 5, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Task Contract and Change Requests\", step: 5, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const card = Kit.aside(S, { parent: s1, x: 96, y: 225, w: 1728, tail: false, html: '<div class=\"pr-t\">Контракт задачи</div><div class=\"pr-chips\" id=\"chips\"></div>' });",
+      "        const card = Kit.aside(S, { parent: s1, x: 96, y: 225, w: 1728, tail: false, html: \"<div class=\\\"pr-t\\\">Task Contract</div><div class=\\\"pr-chips\\\" id=\\\"chips\\\"></div>\" });"
+    ],
+    [
+      "        [[\"Продукт\", \"продукт\"], [\"Запрос\", \"запрос\"], [\"Store и коммит требований\", \"store\"], [\"SHA каждого репозитория\", \"исходные коммиты\"], [\"Ветка\", \"ветку\"], [\"Приёмка\", \"приёмку\"]].forEach(([txt, w], i) => {",
+      "        [[\"Product\", \"продукт\"], [\"Request\", \"запрос\"], [\"Store and requirements commit\", \"store\"], [\"SHA of each repository\", \"исходные коммиты\"], [\"Branch\", \"ветку\"], [\"Acceptance\", \"приёмку\"]].forEach(([txt, w], i) => {"
+    ],
+    [
+      "        read(\"Контракт задачи Продукт Запрос Store и коммит требований SHA каждого репозитория Ветка Приёмка\", 2.1, DUR);",
+      "        read(\"Task contract: product, request, Store commit, repo SHAs, branch, acceptance\", 2.1, DUR);"
+    ],
+    [
+      "        const empty = div(\"pr-sub\", \"Пустое поле — работа не подготовлена\", s1);",
+      "        const empty = div(\"pr-sub\", \"Complete all fields first\", s1);"
+    ],
+    [
+      "        read(\"Пустое поле — работа не подготовлена\", t(\"Пустое обязательное\"), t(\"Требования принимают\"));",
+      "        read(\"Complete all fields first\", t(\"Пустое обязательное\"), t(\"Требования принимают\"));"
+    ],
+    [
+      "        tile(mr, t(\"Требования принимают\"), \"Store: требования\", \"принимают до кода\", DUR);",
+      "        tile(mr, t(\"Требования принимают\"), \"Store: Requirements\", \"Accepted before coding\", DUR);"
+    ],
+    [
+      "        const impl = Kit.aside(S, { parent: mr, tail: false, html: '<div class=\"pr-t\">Реализация</div><div class=\"pr-c\" id=\"im1\">web · api: MR кода</div><div class=\"pr-c\" id=\"im2\">Store: MR статусов tasks.md</div>' });",
+      "        const impl = Kit.aside(S, { parent: mr, tail: false, html: \"<div class=\\\"pr-t\\\">Implementation</div><div class=\\\"pr-c\\\" id=\\\"im1\\\">Web and API: Code MR</div><div class=\\\"pr-c\\\" id=\\\"im2\\\">Store: tasks.md status MR</div>\" });"
+    ],
+    [
+      "        read(\"Реализация web api MR кода\", t(\"Код —\"), DUR);",
+      "        read(\"Implementation: code merge requests for web and API\", t(\"Код —\"), DUR);"
+    ],
+    [
+      "        read(\"Store MR статусов tasks.md\", t(\"статусы задач\"), DUR);",
+      "        read(\"Store merge request for tasks.md status\", t(\"статусы задач\"), DUR);"
+    ],
+    [
+      "        tile(mr, t(\"Архив —\"), \"Store: архив\", \"после слияния кода и статусов\", DUR);",
+      "        tile(mr, t(\"Архив —\"), \"Store: Archive\", \"After code and status changes merge\", DUR);"
+    ],
+    [
+      "        tile(rel, t(\"Выпуск\"), \"Выпуск по каждому сервису\", \"подтверждаем отдельно\", DUR, \"pr-ok\");",
+      "        tile(rel, t(\"Выпуск\"), \"Release Each Service\", \"Confirm separately\", DUR, \"pr-ok\");"
+    ]
+  ],
+  "compositions/scene-06.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Что дальше\", step: null, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"What’s Next\", step: null, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        [[\"Знаете, где вход в задачу\", \"вход\"], [\"Знаете, откуда брать требования\", \"откуда брать\"], [\"Подключаете store\", \"подключить\"], [\"Закрепляете SHA каждого сервиса\", \"закрепить\"]].forEach(([txt, w], i) => {",
+      "        [[\"You know where to start a task\", \"вход\"], [\"You know where to find requirements\", \"откуда брать\"], [\"Connect the Store\", \"подключить\"], [\"Pin each service SHA\", \"закрепить\"]].forEach(([txt, w], i) => {"
+    ],
+    [
+      "          html: '<div class=\"sc-next\"><div><div class=\"lab\">Дальше</div><div class=\"nm\">Требования в Git</div></div>' +",
+      "          html: \"<div class=\\\"sc-next\\\"><div><div class=\\\"lab\\\">Next</div><div class=\\\"nm\\\">Requirements in Git</div></div>\" +"
+    ],
+    [
+      "        read(\"Дальше Требования в Git\", T_NEXT, DUR);",
+      "        read(\"Next: Requirements in Git\", T_NEXT, DUR);"
+    ]
+  ],
+  "compositions/scene-0b.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Как меняется процесс\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"How the Process Changes\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        tile(hero, t(\"Поэтому\"), \"meta-repo — вход в каждую задачу\", \"\", DUR, \"pr-ok\");",
+      "        tile(hero, t(\"Поэтому\"), \"Start each task in the meta-repository\", \"\", DUR, \"pr-ok\");"
+    ],
+    [
+      "        tile(qs, t(\"что меняем\"), \"Что меняем?\", \"\", DUR);",
+      "        tile(qs, t(\"что меняем\"), \"What is changing?\", \"\", DUR);"
+    ],
+    [
+      "        tile(qs, t(\"на основании\"), \"На основании чего?\", \"\", DUR);",
+      "        tile(qs, t(\"на основании\"), \"Based on what?\", \"\", DUR);"
+    ],
+    [
+      "        tile(qs, t(\"где результат\"), \"Где результат?\", \"\", DUR);",
+      "        tile(qs, t(\"где результат\"), \"Where does the result go?\", \"\", DUR);"
+    ],
+    [
+      "        const keep = Kit.aside(S, { parent: s1, x: 96, y: 590, w: 1728, tail: false, html: '<div class=\"pr-c\">Требования — в store · код и выпуск — в репозиториях кода web и api</div>' });",
+      "        const keep = Kit.aside(S, { parent: s1, x: 96, y: 590, w: 1728, tail: false, html: \"<div class=\\\"pr-c\\\">Requirements in the Store. Code and releases in web and API repositories.</div>\" });"
+    ],
+    [
+      "        keep.show(t(\"Требования живут\")); read(\"Требования — в store · код и выпуск — в репозиториях кода web и api\", t(\"Требования живут\"), DUR);",
+      "        keep.show(t(\"Требования живут\")); read(\"Requirements in the Store. Code and releases in web and API repositories.\", t(\"Требования живут\"), DUR);"
+    ]
+  ],
+  "compositions/scene-0m.html": [
+    [
+      "        const D = {\"version\":2,\"steps\":[{\"id\":\"0\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Зачем меняем процесс\",\"label\":\"Зачем меняем процесс\",\"group\":\"prep\"},{\"id\":\"0a\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Markdown, Git, GitLab\",\"label\":\"Markdown, Git, GitLab\",\"group\":\"prep\"},{\"id\":\"sdd\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"SDD и OpenSpec\",\"label\":\"SDD и OpenSpec\",\"group\":\"prep\"},{\"id\":\"metarepo\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Мета-репозиторий\",\"label\":\"Мета-репозиторий\",\"group\":\"prep\"}],\"branches\":[],\"groups\":{\"prep\":\"Подготовка\"},\"here\":\"metarepo\"};",
+      "        const D = {\"version\":2,\"steps\":[{\"id\":\"0\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Why Change the Process\",\"label\":\"Why Change the Process\",\"group\":\"prep\"},{\"id\":\"0a\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Markdown, Git, GitLab\",\"label\":\"Markdown, Git, GitLab\",\"group\":\"prep\"},{\"id\":\"sdd\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"SDD and OpenSpec\",\"label\":\"SDD and OpenSpec\",\"group\":\"prep\"},{\"id\":\"metarepo\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Meta-repository\",\"label\":\"Meta-repository\",\"group\":\"prep\"}],\"branches\":[],\"groups\":{\"prep\":\"Preparation\"},\"here\":\"metarepo\"};"
+    ],
+    [
+      "        title.textContent = \"Маршрут подготовки\";",
+      "        title.textContent = \"Preparation Route\";"
+    ],
+    [
+      "        show(el(\"mp-prep\", \"Если ещё не работали с Markdown, Git и SDD\", { position: \"absolute\", left: \"96px\", top: \"100px\", fontSize: \"26px\", color: \"var(--k-text-2)\" }), 0.05, 0.25, 0);",
+      "        show(el(\"mp-prep\", \"New to Markdown, Git, and SDD?\", { position: \"absolute\", left: \"96px\", top: \"100px\", fontSize: \"26px\", color: \"var(--k-text-2)\" }), 0.05, 0.25, 0);"
+    ],
+    [
+      "        const pin = el(\"mp-pin\", hereBranch ? \"\" : \"вы здесь\", { left: cx(focus) - 80 + \"px\" });",
+      "        const pin = el(\"mp-pin\", hereBranch ? \"\" : \"You are here\", { left: cx(focus) - 80 + \"px\" });"
+    ],
+    [
+      "              const bp = el(\"mp-pin\", \"вы здесь\", { left: bx + 12 + \"px\", top: \"482px\", textAlign: \"left\", width: \"123px\", fontSize: \"24px\" }); show(bp, t(\"Тема\") + 0.6, 0.4, 10);",
+      "              const bp = el(\"mp-pin\", \"You are here\", { left: bx + 12 + \"px\", top: \"482px\", textAlign: \"left\", width: \"123px\", fontSize: \"24px\" }); show(bp, t(\"Тема\") + 0.6, 0.4, 10);"
+    ],
+    [
+      "top: 196px; width: 160px; text-align: center; font-size: 28px;",
+      "top: 204px; width: 180px; text-align: center; white-space: nowrap; font-size: 25px;"
+    ],
+    [
+      "left: cx(focus) - 80 + \"px\"",
+      "left: cx(focus) - 90 + \"px\""
+    ]
+  ],
+  "compositions/scene-poster.html": [
+    [
+      "        el(\"p-kicker\", \"Курс анализа · Подготовка\"); el(\"p-rule\");",
+      "        el(\"p-kicker\", \"Analysis Course · Preparation\"); el(\"p-rule\");"
+    ],
+    [
+      "        el(\"p-title\", \"Мета-репозиторий продукта\");",
+      "        el(\"p-title\", \"Product Meta-repository\");"
+    ],
+    [
+      "        const sk = el(\"p-sketch\"); sk.innerHTML = (window.SKETCHES || {})[\"ch-gitlab\"] || \"\"; if (!sk.innerHTML) throw new Error(\"scene-poster: нет скетча ch-gitlab\");",
+      "        const sk = el(\"p-sketch\"); sk.innerHTML = (window.SKETCHES || {})[\"ch-gitlab\"] || \"\"; if (!sk.innerHTML) throw new Error(\"scene-poster: missing ch-gitlab visual\");"
+    ]
+  ],
+  "compositions/scene-t1.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 1\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 1\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Пять понятий\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Five Concepts\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Продукт, код, контекст, store и рабочее пространство\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Product, Code, Context, Store and Workspace\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t2.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 2\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 2\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Как устроен\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Structure\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Контекст, общий store и репозитории кода\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Context, Shared Store and Code Repositories\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t3.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 3\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 3\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Store шаг за шагом\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Store Step by Step\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"От setup до doctor на двух машинах\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Setup to Doctor on Two Computers\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ]
+}

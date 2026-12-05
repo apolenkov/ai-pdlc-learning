@@ -1,0 +1,140 @@
+{
+  "compositions/scene-04.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Как настроить GitLab\", step: 4, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Configure GitLab\", step: 4, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const hl = div(\"pr-sub\", \"GitLab 15.10 проверяет сам\", L); hl.style.position = \"relative\"; hl.style.left = \"0\"; hl.style.width = \"auto\"; hl.style.textAlign = \"left\"; hide(hl); Kit.popIn(S, hl, t(\"Сам он\")); read(\"GitLab 15.10 проверяет сам\", t(\"Сам он\"), OUT1);",
+      "        const hl = div(\"pr-sub\", \"GitLab 15.10 Enforces\", L); hl.style.position = \"relative\"; hl.style.left = \"0\"; hl.style.width = \"auto\"; hl.style.textAlign = \"left\"; hide(hl); Kit.popIn(S, hl, t(\"Сам он\")); read(\"GitLab 15.10 Enforces\", t(\"Сам он\"), OUT1);"
+    ],
+    [
+      "        tile(L, t(\"основная ветка\"), \"Основная ветка защищена\", \"\", OUT1);",
+      "        tile(L, t(\"основная ветка\"), \"Protected main branch\", \"\", OUT1);"
+    ],
+    [
+      "        tile(L, t(\"прямая отправка\"), \"Прямая отправка запрещена\", \"\", OUT1);",
+      "        tile(L, t(\"прямая отправка\"), \"Direct push blocked\", \"\", OUT1);"
+    ],
+    [
+      "        tile(L, t(\"мейнтейнер\"), \"Слияние — только Maintainer\", \"\", OUT1);",
+      "        tile(L, t(\"мейнтейнер\"), \"Maintainers can merge\", \"\", OUT1);"
+    ],
+    [
+      "        tile(L, t(\"зелёной\"), \"Слияние ждёт зелёной проверки\", \"\", OUT1);",
+      "        tile(L, t(\"зелёной\"), \"Merge requires passing checks\", \"\", OUT1);"
+    ],
+    [
+      "        tile(L, t(\"обсуждения\"), \"Обсуждения закрыты\", \"\", OUT1);",
+      "        tile(L, t(\"обсуждения\"), \"Discussions resolved\", \"\", OUT1);"
+    ],
+    [
+      "        const hr = div(\"pr-sub\", \"Держится на договорённости\", R); hr.style.position = \"relative\"; hr.style.left = \"0\"; hr.style.width = \"auto\"; hr.style.textAlign = \"left\"; hide(hr); Kit.popIn(S, hr, t(\"А комментарии\")); read(\"Держится на договорённости\", t(\"А комментарии\"), OUT1);",
+      "        const hr = div(\"pr-sub\", \"Team Agreement\", R); hr.style.position = \"relative\"; hr.style.left = \"0\"; hr.style.width = \"auto\"; hr.style.textAlign = \"left\"; hide(hr); Kit.popIn(S, hr, t(\"А комментарии\")); read(\"Team Agreement\", t(\"А комментарии\"), OUT1);"
+    ],
+    [
+      "        tile(R, t(\"А комментарии\"), \"Комментарии и одно одобрение\", \"\", OUT1);",
+      "        tile(R, t(\"А комментарии\"), \"Comments and one approval\", \"\", OUT1);"
+    ],
+    [
+      "        tile(R, t(\"запрет одобрять\"), \"Нельзя одобрять свой запрос\", \"\", OUT1);",
+      "        tile(R, t(\"запрет одобрять\"), \"Author cannot approve own request\", \"\", OUT1);"
+    ],
+    [
+      "        tile(R, t(\"сброс одобрения\"), \"Сброс одобрения после правок\", \"\", OUT1);",
+      "        tile(R, t(\"сброс одобрения\"), \"Renew approval after changes\", \"\", OUT1);"
+    ],
+    [
+      "        const tp = Kit.aside(S, { parent: s2, x: 96, y: 240, w: 1728, tail: false, html: '<div class=\"pr-t\">Шаблон запроса <span>Default.md</span></div><div class=\"pr-c\">комментарии и одно одобрение · автор не одобряет свой запрос · техлид сверяет перед слиянием</div>' });",
+      "        const tp = Kit.aside(S, { parent: s2, x: 96, y: 240, w: 1728, tail: false, html: \"<div class=\\\"pr-t\\\">Merge Request Template <span>Default.md</span></div><div class=\\\"pr-c\\\">Comments and one approval. Author cannot approve. Tech lead checks before merge.</div>\" });"
+    ],
+    [
+      "        tp.el.classList.add(\"pr-ok\"); tp.show(t(\"шаблоне запроса\")); read(\"Шаблон запроса Default.md комментарии и одно одобрение автор не одобряет свой запрос техлид сверяет перед слиянием\", t(\"шаблоне запроса\"), DUR);",
+      "        tp.el.classList.add(\"pr-ok\"); tp.show(t(\"шаблоне запроса\")); read(\"Default.md template. Comments, one approval, no self-approval, tech lead checks before merge.\", t(\"шаблоне запроса\"), DUR);"
+    ],
+    [
+      "        line(\"pr-sub\", \"Что платформа не обеспечивает — ручное правило, а не защита\", s2, t(\"Что платформа\"), DUR).style.top = \"520px\";",
+      "        line(\"pr-sub\", \"The team enforces rules the platform cannot\", s2, t(\"Что платформа\"), DUR).style.top = \"520px\";"
+    ]
+  ],
+  "compositions/scene-05.html": [
+    [
+      "        Kit.header(S,{header:{mode:\"parts\",total:5},chapter:\"Три этапа, четыре запроса\",step:5,duration:DUR,parts:[{n:1,blank:true,at:0}]});",
+      "        Kit.header(S,{header:{mode:\"parts\",total:5},chapter:\"Three Stages, Four Merge Requests\",step:5,duration:DUR,parts:[{n:1,blank:true,at:0}]});"
+    ],
+    [
+      "        enter(el(\"flow-label\",\"Планирование\",96,238,378),planning);",
+      "        enter(el(\"flow-label\",\"Planning\",96,238,378),planning);"
+    ],
+    [
+      "        const mr1=card('<strong>MR 1 · требования</strong><p>→ выданная база Store</p><p class=\"flow-target\">Форк требований</p>',96,304,378,278,planning);revealLine(mr1,'p','выданную базу');revealLine(mr1,'.flow-target','форка требований');",
+      "        const mr1=card(\"<strong>MR 1 · Requirements</strong><p>→ Assigned Store base</p><p class=\\\"flow-target\\\">Requirements fork</p>\",96,304,378,278,planning);revealLine(mr1,'p','выданную базу');revealLine(mr1,'.flow-target','форка требований');"
+    ],
+    [
+      "        enter(el(\"flow-label\",\"Реализация · два запроса\",516,238,774),implementation);",
+      "        enter(el(\"flow-label\",\"Implementation · Two Merge Requests\",516,238,774),implementation);"
+    ],
+    [
+      "        const mr2=card('<strong>MR 2 · код и тесты</strong><p class=\"flow-target\">→ main форка сервиса</p>',516,304,774,148,code);revealLine(mr2,'.flow-target','мейн форка сервиса');",
+      "        const mr2=card(\"<strong>MR 2 · Code and Tests</strong><p class=\\\"flow-target\\\">→ main in the service fork</p>\",516,304,774,148,code);revealLine(mr2,'.flow-target','мейн форка сервиса');"
+    ],
+    [
+      "        const mr3=card('<strong>MR 3 · принятое изменение</strong><p>Подтверждённые статусы в tasks.md</p><p class=\"flow-target\">→ main форка требований</p>',516,476,774,184,tasks);revealLine(mr3,'p','подтверждёнными статусами задач');revealLine(mr3,'.flow-target','мейн форка требований');",
+      "        const mr3=card(\"<strong>MR 3 · Accepted Change</strong><p>Verified status in tasks.md</p><p class=\\\"flow-target\\\">→ main in the requirements fork</p>\",516,476,774,184,tasks);revealLine(mr3,'p','подтверждёнными статусами задач');revealLine(mr3,'.flow-target','мейн форка требований');"
+    ],
+    [
+      "        const join=el(\"flow-join\",\"Оба MR слиты после проверки\",516,684,774);enter(join,both,true);read(join.textContent,both,DUR);",
+      "        const join=el(\"flow-join\",\"Both merge after review\",516,684,774);enter(join,both,true);read(join.textContent,both,DUR);"
+    ],
+    [
+      "        enter(el(\"flow-label\",\"Архив\",1374,238,450),archive);",
+      "        enter(el(\"flow-label\",\"Archive\",1374,238,450),archive);"
+    ],
+    [
+      "        const mr4=card('<strong>MR 4 · отдельный запрос</strong><p class=\"flow-target\">→ main форка требований</p>',1374,304,450,278,archive);revealLine(mr4,'.flow-target','мейн форка требований',2);",
+      "        const mr4=card(\"<strong>MR 4 · Separate Request</strong><p class=\\\"flow-target\\\">→ main in the requirements fork</p>\",1374,304,450,278,archive);revealLine(mr4,'.flow-target','мейн форка требований',2);"
+    ],
+    [
+      "        const definition=el(\"flow-note\",'<span>main — основная ветка</span><span class=\"fork-definition\"> · форк — личная копия на сервере</span>',516,752,1308);enter(definition,t(\"Мейн —\"));revealLine(definition,'.fork-definition','форк —');read(definition.textContent,t(\"Мейн —\"),versions-.4);",
+      "        const definition=el(\"flow-note\",\"<span>main is the primary branch</span><span class=\\\"fork-definition\\\"> · A fork is your copy on the server</span>\",516,752,1308);enter(definition,t(\"Мейн —\"));revealLine(definition,'.fork-definition','форк —');read(definition.textContent,t(\"Мейн —\"),versions-.4);"
+    ],
+    [
+      "        const sha=el(\"flow-note\",'<div class=\"flow-sha\">Пример · требования: &lt;sha&gt;</div><div class=\"flow-sha\">Пример · код: &lt;sha&gt;</div>',516,756,1308);enter(sha,versions);read(\"Связь версий пример полных SHA требования код\",versions,DUR);",
+      "        const sha=el(\"flow-note\",\"<div class=\\\"flow-sha\\\">Example · Requirements: &lt;sha&gt;</div><div class=\\\"flow-sha\\\">Example · Code: &lt;sha&gt;</div>\",516,756,1308);enter(sha,versions);read(\"Link revisions with full requirements and code SHAs\",versions,DUR);"
+    ],
+    [
+      "        const who=el(\"flow-who\",\"В команде — сливает техлид после ревью\",96,638,378);enter(who,t(\"В команде\"));read(who.textContent,t(\"В команде\"),DUR);",
+      "        const who=el(\"flow-who\",\"Tech lead merges after review\",96,638,378);enter(who,t(\"В команде\"));read(who.textContent,t(\"В команде\"),DUR);"
+    ],
+    [
+      "        const you=el(\"flow-who\",\"В учебном форке — вы\",96,752,378);enter(you,t(\"в учебном\"),true);read(you.textContent,t(\"в учебном\"),DUR);",
+      "        const you=el(\"flow-who\",\"You merge in the training fork\",96,752,378);enter(you,t(\"в учебном\"),true);read(you.textContent,t(\"в учебном\"),DUR);"
+    ]
+  ],
+  "compositions/scene-06.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Что дальше\", step: null, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"What’s Next\", step: null, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        [[\"Различаете meta-repo и Store\", \"Вы различаете\"], [\"Кто что решает и что одобряет\", \"знаете роли\"], [\"Что GitLab проверяет сам, а что — договорённость\", \"проверки гитлаба\"], [\"Три этапа · четыре MR\", \"три этапа\"]].forEach(([txt, w], i) => {",
+      "        [[\"Distinguish Meta-repository and Store\", \"Вы различаете\"], [\"Who Decides and Who Approves\", \"знаете роли\"], [\"What GitLab Enforces and What the Team Checks\", \"проверки гитлаба\"], [\"Three Stages · Four MRs\", \"три этапа\"]].forEach(([txt, w], i) => {"
+    ],
+    [
+      "          html: '<div class=\"sc-next\"><div><div class=\"lab\">Дальше</div><div class=\"nm\">Требования в контексте продукта</div></div>' +",
+      "          html: \"<div class=\\\"sc-next\\\"><div><div class=\\\"lab\\\">Next</div><div class=\\\"nm\\\">Requirements in Product Context</div></div>\" +"
+    ],
+    [
+      "        read(\"Дальше Требования в контексте продукта\", T_NEXT, DUR);",
+      "        read(\"Next: Requirements in Product Context\", T_NEXT, DUR);"
+    ]
+  ]
+}

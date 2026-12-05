@@ -1,0 +1,212 @@
+{
+  "compositions/scene-06.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Сохранение и слияние\", step: 6, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Commit and Merge\", step: 6, duration: DUR,"
+    ],
+    [
+      "            html: '<div class=\"bl-hd\">' + Kit.icons.folder + '<span>' + name + '</span></div><div class=\"bl-sub\">отдельный репозиторий</div>' +",
+      "            html: '<div class=\"bl-hd\">' + Kit.icons.folder + '<span>' + name + \"</span></div><div class=\\\"bl-sub\\\">Separate repository</div>\" +"
+    ],
+    [
+      "                  '<div class=\"bl-row rq\"><span class=\"ch q\">запрос</span>' + ARROW + '<span class=\"ch mono tg\">' + tgt + '</span></div>' +",
+      "                  \"<div class=\\\"bl-row rq\\\"><span class=\\\"ch q\\\">Merge request</span>\" + ARROW + '<span class=\"ch mono tg\">' + tgt + '</span></div>' +"
+    ],
+    [
+      "                  '<div class=\"bl-row rv\"><span class=\"ch r1\">ревью</span><span class=\"ch r2\">' + accept + '</span></div>' +",
+      "                  \"<div class=\\\"bl-row rv\\\"><span class=\\\"ch r1\\\">Review</span><span class=\\\"ch r2\\\">\" + accept + '</span></div>' +"
+    ],
+    [
+      "                  '<div class=\"bl-row sy\"><span class=\"ch s1\">локально</span><span class=\"ch eq\">=</span><span class=\"ch s2\">на сервере</span><i class=\"ok\">' + CHECK + '</i></div>' });",
+      "                  \"<div class=\\\"bl-row sy\\\"><span class=\\\"ch s1\\\">Local</span><span class=\\\"ch eq\\\">=</span><span class=\\\"ch s2\\\">Server</span><i class=\\\"ok\\\">\" + CHECK + '</i></div>' });"
+    ],
+    [
+      "        const L = block(96, \"Форк кода\", \"версия · код + тесты\", \"main форка кода\", \"принимает техлид\");",
+      "        const L = block(96, \"Code fork\", \"Revision: Code and Tests\", \"main\", \"Tech lead accepts\");"
+    ],
+    [
+      "        const R = block(984, \"Форк требований\", \"версия · отметки задач\", \"main форка требований\", \"одобрение владельца продукта\");",
+      "        const R = block(984, \"Requirements fork\", \"Revision: Task Completion\", \"main\", \"Product owner approval\");"
+    ],
+    [
+      "        read(\"Форк кода\", 2.0, DUR); read(\"Форк требований\", 2.15, DUR);",
+      "        read(\"Code fork\", 2.0, DUR); read(\"Requirements fork\", 2.15, DUR);"
+    ],
+    [
+      "        read(\"версия код тесты\", t(\"код с тестами\") + 0.55, DUR, 0);",
+      "        read(\"Revision, code and tests\", t(\"код с тестами\") + 0.55, DUR, 0);"
+    ],
+    [
+      "        read(\"версия отметки задач\", t(\"статусы задач\") + 0.55, DUR, 0);",
+      "        read(\"Revision, task completion\", t(\"статусы задач\") + 0.55, DUR, 0);"
+    ],
+    [
+      "        read(\"запрос main форка кода\", t(\"форка кода\") + 0.55, DUR, 0);",
+      "        read(\"Merge request to main in the code fork\", t(\"форка кода\") + 0.55, DUR, 0);"
+    ],
+    [
+      "        read(\"запрос main форка требований\", t(\"форка требований\") + 0.55, DUR, 0);",
+      "        read(\"Merge request to main in the requirements fork\", t(\"форка требований\") + 0.55, DUR, 0);"
+    ],
+    [
+      "        read(\"ревью принимает техлид одобрение владельца продукта\", t(\"одобрения\") + 0.75, DUR, 0);",
+      "        read(\"Tech lead reviews and accepts. Product owner approves.\", t(\"одобрения\") + 0.75, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"bar-row\">' + LOCK + '<span class=\"m\">main общего репозитория</span><span class=\"tag\">не меняется</span></div>' });",
+      "          html: '<div class=\"bar-row\">' + LOCK + \"<span class=\\\"m\\\">Shared repository main</span><span class=\\\"tag\\\">Unchanged</span></div>\" });"
+    ],
+    [
+      "        read(\"main общего репозитория не меняется\", t(\"не меняется\") + 0.5, DUR, 0);",
+      "        read(\"Shared repository main unchanged\", t(\"не меняется\") + 0.5, DUR, 0);"
+    ],
+    [
+      "        read(\"локально на сервере\", t(\"удалённые\") + 0.7, DUR, 0);",
+      "        read(\"Local matches server\", t(\"удалённые\") + 0.7, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"dk\">' + DISK + '<span class=\"tx\">только диск<i class=\"strike\"></i></span></div>' });",
+      "          html: '<div class=\"dk\">' + DISK + \"<span class=\\\"tx\\\">Local only<i class=\\\"strike\\\"></i></span></div>\" });"
+    ],
+    [
+      "        read(\"только диск\", t(\"версия только на вашем диске\") + 0.6, DUR, 0);",
+      "        read(\"Local only\", t(\"версия только на вашем диске\") + 0.6, DUR, 0);"
+    ]
+  ],
+  "compositions/scene-07.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Архив\", step: 7, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Archive\", step: 7, duration: DUR,"
+    ],
+    [
+      "          html: '<div class=\"cd\"><div class=\"ic\">' + Kit.icons.folder + '</div><div class=\"ttl\">Папка изменения</div><div class=\"m\">openspec/changes/<br>limit-credit-amount/</div></div>' });",
+      "          html: '<div class=\"cd\"><div class=\"ic\">' + Kit.icons.folder + \"</div><div class=\\\"ttl\\\">Change Folder</div><div class=\\\"m\\\">openspec/changes/<br>limit-credit-amount/</div></div>\" });"
+    ],
+    [
+      "        read(\"Папка изменения openspec changes limit-credit-amount\", 2.0, DUR);",
+      "        read(\"Change folder openspec changes limit-credit-amount\", 2.0, DUR);"
+    ],
+    [
+      "          html: '<div class=\"cd\"><div class=\"ttl\">Главная спецификация</div><div class=\"m plain\">credit-calculator</div>' +",
+      "          html: \"<div class=\\\"cd\\\"><div class=\\\"ttl\\\">Main Specification</div><div class=\\\"m plain\\\">credit-calculator</div>\" +"
+    ],
+    [
+      "                '<div><span class=\"tg okc\">' + CHECK + '= принятый договор</span></div><div><span class=\"tg lk\">' + LOCK + 'руками не правят</span></div></div>' });",
+      "                '<div><span class=\"tg okc\">' + CHECK + \"= Agreed requirements</span></div><div><span class=\\\"tg lk\\\">\" + LOCK + \"Read-only</span></div></div>\" });"
+    ],
+    [
+      "        read(\"Главная спецификация credit-calculator\", T_SPEC + 0.6, DUR, 0);",
+      "        read(\"Main specification credit-calculator\", T_SPEC + 0.6, DUR, 0);"
+    ],
+    [
+      "        lab1.className = \"lab\"; lab1.textContent = \"принятая разница\"; lab1.style.left = \"766px\"; lab1.style.top = \"276px\";",
+      "        lab1.className = \"lab\"; lab1.textContent = \"Accepted delta\"; lab1.style.left = \"766px\"; lab1.style.top = \"276px\";"
+    ],
+    [
+      "        read(\"принятая разница\", t(\"принятую\") + 1.0, DUR, 0);",
+      "        read(\"Accepted delta\", t(\"принятую\") + 1.0, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"cd\"><div class=\"ttl\">Архив</div><div class=\"m plain\">openspec/changes/archive/</div><div class=\"sub\">история изменения</div><div><span class=\"tg okc\">' + CHECK + 'папка в архиве</span></div></div>' });",
+      "          html: \"<div class=\\\"cd\\\"><div class=\\\"ttl\\\">Archive</div><div class=\\\"m plain\\\">openspec/changes/archive/</div><div class=\\\"sub\\\">Change history</div><div><span class=\\\"tg okc\\\">\" + CHECK + \"Folder archived</span></div></div>\" });"
+    ],
+    [
+      "        read(\"Архив openspec changes archive история изменения\", t(\"историю\") + 0.5, DUR, 0);",
+      "        read(\"Archive openspec changes archive, change history\", t(\"историю\") + 0.5, DUR, 0);"
+    ],
+    [
+      "          { txt: \"после слияния\", at: t(\"после слияния\"), kind: \"slide\" },",
+      "          { txt: \"After merge\", at: t(\"после слияния\"), kind: \"slide\" },"
+    ],
+    [
+      "          { txt: \"отдельная ветка\", at: t(\"в отдельной\"), kind: \"pop\" },",
+      "          { txt: \"Separate branch\", at: t(\"в отдельной\"), kind: \"pop\" },"
+    ],
+    [
+      "          html: '<div class=\"sk\"><span class=\"tx\">пропустить обновление<i class=\"strike\"></i></span></div>' });",
+      "          html: \"<div class=\\\"sk\\\"><span class=\\\"tx\\\">Skip updating<i class=\\\"strike\\\"></i></span></div>\" });"
+    ],
+    [
+      "        read(\"пропустить обновление\", T_SK + 0.55, DUR, 0);",
+      "        read(\"Skip updating\", T_SK + 0.55, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"an-i\"><div class=\"l\">Аналитик</div><div class=\"v\">сверяет</div></div>' });",
+      "          html: \"<div class=\\\"an-i\\\"><div class=\\\"l\\\">Analyst</div><div class=\\\"v\\\">Verifies</div></div>\" });"
+    ],
+    [
+      "        read(\"Аналитик сверяет\", t(\"Аналитик\") + 0.55, DUR, 0);",
+      "        read(\"Analyst verifies\", t(\"Аналитик\") + 0.55, DUR, 0);"
+    ],
+    [
+      "        read(\"= принятый договор\", t(\"совпала\") + 0.55, DUR, 0);",
+      "        read(\"= Agreed requirements\", t(\"совпала\") + 0.55, DUR, 0);"
+    ],
+    [
+      "        read(\"папка в архиве\", t(\"лежит\") + 0.55, DUR, 0);",
+      "        read(\"Folder archived\", t(\"лежит\") + 0.55, DUR, 0);"
+    ],
+    [
+      "        read(\"руками не правят\", t(\"руками\") + 0.3, DUR, 0);",
+      "        read(\"Read-only\", t(\"руками\") + 0.3, DUR, 0);"
+    ]
+  ],
+  "compositions/scene-08.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Что дальше\", step: null, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"What’s Next\", step: null, duration: DUR,"
+    ],
+    [
+      "          html: '<div class=\"ttl\">От принятого изменения — к коду и спецификации</div>' });",
+      "          html: \"<div class=\\\"ttl\\\">From Accepted Change to Code and Spec</div>\" });"
+    ],
+    [
+      "        read(\"От принятого изменения к коду и спецификации\", 0.9, DUR, 0);",
+      "        read(\"From accepted change to code and spec\", 0.9, DUR, 0);"
+    ],
+    [
+      "          { lines: [[\"две папки\", t(\"две папки\")], [\"код модели\", t(\"код модели\")]], kind: \"slide\", dx: -60 },",
+      "          { lines: [[\"Two folders\", t(\"две папки\")], [\"Model writes code\", t(\"код модели\")]], kind: \"slide\", dx: -60 },"
+    ],
+    [
+      "          { lines: [[\"независимая проверка\", t(\"независимая проверка\")], [\"проверка людьми\", t(\"проверка людьми\")]], kind: \"rise\" },",
+      "          { lines: [[\"Independent review\", t(\"независимая проверка\")], [\"Human verification\", t(\"проверка людьми\")]], kind: \"rise\" },"
+    ],
+    [
+      "          { lines: [[\"два слитых запроса\", t(\"два слитых запроса\")]], kind: \"pop\" },",
+      "          { lines: [[\"Two merged requests\", t(\"два слитых запроса\")]], kind: \"pop\" },"
+    ],
+    [
+      "          { lines: [[\"главная спецификация\", t(\"главная спецификация\")]], sub: [\"обновлённая архивом\", t(\"обновлённая архивом\")], kind: \"slide\", dx: 60 },",
+      "          { lines: [[\"Main specification\", t(\"главная спецификация\")]], sub: [\"Updated by archiving\", t(\"обновлённая архивом\")], kind: \"slide\", dx: 60 },"
+    ],
+    [
+      "          html: '<div class=\"ck\"><span class=\"ok\">' + CHECK + '</span><span class=\"tx\">каждый сценарий — с проверкой</span></div>' });",
+      "          html: '<div class=\"ck\"><span class=\"ok\">' + CHECK + \"</span><span class=\\\"tx\\\">Every scenario has a check</span></div>\" });"
+    ],
+    [
+      "        read(\"каждый сценарий с проверкой\", T_CK + 0.6, DUR, 0);",
+      "        read(\"Every scenario has a check\", T_CK + 0.6, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"cx\"><span class=\"c a\">требования + история</span>' + ARR(gray) + '<span class=\"c b\">контекст следующего запроса</span></div>' });",
+      "          html: \"<div class=\\\"cx\\\"><span class=\\\"c a\\\">Requirements and history</span>\" + ARR(gray) + \"<span class=\\\"c b\\\">Context for the next request</span></div>\" });"
+    ],
+    [
+      "        read(\"требования история\", t(\"Принятые\") + 0.6, DUR, 0);",
+      "        read(\"Requirements and history\", t(\"Принятые\") + 0.6, DUR, 0);"
+    ],
+    [
+      "        read(\"контекст следующего запроса\", t(\"контекст\") + 0.6, DUR, 0);",
+      "        read(\"Context for the next request\", t(\"контекст\") + 0.6, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"cat\"><span>К каталогу курса</span>' + ARR(acc) + '</div>' });",
+      "          html: \"<div class=\\\"cat\\\"><span>Course Catalog</span>\" + ARR(acc) + '</div>' });"
+    ],
+    [
+      "        read(\"К каталогу курса\", T_END + 0.6, DUR, 0);",
+      "        read(\"Course catalog\", T_END + 0.6, DUR, 0);"
+    ]
+  ]
+}

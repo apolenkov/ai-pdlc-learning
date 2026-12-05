@@ -9,7 +9,7 @@ export type Voice = 'en' | 'ru';
 export type PilotFilm = {
   selector: string;
   poster: string;
-  editions: Record<Voice, Edition>;
+  editions: { ru: Edition; en?: Edition };
   chapters?: Chapters;
 };
 
@@ -47,10 +47,11 @@ export function parsePilotFilm(value: unknown): PilotFilm {
   if (chapters !== undefined && !isChapters(chapters)) {
     throw new Error('Invalid pilot chapters');
   }
+  const english = value.editions.en === undefined ? undefined : edition(value.editions.en);
   return {
     selector: value.selector,
     poster: value.poster,
-    editions: { en: edition(value.editions.en), ru: edition(value.editions.ru) },
+    editions: { ru: edition(value.editions.ru), ...(english && { en: english }) },
     ...(chapters && { chapters }),
   };
 }

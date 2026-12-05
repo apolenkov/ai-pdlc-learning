@@ -44,7 +44,7 @@ for (const [file, replacements] of Object.entries(changes)) {
     text = text.replaceAll(from, to);
   }
   if (file.startsWith('compositions/')) {
-    text = text.replace(/^\s*Kit\.subtitles\(S,.*?\);\s*$/gm, '');
+    text = text.replace(/^([ \t]*)Kit\.subtitles\(S,.*?\);[ \t]*/gm, '$1');
   }
   await writeFile(path, text);
 }
