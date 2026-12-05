@@ -3,6 +3,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 import { CAPTION_LANGUAGES } from './caption-delivery.ts';
+import { readChapters } from '../docs/pages/sdlc-development/guides/assets/video/chapters.ts';
 import {
   COURSE_FILM_MEDIA,
   COURSE_FILM_VOICES,
@@ -19,7 +20,7 @@ import {
   courseFilmBase,
   courseFilmPages,
 } from './course-film-pages.ts';
-import { parsePilotFilm, type PilotFilm } from './pilot-video-manifest.ts';
+import { defaultCourseVoice, parsePilotFilm, type PilotFilm } from './pilot-video-manifest.ts';
 import { verifyVideoAsset } from './video-manifest.ts';
 
 async function directoryBytes(directory: string): Promise<number> {
@@ -50,9 +51,52 @@ async function checkBuiltAssets(media: string, film: CourseFilm): Promise<void> 
     verifyVideoAsset(await readFile(resolve(media, filmAsset(film, asset))), asset);
 }
 
+async function checkGuideChapters(
+  root: string,
+  film: CourseFilm,
+  locale: CourseFilmLocale,
+  contents: string,
+) {
+  assert.ok(film.guide && film.chapters);
+  const expected = await readFile(
+    resolve(film.source, film.chapters[locale === 'ru' ? 'en' : locale].file),
+    'utf8',
+  );
+  if (locale !== 'ru') {
+    assert.deepEqual(
+      JSON.parse(contents),
+      JSON.parse(expected),
+      `Wrong chapters in ${film.name} (${locale})`,
+    );
+    return;
+  }
+  const labels = readChapters(await readFile(resolve(root, film.guide.chapters), 'utf8'));
+  const timeline = readChapters(expected);
+  const actual = readChapters(contents);
+  assert.ok(labels && timeline && actual, `${film.name}: invalid RU chapter configuration`);
+  const chapterLabels = ({ n, title, step, pageStep }: (typeof actual)[number]) => [
+    n,
+    title,
+    step,
+    pageStep,
+  ];
+  const marks = ({ n, start, speechStart, end }: (typeof actual)[number]) => [
+    n,
+    start,
+    speechStart,
+    end,
+  ];
+  assert.deepEqual(
+    actual.map(chapterLabels),
+    labels.map(chapterLabels),
+    `${film.name}: wrong RU chapter labels`,
+  );
+  assert.deepEqual(actual.map(marks), timeline.map(marks), `${film.name}: wrong RU chapter timing`);
+}
+
 export async function checkGuideFilmConfig(
   html: string,
-  media: string,
+  sourceRoot: string,
   film: CourseFilm,
   locale: CourseFilmLocale,
 ): Promise<void> {
@@ -60,23 +104,17 @@ export async function checkGuideFilmConfig(
   const id = filmChaptersId(film.guide);
   const config = html.match(new RegExp(`<script[^>]*id="${id}"[^>]*>([\\s\\S]*?)</script>`, 'u'));
   assert.ok(config?.[0] && config[1], `No guide player for ${film.name} (${locale})`);
-  assert.ok(config[0].includes(`data-file="${filmVideo(film, 'en')}"`), film.name);
+  const voice = defaultCourseVoice(locale);
+  assert.ok(config[0].includes(`data-file="${filmVideo(film, voice)}"`), film.name);
   assert.ok(config[0].includes(`data-poster="${filmAsset(film, film.poster)}"`), film.name);
-  const { captions } = film.editions.en;
+  const { captions } = film.editions[voice];
   assert.ok(config[0].includes(`data-vtt="${filmAsset(film, captions[locale])}"`), film.name);
   for (const lang of CAPTION_LANGUAGES)
     assert.ok(
       config[0].includes(`data-vtt-${lang}="${filmAsset(film, captions[lang])}"`),
       film.name,
     );
-  if (film.chapters) {
-    const chapters = await readFile(resolve(media, filmAsset(film, film.chapters[locale])), 'utf8');
-    assert.deepEqual(
-      JSON.parse(config[1]),
-      JSON.parse(chapters),
-      `Wrong chapters in ${film.name} (${locale})`,
-    );
-  }
+  if (film.chapters) await checkGuideChapters(sourceRoot, film, locale, config[1]);
 }
 
 function checkPlayer(player: PilotFilm, film: CourseFilm, base: string): void {
@@ -112,13 +150,6 @@ async function checkPlayerPages(output: string, media: string, films: readonly C
     assert.ok(Array.isArray(entries) && entries.length === onPage.length, route);
     for (const [index, film] of onPage.entries())
       checkPlayer(parsePilotFilm(entries[index]), film, base);
-    const russian = resolve(output, 'ru', route.replace(/^(?:en|he)\//u, ''));
-    const ruHtml = await readFile(russian, 'utf8');
-    assert.doesNotMatch(
-      ruHtml,
-      /course-films\/|course-film-(?:editions|audio\.js)|\/__film-pilot\//u,
-      russian,
-    );
   }
 }
 

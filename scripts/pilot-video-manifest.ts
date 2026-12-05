@@ -6,6 +6,7 @@ type Edition = {
 type Chapters = { id: string; en: string; he: string };
 
 export type Voice = 'en' | 'ru';
+export const defaultCourseVoice = (locale: string): Voice => (locale === 'ru' ? 'ru' : 'en');
 export type PilotFilm = {
   selector: string;
   poster: string;

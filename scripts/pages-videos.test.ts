@@ -14,6 +14,7 @@ import { findTranslation } from './i18n/core.ts';
 import { hebrewDictionary } from './i18n/hebrew/catalogs.ts';
 import {
   addCourseFilmFixture,
+  checkRussianDefaultMismatch,
   checkSharedFixtureFiles,
   localizedLandingFixture,
 } from './course-film-pages-test-support.ts';
@@ -322,8 +323,6 @@ const createLandingFixture = async (sourceRoot: string, root: string): Promise<s
     await writeFile(resolve(landingMedia, file), bytes);
   }
 
-  const landingHtml = (base: string, video: string, captions: string) =>
-    `<html><body><video><source src="${base}${video}"><track src="${base}${captions}"></video></body></html>`;
   const englishChapters = stringValue(recordField(landingEnglish, 'chapters')?.file);
   const englishLanding = (base: string) =>
     localizedLandingFixture(
@@ -336,7 +335,13 @@ const createLandingFixture = async (sourceRoot: string, root: string): Promise<s
   await writeFile(resolve(siteRoot, 'en/index.html'), englishLanding('../media/landing-route/'));
   await writeFile(
     resolve(siteRoot, 'ru/index.html'),
-    landingHtml('../media/landing-route/', 'landing-ru.mp4', stringValue(russianCaptions.file)),
+    localizedLandingFixture(
+      '../media/landing-route/',
+      'landing-ru.mp4',
+      stringValue(russianCaptions.file),
+      stringValue(recordField(russianTracks, 'chapters')?.file),
+      'ru',
+    ),
   );
   await writeFile(
     resolve(siteRoot, 'he/index.html'),
@@ -385,6 +390,7 @@ await test('Pages verifies localized tracks against manifests in one shared medi
   assert.match(badNewVideo.stderr, /block-0\.ru\.mp4: SHA256 differs/u);
   await writeFile(newVideo, validNewVideo);
   await checkSharedFixtureFiles(siteRoot, guideBytes.keys());
+  await checkRussianDefaultMismatch(siteRoot, run);
 
   const first = GUIDE_VIDEOS[0]!;
   const firstManifestPath = resolve(root, first.manifest);
