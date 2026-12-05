@@ -45,14 +45,15 @@ def caption_timing(source, scenes, voice, fps):
     return CUE.sub(replace, source)
 
 
-def remap_chapters(source, scenes, fps):
+def remap_chapters(source, scenes, fps, chapter_lead_frames=0):
     for chapter in source:
-        start = round(chapter['start'] * fps)
-        end = round(chapter['end'] * fps)
+        source_start = round(chapter['start'] * fps)
+        start = max(0, source_start - chapter_lead_frames)
+        end = round(chapter['end'] * fps) - chapter_lead_frames
         first = next(scene for scene in scenes if scene['ru'][0] == start)
         last = next(scene for scene in scenes if scene['ru'][1] == end)
         following = next((scene for scene in scenes if scene['ru'][0] == end), None)
-        speech_offset = round(chapter['speechStart'] * fps) - start
+        speech_offset = round(chapter['speechStart'] * fps) - source_start
         chapter.update(
             start=first['titleStart'] / fps,
             titleStart=first['titleStart'] / fps,
@@ -105,7 +106,7 @@ def main():
             (tracks / f'{voice}-audio.{language}.vtt').write_text(converted)
     for language in ('en', 'he'):
         chapters = json.loads((source / f'{film}.chapters.{language}.json').read_text())
-        remap_chapters(chapters, scenes, fps)
+        remap_chapters(chapters, scenes, fps, timeline.get('chapterLeadFrames', 0))
         (output / f'chapters.{language}.json').write_text(json.dumps(chapters, ensure_ascii=False) + '\n')
     (output / 'SHA256SUMS').write_text('\n'.join(sums) + '\n')
     print('\n'.join(sums))

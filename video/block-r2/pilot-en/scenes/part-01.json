@@ -1,0 +1,228 @@
+{
+  "compositions/scene-00.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Проблема → цель\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Problem and Goal\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const plate = Kit.aside(S, { parent: sA, x: 96, y: 400, w: 1200, tail: false, title: \"Перед этим\", text: \"Требования в Git\" });",
+      "        const plate = Kit.aside(S, { parent: sA, x: 96, y: 400, w: 1200, tail: false, title: \"Before this\", text: \"Requirements in Git\" });"
+    ],
+    [
+      "        read(\"Перед этим Требования в Git\", 0, T0 + 0.3, 0.2);",
+      "        read(\"Before this: Requirements in Git\", 0, T0 + 0.3, 0.2);"
+    ],
+    [
+      "        const doc = div(\"k-card r0-doc\", '<div class=\"r0-dh\"><span class=\"r0-dn\">specification.md</span><span class=\"r0-dt\">черновик модели</span></div>', sA);",
+      "        const doc = div(\"k-card r0-doc\", \"<div class=\\\"r0-dh\\\"><span class=\\\"r0-dn\\\">specification.md</span><span class=\\\"r0-dt\\\">Model draft</span></div>\", sA);"
+    ],
+    [
+      "          [\"Перед сбросом калькулятор спрашивает подтверждение\", \"\"],",
+      "          [\"The calculator asks before resetting\", \"\"],"
+    ],
+    [
+      "          [\"«Сбросить»: 3 000 000 ₽, ставка 15%, срок 240 месяцев\", \"\"],",
+      "          [\"Reset: ₽3,000,000, 15% rate, 240 months\", \"\"],"
+    ],
+    [
+      "          [\"…удаляет ошибки и сразу считает платёж\", \"\"],",
+      "          [\"…clears errors and calculates the payment\", \"\"],"
+    ],
+    [
+      "          [\"Срок 1,5 месяца → ошибка у поля суммы\", \"\"],",
+      "          [\"Term of 1.5 months → error on amount\", \"\"],"
+    ],
+    [
+      "          [\"сценария «Сброс после ошибки» нет\", \"gap\"],",
+      "          [\"Missing “Reset after an error” scenario\", \"gap\"],"
+    ],
+    [
+      "        read(\"specification.md черновик модели Перед сбросом калькулятор спрашивает подтверждение Сбросить 3 000 000 ₽ ставка 15% срок 240 месяцев удаляет ошибки и сразу считает платёж Срок 1,5 месяца ошибка у поля суммы\", T0 + 0.5, T_OUT_A);",
+      "        read(\"Model draft: confirmation, Reset to ₽3,000,000, 15%, 240 months, clear errors and calculate. Term error on amount.\", T0 + 0.5, T_OUT_A);"
+    ],
+    [
+      "        const n16 = Kit.aside(S, { parent: sA, tail: false, html: '<div class=\"lab\">Должно быть</div><div class=\"big\">16%</div>' });",
+      "        const n16 = Kit.aside(S, { parent: sA, tail: false, html: \"<div class=\\\"lab\\\">Expected</div><div class=\\\"big\\\">16%</div>\" });"
+    ],
+    [
+      "        const n15 = Kit.aside(S, { parent: sA, tail: false, html: '<div class=\"lab\">В черновике</div><div class=\"big\">15%</div>' });",
+      "        const n15 = Kit.aside(S, { parent: sA, tail: false, html: \"<div class=\\\"lab\\\">In the draft</div><div class=\\\"big\\\">15%</div>\" });"
+    ],
+    [
+      "        read(\"Должно быть 16%\", T16, T_OUT_A);",
+      "        read(\"Expected: 16%\", T16, T_OUT_A);"
+    ],
+    [
+      "        read(\"В черновике 15%\", T15, T_OUT_A);",
+      "        read(\"In the draft: 15%\", T15, T_OUT_A);"
+    ],
+    [
+      "        const who = div(\"r0-who\", \"Аналитик · переписка\", grp);",
+      "        const who = div(\"r0-who\", \"Analyst · Message\", grp);"
+    ],
+    [
+      "        const bub = div(\"r0-bub\", \"«Посмотрите, всё ли верно»\", grp);",
+      "        const bub = div(\"r0-bub\", \"“Does everything look right?”\", grp);"
+    ],
+    [
+      "        const qA = div(\"r0-q dash\", \"Критерия проверки нет\", grp);",
+      "        const qA = div(\"r0-q dash\", \"No review criteria\", grp);"
+    ],
+    [
+      "        const qB = div(\"r0-q late\", \"Ошибка — в работе\", grp);",
+      "        const qB = div(\"r0-q late\", \"Missed error\", grp);"
+    ],
+    [
+      "        read(\"Аналитик переписка\", T_WHO - 0.1, T_OUT_Q);",
+      "        read(\"Analyst message\", T_WHO - 0.1, T_OUT_Q);"
+    ],
+    [
+      "        read(\"Посмотрите, всё ли верно\", T_BUB, T_OUT_Q);",
+      "        read(\"Does everything look right?\", T_BUB, T_OUT_Q);"
+    ],
+    [
+      "        read(\"Критерия проверки нет\", T_QA, T_OUT_Q);",
+      "        read(\"No review criteria\", T_QA, T_OUT_Q);"
+    ],
+    [
+      "        read(\"Ошибка — в работе\", T_QB, T_OUT_QB);",
+      "        read(\"Missed error\", T_QB, T_OUT_QB);"
+    ],
+    [
+      "        const p1 = div(\"k-card r0-plate p1\", \"Проверка черновика\", sB);",
+      "        const p1 = div(\"k-card r0-plate p1\", \"Review the draft\", sB);"
+    ],
+    [
+      "        const p2 = div(\"k-card r0-plate p2\", \"Согласие ответственных\", sB);",
+      "        const p2 = div(\"k-card r0-plate p2\", \"Get agreement\", sB);"
+    ],
+    [
+      "        read(\"Проверка черновика\", T_P1, DUR);",
+      "        read(\"Review the draft\", T_P1, DUR);"
+    ],
+    [
+      "        read(\"Согласие ответственных\", T_P2, DUR);",
+      "        read(\"Get agreement\", T_P2, DUR);"
+    ]
+  ],
+  "compositions/scene-01.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Вход\", step: 1, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Inputs\", step: 1, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "          html: '<div class=\"r1-lab\">Шаг 1</div><div class=\"r1-node\"><span class=\"r1-mono\">stage-1-error-result</span></div><div class=\"r1-chips\"><span class=\"r1-chip c1\">правило ошибки</span><span class=\"r1-chip c2\">5 сценариев</span></div>' });",
+      "          html: \"<div class=\\\"r1-lab\\\">Step 1</div><div class=\\\"r1-node\\\"><span class=\\\"r1-mono\\\">stage-1-error-result</span></div><div class=\\\"r1-chips\\\"><span class=\\\"r1-chip c1\\\">Error rule</span><span class=\\\"r1-chip c2\\\">5 scenarios</span></div>\" });"
+    ],
+    [
+      "        read(\"Шаг 1 stage-1-error-result правило ошибки 5 сценариев\", t(\"пятью\"), DUR);",
+      "        read(\"Step 1 stage-1-error-result, error rule, five scenarios\", t(\"пятью\"), DUR);"
+    ],
+    [
+      "          html: `<div class=\"r1-lab\">Замысел</div><span class=\"r1-src\">источник</span><div class=\"r1-zrow\">${Kit.icons.file}<span class=\"r1-mono\">clear-calculation-result.md</span></div>` });",
+      "          html: `<div class=\"r1-lab\">Intent</div><span class=\"r1-src\">Source</span><div class=\"r1-zrow\">${Kit.icons.file}<span class=\"r1-mono\">clear-calculation-result.md</span></div>` });"
+    ],
+    [
+      "        read(\"Замысел clear-calculation-result.md источник\", t(\"того же\"), T_ZOUT);",
+      "        read(\"Intent source: clear-calculation-result.md\", t(\"того же\"), T_ZOUT);"
+    ],
+    [
+      "        const rows = [[\"Сумма\", \"3 000 000 ₽\", t(\"три миллиона\")], [\"Ставка\", \"16%\", t(\"шестнадцать\")], [\"Срок\", \"240 мес.\", t(\"двести сорок\")], [\"Ошибки\", \"нет\", t(\"ошибки и показывает\")]];",
+      "        const rows = [[\"Amount\", \"3 000 000 ₽\", t(\"три миллиона\")], [\"Rate\", \"16%\", t(\"шестнадцать\")], [\"Term\", \"240 mo.\", t(\"двести сорок\")], [\"Errors\", \"None\", t(\"ошибки и показывает\")]];"
+    ],
+    [
+      "          html: '<div class=\"r1-head\"><span class=\"r1-lab\">Ожидаем</span><span class=\"r1-btn\">Сбросить</span></div>' +",
+      "          html: \"<div class=\\\"r1-head\\\"><span class=\\\"r1-lab\\\">Expected</span><span class=\\\"r1-btn\\\">Reset</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"r1-row res\"><span class=\"r1-lab\">Результат</span><span class=\"v\">—</span></div>' +",
+      "            \"<div class=\\\"r1-row res\\\"><span class=\\\"r1-lab\\\">Result</span><span class=\\\"v\\\">—</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"r1-calc\"><span class=\"r1-cbtn\">Рассчитать<i></i></span><span class=\"r1-cap\">расчёт не запускается</span></div>' });",
+      "            \"<div class=\\\"r1-calc\\\"><span class=\\\"r1-cbtn\\\">Calculate<i></i></span><span class=\\\"r1-cap\\\">No calculation</span></div>\" });"
+    ],
+    [
+      "        read(\"Ожидаем Сбросить Сумма 3 000 000 ₽\", T_R, DUR);",
+      "        read(\"Expected: Reset, amount ₽3,000,000\", T_R, DUR);"
+    ],
+    [
+      "        read(\"Результат — Рассчитать расчёт не запускается\", t(\"запускается\") - 0.05, DUR);",
+      "        read(\"Result is a dash. No calculation.\", t(\"запускается\") - 0.05, DUR);"
+    ],
+    [
+      "        const K = Kit.aside(S, { parent: s1, x: 96, y: 690, w: 760, h: 76, tail: false, html: '5 прежних сценариев — с вами' });",
+      "        const K = Kit.aside(S, { parent: s1, x: 96, y: 690, w: 760, h: 76, tail: false, html: \"Keep the five existing scenarios\" });"
+    ],
+    [
+      "        read(\"5 прежних сценариев с вами\", t(\"пять прежних\"), DUR);",
+      "        read(\"Keep the five existing scenarios\", t(\"пять прежних\"), DUR);"
+    ]
+  ],
+  "compositions/scene-02.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Черновик модели\", step: 2, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Model Draft\", step: 2, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "            \"# Кредитный калькулятор\",",
+      "            \"# Loan calculator\","
+    ],
+    [
+      "            \"### ПРАВИЛА\",",
+      "            \"### RULES\","
+    ],
+    [
+      "            \"Допустимы положительная сумма кредита, неотрицательная…\",",
+      "            \"The loan amount must be positive, and …\","
+    ],
+    [
+      "            \"Перед сбросом калькулятор спрашивает подтверждение. Действие «Сбросить»…\",",
+      "            \"The calculator asks for confirmation before Reset. Reset …\","
+    ],
+    [
+      "          html: '<div class=\"r2-sc\"><span class=\"r2-sct\">Source Control</span><span class=\"r2-badge\">1</span></div><div class=\"r2-file\"><span>specification.md</span><b>M</b></div><span class=\"r2-chip\">не сохранено</span>' });",
+      "          html: \"<div class=\\\"r2-sc\\\"><span class=\\\"r2-sct\\\">Source Control</span><span class=\\\"r2-badge\\\">1</span></div><div class=\\\"r2-file\\\"><span>specification.md</span><b>M</b></div><span class=\\\"r2-chip\\\">Unsaved</span>\" });"
+    ],
+    [
+      "        read(\"Source Control 1 specification.md не сохранено\", t(\"сохраняйте\"), DUR);",
+      "        read(\"Source Control 1 specification.md unsaved\", t(\"сохраняйте\"), DUR);"
+    ],
+    [
+      "        const head = div(\"r2-head\", '<span class=\"a\">Четыре риска</span><span class=\"b\">Ключевой навык: проверка</span>', s1);",
+      "        const head = div(\"r2-head\", \"<span class=\\\"a\\\">Four risks</span><span class=\\\"b\\\">Key skill: review</span>\", s1);"
+    ],
+    [
+      "          [\"extra\", \"лишнее\", t(\"лишнее,\"), { x: 90 }],",
+      "          [\"extra\", \"Unrequested change\", t(\"лишнее,\"), { x: 90 }],"
+    ],
+    [
+      "          [\"gap\", \"пропущенный случай\", t(\"пропустить\"), { scale: 0.7 }],",
+      "          [\"gap\", \"Missing scenario\", t(\"пропустить\"), { scale: 0.7 }],"
+    ],
+    [
+      "          [\"num\", \"подмена числа\", t(\"подменить\"), { y: 56, filter: \"blur(10px)\" }],",
+      "          [\"num\", \"Wrong number\", t(\"подменить\"), { y: 56, filter: \"blur(10px)\" }],"
+    ],
+    [
+      "          [\"erase\", \"стёртое принятое\", t(\"стереть\"), { clipPath: \"inset(0 100% 0 0)\" }],",
+      "          [\"erase\", \"Accepted rule lost\", t(\"стереть\"), { clipPath: \"inset(0 100% 0 0)\" }],"
+    ],
+    [
+      "        read(\"Четыре риска\", t(\"Модель может\"), T_SKILL + 0.3);",
+      "        read(\"Four risks\", t(\"Модель может\"), T_SKILL + 0.3);"
+    ],
+    [
+      "        read(\"лишнее\", t(\"лишнее,\"), DUR); read(\"пропущенный случай\", t(\"пропустить\"), DUR);",
+      "        read(\"Unrequested change\", t(\"лишнее,\"), DUR); read(\"Missing scenario\", t(\"пропустить\"), DUR);"
+    ],
+    [
+      "        read(\"подмена числа\", t(\"подменить\"), DUR); read(\"стёртое принятое\", t(\"стереть\"), DUR);",
+      "        read(\"Wrong number\", t(\"подменить\"), DUR); read(\"Accepted rule lost\", t(\"стереть\"), DUR);"
+    ],
+    [
+      "        read(\"Ключевой навык проверка\", t(\"проверка\"), DUR);",
+      "        read(\"Key skill: review\", t(\"проверка\"), DUR);"
+    ]
+  ]
+}

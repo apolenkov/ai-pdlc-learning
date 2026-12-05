@@ -1,0 +1,146 @@
+{
+  "compositions/scene-00.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Полный — ещё не принятый\", step: null, mode: \"intro\", duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Complete, Awaiting Approval\", step: null, mode: \"intro\", duration: DUR,"
+    ],
+    [
+      "        cover.innerHTML = '<div class=\"poster-card\"><div class=\"poster-copy\"><div class=\"poster-kicker\">Шаг 4</div><div class=\"poster-rule\"></div><div class=\"poster-heading\">Намерение и план</div><div class=\"poster-sub\">Проверка и одобрение</div></div><div class=\"poster-prev\"><b>Перед этим</b> посмотрите «План изменений»</div><div class=\"poster-art\"></div></div>';",
+      "        cover.innerHTML = \"<div class=\\\"poster-card\\\"><div class=\\\"poster-copy\\\"><div class=\\\"poster-kicker\\\">Step 4</div><div class=\\\"poster-rule\\\"></div><div class=\\\"poster-heading\\\">Intent and Plan</div><div class=\\\"poster-sub\\\">Checks and Approval</div></div><div class=\\\"poster-prev\\\"><b>Before this</b> watch Change Plan</div><div class=\\\"poster-art\\\"></div></div>\";"
+    ],
+    [
+      "          html: '<div class=\"sc-doc\"><div class=\"cap\">Запись намерения <span class=\"tag\">черновик</span></div>' +",
+      "          html: \"<div class=\\\"sc-doc\\\"><div class=\\\"cap\\\">Intent record <span class=\\\"tag\\\">Draft</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"secs\"><span class=\"s\">проблема</span><span class=\"s\">результат</span><span class=\"s\">признаки успеха</span>' +",
+      "            \"<div class=\\\"secs\\\"><span class=\\\"s\\\">Problem</span><span class=\\\"s\\\">Outcome</span><span class=\\\"s\\\">Success criteria</span>\" +"
+    ],
+    [
+      "            '<span class=\"s\">границы</span><span class=\"s\">открытые вопросы</span><span class=\"s\">план изменений</span><span class=\"s\">риски</span></div>' +",
+      "            \"<span class=\\\"s\\\">Scope</span><span class=\\\"s\\\">Open questions</span><span class=\\\"s\\\">Change plan</span><span class=\\\"s\\\">Risks</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-stamp\">ещё не принят</div></div>' });",
+      "            \"<div class=\\\"sc-stamp\\\">Awaiting approval</div></div>\" });"
+    ],
+    [
+      "        read(\"Запись намерения черновик проблема результат признаки успеха границы открытые вопросы план изменений риски\", T_OPEN, DUR);",
+      "        read(\"Intent record draft problem outcome success criteria scope open questions change plan risks\", T_OPEN, DUR);"
+    ],
+    [
+      "        read(\"ещё не принят\", t(\"ещё не принят\"), DUR, 0);",
+      "        read(\"Awaiting approval\", t(\"ещё не принят\"), DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"sc-flow\"><div class=\"cap\">Этот ролик</div>' +",
+      "          html: \"<div class=\\\"sc-flow\\\"><div class=\\\"cap\\\">In this lesson</div>\" +"
+    ],
+    [
+      "            '<div class=\"st f1\"><span class=\"n\">1</span>две проверки</div>' +",
+      "            \"<div class=\\\"st f1\\\"><span class=\\\"n\\\">1</span>Two checks</div>\" +"
+    ],
+    [
+      "            '<div class=\"st f2\"><span class=\"n\">2</span>одно одобрение</div>' +",
+      "            \"<div class=\\\"st f2\\\"><span class=\\\"n\\\">2</span>One approval</div>\" +"
+    ],
+    [
+      "            '<div class=\"st f3\"><span class=\"n\">3</span>запись передачи</div>' +",
+      "            \"<div class=\\\"st f3\\\"><span class=\\\"n\\\">3</span>Handoff record</div>\" +"
+    ],
+    [
+      "            '<div class=\"st out f4\"><span class=\"n\">→</span>вход курса анализа</div></div>' });",
+      "            \"<div class=\\\"st out f4\\\"><span class=\\\"n\\\">→</span>Analysis course</div></div>\" });"
+    ],
+    [
+      "        read(\"Этот ролик две проверки одно одобрение запись передачи вход курса анализа\", t(\"Этот ролик\"), DUR);",
+      "        read(\"In this lesson: two checks, one approval, handoff to requirements analysis\", t(\"Этот ролик\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-diff\"><span class=\"lab\">разница простая:</span>' +",
+      "          html: \"<div class=\\\"sc-diff\\\"><span class=\\\"lab\\\">Who checks what</span>\" +"
+    ],
+    [
+      "            '<div class=\"cell d1\"><span class=\"k\">автоматическая проверка</span><span class=\"v\">видит форму</span></div>' +",
+      "            \"<div class=\\\"cell d1\\\"><span class=\\\"k\\\">Automated check</span><span class=\\\"v\\\">Structure</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"cell d2\"><span class=\"k\">человек</span><span class=\"v\">видит смысл</span></div></div>' });",
+      "            \"<div class=\\\"cell d2\\\"><span class=\\\"k\\\">Human review</span><span class=\\\"v\\\">Meaning</span></div></div>\" });"
+    ],
+    [
+      "        read(\"разница простая автоматическая проверка видит форму человек видит смысл\", t(\"автоматическая проверка\") - 0.3, DUR);",
+      "        read(\"Automated check for structure, human review for meaning\", t(\"автоматическая проверка\") - 0.3, DUR);"
+    ]
+  ],
+  "compositions/scene-01.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Две проверки: структура и смысл\", step: 1, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Two Checks: Structure and Meaning\", step: 1, duration: DUR,"
+    ],
+    [
+      "          html: '<div class=\"sc-tile\"><div class=\"cap\"><span class=\"ic\">' + ICON_GEAR + '</span>Структура<span class=\"tag tg1\">линтер · автоматическая проверка формы</span></div>' +",
+      "          html: '<div class=\"sc-tile\"><div class=\"cap\"><span class=\"ic\">' + ICON_GEAR + \"</span>Structure<span class=\\\"tag tg1\\\">Linter checks the form</span></div>\" +"
+    ],
+    [
+      "            li(\"все разделы есть\", \"a1\") + li(\"поля измерения заполнены\", \"a2\") + li(\"идентификаторы строк плана на месте\", \"a3\") + \"</div>\" });",
+      "            li(\"All sections present\", \"a1\") + li(\"Measurement fields filled in\", \"a2\") + li(\"Change plan items have IDs\", \"a3\") + \"</div>\" });"
+    ],
+    [
+      "        read(\"Структура все разделы есть поля измерения заполнены идентификаторы строк плана на месте\", 2.05, DUR);",
+      "        read(\"Structure: sections, measurement fields, plan item IDs\", 2.05, DUR);"
+    ],
+    [
+      "        read(\"линтер автоматическая проверка формы\", t(\"линтер\"), DUR, 0);",
+      "        read(\"Linter checks the form\", t(\"линтер\"), DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"sc-tile\"><div class=\"cap\"><span class=\"ic\">' + ICON_EYE + '</span>Смысл<span class=\"tag tg2\">рецензент · человек, который читает документ</span></div>' +",
+      "          html: '<div class=\"sc-tile\"><div class=\"cap\"><span class=\"ic\">' + ICON_EYE + \"</span>Meaning<span class=\\\"tag tg2\\\">A reviewer reads the record</span></div>\" +"
+    ],
+    [
+      "            li(\"проблема описана без решения\", \"b1\") + li(\"границы и эффект проверяемы\", \"b2\") + li(\"эффект — число или способ измерения\", \"b3\") + \"</div>\" });",
+      "            li(\"Problem stated without a solution\", \"b1\") + li(\"Scope and impact can be verified\", \"b2\") + li(\"Impact: a number or a measurement method\", \"b3\") + \"</div>\" });"
+    ],
+    [
+      "        read(\"Смысл проблема описана без решения границы и эффект проверяемы эффект число или способ измерения\", t(\"Вторая проверка\") - 0.3, DUR);",
+      "        read(\"Meaning: problem, verifiable scope and impact, number or method\", t(\"Вторая проверка\") - 0.3, DUR);"
+    ],
+    [
+      "        read(\"рецензент человек который читает документ\", t(\"рецензент\"), DUR, 0);",
+      "        read(\"A reviewer reads the record\", t(\"рецензент\"), DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"sc-note\"><span class=\"ic\">≈</span><span>нет значения «до» → <i>способ измерения + ответственный + срок</i></span></div>' });",
+      "          html: \"<div class=\\\"sc-note\\\"><span class=\\\"ic\\\">≈</span><span>No baseline? Give a <i>method, an owner and a deadline</i></span></div>\" });"
+    ],
+    [
+      "        read(\"нет значения до способ измерения ответственный срок\", t(\"Нет значения\"), DUR);",
+      "        read(\"No baseline? Give a method, an owner and a deadline\", t(\"Нет значения\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-note\"><span class=\"ic\">!</span><span>линтер смысла не видит — <i>полный, но слабый возвращает рецензент</i></span></div>' });",
+      "          html: \"<div class=\\\"sc-note\\\"><span class=\\\"ic\\\">!</span><span>Lint passes a weak draft. <i>The reviewer sends it back.</i></span></div>\" });"
+    ],
+    [
+      "        read(\"линтер смысла не видит полный но слабый возвращает рецензент\", t(\"Линтер смысла не видит\"), DUR);",
+      "        read(\"Lint passes a weak draft. The reviewer sends it back.\", t(\"Линтер смысла не видит\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-who\"><span class=\"lab\">кто правит:</span>' +",
+      "          html: \"<div class=\\\"sc-who\\\"><span class=\\\"lab\\\">Who makes fixes</span>\" +"
+    ],
+    [
+      "            '<div class=\"cell w1\"><span class=\"k\">структуру</span>автор</div>' +",
+      "            \"<div class=\\\"cell w1\\\"><span class=\\\"k\\\">Structure</span>Author</div>\" +"
+    ],
+    [
+      "            '<div class=\"cell w2\"><span class=\"k\">смысл</span>владелец продукта <i style=\"font-style:normal;color:var(--k-text-2);font-weight:500\">(возврат)</i></div></div>' });",
+      "            \"<div class=\\\"cell w2\\\"><span class=\\\"k\\\">Meaning</span>Product owner <i style=\\\"font-style:normal;color:var(--k-text-2);font-weight:500\\\">(sent back)</i></div></div>\" });"
+    ],
+    [
+      "        read(\"кто правит структуру автор смысл владелец продукта возврат\", t(\"Структуру правит автор\"), DUR);",
+      "        read(\"Author fixes structure. Product owner fixes meaning.\", t(\"Структуру правит автор\"), DUR);"
+    ]
+  ]
+}

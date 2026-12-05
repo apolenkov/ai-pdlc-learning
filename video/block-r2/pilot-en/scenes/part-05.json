@@ -1,0 +1,176 @@
+{
+  "compositions/scene-0m.html": [
+    [
+      "        const D = {\"version\":2,\"steps\":[{\"id\":\"0\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Зачем меняем процесс\",\"label\":\"Зачем меняем процесс\",\"group\":\"prep\"},{\"id\":\"0a\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Markdown, Git, GitLab\",\"label\":\"Markdown, Git, GitLab\",\"group\":\"prep\"},{\"id\":\"sdd\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"SDD и OpenSpec\",\"label\":\"SDD и OpenSpec\",\"group\":\"prep\"},{\"id\":\"metarepo\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Мета-репозиторий\",\"label\":\"Мета-репозиторий\",\"group\":\"prep\"},{\"id\":\"1\",\"num\":\"1\",\"code\":\"Шаг 1\",\"title\":\"Требования в Git\",\"label\":\"Требования в Git\",\"group\":\"practice\"},{\"id\":\"2\",\"num\":\"2\",\"code\":\"Шаг 2\",\"title\":\"Проверяем и согласуем\",\"label\":\"Проверяем и согласуем\",\"group\":\"practice\"},{\"id\":\"3\",\"num\":\"3\",\"code\":\"Шаг 3\",\"title\":\"Изменение в OpenSpec\",\"label\":\"Изменение в OpenSpec\",\"group\":\"practice\"},{\"id\":\"4-team\",\"num\":\"4\",\"code\":\"Шаг 4\",\"title\":\"Команда продукта\",\"label\":\"Команда продукта\",\"group\":\"practice\"},{\"id\":\"3-star\",\"num\":\"5\",\"code\":\"Шаг 5\",\"title\":\"Контекст продукта\",\"label\":\"Контекст продукта\",\"group\":\"practice\"},{\"id\":\"delivery\",\"num\":\"7\",\"code\":\"Шаг 7\",\"title\":\"Практикум разработки\",\"label\":\"Практикум разработки\",\"group\":\"after\"}],\"branches\":[{\"id\":\"4-new\",\"num\":\"6а\",\"code\":\"Шаг 6а\",\"title\":\"Начинаем требования для нового продукта\",\"label\":\"Начинаем требования для нового продукта\",\"group\":\"practice\",\"parent\":\"3-star\"},{\"id\":\"4-legacy\",\"num\":\"6б\",\"code\":\"Шаг 6б\",\"title\":\"Описываем действующий продукт\",\"label\":\"Описываем действующий продукт\",\"group\":\"practice\",\"parent\":\"3-star\"}],\"groups\":{\"prep\":\"Подготовка\",\"practice\":\"Шаги курса\",\"after\":\"Разработка\"},\"here\":\"2\",\"goal\":\"Требования проверены и приняты: одобрение владельца продукта и комментарии аналитика и техлида\",\"goalAnchor\":\"Ваше\"};",
+      "        const D = {\"version\":2,\"steps\":[{\"id\":\"0\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Why Change the Process\",\"label\":\"Why Change the Process\",\"group\":\"prep\"},{\"id\":\"0a\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Markdown, Git, GitLab\",\"label\":\"Markdown, Git, GitLab\",\"group\":\"prep\"},{\"id\":\"sdd\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"SDD and OpenSpec\",\"label\":\"SDD and OpenSpec\",\"group\":\"prep\"},{\"id\":\"metarepo\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Meta-repository\",\"label\":\"Meta-repository\",\"group\":\"prep\"},{\"id\":\"1\",\"num\":\"1\",\"code\":\"Step 1\",\"title\":\"Requirements in Git\",\"label\":\"Requirements in Git\",\"group\":\"practice\"},{\"id\":\"2\",\"num\":\"2\",\"code\":\"Step 2\",\"title\":\"Review and Approve\",\"label\":\"Review and Approve\",\"group\":\"practice\"},{\"id\":\"3\",\"num\":\"3\",\"code\":\"Step 3\",\"title\":\"Change in OpenSpec\",\"label\":\"Change in OpenSpec\",\"group\":\"practice\"},{\"id\":\"4-team\",\"num\":\"4\",\"code\":\"Step 4\",\"title\":\"Product Team\",\"label\":\"Product Team\",\"group\":\"practice\"},{\"id\":\"3-star\",\"num\":\"5\",\"code\":\"Step 5\",\"title\":\"Product Context\",\"label\":\"Product Context\",\"group\":\"practice\"},{\"id\":\"delivery\",\"num\":\"7\",\"code\":\"Step 7\",\"title\":\"Development Practice\",\"label\":\"Development Practice\",\"group\":\"after\"}],\"branches\":[{\"id\":\"4-new\",\"num\":\"6a\",\"code\":\"Step 6a\",\"title\":\"Start Requirements for a New Product\",\"label\":\"Start Requirements for a New Product\",\"group\":\"practice\",\"parent\":\"3-star\"},{\"id\":\"4-legacy\",\"num\":\"6b\",\"code\":\"Step 6b\",\"title\":\"Document an Existing Product\",\"label\":\"Document an Existing Product\",\"group\":\"practice\",\"parent\":\"3-star\"}],\"groups\":{\"prep\":\"Preparation\",\"practice\":\"Course Steps\",\"after\":\"Development\"},\"here\":\"2\",\"goal\":\"Requirements reviewed and accepted: Product Owner approval, Analyst and Tech Lead comments\",\"goalAnchor\":\"Ваше\"};"
+    ],
+    [
+      "        title.textContent = \"Маршрут курса\";",
+      "        title.textContent = \"Course Route\";"
+    ],
+    [
+      "          show(el(\"mp-grp\", g === \"prep\" ? \"Подготовка\" : (D.groups[g] ?? g), { left: mid - w / 2 + \"px\", width: w + \"px\" }), 0.05, 0.25);",
+      "          show(el(\"mp-grp\", g === \"prep\" ? \"Preparation\" : (D.groups[g] ?? g), { left: mid - w / 2 + \"px\", width: w + \"px\" }), 0.05, 0.25);"
+    ],
+    [
+      "        show(el(\"mp-prep\", \"Подготовка — если ещё не работали с Markdown, Git и SDD\", { position: \"absolute\", left: \"96px\", top: \"100px\", fontSize: \"26px\", color: \"var(--k-text-2)\" }), 0.05, 0.25, 0);",
+      "        show(el(\"mp-prep\", \"Preparation: start here if Markdown, Git or SDD is new to you\", { position: \"absolute\", left: \"96px\", top: \"100px\", fontSize: \"26px\", color: \"var(--k-text-2)\" }), 0.05, 0.25, 0);"
+    ],
+    [
+      "        const pin = el(\"mp-pin\", hereBranch ? \"\" : \"вы здесь\", { left: cx(focus) - 80 + \"px\" });",
+      "        const pin = el(\"mp-pin\", hereBranch ? \"\" : \"You are here\", { left: cx(focus) - 80 + \"px\" });"
+    ],
+    [
+      "              const bp = el(\"mp-pin\", \"вы здесь\", { left: bx + 12 + \"px\", top: \"482px\", textAlign: \"left\", width: \"123px\", fontSize: \"24px\" }); show(bp, t(\"Тема\") + 0.6, 0.4, 10);",
+      "              const bp = el(\"mp-pin\", \"You are here\", { left: bx + 12 + \"px\", top: \"482px\", textAlign: \"left\", width: \"123px\", fontSize: \"24px\" }); show(bp, t(\"Тема\") + 0.6, 0.4, 10);"
+    ],
+    [
+      "        show(el(\"mp-goal\", \"<b>Что получите:</b> \" + D.goal, D.goal.length > 62 ? { fontSize: \"30px\" } : {}), t(D.goalAnchor), 0.5, 0);   // без сдвига: строка не заходит в зону субтитров во время появления",
+      "        show(el(\"mp-goal\", \"<b>Outcome:</b> \" + D.goal, D.goal.length > 62 ? { fontSize: \"30px\" } : {}), t(D.goalAnchor), 0.5, 0);   // без сдвига: строка не заходит в зону субтитров во время появления"
+    ],
+    [
+      "top: 196px; width: 160px; text-align: center; font-size: 28px;",
+      "top: 204px; width: 180px; text-align: center; white-space: nowrap; font-size: 25px;"
+    ],
+    [
+      "left: cx(focus) - 80 + \"px\"",
+      "left: cx(focus) - 90 + \"px\""
+    ]
+  ],
+  "compositions/scene-poster.html": [
+    [
+      "        el(\"p-kicker\", \"Курс анализа · Шаги курса\"); el(\"p-rule\");",
+      "        el(\"p-kicker\", \"Requirements Analysis · Course Steps\"); el(\"p-rule\");"
+    ],
+    [
+      "        el(\"p-title\", \"Проверяем и согласуем требования\");",
+      "        el(\"p-title\", \"Review and Approve Requirements\");"
+    ],
+    [
+      "        const sk = el(\"p-sketch\"); sk.innerHTML = (window.SKETCHES || {})[\"ch-gitlab\"] || \"\"; if (!sk.innerHTML) throw new Error(\"scene-poster: нет скетча ch-gitlab\");",
+      "        const sk = el(\"p-sketch\"); sk.innerHTML = (window.SKETCHES || {})[\"ch-gitlab\"] || \"\"; if (!sk.innerHTML) throw new Error(\"scene-poster: missing ch-gitlab visual\");"
+    ]
+  ],
+  "compositions/scene-t1.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 1\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 1\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Вход\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Inputs\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Ветка и «Сбросить»\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Branch and Reset\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t2.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 2\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 2\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Черновик модели\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Model Draft\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Учебный черновик в specification.md\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Model Draft in specification.md\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t3.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 3\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 3\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Пять вопросов\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Five Questions\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Лишнее, пропуски, числа, противоречия, принятое\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Five Questions to Check the Draft\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t4.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 4\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 4\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Сохранить и отправить\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Commit and Push\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Разница, Commit, Publish Branch\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Diff, Commit, Publish Branch\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t5.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 5\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 5\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Проверка → требования\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"From Review to Requirements\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t6.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 6\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 6\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Комментарии и одобрение\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Comments and Approval\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Комментарии аналитика и техлида · одно одобрение владельца продукта\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Analyst and Tech Lead Comments, Product Owner Approval\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t7.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 7\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 7\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Принимаем версию\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Accept the Revision\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Слияние без удаления ветки\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Merge and Keep the Branch\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ]
+}

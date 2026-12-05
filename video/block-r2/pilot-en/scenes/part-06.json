@@ -1,0 +1,50 @@
+{
+  "kit/kit.js": [
+    [
+      "${total} частей",
+      "${total} Parts"
+    ],
+    [
+      "<b>Готово</b>",
+      "<b>Complete</b>"
+    ],
+    [
+      "Часть ${n} ·",
+      "Part ${n}"
+    ],
+    [
+      "На компьютере",
+      "On Your Computer"
+    ],
+    [
+      "В GitLab",
+      "In GitLab"
+    ],
+    [
+      "последний шаг",
+      "Last Step"
+    ],
+    [
+      "осталось ${total - n}",
+      "${total - n} left"
+    ],
+    [
+      "Шаг ${n}",
+      "Step ${n}"
+    ],
+    [
+      "${total} шагов в двух частях",
+      "${total} Steps in Two Parts"
+    ],
+    [
+      "Часть ${p.n}",
+      "Part ${p.n}"
+    ]
+  ],
+  "index.html": [
+    [
+      "{\"0m\":{\"n\":\"0m\",\"duration\":9.6,\"chapter\":\"Проблема → цель\",\"step\":null,\"title\":\"Карта маршрута\",\"audio\":\"assets/vo/scene-0m.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":8.1},\"00\":{\"n\":0,\"duration\":30.8,\"chapter\":\"Проблема → цель\",\"step\":null,\"title\":\"Проблема → цель\",\"audio\":\"assets/vo/scene-0.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":29.25},\"0b\":{\"n\":\"0b\",\"duration\":25.9,\"chapter\":\"Как меняется работа\",\"step\":null,\"title\":\"Как меняется работа\",\"audio\":\"assets/vo/scene-0b.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":24.24},\"t1\":{\"id\":\"t1\",\"kind\":\"title\",\"of\":1,\"overlay\":true,\"duration\":2,\"chapter\":\"Вход\",\"step\":1,\"title\":\"Вход\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":7}},\"01\":{\"n\":1,\"duration\":28,\"chapter\":\"Вход\",\"step\":1,\"title\":\"Вход\",\"audio\":\"assets/vo/scene-1.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":25.83},\"t2\":{\"id\":\"t2\",\"kind\":\"title\",\"of\":2,\"overlay\":true,\"duration\":2,\"chapter\":\"Черновик модели\",\"step\":2,\"title\":\"Черновик модели\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":7}},\"02\":{\"n\":2,\"duration\":14.7,\"chapter\":\"Черновик модели\",\"step\":2,\"title\":\"Черновик модели\",\"audio\":\"assets/vo/scene-2.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":12.63},\"t3\":{\"id\":\"t3\",\"kind\":\"title\",\"of\":3,\"overlay\":true,\"duration\":2,\"chapter\":\"Пять вопросов\",\"step\":3,\"title\":\"Пять вопросов\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":7}},\"03\":{\"n\":3,\"duration\":41.7,\"chapter\":\"Пять вопросов\",\"step\":3,\"title\":\"Пять вопросов\",\"audio\":\"assets/vo/scene-3.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":39.55},\"t4\":{\"id\":\"t4\",\"kind\":\"title\",\"of\":4,\"overlay\":true,\"duration\":2,\"chapter\":\"Сохранить и отправить\",\"step\":4,\"title\":\"Сохранить и отправить\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":7}},\"04\":{\"n\":4,\"duration\":16.2,\"chapter\":\"Сохранить и отправить\",\"step\":4,\"title\":\"Сохранить и отправить\",\"audio\":\"assets/vo/scene-4.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":14.11},\"t5\":{\"id\":\"t5\",\"kind\":\"title\",\"of\":5,\"overlay\":true,\"duration\":2,\"chapter\":\"Merge Request\",\"step\":5,\"title\":\"Merge Request\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":7}},\"05\":{\"n\":5,\"duration\":29.4,\"chapter\":\"Merge Request\",\"step\":5,\"title\":\"Merge Request\",\"audio\":\"assets/vo/scene-5.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":27.35},\"t6\":{\"id\":\"t6\",\"kind\":\"title\",\"of\":6,\"overlay\":true,\"duration\":2,\"chapter\":\"Комментарии и одобрение\",\"step\":6,\"title\":\"Комментарии и одобрение\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":7}},\"06\":{\"n\":6,\"duration\":48.8,\"chapter\":\"Комментарии и одобрение\",\"step\":6,\"title\":\"Комментарии и одобрение\",\"audio\":\"assets/vo/scene-6.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":47.18},\"t7\":{\"id\":\"t7\",\"kind\":\"title\",\"of\":7,\"overlay\":true,\"duration\":2,\"chapter\":\"Принимаем версию\",\"step\":7,\"title\":\"Принимаем версию\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":7}},\"07\":{\"n\":7,\"duration\":16.2,\"chapter\":\"Принимаем версию\",\"step\":7,\"title\":\"Принимаем версию\",\"audio\":\"assets/vo/scene-7.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":14.2},\"08\":{\"n\":8,\"duration\":23.1,\"chapter\":\"Что дальше\",\"step\":null,\"title\":\"Что дальше\",\"audio\":\"assets/vo/scene-8.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":20.02}}",
+      "{\"0m\":{\"n\":\"0m\",\"duration\":9.6,\"chapter\":\"Problem and Goal\",\"step\":null,\"title\":\"Course Route\",\"audio\":\"assets/vo/scene-0m.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":8.1},\"00\":{\"n\":0,\"duration\":30.8,\"chapter\":\"Problem and Goal\",\"step\":null,\"title\":\"Problem and Goal\",\"audio\":\"assets/vo/scene-0.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":29.25},\"0b\":{\"n\":\"0b\",\"duration\":25.9,\"chapter\":\"How the Work Changes\",\"step\":null,\"title\":\"How the Work Changes\",\"audio\":\"assets/vo/scene-0b.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":24.24},\"t1\":{\"id\":\"t1\",\"kind\":\"title\",\"of\":1,\"overlay\":true,\"duration\":2,\"chapter\":\"Inputs\",\"step\":1,\"title\":\"Inputs\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":7}},\"01\":{\"n\":1,\"duration\":28,\"chapter\":\"Inputs\",\"step\":1,\"title\":\"Inputs\",\"audio\":\"assets/vo/scene-1.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":25.83},\"t2\":{\"id\":\"t2\",\"kind\":\"title\",\"of\":2,\"overlay\":true,\"duration\":2,\"chapter\":\"Model Draft\",\"step\":2,\"title\":\"Model Draft\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":7}},\"02\":{\"n\":2,\"duration\":14.7,\"chapter\":\"Model Draft\",\"step\":2,\"title\":\"Model Draft\",\"audio\":\"assets/vo/scene-2.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":12.63},\"t3\":{\"id\":\"t3\",\"kind\":\"title\",\"of\":3,\"overlay\":true,\"duration\":2,\"chapter\":\"Five Questions\",\"step\":3,\"title\":\"Five Questions\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":7}},\"03\":{\"n\":3,\"duration\":41.7,\"chapter\":\"Five Questions\",\"step\":3,\"title\":\"Five Questions\",\"audio\":\"assets/vo/scene-3.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":39.55},\"t4\":{\"id\":\"t4\",\"kind\":\"title\",\"of\":4,\"overlay\":true,\"duration\":2,\"chapter\":\"Commit and Push\",\"step\":4,\"title\":\"Commit and Push\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":7}},\"04\":{\"n\":4,\"duration\":16.2,\"chapter\":\"Commit and Push\",\"step\":4,\"title\":\"Commit and Push\",\"audio\":\"assets/vo/scene-4.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":14.11},\"t5\":{\"id\":\"t5\",\"kind\":\"title\",\"of\":5,\"overlay\":true,\"duration\":2,\"chapter\":\"Merge Request\",\"step\":5,\"title\":\"Merge Request\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":7}},\"05\":{\"n\":5,\"duration\":29.4,\"chapter\":\"Merge Request\",\"step\":5,\"title\":\"Merge Request\",\"audio\":\"assets/vo/scene-5.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":27.35},\"t6\":{\"id\":\"t6\",\"kind\":\"title\",\"of\":6,\"overlay\":true,\"duration\":2,\"chapter\":\"Comments and Approval\",\"step\":6,\"title\":\"Comments and Approval\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":7}},\"06\":{\"n\":6,\"duration\":48.8,\"chapter\":\"Comments and Approval\",\"step\":6,\"title\":\"Comments and Approval\",\"audio\":\"assets/vo/scene-6.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":47.18},\"t7\":{\"id\":\"t7\",\"kind\":\"title\",\"of\":7,\"overlay\":true,\"duration\":2,\"chapter\":\"Accept the Revision\",\"step\":7,\"title\":\"Accept the Revision\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":7}},\"07\":{\"n\":7,\"duration\":16.2,\"chapter\":\"Accept the Revision\",\"step\":7,\"title\":\"Accept the Revision\",\"audio\":\"assets/vo/scene-7.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":14.2},\"08\":{\"n\":8,\"duration\":23.1,\"chapter\":\"What’s Next\",\"step\":null,\"title\":\"What’s Next\",\"audio\":\"assets/vo/scene-8.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":20.02}}"
+    ]
+  ]
+}

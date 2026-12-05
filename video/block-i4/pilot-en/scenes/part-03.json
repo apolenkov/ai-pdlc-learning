@@ -1,0 +1,184 @@
+{
+  "compositions/scene-04.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Что вы умеете и что дальше\", step: null, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"What You Learned and What's Next\", step: null, duration: DUR,"
+    ],
+    [
+      "          html: '<div class=\"sc-acc\"><div class=\"cap\">Запись принята</div>' +",
+      "          html: \"<div class=\\\"sc-acc\\\"><div class=\\\"cap\\\">Record accepted</div>\" +"
+    ],
+    [
+      "            '<div class=\"it r1\"><span class=\"ok\">' + CHECK + '</span>проверки пройдены</div>' +",
+      "            '<div class=\"it r1\"><span class=\"ok\">' + CHECK + \"</span>Checks passed</div>\" +"
+    ],
+    [
+      "            '<div class=\"it r2\"><span class=\"ok\">' + CHECK + '</span>комментарии закрыты</div>' +",
+      "            '<div class=\"it r2\"><span class=\"ok\">' + CHECK + \"</span>Comments resolved</div>\" +"
+    ],
+    [
+      "            '<div class=\"it r3\"><span class=\"ok\">' + CHECK + '</span>одно одобрение записано</div>' +",
+      "            '<div class=\"it r3\"><span class=\"ok\">' + CHECK + \"</span>One approval recorded</div>\" +"
+    ],
+    [
+      "            '<div class=\"it r4\"><span class=\"ok\">' + CHECK + '</span>передача содержит ревизию</div></div>' });",
+      "            '<div class=\"it r4\"><span class=\"ok\">' + CHECK + \"</span>Handoff includes revision</div></div>\" });"
+    ],
+    [
+      "        read(\"Запись принята проверки пройдены комментарии закрыты одно одобрение записано передача содержит ревизию\", 2.05, DUR);",
+      "        read(\"Record accepted: checks passed, comments resolved, approval and revision recorded\", 2.05, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-gd\"><div class=\"cap\">Пройти курс — <span class=\"pin\">достичь уровня 3 «В репозитории с одобрением»</span></div>' +",
+      "          html: \"<div class=\\\"sc-gd\\\"><div class=\\\"cap\\\">Course goal: <span class=\\\"pin\\\">Level 3, “In the repository with approval”</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"items\"><div class=\"sc-gi g1\"><span class=\"ok\">' + CHECK + '</span>эффект измерим или назван способ</div>' +",
+      "            '<div class=\"items\"><div class=\"sc-gi g1\"><span class=\"ok\">' + CHECK + \"</span>Impact or measurement method defined</div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-gi g2\"><span class=\"ok\">' + CHECK + '</span>строки плана на месте</div></div></div>' });",
+      "            '<div class=\"sc-gi g2\"><span class=\"ok\">' + CHECK + \"</span>Plan items present</div></div></div>\" });"
+    ],
+    [
+      "        read(\"Пройти курс достичь уровня 3 В репозитории с одобрением эффект измерим или назван способ строки плана на месте\", t(\"уровня три\") - 0.3, DUR);",
+      "        read(\"Course goal: level 3, approved in the repository. Impact or method and plan items present.\", t(\"уровня три\") - 0.3, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-miss\"><span class=\"q\">i</span><span>эффект проверит этап «Наблюдение» — <i>курс его не гарантирует</i></span></div>' });",
+      "          html: \"<div class=\\\"sc-miss\\\"><span class=\\\"q\\\">i</span><span><i>Observation checks the actual impact</i> after delivery.</span></div>\" });"
+    ],
+    [
+      "        read(\"эффект проверит этап Наблюдение курс его не гарантирует\", t(\"Эффект проверит\"), DUR);",
+      "        read(\"Observation checks actual impact after delivery\", t(\"Эффект проверит\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-next\"><span class=\"lab\">Дальше:</span><span class=\"nm\">курс анализа</span>' +",
+      "          html: \"<div class=\\\"sc-next\\\"><span class=\\\"lab\\\">Next:</span><span class=\\\"nm\\\">Requirements Analysis</span>\" +"
+    ],
+    [
+      "        read(\"Дальше курс анализа\", t(\"Дальше\"), DUR, 0);",
+      "        read(\"Next: Requirements Analysis\", t(\"Дальше\"), DUR, 0);"
+    ]
+  ],
+  "compositions/scene-t1.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 1\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 1\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Две проверки: структура и смысл\", at: 0, stagger: 0, dur: 0 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Two Checks: Structure and Meaning\", at: 0, stagger: 0, dur: 0 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Форма — автоматически, смысл — человек\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Automated Checks and Human Review\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t2.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 2\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 2\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Полный, но слабый\", at: 0, stagger: 0, dur: 0 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Complete but Weak\", at: 0, stagger: 0, dur: 0 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Структура чиста, смысл слабый\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Sound Structure, Weak Content\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t3.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 3\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Part 3\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Комментарии, одобрение и передача\", at: 0, stagger: 0, dur: 0 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Comments, Approval and Handoff\", at: 0, stagger: 0, dur: 0 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Ветка, ревью, одна запись\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 670, size: 48, color: \"var(--k-text-2)\", text: \"Branch, Review and Approval\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t4.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Часть 4\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 290, size: 120, color: \"var(--k-accent)\", text: \"Recap\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"Что вы умеете и что дальше\", at: 0, stagger: 0, dur: 0 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 530, size: 72, text: \"What You Learned and What's Next\", at: 0, stagger: 0, dur: 0 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "kit/kit.js": [
+    [
+      "${total} частей",
+      "${total} Parts"
+    ],
+    [
+      "<b>Готово</b>",
+      "<b>Complete</b>"
+    ],
+    [
+      "Часть ${n}",
+      "Part ${n}"
+    ],
+    [
+      "На компьютере",
+      "On Your Computer"
+    ],
+    [
+      "В GitLab",
+      "In GitLab"
+    ],
+    [
+      "последний шаг",
+      "Last Step"
+    ],
+    [
+      "осталось ${total - n}",
+      "${total - n} left"
+    ],
+    [
+      "Шаг ${n}",
+      "Step ${n}"
+    ],
+    [
+      "${total} шагов в двух частях",
+      "${total} Steps in Two Parts"
+    ],
+    [
+      "Готово: ${total} из ${total}",
+      "Complete: ${total} of ${total}"
+    ],
+    [
+      "Часть ${p.n}",
+      "Part ${p.n}"
+    ]
+  ],
+  "index.html": [
+    [
+      "{\"00\":{\"n\":0,\"duration\":25.6,\"chapter\":\"Полный — ещё не принятый\",\"step\":null,\"title\":\"Полный — ещё не принятый\",\"audio\":\"assets/vo/scene-0.mp3\",\"header\":{\"mode\":\"parts\",\"total\":3},\"audioDuration\":24},\"t1\":{\"id\":\"t1\",\"kind\":\"title\",\"of\":1,\"overlay\":true,\"duration\":2,\"chapter\":\"Две проверки: структура и смысл\",\"step\":1,\"title\":\"Две проверки: структура и смысл\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":3}},\"01\":{\"n\":1,\"duration\":42,\"chapter\":\"Две проверки: структура и смысл\",\"step\":1,\"title\":\"Две проверки: структура и смысл\",\"audio\":\"assets/vo/scene-1.mp3\",\"header\":{\"mode\":\"parts\",\"total\":3},\"audioDuration\":39.98},\"t2\":{\"id\":\"t2\",\"kind\":\"title\",\"of\":2,\"overlay\":true,\"duration\":2,\"chapter\":\"Полный, но слабый\",\"step\":2,\"title\":\"Полный, но слабый\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":3}},\"02\":{\"n\":2,\"duration\":45.3,\"chapter\":\"Полный, но слабый\",\"step\":2,\"title\":\"Полный, но слабый\",\"audio\":\"assets/vo/scene-2.mp3\",\"header\":{\"mode\":\"parts\",\"total\":3},\"audioDuration\":43.29},\"t3\":{\"id\":\"t3\",\"kind\":\"title\",\"of\":3,\"overlay\":true,\"duration\":2,\"chapter\":\"Комментарии, одобрение и передача\",\"step\":3,\"title\":\"Комментарии, одобрение и передача\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":3}},\"03\":{\"n\":3,\"duration\":56.1,\"chapter\":\"Комментарии, одобрение и передача\",\"step\":3,\"title\":\"Комментарии, одобрение и передача\",\"audio\":\"assets/vo/scene-3.mp3\",\"header\":{\"mode\":\"parts\",\"total\":3},\"audioDuration\":54.56},\"t4\":{\"id\":\"t4\",\"kind\":\"title\",\"of\":4,\"overlay\":true,\"duration\":2,\"chapter\":\"Что вы умеете и что дальше\",\"step\":4,\"title\":\"Что вы умеете и что дальше\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":3}},\"04\":{\"n\":4,\"duration\":23.3,\"chapter\":\"Что вы умеете и что дальше\",\"step\":null,\"title\":\"Что вы умеете и что дальше\",\"audio\":\"assets/vo/scene-4.mp3\",\"header\":{\"mode\":\"parts\",\"total\":3},\"audioDuration\":21.64}}",
+      "{\"00\":{\"n\":0,\"duration\":25.6,\"chapter\":\"Complete, Awaiting Approval\",\"step\":null,\"title\":\"Complete, Awaiting Approval\",\"audio\":\"assets/vo/scene-0.mp3\",\"header\":{\"mode\":\"parts\",\"total\":3},\"audioDuration\":24},\"t1\":{\"id\":\"t1\",\"kind\":\"title\",\"of\":1,\"overlay\":true,\"duration\":2,\"chapter\":\"Two Checks: Structure and Meaning\",\"step\":1,\"title\":\"Two Checks: Structure and Meaning\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":3}},\"01\":{\"n\":1,\"duration\":42,\"chapter\":\"Two Checks: Structure and Meaning\",\"step\":1,\"title\":\"Two Checks: Structure and Meaning\",\"audio\":\"assets/vo/scene-1.mp3\",\"header\":{\"mode\":\"parts\",\"total\":3},\"audioDuration\":39.98},\"t2\":{\"id\":\"t2\",\"kind\":\"title\",\"of\":2,\"overlay\":true,\"duration\":2,\"chapter\":\"Complete but Weak\",\"step\":2,\"title\":\"Complete but Weak\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":3}},\"02\":{\"n\":2,\"duration\":45.3,\"chapter\":\"Complete but Weak\",\"step\":2,\"title\":\"Complete but Weak\",\"audio\":\"assets/vo/scene-2.mp3\",\"header\":{\"mode\":\"parts\",\"total\":3},\"audioDuration\":43.29},\"t3\":{\"id\":\"t3\",\"kind\":\"title\",\"of\":3,\"overlay\":true,\"duration\":2,\"chapter\":\"Comments, Approval and Handoff\",\"step\":3,\"title\":\"Comments, Approval and Handoff\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":3}},\"03\":{\"n\":3,\"duration\":56.1,\"chapter\":\"Comments, Approval and Handoff\",\"step\":3,\"title\":\"Comments, Approval and Handoff\",\"audio\":\"assets/vo/scene-3.mp3\",\"header\":{\"mode\":\"parts\",\"total\":3},\"audioDuration\":54.56},\"t4\":{\"id\":\"t4\",\"kind\":\"title\",\"of\":4,\"overlay\":true,\"duration\":2,\"chapter\":\"What You Learned and What's Next\",\"step\":4,\"title\":\"What You Learned and What's Next\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":3}},\"04\":{\"n\":4,\"duration\":23.3,\"chapter\":\"What You Learned and What's Next\",\"step\":null,\"title\":\"What You Learned and What's Next\",\"audio\":\"assets/vo/scene-4.mp3\",\"header\":{\"mode\":\"parts\",\"total\":3},\"audioDuration\":21.64}}"
+    ]
+  ]
+}

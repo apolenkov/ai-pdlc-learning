@@ -1,0 +1,190 @@
+{
+  "compositions/scene-05.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Запрос на слияние\", step: 5, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Merge Request\", step: 5, duration: DUR,"
+    ],
+    [
+      "          html: '<div class=\"sc-br\"><div class=\"lab\">Source · откуда</div><div class=\"val\">course/…/stage-2-reset</div></div>' });",
+      "          html: \"<div class=\\\"sc-br\\\"><div class=\\\"lab\\\">Source branch</div><div class=\\\"val\\\">course/…/stage-2-reset</div></div>\" });"
+    ],
+    [
+      "        read(\"Source откуда course stage-2-reset\", 2.7, T_OUT1);",
+      "        read(\"Source branch course stage-2-reset\", 2.7, T_OUT1);"
+    ],
+    [
+      "          html: '<div class=\"sc-br\"><div class=\"lab\">Target · куда</div><div class=\"val\">course/…/stage-1-error-result</div></div>' });",
+      "          html: \"<div class=\\\"sc-br\\\"><div class=\\\"lab\\\">Target branch</div><div class=\\\"val\\\">course/…/stage-1-error-result</div></div>\" });"
+    ],
+    [
+      "        read(\"Target куда course stage-1-error-result\", 2.85, T_OUT1);",
+      "        read(\"Target branch course stage-1-error-result\", 2.85, T_OUT1);"
+    ],
+    [
+      "                '<div class=\"sc-dl\"><div class=\"l\">«Сбросить» возвращает сумму 3 000 000 ₽ и ставку 16%.</div><div class=\"l\">| Сброс после расчёта | … |</div>' +",
+      "                \"<div class=\\\"sc-dl\\\"><div class=\\\"l\\\">Reset restores ₽3,000,000 and a 16% rate.</div><div class=\\\"l\\\">| Reset after calculation | … |</div>\" +"
+    ],
+    [
+      "                '<div class=\"l\">| Сброс после ошибки | … |</div><div class=\"l\">| Повторный сброс | … |</div></div>' });",
+      "                \"<div class=\\\"l\\\">| Reset after an error | … |</div><div class=\\\"l\\\">| Repeat Reset | … |</div></div>\" });"
+    ],
+    [
+      "          html: '<div class=\"sc-mr\"><span class=\"id\">!7</span><span>Описать сброс формы</span></div>' });",
+      "          html: \"<div class=\\\"sc-mr\\\"><span class=\\\"id\\\">!7</span><span>Describe form reset</span></div>\" });"
+    ],
+    [
+      "        read(\"!7 Описать сброс формы\", T_IN2 + 0.05, T_OUT2);",
+      "        read(\"!7 Describe form reset\", T_IN2 + 0.05, T_OUT2);"
+    ],
+    [
+      "          html: '<div class=\"sc-cm\"><span>Коммитов<b class=\"cnt\"><span>1</span><span>2</span></b></span><span class=\"upd\">обновлён</span></div>' });",
+      "          html: \"<div class=\\\"sc-cm\\\"><span>Commits<b class=\\\"cnt\\\"><span>1</span><span>2</span></b></span><span class=\\\"upd\\\">Updated</span></div>\" });"
+    ],
+    [
+      "        read(\"Коммитов 1\", T_IN2 + 0.2, t(\"запрос обновляется\"));",
+      "        read(\"Commits 1\", T_IN2 + 0.2, t(\"запрос обновляется\"));"
+    ],
+    [
+      "          html: '<div class=\"sc-desc\"><span class=\"lab\">Описание</span><span class=\"sc-chip c1\"><span class=\"k\">Jira</span>ссылка на задачу</span><span class=\"sc-chip c2\"><span class=\"k\">8</span>сценариев</span></div>' });",
+      "          html: \"<div class=\\\"sc-desc\\\"><span class=\\\"lab\\\">Description</span><span class=\\\"sc-chip c1\\\"><span class=\\\"k\\\">Jira</span>Issue link</span><span class=\\\"sc-chip c2\\\"><span class=\\\"k\\\">8</span>Scenarios</span></div>\" });"
+    ],
+    [
+      "        read(\"Jira ссылка на задачу\", t(\"джире\") + 0.5, T_OUT2);",
+      "        read(\"Jira issue link\", t(\"джире\") + 0.5, T_OUT2);"
+    ],
+    [
+      "        read(\"8 сценариев\", t(\"восемь\") + 0.5, T_OUT2);",
+      "        read(\"8 scenarios\", t(\"восемь\") + 0.5, T_OUT2);"
+    ],
+    [
+      "                '<div class=\"sc-dl\"><div class=\"sw\"></div><div class=\"l\">| Сброс после расчёта | … |</div><div class=\"l\">| Сброс после ошибки | … |</div><div class=\"l l3\">| Повторный сброс | … |</div></div>' +",
+      "                \"<div class=\\\"sc-dl\\\"><div class=\\\"sw\\\"></div><div class=\\\"l\\\">| Reset after calculation | … |</div><div class=\\\"l\\\">| Reset after an error | … |</div><div class=\\\"l l3\\\">| Repeat Reset | … |</div></div>\" +"
+    ],
+    [
+      "                '<div class=\"sc-ic\"><div class=\"who\">Аналитик · комментарий к строке</div><div class=\"rw\"><span class=\"tx\">Что остаётся после повторного сброса?</span><b class=\"p1\">неясно</b><b class=\"p2\">уточнить</b></div></div>' });",
+      "                \"<div class=\\\"sc-ic\\\"><div class=\\\"who\\\">Analyst · Line comment</div><div class=\\\"rw\\\"><span class=\\\"tx\\\">What remains after another Reset?</span><b class=\\\"p1\\\">Unclear</b><b class=\\\"p2\\\">Clarify</b></div></div>\" });"
+    ],
+    [
+      "        read(\"Changes specification.md Сброс после расчёта\", t(\"Проверяющий\") + 0.65, T_OUT2);",
+      "        read(\"Changes to specification.md: reset after calculation\", t(\"Проверяющий\") + 0.65, T_OUT2);"
+    ],
+    [
+      "        read(\"Что остаётся после повторного сброса?\", t(\"замечание\") + 0.8, T_OUT2);",
+      "        read(\"What remains after another Reset?\", t(\"замечание\") + 0.8, T_OUT2);"
+    ],
+    [
+      "        read(\"неясно\", t(\"неясно\") + 0.4, T_OUT2, 0);",
+      "        read(\"Unclear\", t(\"неясно\") + 0.4, T_OUT2, 0);"
+    ],
+    [
+      "        read(\"уточнить\", t(\"уточнить.\") + 0.4, T_OUT2, 0);",
+      "        read(\"Clarify\", t(\"уточнить.\") + 0.4, T_OUT2, 0);"
+    ],
+    [
+      "          html: '<div class=\"sc-commit\"><span class=\"dot\"></span><span>docs: уточнить повторный сброс</span></div>' });",
+      "          html: \"<div class=\\\"sc-commit\\\"><span class=\\\"dot\\\"></span><span>docs: clarify repeated reset</span></div>\" });"
+    ],
+    [
+      "        read(\"docs уточнить повторный сброс\", t(\"правкой\"), T_OUT2);",
+      "        read(\"docs: clarify repeated reset\", t(\"правкой\"), T_OUT2);"
+    ],
+    [
+      "        read(\"обновлён\", t(\"запрос обновляется\"), T_OUT2, 0.3);",
+      "        read(\"Updated\", t(\"запрос обновляется\"), T_OUT2, 0.3);"
+    ],
+    [
+      "          html: '<div class=\"sc-cm1\"><div class=\"who\">Замечание</div><div class=\"tx\">Что остаётся после повторного сброса?</div></div>' });",
+      "          html: \"<div class=\\\"sc-cm1\\\"><div class=\\\"who\\\">Review comment</div><div class=\\\"tx\\\">What remains after another Reset?</div></div>\" });"
+    ],
+    [
+      "        read(\"Замечание Что остаётся после повторного сброса\", T_IN3 + 0.1, DUR);",
+      "        read(\"Review comment: What remains after another Reset?\", T_IN3 + 0.1, DUR);"
+    ],
+    [
+      "          lines: [\"| Сброс после ошибки | … |\", { t: \"| Повторный сброс | … без расчёта |\", add: true }] });",
+      "          lines: [\"| Reset after an error | … |\", { t: \"| Repeat Reset | … no calculation |\", add: true }] });"
+    ],
+    [
+      "        read(\"Повторный сброс без расчёта\", t(\"переносите\") + 0.1, DUR, 0.9);",
+      "        read(\"Repeat Reset without calculation\", t(\"переносите\") + 0.1, DUR, 0.9);"
+    ]
+  ],
+  "compositions/scene-06.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Комментарии и одобрение\", step: 6, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 7 }, chapter: \"Comments and Approval\", step: 6, duration: DUR,"
+    ],
+    [
+      "          html: '<div class=\"sc-bar\"><span>GitLab</span><span class=\"sep\">·</span><span class=\"tx\">lesson-calculator</span><span class=\"sep\">·</span><span class=\"tx\">Запрос на слияние !7</span></div>' });",
+      "          html: \"<div class=\\\"sc-bar\\\"><span>GitLab</span><span class=\\\"sep\\\">·</span><span class=\\\"tx\\\">lesson-calculator</span><span class=\\\"sep\\\">·</span><span class=\\\"tx\\\">Merge request !7</span></div>\" });"
+    ],
+    [
+      "          html: '<div class=\"sc-ap\"><span class=\"lab\">Approved</span><span class=\"cw\"><b class=\"cnt\"><i>0</i><i>1</i></b><span class=\"of\">/1</span></span><span class=\"wait\">обновляем…</span></div>' });",
+      "          html: \"<div class=\\\"sc-ap\\\"><span class=\\\"lab\\\">Approved</span><span class=\\\"cw\\\"><b class=\\\"cnt\\\"><i>0</i><i>1</i></b><span class=\\\"of\\\">/1</span></span><span class=\\\"wait\\\">Refreshing…</span></div>\" });"
+    ],
+    [
+      "          { nm: \"Марина Образцова\", rl: \"Владелец продукта\", fc: \"«это то, что я просил»\",",
+      "          { nm: \"Mara Sample\", rl: \"Product Owner\", fc: \"“That’s what I asked for”\","
+    ],
+    [
+      "          { nm: \"Лада Примерова\", rl: \"Аналитик\", fc: \"смысл и полнота\",",
+      "          { nm: \"Lada Example\", rl: \"Analyst\", fc: \"Meaning and completeness\","
+    ],
+    [
+      "          { nm: \"Илья Макетов\", rl: \"Техлид\", fc: \"реализуемость и проверяемость\",",
+      "          { nm: \"Ilya Mockup\", rl: \"Tech Lead\", fc: \"Feasibility and testability\","
+    ],
+    [
+      "            html: '<div class=\"sc-c\"><div class=\"empty\">ожидает</div><div class=\"nm\">' + p.nm + '</div><div class=\"rl\">' + p.rl + '</div><div class=\"fc\">' + p.fc + \"</div>\" +",
+      "            html: \"<div class=\\\"sc-c\\\"><div class=\\\"empty\\\">Pending</div><div class=\\\"nm\\\">\" + p.nm + '</div><div class=\"rl\">' + p.rl + '</div><div class=\"fc\">' + p.fc + \"</div>\" +"
+    ],
+    [
+      "                  '<div class=\"st\"><span class=\"ap a1\">' + (i === 0 ? CHECK + 'Approved' : 'Комментарий') + '<span class=\"v\">v1</span></span><span class=\"rf\">обновить</span><span class=\"ap a2\">' + (i === 0 ? CHECK + 'Approved' : 'Комментарий') + '<span class=\"v\">v2</span></span></div>' +",
+      "                  '<div class=\"st\"><span class=\"ap a1\">' + (i === 0 ? CHECK + 'Approved' : \"Comment\") + \"<span class=\\\"v\\\">v1</span></span><span class=\\\"rf\\\">Refresh</span><span class=\\\"ap a2\\\">\" + (i === 0 ? CHECK + 'Approved' : \"Comment\") + '<span class=\"v\">v2</span></span></div>' +"
+    ],
+    [
+      "                  (i === 0 ? '<div class=\"bd\">владелец решения · одобрение</div>' : '<div class=\"bdsp\"></div>') + \"</div>\" });",
+      "                  (i === 0 ? \"<div class=\\\"bd\\\">Decision owner · Approval</div>\" : '<div class=\"bdsp\"></div>') + \"</div>\" });"
+    ],
+    [
+      "        read(\"владелец решения одобрение\", T_OWN + 0.6, DUR, 0);",
+      "        read(\"Decision owner approval\", T_OWN + 0.6, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"sc-ver\"><span class=\"dot\"></span><span>Новый коммит</span><span class=\"mono v1\">v1<i></i></span>' +",
+      "          html: \"<div class=\\\"sc-ver\\\"><span class=\\\"dot\\\"></span><span>New commit</span><span class=\\\"mono v1\\\">v1<i></i></span>\" +"
+    ],
+    [
+      "        read(\"Новый коммит v1 v2\", T_COMMIT, T_VOUT);",
+      "        read(\"New commit v1 v2\", T_COMMIT, T_VOUT);"
+    ],
+    [
+      "          html: '<div class=\"sc-arch\"><div class=\"a\">Архитектор</div><div class=\"b\">не всегда</div></div>' });",
+      "          html: \"<div class=\\\"sc-arch\\\"><div class=\\\"a\\\">Architect</div><div class=\\\"b\\\">As needed</div></div>\" });"
+    ],
+    [
+      "        read(\"Архитектор\", t(\"Четвёртый\") + 0.7, DUR);",
+      "        read(\"Architect\", t(\"Четвёртый\") + 0.7, DUR);"
+    ],
+    [
+      "        read(\"не всегда\", t(\"но не\") + 0.5, DUR);",
+      "        read(\"As needed\", t(\"но не\") + 0.5, DUR);"
+    ],
+    [
+      "          { id: \"ch1\", html: \"данные\" }, { id: \"ch2\", html: \"связи с другими системами\" },",
+      "          { id: \"ch1\", html: \"Data\" }, { id: \"ch2\", html: \"Integrations\" },"
+    ],
+    [
+      "          { id: \"ch3\", html: \"безопасность\" }, { id: \"ch4\", html: \"скорость\" }, { id: \"chn\", cls: \"no\", html: \"нет\" }]);",
+      "          { id: \"ch3\", html: \"Security\" }, { id: \"ch4\", html: \"Performance\" }, { id: \"chn\", cls: \"no\", html: \"None\" }]);"
+    ],
+    [
+      "        const row2 = mkRow(764, [{ id: \"ch5\", html: \"спор\" }, { id: \"ch6\", cls: \"mono\", html: \"design.md\" }]);",
+      "        const row2 = mkRow(764, [{ id: \"ch5\", html: \"Disputes\" }, { id: \"ch6\", cls: \"mono\", html: \"design.md\" }]);"
+    ],
+    [
+      "        read(\"нет\", t(\"нет.\") + 0.5, DUR, 0);",
+      "        read(\"None\", t(\"нет.\") + 0.5, DUR, 0);"
+    ]
+  ]
+}

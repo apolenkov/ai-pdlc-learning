@@ -1,0 +1,222 @@
+{
+  "compositions/scene-07.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Запрос и одобрение\", step: 7, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Request and Approval\", step: 7, duration: DUR,"
+    ],
+    [
+      "        forkL.className = \"fk-l\"; forkL.textContent = \"форк\"; forkL.style.left = \"136px\"; forkL.style.top = \"264px\";",
+      "        forkL.className = \"fk-l\"; forkL.textContent = \"Fork\"; forkL.style.left = \"136px\"; forkL.style.top = \"264px\";"
+    ],
+    [
+      "          html: '<div class=\"br\"><div class=\"nm\">шаг 3</div><div class=\"sb\">ветка</div></div>' });",
+      "          html: \"<div class=\\\"br\\\"><div class=\\\"nm\\\">Step 3</div><div class=\\\"sb\\\">Branch</div></div>\" });"
+    ],
+    [
+      "          html: '<div class=\"br\"><div class=\"nm\">шаг 2</div><div class=\"sb\">ветка</div></div>' });",
+      "          html: \"<div class=\\\"br\\\"><div class=\\\"nm\\\">Step 2</div><div class=\\\"sb\\\">Branch</div></div>\" });"
+    ],
+    [
+      "        rq.className = \"rq\"; rq.textContent = \"запрос\"; rq.style.left = \"550px\"; rq.style.top = \"392px\";",
+      "        rq.className = \"rq\"; rq.textContent = \"Merge request\"; rq.style.left = \"550px\"; rq.style.top = \"392px\";"
+    ],
+    [
+      "        read(\"запрос\", 2.5, 9.45, 0);",
+      "        read(\"Merge request\", 2.5, 9.45, 0);"
+    ],
+    [
+      "        read(\"шаг 3 ветка\", t(\"ветки\") + 0.55, 9.45, 0);",
+      "        read(\"Step 3 branch\", t(\"ветки\") + 0.55, 9.45, 0);"
+    ],
+    [
+      "        read(\"шаг 2 ветка\", t(\"ветку\", 2) + 0.6, 9.45, 0);",
+      "        read(\"Step 2 branch\", t(\"ветку\", 2) + 0.6, 9.45, 0);"
+    ],
+    [
+      "          html: '<div class=\"mn\"><div class=\"nm\">main<i class=\"strike\"></i></div><div class=\"sb\">общая главная</div></div>' });",
+      "          html: \"<div class=\\\"mn\\\"><div class=\\\"nm\\\">main<i class=\\\"strike\\\"></i></div><div class=\\\"sb\\\">Shared main</div></div>\" });"
+    ],
+    [
+      "        read(\"main общая главная\", t(\"общую\") + 0.4, 9.45, 0);",
+      "        read(\"main shared main\", t(\"общую\") + 0.4, 9.45, 0);"
+    ],
+    [
+      "          html: '<div class=\"bar\"><span>шаг 3</span>' + ARR(gray) + '<span>шаг 2</span><span class=\"tag t1\">последняя версия</span><span class=\"tag t2\">последняя версия</span>' +",
+      "          html: \"<div class=\\\"bar\\\"><span>Step 3</span>\" + ARR(gray) + \"<span>Step 2</span><span class=\\\"tag t1\\\">Latest revision</span><span class=\\\"tag t2\\\">Latest revision</span>\" +"
+    ],
+    [
+      "        read(\"шаг 3 шаг 2\", 10.7, DUR, 0);",
+      "        read(\"Step 3 to Step 2\", 10.7, DUR, 0);"
+    ],
+    [
+      "        const mg = person(0, '<div class=\"role\">Владелец продукта</div><div class=\"q\">«это то, что я просил»</div><div class=\"own\">владелец решения</div><div class=\"eq\">одобрение ≠ принятие</div>');",
+      "        const mg = person(0, \"<div class=\\\"role\\\">Product Owner</div><div class=\\\"q\\\">“That’s what I asked for”</div><div class=\\\"own\\\">Decision owner</div><div class=\\\"eq\\\">Approval ≠ acceptance</div>\");"
+    ],
+    [
+      "        const an = person(1, '<div class=\"role\">Аналитик</div><div class=\"q g\">смысл и полнота</div>');",
+      "        const an = person(1, \"<div class=\\\"role\\\">Analyst</div><div class=\\\"q g\\\">Meaning and completeness</div>\");"
+    ],
+    [
+      "        const tc = person(2, '<div class=\"role\">Техлид</div><div class=\"q g\">реализуемость</div>');",
+      "        const tc = person(2, \"<div class=\\\"role\\\">Tech Lead</div><div class=\\\"q g\\\">Feasibility</div>\");"
+    ],
+    [
+      "        read(\"Владелец продукта это то что я просил\", t(\"это то\") + 0.45, t(\"владелец\") - 0.1, 0);",
+      "        read(\"Product Owner: that’s what I asked for\", t(\"это то\") + 0.45, t(\"владелец\") - 0.1, 0);"
+    ],
+    [
+      "        read(\"Аналитик смысл и полнота\", t(\"смысл\") + 0.45, DUR, 0);",
+      "        read(\"Analyst: meaning and completeness\", t(\"смысл\") + 0.45, DUR, 0);"
+    ],
+    [
+      "        read(\"Техлид реализуемость\", t(\"реализуемость\") + 0.45, DUR, 0);",
+      "        read(\"Tech Lead: feasibility\", t(\"реализуемость\") + 0.45, DUR, 0);"
+    ],
+    [
+      "        read(\"владелец решения\", t(\"владелец\") + 0.55, t(\"Модель\") - 0.6, 0);",
+      "        read(\"Decision owner\", t(\"владелец\") + 0.55, t(\"Модель\") - 0.6, 0);"
+    ],
+    [
+      "        read(\"одобрение принятие\", t(\"его одобрение\") + 0.45, t(\"Модель\") - 0.6, 0);",
+      "        read(\"Approval and acceptance\", t(\"его одобрение\") + 0.45, t(\"Модель\") - 0.6, 0);"
+    ],
+    [
+      "          html: '<div class=\"ar\"><div class=\"hd\"><span class=\"role\">Архитектор</span><span class=\"bg\">по признакам</span><span class=\"dc\">решает спор</span></div>' +",
+      "          html: \"<div class=\\\"ar\\\"><div class=\\\"hd\\\"><span class=\\\"role\\\">Architect</span><span class=\\\"bg\\\">As needed</span><span class=\\\"dc\\\">Resolves disputes</span></div>\" +"
+    ],
+    [
+      "                '<div class=\"chips\"><span class=\"chip c1\">данные</span><span class=\"chip c2\">связи с другими системами</span><span class=\"chip c3\">безопасность</span><span class=\"chip c4\">скорость</span><span class=\"chip alt c5\">или при споре</span></div></div>' });",
+      "                \"<div class=\\\"chips\\\"><span class=\\\"chip c1\\\">Data</span><span class=\\\"chip c2\\\">Integrations</span><span class=\\\"chip c3\\\">Security</span><span class=\\\"chip c4\\\">Performance</span><span class=\\\"chip alt c5\\\">Or disputes</span></div></div>\" });"
+    ],
+    [
+      "        read(\"Архитектор по признакам\", t(\"по признакам\") + 0.5, t(\"Модель\") - 0.6, 0);",
+      "        read(\"Architect, as needed\", t(\"по признакам\") + 0.5, t(\"Модель\") - 0.6, 0);"
+    ],
+    [
+      "        read(\"данные\", t(\"данные,\") + 0.5, t(\"Модель\") - 0.6, 0);",
+      "        read(\"Data\", t(\"данные,\") + 0.5, t(\"Модель\") - 0.6, 0);"
+    ],
+    [
+      "        read(\"связи с другими системами\", t(\"связи\") + 0.55, t(\"Модель\") - 0.6, 0);",
+      "        read(\"Integrations\", t(\"связи\") + 0.55, t(\"Модель\") - 0.6, 0);"
+    ],
+    [
+      "        read(\"безопасность\", t(\"безопасность,\") + 0.5, t(\"Модель\") - 0.6, 0);",
+      "        read(\"Security\", t(\"безопасность,\") + 0.5, t(\"Модель\") - 0.6, 0);"
+    ],
+    [
+      "        read(\"скорость\", t(\"скорость\") + 0.5, t(\"Модель\") - 0.6, 0);",
+      "        read(\"Performance\", t(\"скорость\") + 0.5, t(\"Модель\") - 0.6, 0);"
+    ],
+    [
+      "        read(\"или при споре\", t(\"при споре\") + 0.45, t(\"Модель\") - 0.6, 0);",
+      "        read(\"Or disputes\", t(\"при споре\") + 0.45, t(\"Модель\") - 0.6, 0);"
+    ],
+    [
+      "        read(\"решает спор\", t(\"решает\") + 0.55, t(\"Модель\") - 0.6, 0);",
+      "        read(\"Resolves disputes\", t(\"решает\") + 0.55, t(\"Модель\") - 0.6, 0);"
+    ],
+    [
+      "        read(\"последняя версия\", t(\"получайте\") + 0.65, DUR, 0);",
+      "        read(\"Latest revision\", t(\"получайте\") + 0.65, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"nx\"><span class=\"it a\">' + CHECK + 'модель<i class=\"strike\"></i></span><span class=\"it b\">' + CHECK + 'проверка формы<i class=\"strike\"></i></span></div>' });",
+      "          html: '<div class=\"nx\"><span class=\"it a\">' + CHECK + \"Model<i class=\\\"strike\\\"></i></span><span class=\\\"it b\\\">\" + CHECK + \"Structure check<i class=\\\"strike\\\"></i></span></div>\" });"
+    ],
+    [
+      "        read(\"модель\", t(\"Модель\") + 0.55, t(\"не заменяют\"), 0);",
+      "        read(\"Model\", t(\"Модель\") + 0.55, t(\"не заменяют\"), 0);"
+    ]
+  ],
+  "compositions/scene-08.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Передача в «Контекст продукта»\", step: 8, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 8 }, chapter: \"Handoff to Product Context\", step: 8, duration: DUR,"
+    ],
+    [
+      "          html: '<div class=\"jr\"><div class=\"lab\">Jira</div><div class=\"ttl\">Задача</div><div class=\"lnk\">' + LINK + '<span>ссылка на слитый запрос</span></div></div>' });",
+      "          html: \"<div class=\\\"jr\\\"><div class=\\\"lab\\\">Jira</div><div class=\\\"ttl\\\">Issue</div><div class=\\\"lnk\\\">\" + LINK + \"<span>Link to merged request</span></div></div>\" });"
+    ],
+    [
+      "        read(\"Jira Задача ссылка на слитый запрос\", t(\"слитый\") + 0.5, 8.25);",
+      "        read(\"Jira issue link to merged request\", t(\"слитый\") + 0.5, 8.25);"
+    ],
+    [
+      "          html: '<div class=\"tb\"><div class=\"lab\">Таблица передачи</div>' +",
+      "          html: \"<div class=\\\"tb\\\"><div class=\\\"lab\\\">Handoff table</div>\" +"
+    ],
+    [
+      "                '<div class=\"tr r1\"><span class=\"k\">Ветка</span><span class=\"v\">шаг 3</span></div>' +",
+      "                \"<div class=\\\"tr r1\\\"><span class=\\\"k\\\">Branch</span><span class=\\\"v\\\">Step 3</span></div>\" +"
+    ],
+    [
+      "                '<div class=\"tr r2\"><span class=\"k\">Список изменений</span><span class=\"v\">пуст</span></div>' +",
+      "                \"<div class=\\\"tr r2\\\"><span class=\\\"k\\\">Change list</span><span class=\\\"v\\\">Empty</span></div>\" +"
+    ],
+    [
+      "                '<div class=\"tr r3\"><span class=\"k\">Одобрение</span><span class=\"v\">владелец продукта</span></div></div>' });",
+      "                \"<div class=\\\"tr r3\\\"><span class=\\\"k\\\">Approval</span><span class=\\\"v\\\">Product Owner</span></div></div>\" });"
+    ],
+    [
+      "        read(\"Ветка шаг 3\", t(\"ветку,\") + 0.5, 8.25, 0);",
+      "        read(\"Step 3 branch\", t(\"ветку,\") + 0.5, 8.25, 0);"
+    ],
+    [
+      "        read(\"Список изменений пуст\", t(\"пустой\") + 0.7, 8.25, 0);",
+      "        read(\"Change list empty\", t(\"пустой\") + 0.7, 8.25, 0);"
+    ],
+    [
+      "          { txt: \"репозиторий\", at: t(\"репозиторий\"), kind: \"slide\" },",
+      "          { txt: \"Repository\", at: t(\"репозиторий\"), kind: \"slide\" },"
+    ],
+    [
+      "          { txt: \"ссылка на запрос\", at: t(\"ссылку\", 2), kind: \"rise\" },",
+      "          { txt: \"Request link\", at: t(\"ссылку\", 2), kind: \"rise\" },"
+    ],
+    [
+      "          { txt: \"главные спецификации\", at: t(\"главные\"), kind: \"pop\" },",
+      "          { txt: \"Main specs\", at: t(\"главные\"), kind: \"pop\" },"
+    ],
+    [
+      "          { txt: \"все активные изменения\", at: t(\"все активные\"), kind: \"slide\" },",
+      "          { txt: \"All active changes\", at: t(\"все активные\"), kind: \"slide\" },"
+    ],
+    [
+      "          { txt: \"таблица переноса\", at: t(\"таблицу\"), kind: \"rise\" },",
+      "          { txt: \"Migration table\", at: t(\"таблицу\"), kind: \"rise\" },"
+    ],
+    [
+      "          html: '<div class=\"pk\"><div class=\"lab\">Пакет организатору</div>' +",
+      "          html: \"<div class=\\\"pk\\\"><div class=\\\"lab\\\">Package for the Organizer</div>\" +"
+    ],
+    [
+      "          html: '<div class=\"nt\">' + LOCK + \"<span>код не менялся</span></div>\" });",
+      "          html: '<div class=\"nt\">' + LOCK + \"<span>Code unchanged</span></div>\" });"
+    ],
+    [
+      "        read(\"код не менялся\", t(\"Реализация\") + 0.6, DUR, 0);",
+      "        read(\"Code unchanged\", t(\"Реализация\") + 0.6, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"op\"><div class=\"lab\">необязательно · с моделью</div><div class=\"ttl\">ещё одно изменение</div><div class=\"chip\">итоги платежа</div><div class=\"you\">файлы проверяете вы</div></div>' });",
+      "          html: \"<div class=\\\"op\\\"><div class=\\\"lab\\\">Optional · With a model</div><div class=\\\"ttl\\\">One more change</div><div class=\\\"chip\\\">Payment summary</div><div class=\\\"you\\\">You review the files</div></div>\" });"
+    ],
+    [
+      "        read(\"необязательно с моделью\", t(\"необязательное\") + 0.45, DUR, 0);",
+      "        read(\"Optional with a model\", t(\"необязательное\") + 0.45, DUR, 0);"
+    ],
+    [
+      "        read(\"ещё одно изменение\", t(\"ещё\") + 0.5, DUR, 0);",
+      "        read(\"One more change\", t(\"ещё\") + 0.5, DUR, 0);"
+    ],
+    [
+      "        read(\"итоги платежа\", t(\"итоги\") + 0.5, DUR, 0);",
+      "        read(\"Payment summary\", t(\"итоги\") + 0.5, DUR, 0);"
+    ],
+    [
+      "        read(\"файлы проверяете вы\", t(\"вы проверите\") + 0.45, DUR, 0);",
+      "        read(\"You review the files\", t(\"вы проверите\") + 0.45, DUR, 0);"
+    ]
+  ]
+}

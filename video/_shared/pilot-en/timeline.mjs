@@ -30,7 +30,7 @@ export async function readTimeline(video) {
     scenes.push({ id: String(scene.n).padStart(2, '0'), title, titleStart, start: position, frames, ru, en });
     position += frames;
   }
-  return { fps, partTitleFrames, frames: position, scenes };
+  return { fps, partTitleFrames, frames: position, scenes, chapterLeadFrames: config.chapterLeadFrames };
 }
 
 function seconds(frames) {

@@ -1,0 +1,266 @@
+{
+  "compositions/scene-02.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Полный, но слабый\", step: 2, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Complete but Weak\", step: 2, duration: DUR,"
+    ],
+    [
+      "        const edW = Kit.editor(S, { parent: s1, x: 96, y: 215, w: 860, h: 440, crumb: \"слабый · учебный пример\", visible: false,",
+      "        const edW = Kit.editor(S, { parent: s1, x: 96, y: 215, w: 860, h: 440, crumb: \"Weak example\", visible: false,"
+    ],
+    [
+      "            \"## Проблема\",",
+      "            \"## Problem\","
+    ],
+    [
+      "            \"Нужна кнопка «Очистить»\",",
+      "            \"Add a Reset button\","
+    ],
+    [
+      "            \"рядом с результатом\",",
+      "            \"next to the result\","
+    ],
+    [
+      "            \"## Признаки успеха\",",
+      "            \"## Success criteria\","
+    ],
+    [
+      "            \"Метрика: удобство кнопки\",",
+      "            \"Metric: button usability\","
+    ],
+    [
+      "            \"До: — · Цель: «нравится»\",",
+      "            \"Baseline: — · Target: “Users like it”\","
+    ],
+    [
+      "            \"## Границы\",",
+      "            \"## Scope\","
+    ],
+    [
+      "            \"остальное уточним в работе\",",
+      "            \"Work out the rest later\","
+    ],
+    [
+      "        read(\"Проблема Нужна кнопка Очистить рядом с результатом Признаки успеха Метрика удобство кнопки До Цель нравится Границы остальное уточним в работе\", 2.05, DUR);",
+      "        read(\"Problem add a reset button. Metric button usability. Scope: work out the rest later.\", 2.05, DUR);"
+    ],
+    [
+      "        const edS = Kit.editor(S, { parent: s1, x: 964, y: 215, w: 860, h: 440, crumb: \"сильный · учебный пример\", visible: false,",
+      "        const edS = Kit.editor(S, { parent: s1, x: 964, y: 215, w: 860, h: 440, crumb: \"Strong example\", visible: false,"
+    ],
+    [
+      "            \"старый платёж остаётся,\",",
+      "            \"The old payment stays visible.\","
+    ],
+    [
+      "            \"клиент думает — посчитал заново\",",
+      "            \"Customers think it was recalculated.\","
+    ],
+    [
+      "            \"До: 42/нед · Цель: 25 к марту\",",
+      "            \"Baseline: 42/week · Target: 25 by March\","
+    ],
+    [
+      "            \"не меняем формулу и продукты\",",
+      "            \"Formula and products stay unchanged\","
+    ],
+    [
+      "        read(\"Проблема старый платёж остаётся клиент думает посчитал заново Признаки успеха До 42 нед Цель 25 к марту Границы не меняем формулу и продукты\", T_STRONG, DUR);",
+      "        read(\"Old payment stays visible and looks recalculated. 42/week to 25 by March. Keep formula and products.\", T_STRONG, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-verd\"><div class=\"line\"><span class=\"a\">структура чиста — линтер пропускает</span>' +",
+      "          html: \"<div class=\\\"sc-verd\\\"><div class=\\\"line\\\"><span class=\\\"a\\\">Structure passes lint</span>\" +"
+    ],
+    [
+      "            '<span class=\"b\">рецензент возвращает владельцу</span>' +",
+      "            \"<span class=\\\"b\\\">Reviewer sends it back to the owner</span>\" +"
+    ],
+    [
+      "            '<span class=\"c\">сомневаетесь — перечитайте проблему вслух</span></div>' +",
+      "            \"<span class=\\\"c\\\">If in doubt, read the problem aloud</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"errs\"><span class=\"e e1\"><span class=\"n\">1</span>решение в проблеме</span>' +",
+      "            \"<div class=\\\"errs\\\"><span class=\\\"e e1\\\"><span class=\\\"n\\\">1</span>Solution in problem</span>\" +"
+    ],
+    [
+      "            '<span class=\"e e2\"><span class=\"n\">2</span>неизмеримый эффект</span>' +",
+      "            \"<span class=\\\"e e2\\\"><span class=\\\"n\\\">2</span>Unmeasurable impact</span>\" +"
+    ],
+    [
+      "            '<span class=\"e e3\"><span class=\"n\">3</span>размытые границы</span></div></div>' });",
+      "            \"<span class=\\\"e e3\\\"><span class=\\\"n\\\">3</span>Vague scope</span></div></div>\" });"
+    ],
+    [
+      "        read(\"структура чиста линтер пропускает\", t(\"автоматическая проверка\"), T_BACK);",
+      "        read(\"Structure passes lint\", t(\"автоматическая проверка\"), T_BACK);"
+    ],
+    [
+      "        read(\"рецензент возвращает владельцу\", T_BACK, T_ALOUD);",
+      "        read(\"Reviewer sends it back to the owner\", T_BACK, T_ALOUD);"
+    ],
+    [
+      "        read(\"решение в проблеме неизмеримый эффект размытые границы\", t(\"Три смысловые ошибки\"), DUR);",
+      "        read(\"Solution in problem, unmeasurable impact, vague scope\", t(\"Три смысловые ошибки\"), DUR);"
+    ],
+    [
+      "        read(\"сомневаетесь перечитайте проблему вслух\", T_ALOUD, DUR, 0);",
+      "        read(\"If in doubt, read the problem aloud\", T_ALOUD, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"sc-good\"><div class=\"cap\">сильный пример</div>' +",
+      "          html: \"<div class=\\\"sc-good\\\"><div class=\\\"cap\\\">Strong example</div>\" +"
+    ],
+    [
+      "            '<div class=\"items\"><span class=\"g g1\"><span class=\"ok\">' + CHECK + '</span>проблема без решения</span>' +",
+      "            '<div class=\"items\"><span class=\"g g1\"><span class=\"ok\">' + CHECK + \"</span>Problem without a solution</span>\" +"
+    ],
+    [
+      "            '<span class=\"g g2\"><span class=\"ok\">' + CHECK + '</span>эффект: число и срок</span></div></div>' });",
+      "            '<span class=\"g g2\"><span class=\"ok\">' + CHECK + \"</span>Impact: target and deadline</span></div></div>\" });"
+    ],
+    [
+      "        read(\"сильный пример проблема без решения эффект число и срок\", T_STRONG, DUR);",
+      "        read(\"Strong example: problem, impact target and deadline\", T_STRONG, DUR);"
+    ]
+  ],
+  "compositions/scene-03.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Комментарии, одобрение и передача\", step: 3, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 3 }, chapter: \"Comments, Approval and Handoff\", step: 3, duration: DUR,"
+    ],
+    [
+      "          html: '<div class=\"sc-bar\"><span class=\"ph p1\"><span class=\"br\">ветка <b>intent/clear-result</b></span> копия документа для правок</span>' +",
+      "          html: \"<div class=\\\"sc-bar\\\"><span class=\\\"ph p1\\\"><span class=\\\"br\\\">Branch <b>intent/clear-result</b></span> Edit the document here</span>\" +"
+    ],
+    [
+      "            '<span class=\"ph p2\"><span class=\"br\"><b>intent/clear-result</b> → main</span> запрос на слияние !3 <span class=\"mock\">учебный макет</span></span></div>' });",
+      "            \"<span class=\\\"ph p2\\\"><span class=\\\"br\\\"><b>intent/clear-result</b> → main</span> Merge request !3 <span class=\\\"mock\\\">Example</span></span></div>\" });"
+    ],
+    [
+      "        read(\"ветка intent/clear-result копия документа для правок\", t(\"отдельной ветке\"), T_MR);",
+      "        read(\"Edit the document on branch intent/clear-result\", t(\"отдельной ветке\"), T_MR);"
+    ],
+    [
+      "        read(\"intent/clear-result main запрос на слияние !3 учебный макет\", T_MR, DUR, 0);",
+      "        read(\"Merge request !3 from intent/clear-result to main\", T_MR, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"sc-cmts\"><div class=\"cap\">Обсуждение</div>' +",
+      "          html: \"<div class=\\\"sc-cmts\\\"><div class=\\\"cap\\\">Discussion</div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-cm c1\"><span class=\"av\">ИМ</span><div class=\"bd\"><div class=\"who\">И. Макетов · техлид</div>' +",
+      "            \"<div class=\\\"sc-cm c1\\\"><span class=\\\"av\\\">IM</span><div class=\\\"bd\\\"><div class=\\\"who\\\">I. Mockup · Tech lead</div>\" +"
+    ],
+    [
+      "            '<div class=\"tx\">реализуемость плана проверил — замечаний нет</div></div><span class=\"done\">закрыт правками</span></div>' +",
+      "            \"<div class=\\\"tx\\\">I checked feasibility. No concerns.</div></div><span class=\\\"done\\\">Resolved</span></div>\" +"
+    ],
+    [
+      "            '<div class=\"sc-cm c2\"><span class=\"av\">АП</span><div class=\"bd\"><div class=\"who\">А. Примерова · аналитик</div>' +",
+      "            \"<div class=\\\"sc-cm c2\\\"><span class=\\\"av\\\">AE</span><div class=\\\"bd\\\"><div class=\\\"who\\\">A. Example · Analyst</div>\" +"
+    ],
+    [
+      "            '<div class=\"tx\">документа хватает для анализа</div></div><span class=\"done\">закрыт правками</span></div></div>' });",
+      "            \"<div class=\\\"tx\\\">The record is enough to start analysis.</div></div><span class=\\\"done\\\">Resolved</span></div></div>\" });"
+    ],
+    [
+      "        read(\"Обсуждение\", T_MR + 0.2, DUR, 0);",
+      "        read(\"Discussion\", T_MR + 0.2, DUR, 0);"
+    ],
+    [
+      "        read(\"И. Макетов техлид реализуемость плана проверил замечаний нет\", t(\"Техлид\"), DUR);",
+      "        read(\"Tech lead checked feasibility; no concerns\", t(\"Техлид\"), DUR);"
+    ],
+    [
+      "        read(\"А. Примерова аналитик документа хватает для анализа\", t(\"аналитик\"), DUR);",
+      "        read(\"Analyst has enough to start analysis\", t(\"аналитик\"), DUR);"
+    ],
+    [
+      "        read(\"закрыт правками\", t(\"Комментарии закрываем\"), DUR, 0);",
+      "        read(\"Resolved\", t(\"Комментарии закрываем\"), DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"sc-appr\"><span class=\"who\"><b>владелец продукта</b> записывает одно одобрение</span>' +",
+      "          html: \"<div class=\\\"sc-appr\\\"><span class=\\\"who\\\"><b>Product owner</b> records one approval</span>\" +"
+    ],
+    [
+      "            '<span class=\"btn\"><span class=\"b1\">Одобрить</span><span class=\"b2\">✓ Одобрено</span></span>' +",
+      "            \"<span class=\\\"btn\\\"><span class=\\\"b1\\\">Approve</span><span class=\\\"b2\\\">✓ Approved</span></span>\" +"
+    ],
+    [
+      "            '<span class=\"st\">состояние: <b>«принят»</b></span></div>' });",
+      "            \"<span class=\\\"st\\\">Status: <b>Accepted</b></span></div>\" });"
+    ],
+    [
+      "        read(\"владелец продукта записывает одно одобрение Одобрить\", t(\"владелец продукта\"), DUR);",
+      "        read(\"Product owner records one approval\", t(\"владелец продукта\"), DUR);"
+    ],
+    [
+      "        read(\"Одобрено состояние принят\", T_OK, DUR, 0);",
+      "        read(\"Approved, status accepted\", T_OK, DUR, 0);"
+    ],
+    [
+      "          html: '<div class=\"sc-tr\"><div class=\"cap\">Передача в анализ — отдельная запись</div>' +",
+      "          html: \"<div class=\\\"sc-tr\\\"><div class=\\\"cap\\\">Requirements analysis gets a handoff record</div>\" +"
+    ],
+    [
+      "            '<div class=\"row\"><div class=\"f f1\"><div class=\"k\">кто принял в работу</div><div class=\"v\">аналитик</div></div>' +",
+      "            \"<div class=\\\"row\\\"><div class=\\\"f f1\\\"><div class=\\\"k\\\">Who took it</div><div class=\\\"v\\\">Analyst</div></div>\" +"
+    ],
+    [
+      "            '<div class=\"f f2\"><div class=\"k\">где решение</div><div class=\"v\">ссылка на запрос !3</div></div>' +",
+      "            \"<div class=\\\"f f2\\\"><div class=\\\"k\\\">Decision</div><div class=\\\"v\\\">Merge request !3</div></div>\" +"
+    ],
+    [
+      "            '<div class=\"f f3\"><div class=\"k\">к какой ревизии</div><div class=\"v\">хеш коммита или тег</div></div></div>' +",
+      "            \"<div class=\\\"f f3\\\"><div class=\\\"k\\\">Revision</div><div class=\\\"v\\\">Commit hash or tag</div></div></div>\" +"
+    ],
+    [
+      "            '<div class=\"foot\">каждое изменение анализа ссылается на <b>свой пункт плана и ревизию</b></div></div>' });",
+      "            \"<div class=\\\"foot\\\">Each analysis change links to its <b>plan item and revision</b></div></div>\" });"
+    ],
+    [
+      "        read(\"Передача в анализ отдельная запись\", T_S2 + 0.1, DUR, 0);",
+      "        read(\"Requirements analysis handoff record\", T_S2 + 0.1, DUR, 0);"
+    ],
+    [
+      "        read(\"кто принял в работу аналитик где решение ссылка на запрос !3 к какой ревизии хеш коммита или тег\", t(\"кто принял\"), DUR);",
+      "        read(\"Analyst, merge request !3, commit hash or tag\", t(\"кто принял\"), DUR);"
+    ],
+    [
+      "        read(\"каждое изменение анализа ссылается на свой пункт плана и ревизию\", t(\"пункт плана и ревизию\") - 0.4, DUR);",
+      "        read(\"Each analysis change links to its plan item and revision\", t(\"пункт плана и ревизию\") - 0.4, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-rules\"><div class=\"nt n1\"><b>копий записи нет</b> — документ один</div>' +",
+      "          html: \"<div class=\\\"sc-rules\\\"><div class=\\\"nt n1\\\"><b>One shared record</b> for everyone</div>\" +"
+    ],
+    [
+      "            '<div class=\"nt n2\">история хранится в <b>общей истории версий</b></div></div>' });",
+      "            \"<div class=\\\"nt n2\\\">The <b>shared version history</b> keeps past changes</div></div>\" });"
+    ],
+    [
+      "        read(\"копий записи нет документ один история хранится в общей истории версий\", t(\"Копий записи нет\"), DUR);",
+      "        read(\"One shared record and shared version history\", t(\"Копий записи нет\"), DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-rules\"><div class=\"nt m1\">изменение смысла после одобрения → <b>через владельца</b></div>' +",
+      "          html: \"<div class=\\\"sc-rules\\\"><div class=\\\"nt m1\\\">Changes in meaning after approval go <b>through the owner</b></div>\" +"
+    ],
+    [
+      "            '<div class=\"nt m2\">новая потребность → <b>новая запись владельца</b>, а не правка чужой строки</div></div>' });",
+      "            \"<div class=\\\"nt m2\\\">The owner writes a <b>new record for a new need</b></div></div>\" });"
+    ],
+    [
+      "        read(\"изменение смысла после одобрения через владельца\", t(\"Изменение смысла\"), DUR);",
+      "        read(\"Changes in meaning after approval go through the owner\", t(\"Изменение смысла\"), DUR);"
+    ],
+    [
+      "        read(\"новая потребность новая запись владельца а не правка чужой строки\", t(\"новая потребность\"), DUR);",
+      "        read(\"The owner writes a new record for each new need\", t(\"новая потребность\"), DUR);"
+    ]
+  ]
+}
