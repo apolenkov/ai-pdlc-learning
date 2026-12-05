@@ -1,0 +1,382 @@
+{
+  "compositions/scene-00.html": [
+    [
+      "\"Карта курса\"",
+      "\"Course Map\""
+    ],
+    [
+      "\"Шаг 1 · Требования в Git: меню «Карта PDLC» и линия маршрута\"",
+      "\"Step 1 · Requirements in Git: PDLC map menu and course route\""
+    ],
+    [
+      "cx: 960, cy: 75, scale: 1.35, dur: 0",
+      "...window.MAP_CAPTURE.routeCamera, dur: 0"
+    ],
+    [
+      "cx: 960, cy: 75, scale: 1.36, dur: DUR - 0.4",
+      "...window.MAP_CAPTURE.routeCamera, dur: DUR - 0.4"
+    ],
+    [
+      "const FIRST = { x: 457, y: 89, w: 44, h: 44 }, CURRENT = { x: 770, y: 89, w: 44, h: 44 };\n        const AHEAD = { x: 814, y: 89, w: 463, h: 44 }, STATUS = { x: 1341, y: 94, w: 310, h: 34 };",
+      "const { first: FIRST, current: CURRENT, ahead: AHEAD, status: STATUS } = window.MAP_CAPTURE.route;"
+    ]
+  ],
+  "compositions/scene-01.html": [
+    [
+      "\"Что на карте\"",
+      "\"What’s on the Map\""
+    ],
+    [
+      "\"Карта курса: группы «Подготовка», «Шаги курса» и «Разработка»\"",
+      "\"Course map: preparation, course steps, and development\""
+    ],
+    [
+      "natural: { w: 1920, h: 3200 }",
+      "natural: window.MAP_CAPTURE.mapSize"
+    ],
+    [
+      "const CARD = { x: 736, y: 1224, w: 449, h: 290 };\n        const FACTS = { gain: { x: 798, y: 1292, w: 371, h: 60 }, before: { x: 798, y: 1356, w: 371, h: 39 },\n                        who: { x: 798, y: 1441, w: 371, h: 60 }, film: { x: 1107, y: 1237, w: 64, h: 24 } };\n        const PREP = { cx: 960, cy: 1354, scale: 1.36 };\n        const ROW = { cx: 960, cy: 1369, scale: 2.2 }; // одна карточка крупно: поля читаются\n        const PRACTICE = { cx: 960, cy: 1979, scale: 1.36 };\n        const DEV = { cx: 960, cy: 2800, scale: 1.36 };\n        const GROUPS = [\n          { x: 277, y: 1194, w: 131, h: 22 },\n          { x: 277, y: 1808, w: 119, h: 22 },\n          { x: 277, y: 2729, w: 119, h: 22 },\n        ];",
+      "const {card: CARD, facts: FACTS, groups: GROUPS, prep: PREP, practice: PRACTICE, development: DEV, row: ROW} = window.MAP_CAPTURE.groups;"
+    ],
+    [
+      ", protect: [{ x: 271, y: 1190, w: 1378, h: 330 }]",
+      ""
+    ],
+    [
+      ", protect: [{ x: 271, y: 1808, w: 1378, h: 342 }]",
+      ""
+    ],
+    [
+      ", protect: [{ x: 271, y: 2725, w: 1378, h: 330 }]",
+      ""
+    ]
+  ],
+  "compositions/scene-02.html": [
+    [
+      "\"С чего начать\"",
+      "\"Where to Start\""
+    ],
+    [
+      "\"Карта курса: подготовка\"",
+      "\"Course map: preparation\""
+    ],
+    [
+      "\"Карточка подготовки «Markdown, Git и совместная работа в GitLab с нуля»\"",
+      "\"Preparation card: Markdown, Git, and GitLab collaboration\""
+    ],
+    [
+      "\"Карточка шага 1 «Требования в Git»\"",
+      "\"Step 1 card: Requirements in Git\""
+    ],
+    [
+      "natural: { w: 1920, h: 3200 }",
+      "natural: window.MAP_CAPTURE.mapSize"
+    ],
+    [
+      "const FIRST = { x: 277, y: 1224, w: 449, h: 290 };\n        const MD = { x: 736, y: 1224, w: 449, h: 290 }, ONE = { x: 277, y: 1838, w: 449, h: 312 };",
+      "const {first: FIRST, markdown: MD, requirements: ONE} = window.MAP_CAPTURE.map;"
+    ],
+    [
+      "cx: 731, cy: 1369, scale: 1.9",
+      "...window.MAP_CAPTURE.start"
+    ],
+    [
+      "cx: card.x + card.w / 2, cy: card.y + card.h / 2 + 35,\n              scale: 3.8",
+      "...window.MAP_CAPTURE.startCards[i]"
+    ]
+  ],
+  "compositions/scene-03.html": [
+    [
+      "\"Как выбрать маршрут\"",
+      "\"Choose Your Route\""
+    ],
+    [
+      "\"Карта курса: шаг 5 и ветви 6а и 6б\"",
+      "\"Course map: step 5 and branches 6a and 6b\""
+    ],
+    [
+      "natural: { w: 1920, h: 3200 }",
+      "natural: window.MAP_CAPTURE.mapSize"
+    ],
+    [
+      "const ROW5 = { x: 271, y: 2154, w: 920, h: 278 }, BR = { x: 271, y: 2432, w: 1378, h: 284 };",
+      "const {context, branches, map} = window.MAP_CAPTURE;"
+    ],
+    [
+      "cx: 731, cy: 2293, scale: 1.9, dur: 0, protect: [ROW5]",
+      "...context, dur: 0"
+    ],
+    [
+      "cx: 960, cy: 2574, scale: 1.36",
+      "...branches"
+    ],
+    [
+      ", protect: [BR]",
+      ""
+    ],
+    [
+      "const FIVE = { x: 736, y: 2160, w: 449, h: 266 }, BRANCH_A = { x: 302, y: 2489, w: 665, h: 222 }, BRANCH_B = { x: 978, y: 2489, w: 665, h: 222 };\n        const NOTE = { x: 302, y: 2438, w: 635, h: 43 }, BEFORE = { x: 365, y: 2575, w: 588, h: 39 };",
+      "const {context: FIVE, branchA: BRANCH_A, branchB: BRANCH_B, branchHeading: NOTE, branchBefore: BEFORE} = map;"
+    ]
+  ],
+  "compositions/scene-04.html": [
+    [
+      "\"Как вернуться\"",
+      "\"How to Return\""
+    ],
+    [
+      "\"Шаг 1 · Требования в Git: номера в линии маршрута, меню «Карта PDLC» и кнопка «К карте PDLC»\"",
+      "\"Step 1: course route, PDLC Map menu, and Back to the PDLC Map button\""
+    ],
+    [
+      "cx: 960, cy: 75, scale: 1.35, dur: 0",
+      "...window.MAP_CAPTURE.routeCamera, dur: 0"
+    ],
+    [
+      "const NUMBER = { x: 770, y: 89, w: 507, h: 44 }, HOME = { x: 269, y: 26, w: 101, h: 36 }, BACK = { x: 1526, y: 26, w: 125, h: 36 };",
+      "const { numbers: NUMBER, home: HOME, back: BACK } = window.MAP_CAPTURE.route;"
+    ]
+  ],
+  "compositions/scene-05.html": [
+    [
+      "\"Свой темп\"",
+      "\"Go at Your Own Pace\""
+    ],
+    [
+      "\"Блок «Как пользоваться картой»: четыре карточки, последняя — «Как вернуться»\"",
+      "\"How to use the map: four cards, ending with how to return\""
+    ],
+    [
+      "const HEAD = { x: 281, y: 140, w: 1020, h: 62 }, CARDS = { x: 281, y: 218, w: 705, h: 482 };\n        const BACK = { x: 281, y: 612, w: 705, h: 88 };",
+      "const {back: BACK} = window.MAP_CAPTURE.help;"
+    ],
+    [
+      "cx: 960, cy: 415, scale: 1.05, dur: 0, protect: [HEAD, CARDS]",
+      "...window.MAP_CAPTURE.helpOverview, dur: 0"
+    ],
+    [
+      "cx: 633.5, cy: 545, scale: 1.8",
+      "...window.MAP_CAPTURE.helpBack"
+    ]
+  ],
+  "compositions/scene-06.html": [
+    [
+      "\"Что дальше\"",
+      "\"Next Steps\""
+    ],
+    [
+      "\"Подготовка\"",
+      "\"Preparation\""
+    ],
+    [
+      "\"Как выбрать маршрут — 6а, 6б или оба\"",
+      "\"Choosing a route: 6a, 6b, or both\""
+    ],
+    [
+      "\"Как вернуться — меню и «К карте PDLC»\"",
+      "\"Returning: menu and “Back to the PDLC Map”\""
+    ],
+    [
+      "\"Подготовка Зачем меняем процесс\"",
+      "\"Preparation: Why Change the Process\""
+    ],
+    [
+      ">Подготовка<",
+      ">Preparation<"
+    ],
+    [
+      ">Зачем меняем процесс<",
+      ">Why Change the Process<"
+    ]
+  ],
+  "compositions/scene-0m.html": [
+    [
+      "Команда развития процессов AI PDLC",
+      "AI PDLC Process Development Team"
+    ],
+    [
+      "Учебный маршрут анализа CustomDev",
+      "CustomDev Analysis Learning Route"
+    ],
+    [
+      "Подготовка",
+      "Preparation"
+    ],
+    [
+      "Практика",
+      "Practice"
+    ],
+    [
+      "Разработка",
+      "Development"
+    ],
+    [
+      "const S = Kit.scene(\"0m\"), t = S.t, DUR = 17.3;",
+      "const S = Kit.scene(\"0m\"), t = S.t, DUR = 17.3;\n        gsap.set(\".greeting\", { autoAlpha: 0 });\n        S.tl.set(\".greeting\", { autoAlpha: 1 }, 2.6);"
+    ]
+  ],
+  "compositions/scene-poster.html": [
+    [
+      "Курс анализа",
+      "Analysis Course"
+    ],
+    [
+      "Как пользоваться картой курса",
+      "How to Use the Course Map"
+    ],
+    [
+      "S.tl.to(all, { autoAlpha: 0, duration: 0.70, ease: \"power2.inOut\" }, 1.9);",
+      "S.tl.set(all, { autoAlpha: 0 }, 2.6);"
+    ]
+  ],
+  "compositions/scene-t1.html": [
+    [
+      "\"Часть 1 из 5\"",
+      "\"Part 1 of 5\""
+    ],
+    [
+      "\"Что на карте\"",
+      "\"What’s on the Map\""
+    ],
+    [
+      "\"Три группы и строки гайдов\"",
+      "\"Three Groups and the Guide Cards\""
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t2.html": [
+    [
+      "\"Часть 2 из 5\"",
+      "\"Part 2 of 5\""
+    ],
+    [
+      "\"С чего начать\"",
+      "\"Where to Start\""
+    ],
+    [
+      "\"Первый гайд и короткий путь\"",
+      "\"The First Guide and the Shortcut\""
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t3.html": [
+    [
+      "\"Часть 3 из 5\"",
+      "\"Part 3 of 5\""
+    ],
+    [
+      "\"Как выбрать маршрут\"",
+      "\"Choose Your Route\""
+    ],
+    [
+      "\"Ветки после шага 5 и строка «Перед этим»\"",
+      "\"Branches After Step 5 and the “Before This” Line\""
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t4.html": [
+    [
+      "\"Часть 4 из 5\"",
+      "\"Part 4 of 5\""
+    ],
+    [
+      "\"Как вернуться\"",
+      "\"How to Return\""
+    ],
+    [
+      "\"Меню и кнопка «К карте PDLC»\"",
+      "\"Menu and “Back to the PDLC Map” Button\""
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t5.html": [
+    [
+      "\"Часть 5 из 5\"",
+      "\"Part 5 of 5\""
+    ],
+    [
+      "\"Свой темп\"",
+      "\"Go at Your Own Pace\""
+    ],
+    [
+      "\"Пауза и возврат к любому шагу\"",
+      "\"Pause and Return to Any Step\""
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "index.html": [
+    [
+      "\"Вступление\"",
+      "\"Introduction\""
+    ],
+    [
+      "\"Приветствие\"",
+      "\"Welcome\""
+    ],
+    [
+      "\"Карта курса\"",
+      "\"Course Map\""
+    ],
+    [
+      "\"Что на карте\"",
+      "\"What’s on the Map\""
+    ],
+    [
+      "\"С чего начать\"",
+      "\"Where to Start\""
+    ],
+    [
+      "\"Как выбрать маршрут\"",
+      "\"Choose Your Route\""
+    ],
+    [
+      "\"Как вернуться\"",
+      "\"How to Return\""
+    ],
+    [
+      "\"Свой темп\"",
+      "\"Go at Your Own Pace\""
+    ],
+    [
+      "\"Что дальше\"",
+      "\"Next Steps\""
+    ]
+  ],
+  "kit/kit.js": [
+    [
+      "${total} частей",
+      "${total} parts"
+    ],
+    [
+      "Готово: ${total} из ${total}",
+      "Complete: ${total} of ${total}"
+    ],
+    [
+      "Часть ${n} из ${total}",
+      "Part ${n} of ${total}"
+    ],
+    [
+      "Часть ${p.n}",
+      "Part ${p.n}"
+    ],
+    [
+      "tl.to(layer, Object.assign(state, { duration: d, ease: e }), at);",
+      "if (at === 0 && d === 0) gsap.set(layer, state);\n        tl.to(layer, Object.assign(state, { duration: d, ease: e }), at);"
+    ]
+  ]
+}

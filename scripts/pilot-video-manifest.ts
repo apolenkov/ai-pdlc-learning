@@ -3,15 +3,25 @@ type Edition = {
   captions: { en: string; ru: string; he: string };
 };
 
+type Chapters = { id: string; en: string; he: string };
+
 export type Voice = 'en' | 'ru';
 export type PilotFilm = {
   selector: string;
   poster: string;
   editions: Record<Voice, Edition>;
+  chapters?: Chapters;
 };
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
+
+const isChapters = (value: unknown): value is Chapters =>
+  isRecord(value) &&
+  typeof value.id === 'string' &&
+  /^guide-video-chapters-[a-z-]+$/.test(value.id) &&
+  typeof value.en === 'string' &&
+  typeof value.he === 'string';
 
 function edition(value: unknown): Edition {
   if (!isRecord(value) || typeof value.video !== 'string' || !isRecord(value.captions)) {
@@ -33,10 +43,15 @@ export function parsePilotFilm(value: unknown): PilotFilm {
   ) {
     throw new Error('Invalid pilot film');
   }
+  const chapters = value.chapters;
+  if (chapters !== undefined && !isChapters(chapters)) {
+    throw new Error('Invalid pilot chapters');
+  }
   return {
     selector: value.selector,
     poster: value.poster,
     editions: { en: edition(value.editions.en), ru: edition(value.editions.ru) },
+    ...(chapters && { chapters }),
   };
 }
 

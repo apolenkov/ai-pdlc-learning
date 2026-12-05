@@ -12,13 +12,27 @@ type Transaction = {
 const data = document.getElementById('course-film-pilot')?.textContent;
 const value: unknown = JSON.parse(data ?? 'null');
 const options = parsePilotFilm(value);
+
+function localizeEnglishChapters(video: HTMLVideoElement): void {
+  const chapters = video
+    .closest('.lesson-video')
+    ?.querySelectorAll('[data-chapter] span:last-child');
+  for (const title of chapters ?? []) {
+    const text = title.textContent;
+    const localized = text.replace(/^Часть (?=\d)/, 'Part ').replace(/^Шаг (?=\d)/, 'Step ');
+    if (localized !== text) title.textContent = localized;
+  }
+}
+
 function mount(video: HTMLVideoElement): void {
+  const hebrew = document.documentElement.lang === 'he';
+  const russian = hebrew ? 'רוסית' : 'Russian';
   const label = document.createElement('label');
-  label.append(document.documentElement.lang === 'he' ? 'שפת שמע ' : 'Audio language ');
+  label.append(hebrew ? 'שפת שמע ' : 'Audio language ');
   const select = document.createElement('select');
   select.dataset.pilotAudio = '';
   select.add(new Option('English', 'en', true, true));
-  select.add(new Option('Русский', 'ru'));
+  select.add(new Option(russian, 'ru'));
   const status = document.createElement('span');
   status.setAttribute('role', 'status');
   label.append(select, status);
@@ -27,6 +41,10 @@ function mount(video: HTMLVideoElement): void {
   const captions = [
     ...video.querySelectorAll<HTMLTrackElement>('track[kind="subtitles"], track[kind="captions"]'),
   ];
+  for (const track of captions) {
+    if (track.srclang === 'ru') track.label = russian;
+  }
+  if (!hebrew) localizeEnglishChapters(video);
   let current: Voice = 'en';
   let transaction: Transaction | undefined;
 
@@ -71,8 +89,7 @@ function mount(video: HTMLVideoElement): void {
       event.stopImmediatePropagation();
       transaction = { ...transaction, language: current, fallback: true };
       select.value = current;
-      status.textContent =
-        document.documentElement.lang === 'he' ? ' לא ניתן לטעון את השמע' : ' Could not load audio';
+      status.textContent = hebrew ? ' לא ניתן לטעון את השמע' : ' Could not load audio';
       show(current, transaction.caption);
     },
     true,

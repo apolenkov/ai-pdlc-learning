@@ -4,6 +4,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import { readChapters } from '../docs/pages/sdlc-development/guides/assets/video/chapters.ts';
 import { parsePilotManifest, type PilotFilm } from './pilot-video-manifest.ts';
 import { resolveRequest, serve } from './preview-pages.ts';
 
@@ -108,11 +109,26 @@ async function handle(request: IncomingMessage, response: ServerResponse): Promi
     const file = resolveRequest(siteRoot, path);
     const page = file && (await readFile(file, 'utf8').catch(() => undefined));
     if (page) {
+      let html = page;
+      if (options.chapters) {
+        const locale = path.startsWith('/he/') ? 'he' : 'en';
+        const chapterFile = resolveRequest(pilotRoot, options.chapters[locale]);
+        const chapters = chapterFile && readChapters(await readFile(chapterFile, 'utf8'));
+        const element = new RegExp(
+          `(<script [^>]*id="${options.chapters.id}"[^>]*>)[^<]*(</script>)`,
+        );
+        if (!chapters || !element.test(html)) throw new Error(`Invalid pilot chapters for ${path}`);
+        const json = JSON.stringify(chapters).replaceAll('<', '\\u003c');
+        html = html.replace(
+          element,
+          (_whole, opening: string, closing: string) => opening + json + closing,
+        );
+      }
       const config = JSON.stringify(options).replaceAll('<', '\\u003c');
       const overlay = `<script type="application/json" id="course-film-pilot">${config}</script><script type="module" src="/__film-pilot/player.mjs"></script>`;
       response
         .writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
-        .end(page.replace('</body>', overlay + '</body>'));
+        .end(html.replace('</body>', overlay + '</body>'));
       return;
     }
   }
