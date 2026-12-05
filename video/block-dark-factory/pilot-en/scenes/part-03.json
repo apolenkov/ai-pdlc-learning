@@ -43,6 +43,10 @@
     [
       "top: \"482px\", textAlign: \"left\", width: \"123px\", fontSize: \"24px\"",
       "top: \"468px\", textAlign: \"left\", width: \"175px\", fontSize: \"22px\""
+    ],
+    [
+      "          show(lab, 0.05 + i * 0.01, 0.25, 8);",
+      "          if (s.id === \"metarepo\") Object.assign(lab.style, { fontSize: \"19.5px\", whiteSpace: \"nowrap\" });\n          show(lab, 0.05 + i * 0.01, 0.25, 8);"
     ]
   ],
   "compositions/scene-poster.html": [
