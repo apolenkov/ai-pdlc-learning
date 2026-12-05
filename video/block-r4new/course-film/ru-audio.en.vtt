@@ -1,0 +1,269 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.020
+This lesson is about requirements for a new product.
+
+00:00:03.040 --> 00:00:07.790
+You will start with an empty repository
+and produce the first approved change.
+
+00:00:09.067 --> 00:00:12.664
+Before this, watch “Requirements in Product Context.”
+
+00:00:12.684 --> 00:00:14.182
+The product does not exist yet.
+
+00:00:14.202 --> 00:00:18.117
+There is an empty repository with one file
+and a request from the product owner:
+
+00:00:18.137 --> 00:00:20.608
+“We need a monthly payment calculator.”
+
+00:00:20.628 --> 00:00:22.360
+No one has written down any requirements,
+
+00:00:22.380 --> 00:00:26.874
+and the model will happily invent them:
+interest, terms, rounding.
+
+00:00:26.894 --> 00:00:28.317
+We will show how to start
+
+00:00:28.337 --> 00:00:31.997
+with every requirement grounded
+in the product owner’s words,
+
+00:00:32.017 --> 00:00:33.837
+instead of the model’s assumptions.
+
+00:00:35.133 --> 00:00:39.542
+After Step 5, “Requirements in Product Context,”
+the route branches:
+
+00:00:39.562 --> 00:00:44.435
+6a is a new product, 6b is an existing one.
+You can take both.
+
+00:00:44.456 --> 00:00:47.342
+Take the branch assigned by the coordinator.
+
+00:00:47.362 --> 00:00:49.118
+You are on Step 6a.
+
+00:00:49.138 --> 00:00:52.158
+There is no working product here
+that you can study.
+
+00:00:52.178 --> 00:00:56.786
+The only sources for requirements are
+the product owner’s intent and answers.
+
+00:00:56.806 --> 00:01:01.844
+The model drafts and independently checks sources.
+People make the decisions.
+
+00:01:01.864 --> 00:01:04.546
+There will be no code or main specification.
+
+00:01:04.566 --> 00:01:09.265
+The outcome is an environment for working
+with the model and the first approved change.
+
+00:01:12.200 --> 00:01:15.004
+Input: an empty repository from the coordinator,
+
+00:01:15.024 --> 00:01:18.092
+a product owner with a request,
+and an editor with a model.
+
+00:01:18.112 --> 00:01:23.242
+Output: a metarepository environment
+and the approved “add-monthly-payment” change.
+
+00:01:23.262 --> 00:01:26.750
+Do not edit the main specification by hand,
+not even the first one.
+
+00:01:26.770 --> 00:01:31.284
+OpenSpec creates it after implementation
+and archiving, during development.
+
+00:01:31.304 --> 00:01:34.897
+If you receive a working product
+with older documents,
+
+00:01:34.917 --> 00:01:36.717
+choose Step 6b;
+
+00:01:36.737 --> 00:01:39.082
+if a main specification already exists,
+
+00:01:39.102 --> 00:01:42.054
+choose Step 5, “Requirements in Product Context.”
+
+00:01:45.667 --> 00:01:48.708
+The coordinator provides the address
+of the empty repository;
+
+00:01:48.728 --> 00:01:51.157
+do not make up an address.
+
+00:01:51.177 --> 00:01:55.576
+Fork it, copy it to your computer,
+and open it in the editor.
+
+00:01:55.596 --> 00:01:58.866
+Check that “origin” points to your fork,
+
+00:01:58.886 --> 00:02:01.615
+and Source Control has no unsaved changes.
+
+00:02:01.635 --> 00:02:05.963
+Work in your personal branch.
+The shared main branch is protected.
+
+screen-verify-repository-url
+00:02:01.767 --> 00:02:04.967 line:8%
+On screen: Do not invent the repo URL
+
+00:02:09.233 --> 00:02:13.051
+One OpenSpec command creates
+the settings and folders.
+
+00:02:13.071 --> 00:02:17.764
+At your request, the model then prepares four files:
+a product description,
+
+00:02:17.784 --> 00:02:22.293
+a glossary, working rules for the model,
+and an intent template.
+
+00:02:22.313 --> 00:02:25.969
+The product owner approves the description.
+The tech lead approves the rules.
+
+00:02:25.989 --> 00:02:29.331
+The analyst checks the terms
+and the template’s five sections.
+
+00:02:29.351 --> 00:02:31.845
+Save the environment in a separate commit.
+
+00:02:31.865 --> 00:02:34.257
+There are no requirements at this step.
+
+00:02:37.500 --> 00:02:41.937
+The product owner writes intent
+using the template: a header and five sections
+
+00:02:41.957 --> 00:02:46.581
+— problem, outcome, boundaries,
+success measures, and open questions.
+
+00:02:46.601 --> 00:02:48.167
+The model asks questions,
+
+00:02:48.187 --> 00:02:52.117
+and you record the product owner’s answers
+in the change proposal.
+
+00:02:52.137 --> 00:02:55.844
+Initial values: 3,000,000 rubles, 16 percent,
+
+00:02:55.864 --> 00:02:58.923
+240 months; payments are whole rubles.
+
+00:02:58.943 --> 00:03:03.575
+120,000 rubles, 0 percent, 12 months: 10,000 rubles.
+
+00:03:03.595 --> 00:03:07.956
+10,001 rubles, 0 percent, two months: 5,001 rubles.
+
+00:03:07.976 --> 00:03:10.975
+The final payment is rounded
+so the total adds up.
+
+00:03:10.995 --> 00:03:15.340
+These are the product owner’s answers,
+not observations. The product does not exist yet.
+
+00:03:15.390 --> 00:03:17.308
+If the product owner has not decided,
+
+00:03:17.328 --> 00:03:20.641
+leave the question open.
+The model does not decide on its own.
+
+00:03:20.661 --> 00:03:25.904
+The first change contains only added requirements.
+Implementation tasks remain open.
+
+00:03:29.167 --> 00:03:31.976
+Open a fresh model task with no history:
+
+00:03:31.996 --> 00:03:36.989
+it reads the files and looks for requirements
+without sources and unanswered questions.
+
+00:03:37.009 --> 00:03:40.955
+Fix findings in the original task
+and run the review again.
+
+00:03:40.975 --> 00:03:44.220
+A model review does not count
+as human approval.
+
+00:03:44.240 --> 00:03:46.289
+On the current version, collect reviewer comments
+
+00:03:46.309 --> 00:03:49.338
+and one approval from the product owner:
+
+00:03:49.358 --> 00:03:52.373
+who confirms the request, while the analyst checks
+
+00:03:52.393 --> 00:03:55.448
+meaning and completeness, and the tech lead checks feasibility.
+
+00:03:55.469 --> 00:03:58.845
+In our example, the product owner
+also owns the decision:
+
+00:03:58.865 --> 00:04:01.693
+they approve the requirements,
+and the tech lead accepts the code.
+
+00:04:01.713 --> 00:04:06.291
+An architect joins when a trigger applies
+or when there is a dispute. There are no triggers here.
+
+00:04:06.311 --> 00:04:10.336
+After any new edits, collect comments
+and approval again.
+
+00:04:13.133 --> 00:04:16.114
+You hand the approved change
+to the developer:
+
+00:04:16.134 --> 00:04:19.416
+code, acceptance, and archiving
+happen during development.
+
+00:04:19.436 --> 00:04:22.989
+After archiving, the main specification
+will contain the history.
+
+00:04:23.009 --> 00:04:26.301
+Next is “Development Practice
+with Agreed Requirements”:
+
+00:04:26.321 --> 00:04:28.813
+you will implement the approved change there.
+
+00:04:28.833 --> 00:04:33.387
+This step differed from Step 5 only in the starting point: no product exists yet,
+
+00:04:33.407 --> 00:04:36.854
+and the requirements start
+with the product owner’s intent.

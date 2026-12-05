@@ -1,0 +1,277 @@
+WEBVTT
+
+00:00:00.020 --> 00:00:01.993
+This lesson is a development practicum.
+
+00:00:02.193 --> 00:00:02.910
+You will learn
+
+00:00:03.110 --> 00:00:07.790
+how to take approved requirements through implementation and verify the result.
+
+00:00:08.890 --> 00:00:12.109
+Before this, watch “Requirements in Product Context.”
+
+00:00:12.309 --> 00:00:14.918
+The approved change is in the requirements,
+
+00:00:15.118 --> 00:00:17.034
+but the calculator still accepts
+
+00:00:17.234 --> 00:00:21.106
+9,999 rubles.
+
+00:00:21.306 --> 00:00:25.038
+Before, the model wrote code and checked off its own tasks.
+
+00:00:25.238 --> 00:00:28.170
+The tests are green and the boxes are checked,
+
+00:00:28.370 --> 00:00:31.491
+but did anyone test the 100-million limit?
+
+00:00:31.691 --> 00:00:35.370
+We do not know. The number of tests is not the number of scenarios.
+
+00:00:35.570 --> 00:00:38.498
+We will show how to implement an approved change
+
+00:00:38.698 --> 00:00:39.983
+with a check for every scenario.
+
+00:00:40.250 --> 00:00:41.495
+Analysis is complete.
+
+00:00:41.695 --> 00:00:44.409
+Reviewer comments and one product-owner approval are in.
+
+00:00:44.609 --> 00:00:48.487
+Now development begins, with two people involved.
+
+00:00:48.687 --> 00:00:51.787
+The developer owns code, checks, and archiving.
+
+00:00:51.987 --> 00:00:55.755
+The analyst answers questions about scenario meaning and checks the result.
+
+00:00:55.955 --> 00:00:57.270
+The model writes the code,
+
+00:00:57.470 --> 00:01:00.940
+and another model reviews it in a fresh, read-only task.
+
+00:01:01.140 --> 00:01:03.296
+The model does not approve anything.
+
+00:01:03.496 --> 00:01:06.323
+The result is code and task statuses in the main
+
+00:01:06.523 --> 00:01:09.584
+branches of your forks, plus the main specification,
+
+00:01:09.784 --> 00:01:11.061
+updated by archiving.
+
+00:01:13.087 --> 00:01:14.356
+Start with the inputs:
+
+00:01:14.556 --> 00:01:16.816
+the approved amount-limit change in your
+
+00:01:17.016 --> 00:01:19.584
+requirements fork and a separate service version
+
+00:01:19.784 --> 00:01:21.018
+from which to start the code.
+
+00:01:21.218 --> 00:01:24.648
+These are two independent versions. Keep them separate.
+
+00:01:24.848 --> 00:01:26.998
+If you do not have your own approved change,
+
+00:01:27.198 --> 00:01:29.409
+the coordinator will provide a verified set.
+
+00:01:29.609 --> 00:01:34.244
+Do not edit the main specification by hand. Archiving updates it.
+
+00:01:36.353 --> 00:01:40.738
+Check the two neighboring folders: requirements and code.
+
+00:01:40.938 --> 00:01:43.537
+The skill has already prepared the code folder.
+
+00:01:43.737 --> 00:01:46.091
+You need a code fork to submit the result.
+
+00:01:46.291 --> 00:01:49.266
+Five conditions must be met before coding.
+
+00:01:49.466 --> 00:01:51.875
+The requirements version matches the approved one.
+
+00:01:52.075 --> 00:01:54.489
+The code branch starts from the service version.
+
+00:01:54.689 --> 00:01:58.381
+The owner has authorized implementation and specified its scope.
+
+00:01:58.581 --> 00:02:01.132
+The model has read the rules in both folders.
+
+00:02:01.332 --> 00:02:02.627
+And both folders are clean.
+
+00:02:02.827 --> 00:02:06.592
+Until all conditions are met, only reading and checks are allowed.
+
+00:02:08.720 --> 00:02:12.110
+Once authorized, the model reads the requirements,
+
+00:02:12.366 --> 00:02:17.123
+changes the code, and verifies it with tests and in a browser.
+
+00:02:17.379 --> 00:02:19.845
+People confirm task statuses after checking:
+
+00:02:20.101 --> 00:02:22.725
+the model’s suggestion is not confirmation.
+
+00:02:22.981 --> 00:02:24.918
+If a new product decision is needed,
+
+00:02:25.174 --> 00:02:28.993
+the analyst asks the product owner and does not decide for them.
+
+00:02:31.187 --> 00:02:34.145
+Open a fresh task with no implementation history
+
+00:02:34.345 --> 00:02:36.140
+and grant read-only access.
+
+00:02:36.340 --> 00:02:38.606
+It matches each scenario to a test
+
+00:02:38.806 --> 00:02:42.052
+or check, and looks for code without requirements,
+
+00:02:42.252 --> 00:02:46.107
+requirements without code, and closed tasks without evidence.
+
+00:02:46.307 --> 00:02:49.384
+Findings include a file and line.
+
+00:02:49.584 --> 00:02:51.962
+The developer fixes them in the original task.
+
+00:02:52.162 --> 00:02:55.144
+This review does not replace human review.
+
+00:02:57.253 --> 00:02:59.874
+Green tests alone do not prove acceptance.
+
+00:03:00.155 --> 00:03:03.040
+The developer reviews the diff and runs code checks.
+
+00:03:03.321 --> 00:03:06.480
+The analyst opens the calculator and checks its behavior:
+
+00:03:06.761 --> 00:03:09.372
+10,000 and 100 million are accepted,
+
+00:03:09.653 --> 00:03:14.823
+9,999 and 100,000,001 rubles
+
+00:03:15.104 --> 00:03:20.832
+are rejected, and an error after a successful calculation clears the result to a dash.
+
+00:03:21.113 --> 00:03:24.973
+Together, they match every scenario to a test or manual check.
+
+00:03:25.255 --> 00:03:28.083
+The quality engineer decides the test approach.
+
+00:03:28.364 --> 00:03:30.593
+If a scenario is not confirmed,
+
+00:03:30.875 --> 00:03:34.149
+the task stays open and goes back to the original task.
+
+00:03:34.431 --> 00:03:36.207
+People must approve before merging.
+
+00:03:38.420 --> 00:03:43.622
+Code and requirements are in two separate repositories, so there are two results.
+
+00:03:43.892 --> 00:03:48.820
+Save separate versions for code and tests, and for task statuses.
+
+00:03:49.090 --> 00:03:53.619
+Then create two merge requests: code into the code fork’s main branch,
+
+00:03:53.889 --> 00:03:56.908
+and requirements into the requirements fork’s main branch.
+
+00:03:57.178 --> 00:04:00.156
+The tech lead accepts and merges code after review;
+
+00:04:00.426 --> 00:04:02.541
+the product owner approves the requirements.
+
+00:04:02.811 --> 00:04:05.768
+The shared repository’s main branch does not change.
+
+00:04:06.039 --> 00:04:08.028
+Compare local and remote versions:
+
+00:04:08.298 --> 00:04:11.689
+a result stored only on your disk is not protected.
+
+00:04:13.887 --> 00:04:15.280
+The last step is archiving.
+
+00:04:15.660 --> 00:04:18.096
+It carries the approved diff into the main
+
+00:04:18.476 --> 00:04:21.229
+specification and preserves the change history.
+
+00:04:21.610 --> 00:04:24.627
+Run it after merging, in a separate branch.
+
+00:04:25.008 --> 00:04:27.321
+Do not skip the specification update.
+
+00:04:27.702 --> 00:04:31.553
+The analyst checks that the main specification matches the approved agreement,
+
+00:04:31.934 --> 00:04:33.846
+and the change folder is in the archive.
+
+00:04:34.227 --> 00:04:36.777
+Do not edit the specification by hand.
+
+00:04:37.158 --> 00:04:39.412
+You implemented the approved change:
+
+00:04:39.859 --> 00:04:43.951
+two folders, model-written code, independent review,
+
+00:04:44.332 --> 00:04:49.580
+human review, two merged requests, and the main specification,
+
+00:04:49.961 --> 00:04:51.605
+updated through archiving.
+
+00:04:51.986 --> 00:04:53.708
+Every scenario has a check.
+
+00:04:54.088 --> 00:04:56.857
+The approved requirements and their history now
+
+00:04:57.238 --> 00:04:59.910
+provide context for the next product request.
+
+00:05:00.290 --> 00:05:01.696
+That concludes the practicum.

@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.025 --> 00:00:05.078
+This section introduces the factory, an SDD and OpenSpec preparation module.
+
+00:00:05.103 --> 00:00:11.100
+You will see where the process is heading and why people remain responsible for review.
+
+00:00:11.192 --> 00:00:15.687
+Imagine the product owner records an intent in the evening, and in the morning you arrive
+
+00:00:16.747 --> 00:00:21.581
+to find a specification draft, a change, and even a code fix already prepared.
+
+00:00:22.287 --> 00:00:26.557
+All that remains is to read, review, and decide.
+
+00:00:26.582 --> 00:00:30.467
+This is not today’s reality. It is the direction we are moving in.
+
+00:00:30.558 --> 00:00:33.222
+Dark factory describes production
+
+00:00:34.574 --> 00:00:36.950
+where automation does most of the work,
+
+00:00:37.024 --> 00:00:39.712
+while people set goals and check the result.
+
+00:00:40.125 --> 00:00:44.373
+The lights can stay off in the workshop. Machines do not need them.
+
+00:00:44.398 --> 00:00:48.454
+In software development, agents do routine work: models
+
+00:00:48.479 --> 00:00:52.583
+that carry out a sequence of actions. People decide and review.
+
+00:00:53.525 --> 00:00:56.836
+Work comes from many sources: user feedback,
+
+00:00:57.500 --> 00:01:02.059
+product-owner intent, bugs, and logs from Sentry,
+
+00:01:02.084 --> 00:01:04.964
+an error-monitoring service, performance,
+
+00:01:04.989 --> 00:01:08.822
+where things are slow or indexes are missing, and metrics.
+
+00:01:08.847 --> 00:01:11.727
+It all enters a shared context,
+
+00:01:11.752 --> 00:01:16.900
+used by people too: intents, specifications, and the system design.
+
+00:01:16.992 --> 00:01:20.349
+Each night, agents examine Sentry errors and logs,
+
+00:01:20.609 --> 00:01:23.635
+while models check code against technical standards.
+
+00:01:23.660 --> 00:01:26.068
+They create tasks from their findings.
+
+00:01:26.093 --> 00:01:30.002
+Where possible, an agent prepares a merge request with a fix.
+
+00:01:30.027 --> 00:01:34.467
+Where it cannot, it prepares a specification or a task for a person.
+
+00:01:34.558 --> 00:01:37.822
+A person arrives to review a prepared package:
+
+00:01:37.847 --> 00:01:40.751
+a specification or an implementation.
+
+00:01:40.776 --> 00:01:45.960
+A model may return questions or fail its checks. People take over then.
+
+00:01:45.985 --> 00:01:48.721
+Merge only after the checks,
+
+00:01:48.746 --> 00:01:53.834
+whose depth depends on product boundaries, risks, data, and security.
+
+00:01:53.859 --> 00:01:54.843
+People approve.
+
+00:01:54.868 --> 00:01:56.476
+Models do not approve.
+
+00:01:56.725 --> 00:01:59.369
+This creates a self-improvement loop:
+
+00:01:59.394 --> 00:02:03.128
+the product produces signals, agents prepare changes,
+
+00:02:03.153 --> 00:02:05.403
+a person decides during review,
+
+00:02:05.428 --> 00:02:09.000
+the results feed learning, and the loop starts again.
+
+00:02:09.092 --> 00:02:13.801
+Review workload may increase: a person still checks model decisions.
+
+00:02:14.139 --> 00:02:17.113
+Delivery speed may increase significantly.
+
+00:02:17.138 --> 00:02:22.524
+This is a goal, not a promise. We make no claims about dates or figures.
+
+00:02:22.549 --> 00:02:24.667
+We will measure the effect in a pilot.
+
+00:02:24.758 --> 00:02:27.902
+People always remain involved: they discover needs,
+
+00:02:28.280 --> 00:02:32.264
+design, investigate failures, and write code when needed.
+
+00:02:33.038 --> 00:02:37.886
+People review code, architecture, and specifications,
+
+00:02:37.911 --> 00:02:40.767
+however capable the AI may be.
+
+00:02:40.792 --> 00:02:43.288
+Our goal is a possible slowdown now,
+
+00:02:43.313 --> 00:02:46.241
+followed by a significant step forward in speed.
+
+00:02:46.266 --> 00:02:52.170
+Next, “Requirements in Git”: we will start with the first verifiable requirement.

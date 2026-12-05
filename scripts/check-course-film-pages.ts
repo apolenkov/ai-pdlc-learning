@@ -1,0 +1,136 @@
+import assert from 'node:assert/strict';
+import { readFile, readdir, stat } from 'node:fs/promises';
+import { resolve } from 'node:path';
+
+import { CAPTION_LANGUAGES } from './caption-delivery.ts';
+import {
+  COURSE_FILM_MEDIA,
+  COURSE_FILM_VOICES,
+  filmAsset,
+  filmChaptersId,
+  filmSupportingAssets,
+  filmVideo,
+  type CourseFilm,
+  type CourseFilmLocale,
+} from './course-film-catalog.ts';
+import {
+  COURSE_FILM_DATA,
+  COURSE_FILM_PLAYER,
+  courseFilmBase,
+  courseFilmPages,
+} from './course-film-pages.ts';
+import { parsePilotFilm, type PilotFilm } from './pilot-video-manifest.ts';
+import { verifyVideoAsset } from './video-manifest.ts';
+
+async function directoryBytes(directory: string): Promise<number> {
+  let total = 0;
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = resolve(directory, entry.name);
+    if (entry.isDirectory()) total += await directoryBytes(path);
+    else {
+      assert.ok(entry.isFile(), `Unexpected Pages artifact entry: ${path}`);
+      total += (await stat(path)).size;
+    }
+  }
+  return total;
+}
+
+export async function checkSiteSize(output: string): Promise<void> {
+  const bytes = await directoryBytes(output);
+  process.stdout.write(`dist/site bytes: ${bytes}\n`);
+  assert.ok(bytes <= 1_000_000_000, `Pages artifact exceeds 1 GB: ${bytes} bytes`);
+}
+
+async function checkBuiltAssets(media: string, film: CourseFilm): Promise<void> {
+  for (const voice of COURSE_FILM_VOICES) {
+    const entry = film.editions[voice].video;
+    verifyVideoAsset(await readFile(resolve(media, filmVideo(film, voice))), entry);
+  }
+  for (const asset of filmSupportingAssets(film))
+    verifyVideoAsset(await readFile(resolve(media, filmAsset(film, asset))), asset);
+}
+
+export async function checkGuideFilmConfig(
+  html: string,
+  media: string,
+  film: CourseFilm,
+  locale: CourseFilmLocale,
+): Promise<void> {
+  assert.ok(film.guide);
+  const id = filmChaptersId(film.guide);
+  const config = html.match(new RegExp(`<script[^>]*id="${id}"[^>]*>([\\s\\S]*?)</script>`, 'u'));
+  assert.ok(config?.[0] && config[1], `No guide player for ${film.name} (${locale})`);
+  assert.ok(config[0].includes(`data-file="${filmVideo(film, 'en')}"`), film.name);
+  assert.ok(config[0].includes(`data-poster="${filmAsset(film, film.poster)}"`), film.name);
+  const { captions } = film.editions.en;
+  assert.ok(config[0].includes(`data-vtt="${filmAsset(film, captions[locale])}"`), film.name);
+  for (const lang of CAPTION_LANGUAGES)
+    assert.ok(
+      config[0].includes(`data-vtt-${lang}="${filmAsset(film, captions[lang])}"`),
+      film.name,
+    );
+  if (film.chapters) {
+    const chapters = await readFile(resolve(media, filmAsset(film, film.chapters[locale])), 'utf8');
+    assert.deepEqual(
+      JSON.parse(config[1]),
+      JSON.parse(chapters),
+      `Wrong chapters in ${film.name} (${locale})`,
+    );
+  }
+}
+
+function checkPlayer(player: PilotFilm, film: CourseFilm, base: string): void {
+  assert.equal(player.selector, film.selector);
+  assert.equal(player.poster, base + filmAsset(film, film.poster));
+  for (const voice of COURSE_FILM_VOICES) {
+    const edition = player.editions[voice];
+    assert.ok(edition, `${film.name}: missing ${voice} audio`);
+    assert.equal(edition.video, base + filmVideo(film, voice));
+    for (const lang of CAPTION_LANGUAGES)
+      assert.equal(
+        edition.captions[lang],
+        base + filmAsset(film, film.editions[voice].captions[lang]),
+      );
+  }
+}
+
+async function checkPlayerPages(output: string, media: string, films: readonly CourseFilm[]) {
+  for (const [route, onPage] of courseFilmPages(films)) {
+    const page = resolve(output, route);
+    const html = await readFile(page, 'utf8');
+    const base = courseFilmBase(page, media);
+    assert.ok(
+      html.includes(`<script type="module" src="${base}${COURSE_FILM_PLAYER}"></script>`),
+      route,
+    );
+    assert.ok(!html.includes('/__film-pilot/'), route);
+    const config = html.match(
+      new RegExp(`<script type="application/json" id="${COURSE_FILM_DATA}">(.*?)</script>`, 'u'),
+    )?.[1];
+    assert.ok(config, route);
+    const entries: unknown = JSON.parse(config);
+    assert.ok(Array.isArray(entries) && entries.length === onPage.length, route);
+    for (const [index, film] of onPage.entries())
+      checkPlayer(parsePilotFilm(entries[index]), film, base);
+    const russian = resolve(output, 'ru', route.replace(/^(?:en|he)\//u, ''));
+    const ruHtml = await readFile(russian, 'utf8');
+    assert.doesNotMatch(
+      ruHtml,
+      /course-films\/|course-film-(?:editions|audio\.js)|\/__film-pilot\//u,
+      russian,
+    );
+  }
+}
+
+export async function checkCourseFilmPages(
+  output: string,
+  films: readonly CourseFilm[],
+): Promise<void> {
+  const media = resolve(output, COURSE_FILM_MEDIA);
+  assert.ok((await stat(resolve(media, COURSE_FILM_PLAYER))).isFile());
+  for (const film of films) await checkBuiltAssets(media, film);
+  await checkPlayerPages(output, media, films);
+  process.stdout.write(
+    `Course film editions verified: ${films.length * 2} MP4 with full SHA-256, posters, tracks and player routes.\n`,
+  );
+}

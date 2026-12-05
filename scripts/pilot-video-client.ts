@@ -45,18 +45,20 @@ function mount(video: HTMLVideoElement, options: PilotFilm): void {
     if (track.srclang === 'ru') track.label = russian;
   }
   if (!hebrew) localizeEnglishChapters(video);
-
   function show(edition: PilotFilm['editions']['ru'], activeCaption: string): void {
     for (const track of captions) {
       const code = track.srclang;
       if (code !== 'en' && code !== 'ru' && code !== 'he') continue;
-      track.src = edition.captions[code];
+      const source = new URL(edition.captions[code], document.baseURI).href;
+      if (track.src !== source) track.src = source;
       track.track.mode = code === activeCaption ? 'showing' : 'disabled';
     }
     video.poster = options.poster;
-    video.src = edition.video;
+    const source = new URL(edition.video, document.baseURI).href;
+    if (configuredSource() !== source) video.src = source;
   }
 
+  const configuredSource = () => video.src || video.querySelector('source')?.src;
   const english = options.editions.en;
   if (!english) {
     const available = document.createElement('p');
@@ -115,22 +117,27 @@ function mount(video: HTMLVideoElement, options: PilotFilm): void {
     status.textContent = '';
     const language = select.value;
     if (language !== 'en' && language !== 'ru') return;
+    if (!transaction && language === current) return;
     transaction = { ...state, language, fallback: false };
     show(editions[language], transaction.caption);
   });
 
-  transaction = {
-    time: 0,
-    rate: video.playbackRate,
-    paused: true,
-    caption: language,
-    language: 'en',
-    fallback: false,
-  };
+  if (configuredSource() !== new URL(english.video, document.baseURI).href) {
+    transaction = {
+      time: 0,
+      rate: video.playbackRate,
+      paused: true,
+      caption: language,
+      language: 'en',
+      fallback: false,
+    };
+  }
   show(english, language);
 }
 
-const data = document.getElementById('course-film-pilot')?.textContent;
+const data = (
+  document.getElementById('course-film-editions') ?? document.getElementById('course-film-pilot')
+)?.textContent;
 const value: unknown = JSON.parse(data ?? 'null');
 if (Array.isArray(value)) {
   for (const film of value) {

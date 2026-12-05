@@ -5,6 +5,11 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { promisify } from 'node:util';
 import { after, test } from 'node:test';
+import {
+  checkCourseFilmTracks,
+  readCourseFilmTrackPins,
+} from './video-captions-generators.test/course-film-tracks.ts';
+import { cuesOf } from './video-captions-generators.test/cue-durations.ts';
 import { checkAlignmentSources } from './video-captions-generators.test/alignment-sources.ts';
 import { DURATION_EXCEPTIONS } from './video-captions-generators.test/duration-exceptions.ts';
 import { checkEnglishTracks } from './video-captions-generators.test/english-tracks.ts';
@@ -51,29 +56,6 @@ type Video = {
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
-
-const TIME = /(\d{2}):(\d{2}):(\d{2})\.(\d{3}) --> (\d{2}):(\d{2}):(\d{2})\.(\d{3})/u;
-
-/** Реплики дорожки: время и длительность в секундах. */
-const cuesOf = (track: string): { cue: number; duration: number }[] =>
-  track
-    .split('\n')
-    .flatMap((line) => {
-      const found = TIME.exec(line);
-      if (found === null) return [];
-      const start =
-        Number(found[1]) * 3600 +
-        Number(found[2]) * 60 +
-        Number(found[3]) +
-        Number(found[4]) / 1000;
-      const end =
-        Number(found[5]) * 3600 +
-        Number(found[6]) * 60 +
-        Number(found[7]) +
-        Number(found[8]) / 1000;
-      return [{ cue: 0, duration: end - start }];
-    })
-    .map((cue, index) => ({ ...cue, cue: index + 1 }));
 
 /** Файлы Git: обнаружение роликов, дорожек и входов не зависит от рабочей копии. */
 const trackedFiles = async (): Promise<Set<string>> => {
@@ -330,8 +312,10 @@ const checkFilmBuild = async (video: Video, root: string, tracked: Set<string>):
 };
 
 const temporary = await mkdtemp(join(tmpdir(), 'video-captions-'));
+const courseFilmTracks = await readCourseFilmTrackPins();
 const tracked = await trackedFiles();
-const videos = discoverVideos(tracked);
+const legacy = new Set([...tracked].filter((path) => !courseFilmTracks.has(path)));
+const videos = discoverVideos(legacy);
 const guards: Promise<void>[] = [];
 after(async () => {
   await rm(temporary, { recursive: true, force: true });
@@ -400,7 +384,7 @@ guards.push(
 
 guards.push(
   test('EN captions preserve source timing or match the English dub alignment', async () => {
-    await checkEnglishTracks(temporary);
+    await checkEnglishTracks(temporary, courseFilmTracks);
   }),
 );
 
@@ -410,7 +394,10 @@ guards.push(
       .split('\n')
       .filter((path) => path !== '');
     const russianTracks = listed.filter(
-      (path) => !/\.(?:en|he)\.vtt$/u.test(path) && !path.endsWith('.chapters.en.vtt'),
+      (path) =>
+        !courseFilmTracks.has(path) &&
+        !/\.(?:en|he)\.vtt$/u.test(path) &&
+        !path.endsWith('.chapters.en.vtt'),
     );
     const known = new Set<string>();
     for (const video of videos)
@@ -458,6 +445,12 @@ guards.push(
         `исключение устарело для ${track}: проверь DURATION_EXCEPTIONS`,
       );
     }
+  }),
+);
+
+guards.push(
+  test('course film captions are tracked, pinned and readable', async () => {
+    await checkCourseFilmTracks(courseFilmTracks, tracked, MIN_HARD_SECONDS);
   }),
 );
 

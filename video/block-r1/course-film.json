@@ -1,0 +1,58 @@
+{
+  "selector": "#lesson-video video",
+  "poster": {
+    "file": "poster.jpg",
+    "size": 103235,
+    "sha256": "b18d2f9437db192aeb0ea742d8e5d94c4e00eb51b214e39c4336459c0538d387"
+  },
+  "editions": {
+    "ru": {
+      "video": {
+        "file": "block-r1.ru.mp4",
+        "size": 21800714,
+        "sha256": "a006d2b1235db26d0b66593b2da475d75c712ab74ebb75be0bd7e573a937bb35"
+      },
+      "captions": {
+        "ru": {
+          "file": "ru-audio.ru.vtt",
+          "size": 9534,
+          "sha256": "6557c6338092a6c7426c8344cd10a675892092588b31a8b4c5ab0b1d75ffbfb1"
+        },
+        "en": {
+          "file": "ru-audio.en.vtt",
+          "size": 6631,
+          "sha256": "4b00f7ab29ba7e6d55bffc452015e6f77e0f38da51c3580cb0ecb332df27cb7d"
+        },
+        "he": {
+          "file": "ru-audio.he.vtt",
+          "size": 8317,
+          "sha256": "1f9eb35ed938f0884d7507b1b2990326d1956b9b24f9d9c94e16c0583051de2a"
+        }
+      }
+    },
+    "en": {
+      "video": {
+        "file": "block-r1.en.mp4",
+        "size": 22272131,
+        "sha256": "6d640744c7c067f50d4cc92ad746a283035eea91e183d3edfb705f007a4e1868"
+      },
+      "captions": {
+        "ru": {
+          "file": "en-audio.ru.vtt",
+          "size": 9534,
+          "sha256": "d5e967bc77ed2e80d0251a90d8bf1b8ce4a9b39a49fc2d002fd5d6ec8ac28ada"
+        },
+        "en": {
+          "file": "en-audio.en.vtt",
+          "size": 6631,
+          "sha256": "2ced67cfb2e0fc843863ca78fb5714f67668ed9c38797bcf43c59865b348a476"
+        },
+        "he": {
+          "file": "en-audio.he.vtt",
+          "size": 8317,
+          "sha256": "d45478a1e24323d9df5d5d77c8cde241894dbdcc5b6bd90a04c6eba6dc3db354"
+        }
+      }
+    }
+  }
+}

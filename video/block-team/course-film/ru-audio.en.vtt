@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.090
+This lesson is about the product team.
+
+00:00:02.110 --> 00:00:03.010
+You will learn
+
+00:00:03.030 --> 00:00:05.450
+who does what on the team and what each person
+
+00:00:05.470 --> 00:00:08.570
+confirms before requirements move into implementation.
+
+00:00:09.767 --> 00:00:13.552
+Before this, watch “Preparing a Change in OpenSpec.”
+
+00:00:13.572 --> 00:00:15.448
+There, you managed the change yourself.
+
+00:00:15.468 --> 00:00:20.516
+In a real team, different people review and approve a change.
+
+00:00:20.536 --> 00:00:23.335
+Before, requirements were emailed to the developer,
+
+00:00:23.355 --> 00:00:27.014
+and no one knew exactly what had been agreed or who had checked it.
+
+00:00:27.034 --> 00:00:30.797
+We will show how a product team works and who is responsible for what,
+
+00:00:30.817 --> 00:00:34.384
+where repositories live, and what the tech lead configures.
+
+00:00:37.000 --> 00:00:41.829
+Each kind of information has one home, and each check has an owner.
+
+00:00:41.849 --> 00:00:47.269
+The product metarepository stores context, links, and pinned service versions.
+
+00:00:47.289 --> 00:00:51.204
+Requirements live separately in the Store, an OpenSpec repository.
+
+00:00:51.224 --> 00:00:54.994
+The training requirements repository combines the Store and its context,
+
+00:00:55.014 --> 00:00:57.126
+but a production model keeps them separate.
+
+00:00:57.146 --> 00:01:02.241
+Changes are submitted as merge requests, or MRs.
+
+00:01:02.261 --> 00:01:05.900
+Comments and approval apply to a specific version.
+
+00:01:05.920 --> 00:01:09.345
+This gives you the picture for the next exercise.
+
+00:01:12.067 --> 00:01:13.500
+Let’s start with why this changed.
+
+00:01:13.520 --> 00:01:16.100
+Requirements used to live in Word documents,
+
+00:01:16.120 --> 00:01:20.748
+Confluence, and email, with multiple versions and no history.
+
+00:01:20.768 --> 00:01:24.086
+Now each requirement is a single file in Git with history,
+
+00:01:24.106 --> 00:01:26.825
+and approval and comments are tied to a version,
+
+00:01:26.845 --> 00:01:29.713
+while the model sees the same context as people.
+
+00:01:29.733 --> 00:01:33.107
+Jira holds only status and links.
+
+00:01:36.333 --> 00:01:39.484
+The product owner decides. Their approval, “This is what
+
+00:01:39.504 --> 00:01:41.805
+I asked for,” does not mean the code is accepted.
+
+00:01:41.825 --> 00:01:45.008
+The analyst manages the change and opens the request.
+
+00:01:45.028 --> 00:01:49.126
+A different analyst checks meaning and completeness.
+
+00:01:49.146 --> 00:01:53.478
+The tech lead checks feasibility, accepts the code, and merges it.
+
+00:01:53.498 --> 00:01:57.878
+An architect joins when data, interfaces, security,
+
+00:01:57.898 --> 00:02:03.303
+or performance change, or when there is a dispute. They write design.md, an architecture decision record.
+
+00:02:03.323 --> 00:02:06.457
+The developer writes code after the requirements are approved.
+
+00:02:06.477 --> 00:02:08.937
+The model drafts and reports findings,
+
+00:02:08.957 --> 00:02:12.820
+but does not approve. Its review cannot replace a person’s.
+
+00:02:18.600 --> 00:02:22.454
+If there is only one service, code and requirements can live together:
+
+00:02:22.474 --> 00:02:25.035
+the analyst needs write access to the code.
+
+00:02:25.055 --> 00:02:29.940
+For a product, the metarepository stores context, links, and service versions;
+
+00:02:29.960 --> 00:02:34.215
+the separate Store holds requirements, while service repositories hold code and a Store pointer.
+
+00:02:34.235 --> 00:02:36.655
+The training Store is combined with the context.
+
+00:02:36.720 --> 00:02:39.538
+If the metarepository already contains OpenSpec,
+
+00:02:39.558 --> 00:02:42.317
+you can register it as the Store.
+
+00:02:42.337 --> 00:02:46.721
+There is no automatic synchronization. Run git pull before work.
+
+00:02:46.741 --> 00:02:52.294
+Archiving updates the main specification after code and confirmed task statuses are merged.
+
+00:02:59.400 --> 00:03:02.982
+Configuration helps the rules hold without reminders.
+
+00:03:03.002 --> 00:03:07.272
+But GitLab Free, version 15.10, does not support everything.
+
+00:03:07.292 --> 00:03:10.004
+It enforces some rules: the main branch is protected,
+
+00:03:10.024 --> 00:03:13.993
+direct pushes are blocked, and only a Maintainer can merge
+
+00:03:14.013 --> 00:03:16.168
+— the role held by the tech lead on the team.
+
+00:03:16.188 --> 00:03:20.347
+— the merge waits for a passing check, and discussions must be resolved.
+
+00:03:20.367 --> 00:03:24.080
+It does not enforce reviewer comments and one product-owner approval,
+
+00:03:24.100 --> 00:03:26.320
+the ban on approving your own request, or resetting
+
+00:03:26.340 --> 00:03:29.161
+approval after new edits:
+
+00:03:29.181 --> 00:03:32.868
+approvals there are optional and do not block a merge.
+
+00:03:32.888 --> 00:03:37.633
+These rules are written in the request template, and the tech lead checks them before merging.
+
+00:03:37.653 --> 00:03:43.211
+Anything the platform does not enforce is a manual rule, not a technical safeguard.
+
+00:03:49.933 --> 00:03:53.241
+A change goes through three stages and four merge requests.
+
+00:03:53.261 --> 00:03:57.523
+Planning: a request into the assigned base of the requirements fork, the Store.
+
+00:03:57.543 --> 00:04:01.704
+Implementation has two requests: code and tests into the service fork’s main branch;
+
+00:04:01.724 --> 00:04:04.726
+and the approved change with confirmed task statuses,
+
+00:04:04.746 --> 00:04:07.691
+tasks.md, into the requirements fork’s main branch.
+
+00:04:07.711 --> 00:04:11.379
+main is the primary branch. A fork is your personal copy on the server.
+
+00:04:11.399 --> 00:04:16.686
+After both requests are merged, archive through a separate request into the requirements fork’s main branch.
+
+00:04:16.706 --> 00:04:18.902
+Versions are linked by their full identifiers.
+
+00:04:18.922 --> 00:04:23.147
+On a team, the tech lead merges after review. In your training fork, you do.
+
+00:04:34.033 --> 00:04:38.139
+You can distinguish the metarepository from the separate requirements Store,
+
+00:04:38.159 --> 00:04:40.856
+and you know team roles and GitLab checks.
+
+00:04:40.876 --> 00:04:44.806
+You can explain the three stages and four requests: planning,
+
+00:04:44.826 --> 00:04:49.425
+code and confirmed task statuses, then archiving after both merges.
+
+00:04:49.445 --> 00:04:51.935
+Next is “Requirements in Product Context”:
+
+00:04:51.955 --> 00:04:57.112
+you will act as the analyst and get the amount-limit change approved.
