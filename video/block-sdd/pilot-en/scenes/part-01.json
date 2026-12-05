@@ -1,0 +1,240 @@
+{
+  "compositions/scene-00.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Зачем это нужно\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Why It Matters\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const plate = Kit.aside(S, { parent: sA, x: 96, y: 400, w: 1500, tail: false, title: \"Перед этим\", text: \"Markdown, Git и совместная работа в GitLab с нуля\" });",
+      "        const plate = Kit.aside(S, { parent: sA, x: 96, y: 400, w: 1500, tail: false, title: \"Before This\", text: \"Markdown, Git, and GitLab from Scratch\" });"
+    ],
+    [
+      "        read(\"Перед этим Markdown, Git и совместная работа в GitLab с нуля\", 0.2, T_HOOK + 0.8);",
+      "        read(\"Before this: Markdown, Git, and GitLab from Scratch\", 0.2, T_HOOK + 0.8);"
+    ],
+    [
+      "        const k1 = Kit.kinetic(S, { parent: sA, x: 96, y: 230, size: 84, text: \"Модель пишет код за минуты\", at: T_HOOK, stagger: 0.08 });",
+      "        const k1 = Kit.kinetic(S, { parent: sA, x: 96, y: 230, size: 84, text: \"The model writes code in minutes\", at: T_HOOK, stagger: 0.08 });"
+    ],
+    [
+      "        const k2 = Kit.kinetic(S, { parent: sA, x: 96, y: 360, size: 100, text: \"Что именно изменится?\", at: t(\"Но если\"), stagger: 0.08 });",
+      "        const k2 = Kit.kinetic(S, { parent: sA, x: 96, y: 360, size: 100, text: \"What exactly will change?\", at: t(\"Но если\"), stagger: 0.08 });"
+    ],
+    [
+      "        const k3 = Kit.kinetic(S, { parent: sA, x: 96, y: 500, size: 56, text: \"не записано — получится не то\", color: \"var(--k-text-2)\", at: t(\"быстро\"), stagger: 0.06 });",
+      "        const k3 = Kit.kinetic(S, { parent: sA, x: 96, y: 500, size: 56, text: \"Unwritten details lead to the wrong result\", color: \"var(--k-text-2)\", at: t(\"быстро\"), stagger: 0.06 });"
+    ],
+    [
+      "        read(\"не записано — получится не то\", t(\"быстро\"), OUT_A);",
+      "        read(\"Unwritten details lead to the wrong result\", t(\"быстро\"), OUT_A);"
+    ],
+    [
+      "        const promise = Kit.aside(S, { parent: sA, x: 96, y: 690, w: 1000, tail: false, title: \"Подход до кода\", text: \"и где всё хранится\" });",
+      "        const promise = Kit.aside(S, { parent: sA, x: 96, y: 690, w: 1000, tail: false, title: \"Describe It Before Coding\", text: \"and where everything lives\" });"
+    ],
+    [
+      "        read(\"Подход до кода и где всё хранится\", t(\"Покажем\"), OUT_A);",
+      "        read(\"Describe it before coding and where everything lives\", t(\"Покажем\"), OUT_A);"
+    ],
+    [
+      "        const tag = div(\"k-pill mac pr-tag\", \"проблема\", sB); hide(tag); Kit.popIn(S, tag, t(\"Начнём\"));",
+      "        const tag = div(\"k-pill mac pr-tag\", \"problem\", sB); hide(tag); Kit.popIn(S, tag, t(\"Начнём\"));"
+    ],
+    [
+      "        tile(rB, t(\"жило\"), \"Пожелание\", \"в письме или чате\", DUR);",
+      "        tile(rB, t(\"жило\"), \"Request\", \"in email or chat\", DUR);"
+    ],
+    [
+      "        tile(rB, t(\"Что меняется\"), \"Что меняется\", \"никто не записал\", DUR);",
+      "        tile(rB, t(\"Что меняется\"), \"What Changes\", \"No written record\", DUR);"
+    ],
+    [
+      "        tile(rB, t(\"Тесты\"), \"Тесты\", \"по догадке\", DUR);",
+      "        tile(rB, t(\"Тесты\"), \"Tests\", \"based on guesses\", DUR);"
+    ],
+    [
+      "        const late = Kit.aside(S, { parent: sB, x: 96, y: 640, w: 1728, tail: false, html: '<div class=\"pr-t\">Ошибку находят уже в работе</div>' });",
+      "        const late = Kit.aside(S, { parent: sB, x: 96, y: 640, w: 1728, tail: false, html: \"<div class=\\\"pr-t\\\">The mistake surfaces in production</div>\" });"
+    ],
+    [
+      "        late.show(t(\"ошибку\")); read(\"Ошибку находят уже в работе\", t(\"ошибку\"), DUR);",
+      "        late.show(t(\"ошибку\")); read(\"The mistake surfaces in production\", t(\"ошибку\"), DUR);"
+    ]
+  ],
+  "compositions/scene-01.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Спецификация до кода\", step: 1, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Spec Before Code\", step: 1, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        tile(r1, t(\"Начнём\"), \"Калькулятор должен быть понятным\", \"нельзя проверить\", OUT1);",
+      "        tile(r1, t(\"Начнём\"), \"The calculator should be intuitive\", \"No way to test it\", OUT1);"
+    ],
+    [
+      "        tile(c, t(\"дано\"), \"Дано\", \"120 000 ₽ · 0 % · 12 месяцев\", OUT1);",
+      "        tile(c, t(\"дано\"), \"Given\", \"₽120,000 · 0% · 12 months\", OUT1);"
+    ],
+    [
+      "        tile(c, t(\"когда\"), \"Когда\", \"нажали «Рассчитать»\", OUT1);",
+      "        tile(c, t(\"когда\"), \"When\", \"click Calculate\", OUT1);"
+    ],
+    [
+      "        tile(c, t(\"тогда\"), \"Тогда\", \"платёж 10 000 ₽\", OUT1, \"pr-ok\");",
+      "        tile(c, t(\"тогда\"), \"Then\", \"payment is ₽10,000\", OUT1, \"pr-ok\");"
+    ],
+    [
+      "        div(\"pr-title\", \"Спецификация: пять разделов\", s2);",
+      "        div(\"pr-title\", \"Five Sections of a Spec\", s2);"
+    ],
+    [
+      "        tile(r2, t(\"цель\"), \"Цель и границы\", \"\", OUT2);",
+      "        tile(r2, t(\"цель\"), \"Goal and Scope\", \"\", OUT2);"
+    ],
+    [
+      "        tile(r2, t(\"требования и\"), \"Требования и сценарии\", \"\", OUT2);",
+      "        tile(r2, t(\"требования и\"), \"Requirements and Scenarios\", \"\", OUT2);"
+    ],
+    [
+      "        tile(r2, t(\"проектные\"), \"Проектные замечания\", \"\", OUT2);",
+      "        tile(r2, t(\"проектные\"), \"Design Notes\", \"\", OUT2);"
+    ],
+    [
+      "        tile(r2, t(\"открытые\"), \"Открытые вопросы\", \"\", OUT2);",
+      "        tile(r2, t(\"открытые\"), \"Open Questions\", \"\", OUT2);"
+    ],
+    [
+      "        tile(r2, t(\"условия\"), \"Условия готовности\", \"\", OUT2);",
+      "        tile(r2, t(\"условия\"), \"Readiness Criteria\", \"\", OUT2);"
+    ],
+    [
+      "        tile(r3, t(\"Требование —\"), \"Требование\", \"что должно быть\", DUR);",
+      "        tile(r3, t(\"Требование —\"), \"Requirement\", \"what must happen\", DUR);"
+    ],
+    [
+      "        tile(r3, t(\"реализация\"), \"Реализация\", \"как это сделано в коде\", DUR);",
+      "        tile(r3, t(\"реализация\"), \"Implementation\", \"how the code does it\", DUR);"
+    ],
+    [
+      "        tile(r3, t(\"проверка\"), \"Проверка\", \"как убеждаемся, что одно соответствует другому\", DUR);",
+      "        tile(r3, t(\"проверка\"), \"Verification\", \"how we check that the code meets the requirement\", DUR);"
+    ]
+  ],
+  "compositions/scene-02.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Где лежат требования\", step: 2, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Where Requirements Live\", step: 2, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        tile(r1, t(\"Требования\"), \"Главные спецификации\", \"действующие требования\", OUT1);",
+      "        tile(r1, t(\"Требования\"), \"Main Specifications\", \"current requirements\", OUT1);"
+    ],
+    [
+      "        tile(r1, t(\"Новое изменение\"), \"Папка изменения\", \"зачем · что меняется · план изменений\", OUT1, \"pr-ok\");",
+      "        tile(r1, t(\"Новое изменение\"), \"Change Folder\", \"why · what changes · implementation plan\", OUT1, \"pr-ok\");"
+    ],
+    [
+      "        line(\"pr-sub\", \"Только разница\", s1, t(\"Папка показывает\"), OUT1).style.top = \"520px\";",
+      "        line(\"pr-sub\", \"Changes Only\", s1, t(\"Папка показывает\"), OUT1).style.top = \"520px\";"
+    ],
+    [
+      "        tile(r2, t(\"создали\"), \"Создали\", \"папка изменения\", DUR);",
+      "        tile(r2, t(\"создали\"), \"Created\", \"change folder\", DUR);"
+    ],
+    [
+      "        tile(r2, t(\"проверили форму\"), \"Форма\", \"проверяет программа\", DUR);",
+      "        tile(r2, t(\"проверили форму\"), \"Format\", \"checked by a program\", DUR);"
+    ],
+    [
+      "        tile(r2, t(\"смысл проверяют\"), \"Смысл\", \"техлид и другой аналитик\", DUR);",
+      "        tile(r2, t(\"смысл проверяют\"), \"Meaning\", \"tech lead and another analyst\", DUR);"
+    ],
+    [
+      "        tile(r2, t(\"одобряет\"), \"Одобрение\", \"владелец продукта\", DUR);",
+      "        tile(r2, t(\"одобряет\"), \"Approval\", \"product owner\", DUR);"
+    ],
+    [
+      "        tile(r2, t(\"архивирует\"), \"Архив\", \"разработчик, после реализации\", DUR);",
+      "        tile(r2, t(\"архивирует\"), \"Archive\", \"by the developer after implementation\", DUR);"
+    ],
+    [
+      "        line(\"pr-sub\", \"Форму проверяет программа, смысл — всегда люди\", s2, t(\"Форму проверяет\"), DUR).style.top = \"640px\";",
+      "        line(\"pr-sub\", \"Machines check format. People review meaning.\", s2, t(\"Форму проверяет\"), DUR).style.top = \"640px\";"
+    ]
+  ],
+  "compositions/scene-03.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Стандарт анализа\", step: 3, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Analysis Standard\", step: 3, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        line(\"pr-title\", \"Стандарт анализа — набор правил\", s1, t(\"стандарте\"), DUR);",
+      "        line(\"pr-title\", \"The Rules for Analysis\", s1, t(\"стандарте\"), DUR);"
+    ],
+    [
+      "        tile(r1, t(\"где хранится\"), \"Где хранится\", \"каждое знание\", DUR);",
+      "        tile(r1, t(\"где хранится\"), \"Where It Lives\", \"one home for each piece of knowledge\", DUR);"
+    ],
+    [
+      "        tile(r1, t(\"кто его\"), \"Кто проверяет\", \"пишет один, смотрит другой\", DUR);",
+      "        tile(r1, t(\"кто его\"), \"Who Reviews It\", \"one person writes, another reviews\", DUR);"
+    ],
+    [
+      "        tile(r1, t(\"как процесс\"), \"Как накапливается\", \"от уровня к уровню\", DUR);",
+      "        tile(r1, t(\"как процесс\"), \"How It Builds\", \"one level at a time\", DUR);"
+    ],
+    [
+      "        tile(r2, t(\"Требования живут\"), \"Одно место\", \"а не чаты и разные документы\", DUR, \"pr-ok\");",
+      "        tile(r2, t(\"Требования живут\"), \"One Location\", \"instead of scattered chats and documents\", DUR, \"pr-ok\");"
+    ],
+    [
+      "        tile(r2, t(\"Стандарт пока\"), \"Черновик\", \"версия 0.1.0-draft; курс учит работать по нему\", DUR);",
+      "        tile(r2, t(\"Стандарт пока\"), \"Draft\", \"Version 0.1.0-draft. The course follows this version.\", DUR);"
+    ]
+  ],
+  "compositions/scene-04.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Три уровня\", step: 4, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Three Levels\", step: 4, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        tile(c, t(\"Первый\"), \"1 · Шаблон в Git\", \"«Требования в Git»: документ в вашей ветке\", DUR);",
+      "        tile(c, t(\"Первый\"), \"1 · Git Template\", \"Requirements in Git: a document in your branch\", DUR);"
+    ],
+    [
+      "        tile(c, t(\"Второй\"), \"2 · Комментарии и одно одобрение\", \"«Проверяем и согласуем требования»: последовательная проверка\", DUR);",
+      "        tile(c, t(\"Второй\"), \"2 · Comments and Approval\", \"Reviewing and agreeing on requirements: review in order\", DUR);"
+    ],
+    [
+      "        tile(c, t(\"Третий\"), \"3 · Изменение в OpenSpec\", \"«Оформляем изменение в OpenSpec»\", DUR);",
+      "        tile(c, t(\"Третий\"), \"3 · OpenSpec Change\", \"Change with OpenSpec\", DUR);"
+    ],
+    [
+      "        const note = Kit.aside(S, { parent: s1, x: 96, y: 712, w: 1728, tail: false, html: '<div class=\"pr-t\">Модель помогает на каждом уровне, решают люди</div>' });",
+      "        const note = Kit.aside(S, { parent: s1, x: 96, y: 712, w: 1728, tail: false, html: \"<div class=\\\"pr-t\\\">Models assist at every level. People decide.</div>\" });"
+    ],
+    [
+      "        note.show(t(\"Модель помогает\")); read(\"Модель помогает на каждом уровне, решают люди\", t(\"Модель помогает\"), DUR);",
+      "        note.show(t(\"Модель помогает\")); read(\"Models assist at every level. People decide.\", t(\"Модель помогает\"), DUR);"
+    ]
+  ]
+}

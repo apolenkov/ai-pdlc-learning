@@ -1,0 +1,146 @@
+{
+  "compositions/scene-t1.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Ошибка передачи\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"The Handoff Problem\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Старая сумма на экране и потерянные ответы\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"The Old Amount Stays and the Answers Get Lost\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t2.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Уточняем запрос\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Clarify the Request\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Вопросы инициатору и где записать ответ\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"What to Ask and Where to Record the Answer\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t3.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Записываем замысел\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Record the Intent\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Проблема, результат и границы на одной странице\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Problem, Outcome, and Scope on One Page\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t4.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Описываем поведение\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Describe Behavior\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Правила и сценарии на примере калькулятора\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Calculator Rules and Scenarios\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t5.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Проверяем\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Review the Requirements\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Какого сценария не хватало в черновике\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"The Scenario Missing From the Draft\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t6.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Одобряем и передаём\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Approve and Hand Over\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Роли, порядок и ссылка на версию\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Roles, Sequence, and the Link to the Version\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t7.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Версии и источники\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Versions and Sources\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"История файла и ссылка из задачи\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"File History and the Link From the Task\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t8.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Помощь модели\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"How a Model Helps\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Выдуманное ограничение и сверка с источником\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"An Invented Requirement and How to Catch It\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t9.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Что дальше\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"What Comes Next\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Ваш результат и следующие уроки\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Your Outcome and the Next Lessons\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "kit/kit.js": [
+    [
+      "${total} частей",
+      "${total} Parts"
+    ],
+    [
+      "<b>Готово</b>",
+      "<b>Complete</b>"
+    ],
+    [
+      "Часть ${n} ·",
+      "Part ${n}"
+    ],
+    [
+      "Часть ${p.n}",
+      "Part ${p.n}"
+    ]
+  ]
+}

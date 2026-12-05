@@ -1,0 +1,40 @@
+{
+  "compositions/scene-t5.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Куда мы идём\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Where We’re Heading\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Метарепозиторий и внедрение\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Metarepository and Adoption\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "kit/kit.js": [
+    [
+      "${total} частей",
+      "${total} Parts"
+    ],
+    [
+      "<b>Готово</b>",
+      "<b>Complete</b>"
+    ],
+    [
+      "Часть ${n} ·",
+      "Part ${n}"
+    ],
+    [
+      "Часть ${p.n}",
+      "Part ${p.n}"
+    ]
+  ],
+  "index.html": [
+    [
+      "{\"0m\":{\"n\":\"0m\",\"duration\":10.3,\"chapter\":\"Зачем это нужно\",\"step\":null,\"title\":\"Карта маршрута\",\"audio\":\"assets/vo/scene-0m.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":8.72},\"00\":{\"n\":0,\"duration\":31,\"chapter\":\"Зачем это нужно\",\"step\":null,\"title\":\"Зачем это нужно\",\"audio\":\"assets/vo/scene-0.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":28.95},\"0b\":{\"n\":\"0b\",\"duration\":25.8,\"chapter\":\"Как меняется процесс\",\"step\":null,\"title\":\"Как меняется процесс\",\"audio\":\"assets/vo/scene-0b.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":23.93},\"t1\":{\"id\":\"t1\",\"kind\":\"title\",\"of\":1,\"overlay\":true,\"duration\":2,\"chapter\":\"Спецификация до кода\",\"step\":1,\"title\":\"Спецификация до кода\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":5}},\"01\":{\"n\":1,\"duration\":39.4,\"chapter\":\"Спецификация до кода\",\"step\":1,\"title\":\"Спецификация до кода\",\"audio\":\"assets/vo/scene-1.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":37.32},\"t2\":{\"id\":\"t2\",\"kind\":\"title\",\"of\":2,\"overlay\":true,\"duration\":2,\"chapter\":\"Где лежат требования\",\"step\":2,\"title\":\"Где лежат требования\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":5}},\"02\":{\"n\":2,\"duration\":32.3,\"chapter\":\"Где лежат требования\",\"step\":2,\"title\":\"Где лежат требования\",\"audio\":\"assets/vo/scene-2.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":30.48},\"t3\":{\"id\":\"t3\",\"kind\":\"title\",\"of\":3,\"overlay\":true,\"duration\":2,\"chapter\":\"Стандарт анализа\",\"step\":3,\"title\":\"Стандарт анализа\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":5}},\"03\":{\"n\":3,\"duration\":21.6,\"chapter\":\"Стандарт анализа\",\"step\":3,\"title\":\"Стандарт анализа\",\"audio\":\"assets/vo/scene-3.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":19.54},\"t4\":{\"id\":\"t4\",\"kind\":\"title\",\"of\":4,\"overlay\":true,\"duration\":2,\"chapter\":\"Три уровня\",\"step\":4,\"title\":\"Три уровня\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":5}},\"04\":{\"n\":4,\"duration\":31.1,\"chapter\":\"Три уровня\",\"step\":4,\"title\":\"Три уровня\",\"audio\":\"assets/vo/scene-4.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":29.01},\"t5\":{\"id\":\"t5\",\"kind\":\"title\",\"of\":5,\"overlay\":true,\"duration\":2,\"chapter\":\"Куда мы идём\",\"step\":5,\"title\":\"Куда мы идём\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":5}},\"05\":{\"n\":5,\"duration\":27.3,\"chapter\":\"Куда мы идём\",\"step\":5,\"title\":\"Куда мы идём\",\"audio\":\"assets/vo/scene-5.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":25.21},\"06\":{\"n\":6,\"duration\":18.7,\"chapter\":\"Что дальше\",\"step\":null,\"title\":\"Что дальше\",\"audio\":\"assets/vo/scene-6.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":15.61}}",
+      "{\"0m\":{\"n\":\"0m\",\"duration\":10.3,\"chapter\":\"Why It Matters\",\"step\":null,\"title\":\"Course Route\",\"audio\":\"assets/vo/scene-0m.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":8.72},\"00\":{\"n\":0,\"duration\":31,\"chapter\":\"Why It Matters\",\"step\":null,\"title\":\"Why It Matters\",\"audio\":\"assets/vo/scene-0.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":28.95},\"0b\":{\"n\":\"0b\",\"duration\":25.8,\"chapter\":\"How the Process Changes\",\"step\":null,\"title\":\"How the Process Changes\",\"audio\":\"assets/vo/scene-0b.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":23.93},\"t1\":{\"id\":\"t1\",\"kind\":\"title\",\"of\":1,\"overlay\":true,\"duration\":2,\"chapter\":\"Spec Before Code\",\"step\":1,\"title\":\"Spec Before Code\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":5}},\"01\":{\"n\":1,\"duration\":39.4,\"chapter\":\"Spec Before Code\",\"step\":1,\"title\":\"Spec Before Code\",\"audio\":\"assets/vo/scene-1.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":37.32},\"t2\":{\"id\":\"t2\",\"kind\":\"title\",\"of\":2,\"overlay\":true,\"duration\":2,\"chapter\":\"Where Requirements Live\",\"step\":2,\"title\":\"Where Requirements Live\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":5}},\"02\":{\"n\":2,\"duration\":32.3,\"chapter\":\"Where Requirements Live\",\"step\":2,\"title\":\"Where Requirements Live\",\"audio\":\"assets/vo/scene-2.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":30.48},\"t3\":{\"id\":\"t3\",\"kind\":\"title\",\"of\":3,\"overlay\":true,\"duration\":2,\"chapter\":\"Analysis Standard\",\"step\":3,\"title\":\"Analysis Standard\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":5}},\"03\":{\"n\":3,\"duration\":21.6,\"chapter\":\"Analysis Standard\",\"step\":3,\"title\":\"Analysis Standard\",\"audio\":\"assets/vo/scene-3.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":19.54},\"t4\":{\"id\":\"t4\",\"kind\":\"title\",\"of\":4,\"overlay\":true,\"duration\":2,\"chapter\":\"Three Levels\",\"step\":4,\"title\":\"Three Levels\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":5}},\"04\":{\"n\":4,\"duration\":31.1,\"chapter\":\"Three Levels\",\"step\":4,\"title\":\"Three Levels\",\"audio\":\"assets/vo/scene-4.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":29.01},\"t5\":{\"id\":\"t5\",\"kind\":\"title\",\"of\":5,\"overlay\":true,\"duration\":2,\"chapter\":\"Where We’re Heading\",\"step\":5,\"title\":\"Where We’re Heading\",\"audio\":null,\"header\":{\"mode\":\"parts\",\"total\":5}},\"05\":{\"n\":5,\"duration\":27.3,\"chapter\":\"Where We’re Heading\",\"step\":5,\"title\":\"Where We’re Heading\",\"audio\":\"assets/vo/scene-5.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":25.21},\"06\":{\"n\":6,\"duration\":18.7,\"chapter\":\"Next Steps\",\"step\":null,\"title\":\"Next Steps\",\"audio\":\"assets/vo/scene-6.mp3\",\"header\":{\"mode\":\"parts\",\"total\":5},\"audioDuration\":15.61}}"
+    ]
+  ]
+}

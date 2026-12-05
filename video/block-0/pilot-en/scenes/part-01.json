@@ -1,0 +1,186 @@
+{
+  "compositions/scene-00.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"Зачем это нужно\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"Why It Matters\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const asked = Kit.aside(S, { parent: sA, x: COL, y: 240, w: COLW, tail: false, html: '<div class=\"o-cap\">Просили</div><div class=\"o-big\">одно</div>' });",
+      "        const asked = Kit.aside(S, { parent: sA, x: COL, y: 240, w: COLW, tail: false, html: \"<div class=\\\"o-cap\\\">Asked for</div><div class=\\\"o-big\\\">one thing</div>\" });"
+    ],
+    [
+      "        const made = Kit.aside(S, { parent: sA, x: COL, y: 450, w: COLW, tail: false, html: '<div class=\"o-cap\">сделали</div><div class=\"o-big\">другое</div>' });",
+      "        const made = Kit.aside(S, { parent: sA, x: COL, y: 450, w: COLW, tail: false, html: \"<div class=\\\"o-cap\\\">Got</div><div class=\\\"o-big\\\">another</div>\" });"
+    ],
+    [
+      "        const ask = document.createElement(\"div\"); ask.className = \"o-ask\"; ask.textContent = \"знакомо?\"; sA.appendChild(ask);",
+      "        const ask = document.createElement(\"div\"); ask.className = \"o-ask\"; ask.textContent = \"Sound familiar?\"; sA.appendChild(ask);"
+    ],
+    [
+      "        read(\"одно\", t(\"одно\"), T_OUT_A); read(\"другое\", t(\"другое\"), T_OUT_A); read(\"знакомо?\", t(\"знакомо?\"), T_OUT_A);",
+      "        read(\"one thing\", t(\"одно\"), T_OUT_A); read(\"another\", t(\"другое\"), T_OUT_A); read(\"Sound familiar?\", t(\"знакомо?\"), T_OUT_A);"
+    ],
+    [
+      "        const chip = document.createElement(\"div\"); chip.className = \"o-chip\"; chip.textContent = \"Худший случай\"; sB.appendChild(chip);",
+      "        const chip = document.createElement(\"div\"); chip.className = \"o-chip\"; chip.textContent = \"Worst Case\"; sB.appendChild(chip);"
+    ],
+    [
+      "        const k0 = card(300, '<div class=\"o-pre\">У многих проектов уже есть</div>' + items([\"Confluence\", \"ревью\"]));",
+      "        const k0 = card(300, \"<div class=\\\"o-pre\\\">Many projects already use</div>\" + items([\"Confluence\", \"review\"]));"
+    ],
+    [
+      "        read(\"Confluence ревью\", t(\"ревью\"), O0);",
+      "        read(\"Confluence review\", t(\"ревью\"), O0);"
+    ],
+    [
+      "        const k1 = card(300, '<div class=\"o-pre\">Требования могут жить в</div>' + items([\"Word\", \"Google Docs\"]));",
+      "        const k1 = card(300, \"<div class=\\\"o-pre\\\">Requirements may be stored in</div>\" + items([\"Word\", \"Google Docs\"]));"
+    ],
+    [
+      "        const k2 = card(300, '<div class=\"o-pre\">решения могут теряться в</div>' + items([\"чате\", \"почте\"]));",
+      "        const k2 = card(300, \"<div class=\\\"o-pre\\\">Decisions can get lost in</div>\" + items([\"chat\", \"email\"]));"
+    ],
+    [
+      "        read(\"почте\", t(\"почте\"), O2);",
+      "        read(\"email\", t(\"почте\"), O2);"
+    ],
+    [
+      "        const k3 = card(292, '<div class=\"o-pre\">Без единого шаблона</div><div class=\"o-line\">аналитик может не продумать задачу заранее</div><div class=\"o-line o-warm\">разработчик додумает сам</div>');",
+      "        const k3 = card(292, \"<div class=\\\"o-pre\\\">Without a shared template</div><div class=\\\"o-line\\\">the analyst may leave details open</div><div class=\\\"o-line o-warm\\\">the developer has to guess</div>\");"
+    ],
+    [
+      "        const k4 = card(598, '<div class=\"o-pre\">Без обязательной проверки</div><div class=\"o-line o-warm\">ошибка может дойти до разработки</div>');",
+      "        const k4 = card(598, \"<div class=\\\"o-pre\\\">Without mandatory review</div><div class=\\\"o-line o-warm\\\">errors can reach development</div>\");"
+    ],
+    [
+      "        read(\"аналитик может не продумать задачу заранее\", t(\"аналитик\"), O3);",
+      "        read(\"the analyst may leave details open\", t(\"аналитик\"), O3);"
+    ],
+    [
+      "        read(\"разработчик додумает сам\", t(\"разработчик\"), O3);",
+      "        read(\"the developer has to guess\", t(\"разработчик\"), O3);"
+    ],
+    [
+      "        read(\"ошибка может дойти до разработки\", t(\"ошибка\"), O3);",
+      "        read(\"errors can reach development\", t(\"ошибка\"), O3);"
+    ],
+    [
+      "        const k5 = card(300, '<div class=\"o-pre\">Если документы лежат</div><div class=\"o-line\">отдельно от кода</div><div class=\"o-line o-warm\">спецификации пишутся без взгляда на код</div>');",
+      "        const k5 = card(300, \"<div class=\\\"o-pre\\\">When documents are kept</div><div class=\\\"o-line\\\">apart from the code</div><div class=\\\"o-line o-warm\\\">specs can overlook the code</div>\");"
+    ],
+    [
+      "        read(\"отдельно от кода\", t(\"отдельно\"), O4);",
+      "        read(\"apart from the code\", t(\"отдельно\"), O4);"
+    ],
+    [
+      "        read(\"спецификации пишутся без взгляда на код\", t(\"спецификации\"), O4);",
+      "        read(\"specs can overlook the code\", t(\"спецификации\"), O4);"
+    ],
+    [
+      "        const k6 = card(300, '<div class=\"o-pre\">Без сохранённой принятой версии</div><div class=\"o-line\">решения приходится восстанавливать по памяти</div><div class=\"o-fin\">спецификация может получиться неверной</div>');",
+      "        const k6 = card(300, \"<div class=\\\"o-pre\\\">Without a saved approved version</div><div class=\\\"o-line\\\">people have to recall past decisions</div><div class=\\\"o-fin\\\">the spec may end up wrong</div>\");"
+    ],
+    [
+      "        read(\"решения приходится восстанавливать по памяти\", t(\"решения приходится\"), DUR);",
+      "        read(\"people have to recall past decisions\", t(\"решения приходится\"), DUR);"
+    ],
+    [
+      "        read(\"спецификация может получиться неверной\", t(\"спецификация может\"), DUR);",
+      "        read(\"the spec may end up wrong\", t(\"спецификация может\"), DUR);"
+    ]
+  ],
+  "compositions/scene-01.html": [
+    [
+      "    <video id=\"scene-01-rec-calc\" class=\"clip\" src=\"assets/rec/scene-01-calc.retimed.mp4\" muted playsinline data-start=\"0\" data-duration=\"13.2\" aria-label=\"Калькулятор: неверный срок, ошибка и прежний платёж 41 738 рублей\"></video>",
+      "    <video id=\"scene-01-rec-calc\" class=\"clip\" src=\"assets/rec/scene-01-calc.retimed.mp4\" muted playsinline data-start=\"0\" data-duration=\"13.2\" aria-label=\"Calculator showing an invalid term, an error, and the previous payment of ₽41,738\"></video>"
+    ],
+    [
+      "        if (Math.abs(VIDEO_DURATION - 13.2) > 1e-6) throw new Error(\"Обновите retime и атрибуты video после изменения речи\");",
+      "        if (Math.abs(VIDEO_DURATION - 13.2) > 1e-6) throw new Error(\"Update the recording duration if the narration changes\");"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"Ошибка передачи\", step: 1, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"The Handoff Problem\", step: 1, duration: DUR,"
+    ],
+    [
+      "          parts: [{ n: 1, name: \"Ошибка в расчёте\", at: 0 }, { n: 2, name: \"Просьба\", at: T_QUOTE },",
+      "          parts: [{ n: 1, name: \"Calculation Error\", at: 0 }, { n: 2, name: \"Request\", at: T_QUOTE },"
+    ],
+    [
+      "        Kit.kinetic(S, { parent: s1, x: 1140, y: 150, w: 740, size: 44, cls: \"sc-old\", text: \"Прежняя сумма осталась\", at: oldAt, stagger: 0.06 });",
+      "        Kit.kinetic(S, { parent: s1, x: 1140, y: 150, w: 740, size: 44, cls: \"sc-old\", text: \"The old payment stays\", at: oldAt, stagger: 0.06 });"
+    ],
+    [
+      "        read(\"Прежняя сумма осталась\", oldAt, T_SWAP1, 0.87);",
+      "        read(\"The old payment stays\", oldAt, T_SWAP1, 0.87);"
+    ],
+    [
+      "        Kit.kinetic(S, { parent: quote.el, x: 60, y: 60, size: 104, text: \"«При ошибке уберите\", at: t(\"Просьба\"), stagger: 0.035 });",
+      "        Kit.kinetic(S, { parent: quote.el, x: 60, y: 60, size: 104, text: \"“On error, clear\", at: t(\"Просьба\"), stagger: 0.035 });"
+    ],
+    [
+      "        Kit.kinetic(S, { parent: quote.el, x: 60, y: 196, size: 104, text: \"старый платёж»\", at: t(\"Просьба\") + 0.15, stagger: 0.035 });",
+      "        Kit.kinetic(S, { parent: quote.el, x: 60, y: 196, size: 104, text: \"old payment”\", at: t(\"Просьба\") + 0.15, stagger: 0.035 });"
+    ],
+    [
+      "        read(\"При ошибке уберите старый платёж\", t(\"Просьба\"), T_SWAP2, 0.4);",
+      "        read(\"On error, clear old payment\", t(\"Просьба\"), T_SWAP2, 0.4);"
+    ],
+    [
+      "        Kit.aside(S, { parent: decisions, tail: false, title: \"Поле результата\",",
+      "        Kit.aside(S, { parent: decisions, tail: false, title: \"Result Field\","
+    ],
+    [
+      "          html: '<div class=\"sc-result\">—</div><div class=\"sc-copy\">Что показать вместо числа?</div>' }).show(resultAt);",
+      "          html: \"<div class=\\\"sc-result\\\">—</div><div class=\\\"sc-copy\\\">What replaces the number?</div>\" }).show(resultAt);"
+    ],
+    [
+      "          html: '<div class=\"sc-copy\">Где объяснить ошибку?</div>' +",
+      "          html: \"<div class=\\\"sc-copy\\\">Where should the error appear?</div>\" +"
+    ],
+    [
+      "                '<div class=\"sc-error\">Проверьте введённые значения</div><div class=\"sc-error-note\">одна общая фраза</div>' +",
+      "                \"<div class=\\\"sc-error\\\">Check your input</div><div class=\\\"sc-error-note\\\">one general message</div>\" +"
+    ],
+    [
+      "                '<div class=\"sc-term\"><span aria-hidden=\"true\">→</span><span>Срок, месяцев</span><strong>1,5</strong></div>' }).show(t(\"Где объяснить\"));",
+      "                \"<div class=\\\"sc-term\\\"><span aria-hidden=\\\"true\\\">→</span><span>Term, months</span><strong>1.5</strong></div>\" }).show(t(\"Где объяснить\"));"
+    ],
+    [
+      "          html: '<div class=\"sc-dialog\">' + Kit.icons.file + '<div class=\"sc-copy\">Осталось в переписке</div></div>' +",
+      "          html: '<div class=\"sc-dialog\">' + Kit.icons.file + \"<div class=\\\"sc-copy\\\">Left in Chat</div></div>\" +"
+    ],
+    [
+      "                '<div class=\"sc-reader\">Следующий участник увидит</div><div class=\"sc-missing\">только первую фразу</div>' });",
+      "                \"<div class=\\\"sc-reader\\\">The next person sees</div><div class=\\\"sc-missing\\\">only the first sentence</div>\" });"
+    ],
+    [
+      "        read(\"Поле результата Что показать вместо числа?\", resultAt, DUR);",
+      "        read(\"Result field: what replaces the number?\", resultAt, DUR);"
+    ],
+    [
+      "        read(\"Где объяснить ошибку? Проверьте введённые значения — одна общая фраза. Срок, месяцев: 1,5\", t(\"Где объяснить\"), DUR);",
+      "        read(\"Where should the error appear? Check your input. Term: 1.5 months.\", t(\"Где объяснить\"), DUR);"
+    ],
+    [
+      "        read(\"Осталось в переписке\", t(\"осталось в переписке\"), DUR);",
+      "        read(\"Left in chat\", t(\"осталось в переписке\"), DUR);"
+    ],
+    [
+      "        read(\"Следующий участник увидит\", t(\"следующий участник\"), DUR);",
+      "        read(\"The next person sees\", t(\"следующий участник\"), DUR);"
+    ],
+    [
+      "        read(\"только первую фразу\", t(\"только первую\"), DUR);",
+      "        read(\"only the first sentence\", t(\"только первую\"), DUR);"
+    ],
+    [
+      "        const lastSubtitle = S.root.querySelector(\".k-sub:last-child\");",
+      ""
+    ],
+    [
+      "        S.tl.getTweensOf(lastSubtitle).find((tw) => tw.vars.autoAlpha === 0).kill();",
+      ""
+    ]
+  ]
+}

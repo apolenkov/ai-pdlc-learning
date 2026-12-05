@@ -1,0 +1,304 @@
+{
+  "compositions/scene-02.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"Уточняем запрос\", step: 2, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"Clarify the Request\", step: 2, duration: DUR,"
+    ],
+    [
+      "        const init = who(96, 205, \"Инициатор\", \"заметил проблему\");",
+      "        const init = who(96, 205, \"Requester\", \"noticed the problem\");"
+    ],
+    [
+      "        const analyst = who(1000, 205, \"Аналитик\", \"задаёт уточняющие вопросы\");",
+      "        const analyst = who(1000, 205, \"Analyst\", \"asks for details\");"
+    ],
+    [
+      "        read(\"Инициатор заметил проблему\", T_INIT, DUR);",
+      "        read(\"Requester noticed the problem\", T_INIT, DUR);"
+    ],
+    [
+      "        read(\"Аналитик задаёт уточняющие вопросы\", T_AN, DUR);",
+      "        read(\"Analyst asks for details\", T_AN, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-text\">Что со старым результатом при ошибке?</div>' });",
+      "          html: \"<div class=\\\"sc-text\\\">What happens to the old result on error?</div>\" });"
+    ],
+    [
+      "          html: '<div class=\"sc-text\">Что значит «начать заново»?</div>' });",
+      "          html: \"<div class=\\\"sc-text\\\">What does “Start over” mean?</div>\" });"
+    ],
+    [
+      "        read(\"Что со старым результатом при ошибке?\", T_Q1, DUR);",
+      "        read(\"What happens to the old result on error?\", T_Q1, DUR);"
+    ],
+    [
+      "        read(\"Что значит «начать заново»?\", T_Q2, DUR);",
+      "        read(\"What does “Start over” mean?\", T_Q2, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-text sc-a1a\">Сообщение рядом с неверным полем</div><div class=\"sc-text sc-a1b\">Прежний платёж заменить прочерком «—»</div>' });",
+      "          html: \"<div class=\\\"sc-text sc-a1a\\\">Show the error by the invalid field</div><div class=\\\"sc-text sc-a1b\\\">Replace the old payment with a dash</div>\" });"
+    ],
+    [
+      "          html: '<div class=\"sc-text\">Вернуть исходные значения</div>' });",
+      "          html: \"<div class=\\\"sc-text\\\">Restore the initial values</div>\" });"
+    ],
+    [
+      "        read(\"Сообщение рядом с неверным полем\", T_A1, DUR);",
+      "        read(\"Show the error by the invalid field\", T_A1, DUR);"
+    ],
+    [
+      "        read(\"Прежний платёж заменить прочерком\", T_A1B, DUR);",
+      "        read(\"Replace the old payment with a dash\", T_A1B, DUR);"
+    ],
+    [
+      "        read(\"Вернуть исходные значения\", T_A2, DUR);",
+      "        read(\"Restore the initial values\", T_A2, DUR);"
+    ],
+    [
+      "        const req = Kit.path(S, { parent: s1, x: 96, y: 614, items: [{ icon: \"file\", text: \"запрос\", at: T_REQ }] });",
+      "        const req = Kit.path(S, { parent: s1, x: 96, y: 614, items: [{ icon: \"file\", text: \"request\", at: T_REQ }] });"
+    ],
+    [
+      "          html: '<div class=\"sc-src\">откуда взят: ответ инициатора</div>' });",
+      "          html: \"<div class=\\\"sc-src\\\">Source: the requester’s answer</div>\" });"
+    ],
+    [
+      "        read(\"запрос\", T_REQ, DUR);",
+      "        read(\"request\", T_REQ, DUR);"
+    ],
+    [
+      "        read(\"откуда взят: ответ инициатора\", T_SRC, DUR);",
+      "        read(\"Source: the requester’s answer\", T_SRC, DUR);"
+    ],
+    [
+      "        slotTtl.textContent = \"Открытый вопрос\";",
+      "        slotTtl.textContent = \"Open Question\";"
+    ],
+    [
+      "        read(\"Открытый вопрос\", T_SLOT_T, DUR);",
+      "        read(\"Open Question\", T_SLOT_T, DUR);"
+    ],
+    [
+      "          html: '<div class=\"sc-rule\">Предположение не заменяет ответ</div>' });",
+      "          html: \"<div class=\\\"sc-rule\\\">Get an answer before assuming</div>\" });"
+    ],
+    [
+      "        read(\"Предположение не заменяет ответ\", T_RULE, DUR);",
+      "        read(\"Get an answer before assuming\", T_RULE, DUR);"
+    ]
+  ],
+  "compositions/scene-03.html": [
+    [
+      "          { name: \"Проблема\", say: \"Проблема:\", last: \"новый результат.\" },",
+      "          { name: \"Problem\", say: \"Проблема:\", last: \"новый результат.\" },"
+    ],
+    [
+      "          { name: \"Результат\", say: \"Результат:\", last: \"не выполнен.\" },",
+      "          { name: \"Outcome\", say: \"Результат:\", last: \"не выполнен.\" },"
+    ],
+    [
+      "          { name: \"Границы\", say: \"Границы:\", last: \"формула прежняя.\" },",
+      "          { name: \"Scope\", say: \"Границы:\", last: \"формула прежняя.\" },"
+    ],
+    [
+      "          { name: \"Признаки успеха\", say: \"Признак успеха:\", last: \"старая сумма.\" },",
+      "          { name: \"Success Criteria\", say: \"Признак успеха:\", last: \"старая сумма.\" },"
+    ],
+    [
+      "          { name: \"Открытые вопросы\", say: \"Открытых вопросов\", last: \"получены.\" },",
+      "          { name: \"Open Questions\", say: \"Открытых вопросов\", last: \"получены.\" },"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"Записываем замысел\", step: 3, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"Record the Intent\", step: 3, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "          \"# Замысел\",",
+      "          \"# Intent\","
+    ],
+    [
+      "          \"Автор: …\",",
+      "          \"Author: …\","
+    ],
+    [
+      "          \"Владелец решения: владелец продукта\",",
+      "          \"Decision owner: product owner\","
+    ],
+    [
+      "          \"Состояние: черновик\",",
+      "          \"Status: draft\","
+    ],
+    [
+      "          \"Источник: ответ инициатора\",",
+      "          \"Source: requester’s answer\","
+    ],
+    [
+      "          \"**Проблема:** старую сумму можно принять за новый результат\",",
+      "          \"**Problem:** the old amount can look like a new result\","
+    ],
+    [
+      "          \"**Результат:** при ошибке ясно, что новый расчёт не выполнен\",",
+      "          \"**Outcome:** show clearly that a new calculation did not run\","
+    ],
+    [
+      "          \"**Границы:** меняем проверку ввода и показ результата, формула прежняя\",",
+      "          \"**Scope:** change validation and display; keep the formula\","
+    ],
+    [
+      "          \"**Признаки успеха:** при неверном сроке видно сообщение, а не старая сумма\",",
+      "          \"**Success criteria:** for an invalid term, show an error and clear the old amount\","
+    ],
+    [
+      "          \"**Открытые вопросы:** нет, все ответы инициатора получены\",",
+      "          \"**Open questions:** none; the requester answered them all\","
+    ],
+    [
+      "        const syn = aside(s1, 214, '<div class=\"q-syn\">в курсе — файл intent.md</div>', \"q-syn-box\");",
+      "        const syn = aside(s1, 214, \"<div class=\\\"q-syn\\\">In the course: intent.md</div>\", \"q-syn-box\");"
+    ],
+    [
+      "        read(\"в курсе — файл intent.md\", t(\"В курсе\"), t(\"В нашем примере\") - 0.1);",
+      "        read(\"In the course: intent.md\", t(\"В курсе\"), t(\"В нашем примере\") - 0.1);"
+    ],
+    [
+      "        const list = aside(s1, 316, '<div class=\"q-cap\">пять частей</div><div class=\"q-list\">' + PARTS.map((p) =>",
+      "        const list = aside(s1, 316, \"<div class=\\\"q-cap\\\">Five Parts</div><div class=\\\"q-list\\\">\" + PARTS.map((p) =>"
+    ],
+    [
+      "        read(\"пять частей\", t(\"пять частей\"), T_INIT - 0.4);",
+      "        read(\"five parts\", t(\"пять частей\"), T_INIT - 0.4);"
+    ],
+    [
+      "        const init = aside(s1, 330, '<div class=\"q-role\">' + mark(\"init\") + '<div><div class=\"q-cap\">инициатор</div><div class=\"q-line\">отвечает на вопросы</div></div></div>', \"q-init\");",
+      "        const init = aside(s1, 330, '<div class=\"q-role\">' + mark(\"init\") + \"<div><div class=\\\"q-cap\\\">Requester</div><div class=\\\"q-line\\\">answers questions</div></div></div>\", \"q-init\");"
+    ],
+    [
+      "        const mgr = aside(s1, 540, '<div class=\"q-role\">' + mark(\"mgr\") + '<div><div class=\"q-cap\">владелец продукта</div><div class=\"q-line\">одобряет замысел</div></div></div>', \"q-mgr\");",
+      "        const mgr = aside(s1, 540, '<div class=\"q-role\">' + mark(\"mgr\") + \"<div><div class=\\\"q-cap\\\">Product Owner</div><div class=\\\"q-line\\\">approves intent</div></div></div>\", \"q-mgr\");"
+    ],
+    [
+      "        read(\"инициатор отвечает на вопросы\", T_INIT, OUT_ROLES);",
+      "        read(\"Requester answers questions\", T_INIT, OUT_ROLES);"
+    ],
+    [
+      "        read(\"владелец продукта\", T_OWNER, OUT_ROLES);",
+      "        read(\"product owner\", T_OWNER, OUT_ROLES);"
+    ],
+    [
+      "        read(\"одобряет замысел\", T_OWNER, OUT_ROLES);",
+      "        read(\"approves intent\", T_OWNER, OUT_ROLES);"
+    ],
+    [
+      "        const why = aside(s1, 330, '<div class=\"q-line\">Замысел отвечает на вопрос «зачем»</div>');",
+      "        const why = aside(s1, 330, \"<div class=\\\"q-line\\\">Intent explains why</div>\");"
+    ],
+    [
+      "        const how = aside(s1, 560, '<div class=\"q-line\">осталось описать «как»</div>', \"q-how\");",
+      "        const how = aside(s1, 560, \"<div class=\\\"q-line\\\">Next, describe how it works</div>\", \"q-how\");"
+    ],
+    [
+      "        read(\"Замысел отвечает на вопрос «зачем»\", T_WHY, DUR);",
+      "        read(\"Intent explains why\", T_WHY, DUR);"
+    ],
+    [
+      "        read(\"осталось описать «как»\", T_HOW, DUR);",
+      "        read(\"Next, describe how it works\", T_HOW, DUR);"
+    ]
+  ],
+  "compositions/scene-04.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"Описываем поведение\", step: 4, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"Describe Behavior\", step: 4, duration: DUR,"
+    ],
+    [
+      "        const reqs = top(96, \"Требования\", \"ожидаемое поведение\");",
+      "        const reqs = top(96, \"Requirements\", \"expected behavior\");"
+    ],
+    [
+      "        const scs = top(1004, \"Сценарии\", \"«что вводим — что получаем»\");",
+      "        const scs = top(1004, \"Scenarios\", \"inputs and outcomes\");"
+    ],
+    [
+      "        read(\"ожидаемое поведение\", T_SUB1, DUR);",
+      "        read(\"expected behavior\", T_SUB1, DUR);"
+    ],
+    [
+      "        read(\"Требования\", T_REQ, DUR);",
+      "        read(\"Requirements\", T_REQ, DUR);"
+    ],
+    [
+      "        read(\"«что вводим — что получаем»\", T_SC_SUB, DUR);",
+      "        read(\"inputs and outcomes\", T_SC_SUB, DUR);"
+    ],
+    [
+      "        read(\"Сценарии\", T_SC_T, DUR);",
+      "        read(\"Scenarios\", T_SC_T, DUR);"
+    ],
+    [
+      "        cap.innerHTML = '<span class=\"sc-sq\"><i></i><i></i><i></i><i></i></span><span>два из четырёх</span>';",
+      "        cap.innerHTML = \"<span class=\\\"sc-sq\\\"><i></i><i></i><i></i><i></i></span><span>two of four</span>\";"
+    ],
+    [
+      "        read(\"два из четырёх\", T_CAP, DUR);",
+      "        read(\"two of four\", T_CAP, DUR);"
+    ],
+    [
+      "          '<div class=\"sc-badge\">1</div><div class=\"sc-cond\">срок верный</div>' +",
+      "          \"<div class=\\\"sc-badge\\\">1</div><div class=\\\"sc-cond\\\">Valid term</div>\" +"
+    ],
+    [
+      "          '<div class=\"sc-rarrow\">→</div><div class=\"sc-res sc-box sc-ok\">10 000 ₽</div><div class=\"sc-note\">рассчитанный платёж</div>' +",
+      "          \"<div class=\\\"sc-rarrow\\\">→</div><div class=\\\"sc-res sc-box sc-ok\\\">₽10,000</div><div class=\\\"sc-note\\\">calculated payment</div>\" +"
+    ],
+    [
+      "          '<div class=\"sc-badge\">2</div><div class=\"sc-cond\">срок неверный</div>' +",
+      "          \"<div class=\\\"sc-badge\\\">2</div><div class=\\\"sc-cond\\\">Invalid term</div>\" +"
+    ],
+    [
+      "          '<div class=\"sc-fw\"><div class=\"sc-box sc-bad sc-f\">1,5</div><div class=\"sc-msg\" data-layout-allow-overflow>сообщение у поля</div></div>' +",
+      "          \"<div class=\\\"sc-fw\\\"><div class=\\\"sc-box sc-bad sc-f\\\">1.5</div><div class=\\\"sc-msg\\\" data-layout-allow-overflow>Error by the field</div></div>\" +"
+    ],
+    [
+      "          '<div class=\"sc-rarrow\">→</div><div class=\"sc-res sc-box\">—</div><div class=\"sc-note\">вместо суммы — прочерк</div>' +",
+      "          \"<div class=\\\"sc-rarrow\\\">→</div><div class=\\\"sc-res sc-box\\\">—</div><div class=\\\"sc-note\\\">dash replaces the amount</div>\" +"
+    ],
+    [
+      "        read(\"срок верный 12\", T_R1, DUR);",
+      "        read(\"valid term: 12\", T_R1, DUR);"
+    ],
+    [
+      "        read(\"10 000 ₽ рассчитанный платёж\", T_R1RES, DUR);",
+      "        read(\"₽10,000 calculated payment\", T_R1RES, DUR);"
+    ],
+    [
+      "        read(\"срок неверный 1,5 сообщение у поля\", T_R2, DUR);",
+      "        read(\"invalid term: 1.5, error by the field\", T_R2, DUR);"
+    ],
+    [
+      "        read(\"вместо суммы — прочерк\", T_R2RES, DUR);",
+      "        read(\"dash replaces the amount\", T_R2RES, DUR);"
+    ],
+    [
+      "          html: '<div>«сделать понятнее» — пожелание, а не правило</div>' });",
+      "          html: \"<div>“Make it clearer” needs a testable rule</div>\" });"
+    ],
+    [
+      "        read(\"сделать понятнее — пожелание, а не правило\", T_WISH, DUR);",
+      "        read(\"“Make it clearer” needs a testable rule\", T_WISH, DUR);"
+    ],
+    [
+      "          html: '<div class=\"ttl\">Хватит ли этих сценариев?</div><div class=\"sub\">решат коллеги</div>' });",
+      "          html: \"<div class=\\\"ttl\\\">Are These Scenarios Enough?</div><div class=\\\"sub\\\">colleagues decide</div>\" });"
+    ],
+    [
+      "        read(\"Хватит ли этих сценариев?\", T_ENOUGH, DUR);",
+      "        read(\"Are these scenarios enough?\", T_ENOUGH, DUR);"
+    ],
+    [
+      "        read(\"решат коллеги\", T_COLL, DUR);",
+      "        read(\"colleagues decide\", T_COLL, DUR);"
+    ]
+  ]
+}

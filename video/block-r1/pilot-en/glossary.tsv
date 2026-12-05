@@ -1,0 +1,221 @@
+Зачем это нужно	Why this matters
+Перед этим	Before this
+Что такое SDD и OpenSpec	What are SDD and OpenSpec
+Кредитный калькулятор	Loan calculator
+Сумма	Amount
+Ставка	Rate
+Срок	Term
+мес.	mo.
+Проверьте срок	Check the term
+Платёж в месяц	Monthly payment
+прошлый расчёт	Previous result
+расчёт не выполнен	No result
+Аналитик пишет разработчику	Analyst to developer
+показывать понятную ошибку	show a clear error
+записать один раз — проверит любой	write once so anyone can test it
+записать один раз проверит любой	write once so anyone can test it
+Что считать ошибкой?	What counts as an error?
+Читатель 1	Reader 1
+Читатель 2	Reader 2
+Читатель 3	Reader 3
+показать 0	show zero
+оставить старый платёж	keep the old result
+понятное сообщение	show a clear message
+Автор запроса	Requester
+представитель кредитного отдела	Lending team representative
+Владелец решения	Decision owner
+владелец продукта	Product owner
+Состояние	Status
+согласованный учебный пример	Agreed course example
+Источник	Source
+обращение и ответы	Request and replies
+клиент принимает старый платёж за новый	The customer takes the old result for a new one
+при ошибке старый результат не показываем	Clear the previous result on error
+формулу платежа не меняем	Keep the payment formula
+срок 1,5 мес. — вместо платежа «—»	A term of 1.5 mo. shows a dash
+новое неподтверждённое — вопросом	Record unconfirmed points as questions
+у каждого ожидания — источник	Each expectation needs a source
+у каждого ожидания	Each expectation
+иначе это догадка	Otherwise it is a guess
+пять частей	Five parts
+шапка	Header
+неясно	Unclear
+спросить владельца продукта	Ask the product owner
+записать в том же замысле	Record it in the same Intent
+Шаблон спецификации	Spec template
+Цель и границы	Goal and scope
+объём	Scope
+Требования и сценарии	Requirements and scenarios
+поведение и проверка	Behavior and checks
+Проектные замечания	Design notes
+ограничения расчёта	Calculation constraints
+то, что ещё неизвестно	What is still unknown
+Условия готовности	Readiness criteria
+хватает ли данных, чтобы всё проверить	Enough information to verify
+Части замысла	Parts of an Intent
+Замысел	Intent
+Проблема	Problem
+Результат	Outcome
+Границы	Scope
+Признаки успеха	Success criteria
+Открытые вопросы	Open questions
+Своя ветка	Your own branch
+Учебный репозиторий	Course repository
+общий, для всех	Shared
+Ваша копия	Your copy
+форк — только ваш	Your own fork
+Личная ветка	Personal branch
+в вашей копии	In your copy
+main не меняем	Keep main unchanged
+как сделать копию	How to make a copy
+всё, что вы напишете	Your work
+лежит в вашей ветке	Stays on your branch
+от этой ветки начнётся «Проверяем и согласуем требования»	Use this branch to start Review and Approve Requirements
+Правило и сценарий	Rule and scenario
+ПРАВИЛА	RULES
+СЦЕНАРИИ	SCENARIOS
+Показывать понятную ошибку.	Show a clear error.
+При ошибочном вводе предыдущий результат очищается до «—», а сообщение указывает ошибочное поле.	On invalid input, clear the old result to a dash and identify the invalid field.
+проверить нельзя	Not testable
+правило проверяемо	Testable rule
+сценарий	scenario
+Успешный расчёт	Successful calculation
+ошибочный ввод	Invalid input
+Дано	Given
+месяцев	months
+месяца	months
+месяцах	months
+показан результат	Result displayed
+Когда	When
+Срок заменили на полтора месяца	Change the term to 1.5 months
+срок	Term
+Тогда	Then
+У поля срока — сообщение об ошибке	Error message by the term field
+вместо результата	In place of the result
+Обычная ставка	Standard rate
+Ежемесячный платёж	Monthly payment
+Нулевая ставка	Zero rate
+Недопустимая сумма	Invalid amount
+Ошибка суммы, результат «—», новый расчёт не выполняется	Amount error, dash as result, no new calculation
+Недопустимый срок	Invalid term
+Ошибка у поля срока: нужен положительный целый срок в месяцах	Term error: enter a positive whole number of months
+результат «—»	Dash as result
+Сначала	First
+затем срок	then change the term to
+затем ошибка у поля срока и «—» вместо результата	then a term-field error and a dash
+Сценариев	Scenarios
+Сценарий	Scenario
+Вход	Input
+Ожидаемый результат	Expected result
+Сбрасывать ли результат предыдущего расчёта после ошибки?	Should an error clear the previous result?
+В этом упражнении открытых вопросов нет.	No open questions for this exercise.
+Решённый вопрос удаляем — ответ уже записан в правило	Remove the resolved question. The rule answers it.
+Модель и вы	You and the model
+Режим вопроса	Ask mode
+модель читает файл и предлагает правки	The model reads the file and suggests edits
+сама файлы не меняет	It leaves files untouched
+файл	file
+режим вопроса	Ask mode
+Модель	Model
+результат	result
+предложение правок	Suggested edits
+Вы сверяете предложение с замыслом	Check the suggestion against the Intent
+Ошибка очищает результат до «—»	An error clears the result to a dash
+Сообщение называет поле	The message identifies the field
+Четыре прежних сценария на месте, всего пять	Four existing scenarios, five in total
+Принимаете нужное, лишнее отклоняете	Keep the edits you need
+Одобрения за людей модель не ставит	People approve the changes
+Сверка с образцом	Compare with the sample
+ваш файл	your file
+сверяем с	compare with
+учебным образцом	the course sample
+Каждое правило проверяемо	Every rule is testable
+Сценарии называют точные числа	Scenarios use exact numbers
+Способ реализации не добавлен	No implementation details
+Нет лишнего сверх части замысла про результат	Scope stays within the Intent outcome
+У всех в «Проверяем и согласуем требования» — одна исходная точка	Everyone starts from the same point in Review and Approve Requirements
+пять разделов	five sections
+правило ошибки	error rule
+пять сценариев	five scenarios
+открытых вопросов нет	no open questions
+Сохранить и отправить	Save and push
+уточнить результат при ошибке ввода	clarify the result for invalid input
+Изменений нет	No changes
+разница	diff
+Вывод git	Git output
+ваш форк	your fork
+одна ссылка на ветку	one link to the branch
+Договорённости	Agreements belong
+в спецификации, не в задаче	in the spec, outside the task
+Что дальше	What comes next
+Превратили замысел в правило и сценарий	Turned the Intent into a rule and scenario
+Сверили файл с образцом	Compared the file with the sample
+Отправили ветку	Pushed the branch
+Черновик	Draft
+Пока это ваш черновик: принятия нет	This is your draft, pending approval
+Проверяем и согласуем требования	Review and Approve Requirements
+Проверяем и согласуем	Review and approve
+запрос на слияние	merge request
+ревью	review
+одобрение	approval
+Как меняется процесс	How the process changes
+что нужно и зачем	What and why
+Спецификация	Specification
+какое поведение и как его проверить	Behavior and how to test it
+Проверка	Review
+человек решает, модель помогает	People decide, the model helps
+Вы сделаете	You will write
+один сценарий	one scenario
+На выходе	Deliverable
+в вашей ветке	in your branch
+Здесь не нужны	Out of scope
+код и OpenSpec	code and OpenSpec
+Зачем меняем процесс	Why Change the Process
+Подготовка	Preparation
+Мета-репозиторий	Meta-repository
+Требования в Git	Requirements in Git
+Изменение в OpenSpec	Change in OpenSpec
+Команда продукта	Product team
+Контекст продукта	Product context
+Практикум разработки	Development workshop
+Начинаем требования для нового продукта	Start requirements for a new product
+Описываем действующий продукт	Describe an existing product
+Шаги курса	Course steps
+Разработка	Development
+Первая версия требований в вашей ветке	First requirements on your branch
+У вас	Your outcome
+Маршрут курса	Course route
+Подготовка — если ещё не работали с Markdown, Git и SDD	Start here if Markdown, Git and SDD are new to you
+вы здесь	you are here
+Что получите	What you get
+Курс анализа	Analysis course
+нет скетча	missing sketch
+Шапка и пять частей	Header and five parts
+Пять разделов шаблона	Five sections
+Личная ветка	Personal branch
+Дано, когда, тогда	Given, when, then
+Модель предлагает, вы решаете	The model suggests, you decide
+Четыре признака образца	Four checks against the sample
+Разница, версия, ветка	Diff, revision and branch
+Личная ветка	Personal branch
+Цель	Goal
+Дальше	Next
+и OpenSpec	and OpenSpec
+и SDD	and SDD
+Часть 1	Part 1
+Часть 2	Part 2
+Часть 3	Part 3
+Часть 4	Part 4
+Часть 5	Part 5
+Часть 6	Part 6
+Часть 7	Part 7
+Шаг 1	Step 1
+Шаг 2	Step 2
+Шаг 3	Step 3
+Шаг 4	Step 4
+Шаг 5	Step 5
+Шаг 7	Step 7
+Шаг 6а	Branch 6a
+Шаг 6б	Branch 6b
+6а	6a
+6б	6b
