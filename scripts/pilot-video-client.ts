@@ -1,4 +1,9 @@
-import { parsePilotFilm, type PilotFilm, type Voice } from './pilot-video-manifest.ts';
+import {
+  defaultCourseVoice,
+  parsePilotFilm,
+  type PilotFilm,
+  type Voice,
+} from './pilot-video-manifest.ts';
 
 type Transaction = {
   time: number;
@@ -20,13 +25,42 @@ function localizeEnglishChapters(video: HTMLVideoElement): void {
   }
 }
 
-function addAudioSelector(video: HTMLVideoElement, hebrew: boolean, russian: string) {
+const AUDIO_COPY = {
+  en: {
+    label: 'Audio language',
+    en: 'English',
+    ru: 'Russian',
+    onlyRu: 'Russian audio only',
+    error: 'Could not load audio',
+  },
+  he: {
+    label: 'שפת שמע',
+    en: 'English',
+    ru: 'רוסית',
+    onlyRu: 'שמע ברוסית בלבד',
+    error: 'לא ניתן לטעון את השמע',
+  },
+  ru: {
+    label: 'Язык озвучки',
+    en: 'Английский',
+    ru: 'Русский',
+    onlyRu: 'Доступна только русская озвучка',
+    error: 'Не удалось загрузить озвучку',
+  },
+};
+
+function addAudioSelector(
+  video: HTMLVideoElement,
+  copy: (typeof AUDIO_COPY)['en'],
+  initialVoice: Voice,
+) {
   const label = document.createElement('label');
-  label.append(hebrew ? 'שפת שמע ' : 'Audio language ');
+  label.append(`${copy.label} `);
   const select = document.createElement('select');
   select.dataset.pilotAudio = '';
-  select.add(new Option('English', 'en', true, true));
-  select.add(new Option(russian, 'ru'));
+  const other = initialVoice === 'ru' ? 'en' : 'ru';
+  select.add(new Option(copy[initialVoice], initialVoice, true, true));
+  select.add(new Option(copy[other], other));
   const status = document.createElement('span');
   status.setAttribute('role', 'status');
   label.append(select, status);
@@ -34,17 +68,36 @@ function addAudioSelector(video: HTMLVideoElement, hebrew: boolean, russian: str
   return { select, status };
 }
 
-function mount(video: HTMLVideoElement, options: PilotFilm): void {
-  const hebrew = document.documentElement.lang === 'he';
-  const russian = hebrew ? 'רוסית' : 'Russian';
-  const language = hebrew ? 'he' : 'en';
+function localizedCaptionTracks(video: HTMLVideoElement, language: keyof typeof AUDIO_COPY) {
   const captions = [
     ...video.querySelectorAll<HTMLTrackElement>('track[kind="subtitles"], track[kind="captions"]'),
   ];
   for (const track of captions) {
-    if (track.srclang === 'ru') track.label = russian;
+    if (track.srclang === 'ru') track.label = AUDIO_COPY[language].ru;
+    if (language === 'ru' && track.srclang === 'en') track.label = AUDIO_COPY.ru.en;
   }
-  if (!hebrew) localizeEnglishChapters(video);
+  return captions;
+}
+
+const configuredSource = (video: HTMLVideoElement): string | undefined =>
+  video.src || video.querySelector('source')?.src;
+
+function configuredVoice(video: HTMLVideoElement, options: PilotFilm, language: string): Voice {
+  const source = configuredSource(video);
+  for (const voice of ['en', 'ru'] as const) {
+    const edition = options.editions[voice];
+    if (edition && source === new URL(edition.video, document.baseURI).href) return voice;
+  }
+  return defaultCourseVoice(language);
+}
+
+function mount(video: HTMLVideoElement, options: PilotFilm): void {
+  const [lang] = document.documentElement.lang.split('-');
+  const language = lang === 'he' || lang === 'ru' ? lang : 'en';
+  const copy = AUDIO_COPY[language];
+  const initialVoice = configuredVoice(video, options, language);
+  const captions = localizedCaptionTracks(video, language);
+  if (language === 'en') localizeEnglishChapters(video);
   function show(edition: PilotFilm['editions']['ru'], activeCaption: string): void {
     for (const track of captions) {
       const code = track.srclang;
@@ -55,23 +108,22 @@ function mount(video: HTMLVideoElement, options: PilotFilm): void {
     }
     video.poster = options.poster;
     const source = new URL(edition.video, document.baseURI).href;
-    if (configuredSource() !== source) video.src = source;
+    if (configuredSource(video) !== source) video.src = source;
   }
 
-  const configuredSource = () => video.src || video.querySelector('source')?.src;
   const english = options.editions.en;
   if (!english) {
     const available = document.createElement('p');
     available.dataset.pilotAudioAvailability = 'ru';
-    available.textContent = hebrew ? 'שמע ברוסית בלבד' : 'Russian audio only';
+    available.textContent = copy.onlyRu;
     video.before(available);
     show(options.editions.ru, language);
     return;
   }
   const editions = { en: english, ru: options.editions.ru };
-  const { select, status } = addAudioSelector(video, hebrew, russian);
+  const { select, status } = addAudioSelector(video, copy, initialVoice);
 
-  let current: Voice = 'en';
+  let current: Voice = initialVoice;
   let transaction: Transaction | undefined;
 
   video.addEventListener('loadedmetadata', () => {
@@ -100,7 +152,7 @@ function mount(video: HTMLVideoElement, options: PilotFilm): void {
       event.stopImmediatePropagation();
       transaction = { ...transaction, language: current, fallback: true };
       select.value = current;
-      status.textContent = hebrew ? ' לא ניתן לטעון את השמע' : ' Could not load audio';
+      status.textContent = ` ${copy.error}`;
       show(editions[current], transaction.caption);
     },
     true,
@@ -122,17 +174,18 @@ function mount(video: HTMLVideoElement, options: PilotFilm): void {
     show(editions[language], transaction.caption);
   });
 
-  if (configuredSource() !== new URL(english.video, document.baseURI).href) {
+  const initial = editions[initialVoice];
+  if (configuredSource(video) !== new URL(initial.video, document.baseURI).href) {
     transaction = {
       time: 0,
       rate: video.playbackRate,
       paused: true,
       caption: language,
-      language: 'en',
+      language: initialVoice,
       fallback: false,
     };
   }
-  show(english, language);
+  show(initial, language);
 }
 
 const data = (

@@ -41,7 +41,7 @@ export function localizedLandingFixture(
   video: string,
   captions: string,
   chapters: string,
-  lang: 'en' | 'he',
+  lang: 'en' | 'he' | 'ru',
 ): string {
   const tracks = CAPTION_LANGUAGES.map(
     (code) =>
@@ -64,4 +64,19 @@ export async function checkSharedFixtureFiles(
       code: 'ENOENT',
     });
   }
+}
+
+export async function checkRussianDefaultMismatch(
+  site: string,
+  run: () => { status: number | null; stderr: string },
+): Promise<void> {
+  const page = resolve(site, 'ru/index.html');
+  const original = await readFile(page, 'utf8');
+  const changed = original.replace(/(<source src="[^"]+landing-route\.)ru(\.mp4")/u, '$1en$2');
+  assert.notEqual(changed, original);
+  await writeFile(page, changed);
+  const rejected = run();
+  assert.notEqual(rejected.status, 0);
+  assert.match(rejected.stderr, /landing-route\.ru\.mp4/u);
+  await writeFile(page, original);
 }

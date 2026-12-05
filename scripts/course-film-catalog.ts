@@ -23,7 +23,7 @@ export type CourseFilm = {
   chapters?: Record<'en' | 'he', Pin>;
   guide?: VideoSpec;
 };
-export type CourseFilmLocale = 'en' | 'he';
+export type CourseFilmLocale = CaptionLanguage;
 
 export const filmAsset = (film: CourseFilm, pin: Pin): string =>
   `course-films/${film.name}/${pin.file}`;

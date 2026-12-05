@@ -4,6 +4,7 @@ import { dirname, relative, resolve } from 'node:path';
 import { build } from 'esbuild';
 
 import { CAPTION_LANGUAGES } from './caption-delivery.ts';
+import { courseFilmChapters } from './course-film-chapters.ts';
 import {
   COURSE_FILM_MEDIA,
   COURSE_FILM_VOICES,
@@ -17,7 +18,7 @@ import {
 } from './course-film-catalog.ts';
 import { mapKey } from './guide-video.ts';
 import { LANDING_VIDEO } from './landing-video.ts';
-import type { PilotFilm, Voice } from './pilot-video-manifest.ts';
+import { defaultCourseVoice, type PilotFilm, type Voice } from './pilot-video-manifest.ts';
 import { GUIDE_VIDEO_DIR, verifyVideoAsset } from './video-manifest.ts';
 
 export const COURSE_FILM_DATA = 'course-film-editions';
@@ -56,6 +57,7 @@ const setAttribute = (tag: string, name: string, value: string): string => {
 };
 
 async function configureGuide(
+  root: string,
   html: string,
   film: CourseFilm,
   locale: CourseFilmLocale,
@@ -64,23 +66,22 @@ async function configureGuide(
   const id = filmChaptersId(film.guide);
   const config = new RegExp(`(<script[^>]+id="${id}"[^>]*>)([\\s\\S]*?)(</script>)`, 'u');
   assert.match(html, config, `Missing ${locale} player for ${film.name}`);
-  const tracks = film.editions.en.captions;
-  const chapters = film.chapters
-    ? safeJson(JSON.parse(await readFile(resolve(film.source, film.chapters[locale].file), 'utf8')))
-    : undefined;
+  const voice = defaultCourseVoice(locale);
+  const tracks = film.editions[voice].captions;
+  const localized = await courseFilmChapters(root, film, locale);
   return html.replace(config, (_full, opening: string, original: string, closing: string) => {
-    let tag = setAttribute(opening, 'data-file', filmVideo(film, 'en'));
+    let tag = setAttribute(opening, 'data-file', filmVideo(film, voice));
     tag = setAttribute(tag, 'data-poster', filmAsset(film, film.poster));
     tag = setAttribute(tag, 'data-vtt', filmAsset(film, tracks[locale]));
     for (const lang of CAPTION_LANGUAGES)
       tag = setAttribute(tag, `data-vtt-${lang}`, filmAsset(film, tracks[lang]));
-    return tag + (chapters ?? original) + closing;
+    return tag + (localized === undefined ? original : safeJson(localized)) + closing;
   });
 }
 
-function configureLanding(html: string, player: PilotFilm): string {
+function configureLanding(html: string, player: PilotFilm, voice: Voice): string {
   const figure = /<figure class="hero-media">[\s\S]*?<\/figure>/u;
-  const edition = player.editions.en;
+  const edition = player.editions[voice];
   assert.ok(edition && figure.test(html), 'Missing landing player');
   return html.replace(figure, (markup) =>
     markup
@@ -97,7 +98,7 @@ function configureLanding(html: string, player: PilotFilm): string {
 export function courseFilmPages(films: readonly CourseFilm[]): Map<string, CourseFilm[]> {
   const pages = new Map<string, CourseFilm[]>();
   for (const film of films) {
-    const routes = ['en', 'he'].map(
+    const routes = CAPTION_LANGUAGES.map(
       (locale) => `${locale}/${film.guide?.page ?? LANDING_VIDEO.page}`,
     );
     if (!film.guide) routes.push(LANDING_VIDEO.page);
@@ -132,26 +133,25 @@ export async function addCourseFilmEditions(output: string, root: string): Promi
     format: 'esm',
   });
   const mapPreviews = new Map(
-    films.flatMap((film) =>
-      film.guide ? [[mapKey(film.guide), filmVideo(film, 'en')] as const] : [],
-    ),
+    films.flatMap((film) => (film.guide ? [[mapKey(film.guide), film] as const] : [])),
   );
   for (const [route, onPage] of courseFilmPages(films)) {
     const page = resolve(output, route);
-    const locale = route.startsWith('he/') ? 'he' : 'en';
+    const locale = CAPTION_LANGUAGES.find((language) => route.startsWith(`${language}/`)) ?? 'en';
+    const voice = defaultCourseVoice(locale);
     const base = courseFilmBase(page, media);
     let html = await readFile(page, 'utf8');
     for (const film of onPage) {
       html = film.guide
-        ? await configureGuide(html, film, locale)
-        : configureLanding(html, courseFilmPlayer(film, base));
+        ? await configureGuide(root, html, film, locale)
+        : configureLanding(html, courseFilmPlayer(film, base), voice);
     }
     if (route.endsWith('/guides/index.html') || route.endsWith('/guides/intent.html')) {
       html = html.replace(
         /<li data-film="([^"]+)" data-src="[^"]+"[^>]*>/gu,
         (tag, key: string) => {
-          const file = mapPreviews.get(key);
-          return file ? setAttribute(tag, 'data-src', base + file) : tag;
+          const film = mapPreviews.get(key);
+          return film ? setAttribute(tag, 'data-src', base + filmVideo(film, voice)) : tag;
         },
       );
     }
