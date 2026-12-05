@@ -24,12 +24,14 @@ const bundled = await build({
 const client = bundled.outputFiles[0]?.text;
 if (!client) throw new Error('Could not bundle the pilot player');
 
-const routes: Readonly<Record<string, string>> = {
-  '/': 'landing-route',
-  '/index.html': 'landing-route',
-  '/guides/intent.html': 'intent-overview',
-  '/guides/index.html': 'block-map',
-  '/guides/s1-git.html': 'block-r1',
+const routes: Readonly<Record<string, readonly string[]>> = {
+  '/': ['landing-route'],
+  '/index.html': ['landing-route'],
+  '/guides/intent.html': ['intent-overview'],
+  '/guides/index.html': ['block-map'],
+  '/guides/s1-git.html': ['block-r1'],
+  '/guides/p1-zachem.html': ['block-0'],
+  '/guides/p3-sdd.html': ['block-sdd', 'block-dark-factory'],
 };
 const MIME: Readonly<Record<string, string>> = {
   '.mp4': 'video/mp4',
@@ -38,10 +40,13 @@ const MIME: Readonly<Record<string, string>> = {
   '.webp': 'image/webp',
 };
 
-function record(path: string): PilotFilm | undefined {
+function filmsFor(path: string): PilotFilm[] {
   const route = /^\/(?:en|he)(\/.*)$/.exec(path)?.[1];
-  const name = route && routes[route];
-  return name ? manifest.get(name) : undefined;
+  const names = route ? (routes[route] ?? []) : [];
+  return names.flatMap((name) => {
+    const film = manifest.get(name);
+    return film ? [film] : [];
+  });
 }
 
 function rangeOf(header: string | undefined, size: number) {
@@ -104,19 +109,18 @@ async function handle(request: IncomingMessage, response: ServerResponse): Promi
     await media(siteRoot, path, request, response);
     return;
   }
-  const options = record(path);
-  if (options) {
+  const films = filmsFor(path);
+  if (films.length) {
     const file = resolveRequest(siteRoot, path);
     const page = file && (await readFile(file, 'utf8').catch(() => undefined));
     if (page) {
       let html = page;
-      if (options.chapters) {
+      for (const { chapters: override } of films) {
+        if (!override) continue;
         const locale = path.startsWith('/he/') ? 'he' : 'en';
-        const chapterFile = resolveRequest(pilotRoot, options.chapters[locale]);
+        const chapterFile = resolveRequest(pilotRoot, override[locale]);
         const chapters = chapterFile && readChapters(await readFile(chapterFile, 'utf8'));
-        const element = new RegExp(
-          `(<script [^>]*id="${options.chapters.id}"[^>]*>)[^<]*(</script>)`,
-        );
+        const element = new RegExp(`(<script [^>]*id="${override.id}"[^>]*>)[^<]*(</script>)`);
         if (!chapters || !element.test(html)) throw new Error(`Invalid pilot chapters for ${path}`);
         const json = JSON.stringify(chapters).replaceAll('<', '\\u003c');
         html = html.replace(
@@ -124,7 +128,7 @@ async function handle(request: IncomingMessage, response: ServerResponse): Promi
           (_whole, opening: string, closing: string) => opening + json + closing,
         );
       }
-      const config = JSON.stringify(options).replaceAll('<', '\\u003c');
+      const config = JSON.stringify(films).replaceAll('<', '\\u003c');
       const overlay = `<script type="application/json" id="course-film-pilot">${config}</script><script type="module" src="/__film-pilot/player.mjs"></script>`;
       response
         .writeHead(200, { 'content-type': 'text/html; charset=utf-8' })

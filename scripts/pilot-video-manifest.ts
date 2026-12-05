@@ -19,7 +19,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 const isChapters = (value: unknown): value is Chapters =>
   isRecord(value) &&
   typeof value.id === 'string' &&
-  /^guide-video-chapters-[a-z-]+$/.test(value.id) &&
+  /^guide-video-chapters(?:-[a-z0-9-]+)?$/.test(value.id) &&
   typeof value.en === 'string' &&
   typeof value.he === 'string';
 

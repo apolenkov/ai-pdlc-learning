@@ -1,4 +1,4 @@
-import { parsePilotFilm, type Voice } from './pilot-video-manifest.ts';
+import { parsePilotFilm, type PilotFilm, type Voice } from './pilot-video-manifest.ts';
 
 type Transaction = {
   time: number;
@@ -8,10 +8,6 @@ type Transaction = {
   language: Voice;
   fallback: boolean;
 };
-
-const data = document.getElementById('course-film-pilot')?.textContent;
-const value: unknown = JSON.parse(data ?? 'null');
-const options = parsePilotFilm(value);
 
 function localizeEnglishChapters(video: HTMLVideoElement): void {
   const chapters = video
@@ -24,7 +20,7 @@ function localizeEnglishChapters(video: HTMLVideoElement): void {
   }
 }
 
-function mount(video: HTMLVideoElement): void {
+function mount(video: HTMLVideoElement, options: PilotFilm): void {
   const hebrew = document.documentElement.lang === 'he';
   const russian = hebrew ? 'רוסית' : 'Russian';
   const label = document.createElement('label');
@@ -122,5 +118,12 @@ function mount(video: HTMLVideoElement): void {
   show('en', language);
 }
 
-const video = document.querySelector(options.selector);
-if (video instanceof HTMLVideoElement) mount(video);
+const data = document.getElementById('course-film-pilot')?.textContent;
+const value: unknown = JSON.parse(data ?? 'null');
+if (Array.isArray(value)) {
+  for (const film of value) {
+    const options = parsePilotFilm(film);
+    const video = document.querySelector(options.selector);
+    if (video instanceof HTMLVideoElement) mount(video, options);
+  }
+}

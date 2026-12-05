@@ -13,13 +13,21 @@ if (target === root.slice(0, -1) || target.startsWith(root)) {
 }
 const video = join(root, 'video', film);
 const pilot = join(video, 'pilot-en');
-const changes = JSON.parse(await optional(join(pilot, 'scenes.json')) ?? '{}');
 async function optional(path) {
   return readFile(path, 'utf8').catch((error) => {
     if (error.code === 'ENOENT') return undefined;
     throw error;
   });
 }
+const indexData = JSON.parse(await optional(join(pilot, 'scenes.json')) ?? '{}');
+const changes = Array.isArray(indexData)
+  ? Object.assign({}, ...await Promise.all(indexData.map(async (part) => {
+    if (typeof part !== 'string' || !/^[a-z0-9-]+\.json$/.test(part)) {
+      throw new Error(`Invalid scene parts index for ${film}`);
+    }
+    return JSON.parse(await readFile(join(pilot, 'scenes', part), 'utf8'));
+  })))
+  : indexData;
 await mkdir(target);
 const generated = new Set(['.hyperframes', 'node_modules', 'renders', 'snapshots']);
 await cp(join(video, 'film'), target, {

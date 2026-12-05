@@ -1,0 +1,194 @@
+{
+  "compositions/scene-08.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"Помощь модели\", step: 8, duration: DUR,",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"How a Model Helps\", step: 8, duration: DUR,"
+    ],
+    [
+      "        const model = node({ x: 708, w: 504, html: spark + \"<span>Модель</span>\" });",
+      "        const model = node({ x: 708, w: 504, html: spark + \"<span>Model</span>\" });"
+    ],
+    [
+      "        const src = node({ x: 96, w: 500, html: Kit.icons.file + \"<span>Источники</span>\" });",
+      "        const src = node({ x: 96, w: 500, html: Kit.icons.file + \"<span>Sources</span>\" });"
+    ],
+    [
+      "        const draft = node({ x: 1324, w: 500, html: Kit.icons.file + \"<span>Черновик</span>\" });",
+      "        const draft = node({ x: 1324, w: 500, html: Kit.icons.file + \"<span>Draft</span>\" });"
+    ],
+    [
+      "        const bad1 = mk(s1, \"\", '<span class=\"sc-chip sc-chip-bad\">может выдумать</span>');",
+      "        const bad1 = mk(s1, \"\", \"<span class=\\\"sc-chip sc-chip-bad\\\">may invent details</span>\");"
+    ],
+    [
+      "        read(\"может выдумать\", T_BAD1, T_SWAP, 0.4);",
+      "        read(\"may invent details\", T_BAD1, T_SWAP, 0.4);"
+    ],
+    [
+      "        read(\"Модель\", T_MODEL0, T_SWAP);",
+      "        read(\"Model\", T_MODEL0, T_SWAP);"
+    ],
+    [
+      "        read(\"Источники\", T_SRC, T_SWAP);",
+      "        read(\"Sources\", T_SRC, T_SWAP);"
+    ],
+    [
+      "        read(\"Черновик\", T_DRAFT, T_SWAP);",
+      "        read(\"Draft\", T_DRAFT, T_SWAP);"
+    ],
+    [
+      "        const srcCard = Kit.aside(S, { parent: s2, x: 96, y: AY, w: 720, h: AH, tail: false, title: \"Источник\",",
+      "        const srcCard = Kit.aside(S, { parent: s2, x: 96, y: AY, w: 720, h: AH, tail: false, title: \"Source\","
+    ],
+    [
+      "          html: '<div class=\"sc-q\">«При ошибке уберите старый платёж»</div>' +",
+      "          html: \"<div class=\\\"sc-q\\\">“On error, clear the old payment”</div>\" +"
+    ],
+    [
+      "                '<div class=\"sc-q2\">Показываем «—» и сообщение у неверного поля. Формулу не меняем.</div>' });",
+      "                \"<div class=\\\"sc-q2\\\">Show a dash and an error by the invalid field. Keep the formula.</div>\" });"
+    ],
+    [
+      "          html: '<div class=\"sc-head\"><span class=\"ttl\">Черновик</span><span class=\"sc-chip sc-chip-info\">например</span></div>' +",
+      "          html: \"<div class=\\\"sc-head\\\"><span class=\\\"ttl\\\">Draft</span><span class=\\\"sc-chip sc-chip-info\\\">example</span></div>\" +"
+    ],
+    [
+      "                '<div class=\"sc-line\">Добавить страховку в платёж</div>' +",
+      "                \"<div class=\\\"sc-line\\\">Add insurance to the payment</div>\" +"
+    ],
+    [
+      "                '<div class=\"sc-note\">Такого в запросе нет</div>' +",
+      "                \"<div class=\\\"sc-note\\\">The request says nothing about insurance</div>\" +"
+    ],
+    [
+      "                '<div class=\"sc-chip sc-chip-bad\">может выдумать</div>' });",
+      "                \"<div class=\\\"sc-chip sc-chip-bad\\\">may invent details</div>\" });"
+    ],
+    [
+      "        const neqL = document.createElement(\"div\"); neqL.className = \"sc-neq-l\"; neqL.textContent = \"расхождение\"; neqL.style.top = `${AY + 110 + 84 + 10}px`;",
+      "        const neqL = document.createElement(\"div\"); neqL.className = \"sc-neq-l\"; neqL.textContent = \"discrepancy\"; neqL.style.top = `${AY + 110 + 84 + 10}px`;"
+    ],
+    [
+      "          html: '<div class=\"sc-head\"><span class=\"ttl\">Человек</span><span class=\"sc-chip sc-chip-info\">Модель помогает</span></div>' +",
+      "          html: \"<div class=\\\"sc-head\\\"><span class=\\\"ttl\\\">Person</span><span class=\\\"sc-chip sc-chip-info\\\">The model helps</span></div>\" +"
+    ],
+    [
+      "                '<div class=\"sc-act\">сверяет черновик с источником</div><div class=\"sc-act sc-ok\">решает и проверяет</div>' });",
+      "                \"<div class=\\\"sc-act\\\">checks the draft against its source</div><div class=\\\"sc-act sc-ok\\\">reviews and decides</div>\" });"
+    ],
+    [
+      "        const open = Kit.aside(S, { parent: s2, x: 1104, y: BY, w: 720, h: BH, tail: false, html: '<b>?</b><span>Открытый вопрос</span>' });",
+      "        const open = Kit.aside(S, { parent: s2, x: 1104, y: BY, w: 720, h: BH, tail: false, html: \"<b>?</b><span>Open Question</span>\" });"
+    ],
+    [
+      "        read(\"Источник При ошибке уберите старый платёж Показываем — и сообщение у неверного поля. Формулу не меняем.\", T_IN, DUR, 0.7);",
+      "        read(\"Source: on error, clear the old payment and show an error by the invalid field. Keep the formula.\", T_IN, DUR, 0.7);"
+    ],
+    [
+      "        read(\"Черновик например\", T_EX, DUR, 0.4);",
+      "        read(\"Draft example\", T_EX, DUR, 0.4);"
+    ],
+    [
+      "        read(\"Добавить страховку в платёж\", T_LINE, DUR);",
+      "        read(\"Add insurance to the payment\", T_LINE, DUR);"
+    ],
+    [
+      "        read(\"Такого в запросе нет\", T_NONE, DUR);",
+      "        read(\"The request says nothing about insurance\", T_NONE, DUR);"
+    ],
+    [
+      "        read(\"может выдумать\", T_BAD, DUR);",
+      "        read(\"may invent details\", T_BAD, DUR);"
+    ],
+    [
+      "        read(\"Человек сверяет черновик с источником\", T_HUMAN, DUR);",
+      "        read(\"A person checks the draft against its source\", T_HUMAN, DUR);"
+    ],
+    [
+      "        read(\"расхождение\", T_DIFF + 0.2, DUR);",
+      "        read(\"discrepancy\", T_DIFF + 0.2, DUR);"
+    ],
+    [
+      "        read(\"Открытый вопрос\", T_OPEN, DUR);",
+      "        read(\"Open Question\", T_OPEN, DUR);"
+    ],
+    [
+      "        read(\"Модель помогает\", T_MODEL, DUR, 0.4);",
+      "        read(\"The model helps\", T_MODEL, DUR, 0.4);"
+    ],
+    [
+      "        read(\"решает и проверяет\", T_DECIDE, DUR, 0.5);",
+      "        read(\"reviews and decides\", T_DECIDE, DUR, 0.5);"
+    ],
+    [
+      "        const lastSubtitle = S.root.querySelector(\".k-sub:last-child\");",
+      ""
+    ],
+    [
+      "        S.tl.getTweensOf(lastSubtitle).find((tw) => tw.vars.autoAlpha === 0).kill();",
+      ""
+    ]
+  ],
+  "compositions/scene-09.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"Что дальше\", step: 9, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"What Comes Next\", step: 9, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const task = Kit.aside(S, { parent: s1, x: 360, y: 214, w: 1200, tail: false, title: \"Попробуйте то же на своём запросе\" });",
+      "        const task = Kit.aside(S, { parent: s1, x: 360, y: 214, w: 1200, tail: false, title: \"Try This With Your Own Request\" });"
+    ],
+    [
+      "        read(\"Попробуйте то же на своём запросе\", T_TASK, DUR, 0.5);",
+      "        read(\"Try This With Your Own Request\", T_TASK, DUR, 0.5);"
+    ],
+    [
+      "        const tile1 = Kit.aside(S, { parent: s1, x: RX1, y: TY, w: RW, h: 130, tail: false, html: Kit.icons.branch + \"Markdown и Git\" });",
+      "        const tile1 = Kit.aside(S, { parent: s1, x: RX1, y: TY, w: RW, h: 130, tail: false, html: Kit.icons.branch + \"Markdown and Git\" });"
+    ],
+    [
+      "        const tileS = mk(s1, \"k-tile sc-abs sc-route\", Kit.icons.file + \"SDD и OpenSpec\");",
+      "        const tileS = mk(s1, \"k-tile sc-abs sc-route\", Kit.icons.file + \"SDD and OpenSpec\");"
+    ],
+    [
+      "        const tile2 = mk(s1, \"k-tile sc-abs sc-route\", Kit.icons.check + \"Требования и проверка\");",
+      "        const tile2 = mk(s1, \"k-tile sc-abs sc-route\", Kit.icons.check + \"Requirements and Review\");"
+    ],
+    [
+      "        read(\"Markdown и Git\", T_T1, DUR, 0.6); read(\"SDD и OpenSpec\", T_TS, DUR, 0.6); read(\"Требования и проверка\", T_T2, DUR, 0.6);",
+      "        read(\"Markdown and Git\", T_T1, DUR, 0.6); read(\"SDD and OpenSpec\", T_TS, DUR, 0.6); read(\"Requirements and Review\", T_T2, DUR, 0.6);"
+    ],
+    [
+      "        const then = mk(s1, \"sc-abs sc-lbl\", \"затем\"); then.style.cssText = `left:${RX1 + RW + GAP / 2 - 100}px;top:${TY - 52}px;width:200px`; hid(then);",
+      "        const then = mk(s1, \"sc-abs sc-lbl\", \"then\"); then.style.cssText = `left:${RX1 + RW + GAP / 2 - 100}px;top:${TY - 52}px;width:200px`; hid(then);"
+    ],
+    [
+      "        read(\"затем\", T_THEN, DUR, 0.4);",
+      "        read(\"then\", T_THEN, DUR, 0.4);"
+    ],
+    [
+      "        const skip = mk(s1, \"sc-abs sc-skip\", '<span class=\"sc-by\">Markdown, Git и SDD знакомы — сразу к шагу 1</span>');",
+      "        const skip = mk(s1, \"sc-abs sc-skip\", \"<span class=\\\"sc-by\\\">Know Markdown, Git, and SDD? Go to Step 1.</span>\");"
+    ],
+    [
+      "        read(\"Markdown, Git и SDD знакомы — сразу к шагу 1\", T_COND, DUR, 0.4);",
+      "        read(\"Know Markdown, Git, and SDD? Go to Step 1.\", T_COND, DUR, 0.4);"
+    ],
+    [
+      "        const cat = mk(s1, \"sc-abs sc-cat\", \"полный каталог — на странице курса\"); cat.style.cssText = `left:360px;top:760px;width:1200px`; hid(cat);",
+      "        const cat = mk(s1, \"sc-abs sc-cat\", \"the course page has the full map\"); cat.style.cssText = `left:360px;top:760px;width:1200px`; hid(cat);"
+    ],
+    [
+      "        read(\"полный каталог — на странице курса\", T_CAT, DUR, 0.5);",
+      "        read(\"the course page has the full map\", T_CAT, DUR, 0.5);"
+    ],
+    [
+      "        const lastSubtitle = S.root.querySelector(\".k-sub:last-child\");",
+      ""
+    ],
+    [
+      "        S.tl.getTweensOf(lastSubtitle).find((tw) => tw.vars.autoAlpha === 0).kill();",
+      ""
+    ]
+  ]
+}

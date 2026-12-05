@@ -1,0 +1,230 @@
+{
+  "compositions/scene-0b.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"Как меняется процесс\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"How the Process Changes\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        [\"замысел\", \"проверяемые требования\", \"принятие\"].forEach((label, i) => {",
+      "        [\"intent\", \"verifiable requirements\", \"approval\"].forEach((label, i) => {"
+    ],
+    [
+      "        const A = card(CY, '<div class=\"p-line\">что нужно и зачем</div><div class=\"p-term\">в курсе — файл intent.md</div>');",
+      "        const A = card(CY, \"<div class=\\\"p-line\\\">what we need and why</div><div class=\\\"p-term\\\">In the course: intent.md</div>\");"
+    ],
+    [
+      "        read(\"что нужно и зачем\", t(\"что нужно\"), OA); read(\"в курсе — файл intent.md\", t(\"В курсе\"), OA);",
+      "        read(\"what we need and why\", t(\"что нужно\"), OA); read(\"In the course: intent.md\", t(\"В курсе\"), OA);"
+    ],
+    [
+      "        const C = card(CY, '<div class=\"p-line\">Шаблон один</div><div class=\"p-sub\">любой читает замысел одинаково</div>');",
+      "        const C = card(CY, \"<div class=\\\"p-line\\\">One Template</div><div class=\\\"p-sub\\\">shared understanding of intent</div>\");"
+    ],
+    [
+      "        read(\"любой читает замысел одинаково\", t(\"любой читает\"), OC);",
+      "        read(\"shared understanding of intent\", t(\"любой читает\"), OC);"
+    ],
+    [
+      "        const D = card(CY, '<div class=\"p-line\">единые вопросы</div><div class=\"p-sub\">помогают заметить пропуски и проверить ответы</div>');",
+      "        const D = card(CY, \"<div class=\\\"p-line\\\">Shared Questions</div><div class=\\\"p-sub\\\">spot gaps and check the answers</div>\");"
+    ],
+    [
+      "        read(\"помогают заметить пропуски и проверить ответы\", t(\"помогают\"), OD);",
+      "        read(\"spot gaps and check the answers\", t(\"помогают\"), OD);"
+    ],
+    [
+      "        const E = card(CY, '<div class=\"p-line\">Markdown</div><div class=\"p-sub\">простой текст с разметкой</div>');",
+      "        const E = card(CY, \"<div class=\\\"p-line\\\">Markdown</div><div class=\\\"p-sub\\\">plain text with formatting</div>\");"
+    ],
+    [
+      "        read(\"простой текст с разметкой\", t(\"простой текст\"), OE);",
+      "        read(\"plain text with formatting\", t(\"простой текст\"), OE);"
+    ],
+    [
+      "        const F = card(CY, '<div class=\"p-line\">Git</div><div class=\"p-sub\">хранит версии и позволяет сравнить изменения</div>');",
+      "        const F = card(CY, \"<div class=\\\"p-line\\\">Git</div><div class=\\\"p-sub\\\">keeps versions and lets you compare changes</div>\");"
+    ],
+    [
+      "        read(\"хранит версии и позволяет сравнить изменения\", t(\"хранит версии\"), OF);",
+      "        read(\"keeps versions and lets you compare changes\", t(\"хранит версии\"), OF);"
+    ],
+    [
+      "        const G = card(CY, '<div class=\"p-cap\">Требования хранятся</div><div class=\"p-line\">в репозитории</div><div class=\"p-term\">репозиторий — место хранения</div><div class=\"p-line\">связаны с кодом</div>');",
+      "        const G = card(CY, \"<div class=\\\"p-cap\\\">Requirements Live</div><div class=\\\"p-line\\\">in a repository</div><div class=\\\"p-term\\\">a place for files</div><div class=\\\"p-line\\\">linked to code</div>\");"
+    ],
+    [
+      "        read(\"репозиторий — место хранения\", t(\"месте хранения\"), OG);",
+      "        read(\"a place for files\", t(\"месте хранения\"), OG);"
+    ],
+    [
+      "        read(\"связаны с кодом\", t(\"связаны\"), OG);",
+      "        read(\"linked to code\", t(\"связаны\"), OG);"
+    ],
+    [
+      "        const H = card(CY, '<div class=\"p-cap\">Общие файлы доступны</div><div class=\"p-line\">людям и подключённой модели</div><div class=\"p-term\">программа искусственного интеллекта</div><div class=\"p-sub\">результат проверяет человек</div>');",
+      "        const H = card(CY, \"<div class=\\\"p-cap\\\">Shared Files</div><div class=\\\"p-line\\\">available to people and the model</div><div class=\\\"p-term\\\">an AI program</div><div class=\\\"p-sub\\\">human review</div>\");"
+    ],
+    [
+      "        read(\"людям и подключённой модели\", t(\"людям\"), OH);",
+      "        read(\"available to people and the model\", t(\"людям\"), OH);"
+    ],
+    [
+      "        read(\"программа искусственного интеллекта\", t(\"программе\"), OH);",
+      "        read(\"an AI program\", t(\"программе\"), OH);"
+    ],
+    [
+      "        read(\"результат проверяет человек\", t(\"результат проверяет\"), OH);",
+      "        read(\"human review\", t(\"результат проверяет\"), OH);"
+    ],
+    [
+      "        const I = card(CY, '<div class=\"p-cap\">Мы строим процесс</div><div class=\"p-sub\">с документами работают и люди, и ИИ</div><div class=\"p-fin\">документы ведём как код</div>');",
+      "        const I = card(CY, \"<div class=\\\"p-cap\\\">Our Process</div><div class=\\\"p-sub\\\">people and AI work with the same documents</div><div class=\\\"p-fin\\\">we manage documents as code</div>\");"
+    ],
+    [
+      "        read(\"с документами работают и люди, и ИИ\", t(\"с документами\"), OI);",
+      "        read(\"people and AI work with the same documents\", t(\"с документами\"), OI);"
+    ],
+    [
+      "        read(\"документы ведём как код\", t(\"Поэтому документы\"), OI);",
+      "        read(\"we manage documents as code\", t(\"Поэтому документы\"), OI);"
+    ],
+    [
+      "        const J = card(370, '<div class=\"p-compact\"><div class=\"p-cap\">Скорость</div><div class=\"p-line\">сначала медленнее — шаг назад</div><div class=\"p-sub\">потом быстрее: требования, история и контекст переиспользуются</div><div class=\"p-fin\">срочное — тоже через запрос, спецификацию дописывают сразу после</div></div>');",
+      "        const J = card(370, \"<div class=\\\"p-compact\\\"><div class=\\\"p-cap\\\">Speed</div><div class=\\\"p-line\\\">slower at first</div><div class=\\\"p-sub\\\">faster later: reuse requirements, history, and context</div><div class=\\\"p-fin\\\">log urgent changes and finish the spec right after</div></div>\");"
+    ],
+    [
+      "        read(\"сначала медленнее — шаг назад\", t(\"шаг назад\"), t(\"Потом\"));",
+      "        read(\"slower at first\", t(\"шаг назад\"), t(\"Потом\"));"
+    ],
+    [
+      "        read(\"потом быстрее: требования, история и контекст переиспользуются\", t(\"Потом\"), t(\"Даже срочное\"));",
+      "        read(\"faster later: reuse requirements, history, and context\", t(\"Потом\"), t(\"Даже срочное\"));"
+    ],
+    [
+      "        read(\"срочное — тоже через запрос, спецификацию дописывают сразу после\", t(\"Даже срочное\"), DUR);",
+      "        read(\"log urgent changes and finish the spec right after\", t(\"Даже срочное\"), DUR);"
+    ]
+  ],
+  "compositions/scene-0m.html": [
+    [
+      "        const D = {\"version\":2,\"steps\":[{\"id\":\"0\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Зачем меняем процесс\",\"label\":\"Зачем меняем процесс\",\"group\":\"prep\"},{\"id\":\"0a\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Markdown, Git, GitLab\",\"label\":\"Markdown, Git, GitLab\",\"group\":\"prep\"},{\"id\":\"sdd\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"SDD и OpenSpec\",\"label\":\"SDD и OpenSpec\",\"group\":\"prep\"},{\"id\":\"metarepo\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Мета-репозиторий\",\"label\":\"Мета-репозиторий\",\"group\":\"prep\"}],\"branches\":[],\"groups\":{\"prep\":\"Подготовка\"},\"here\":\"0\"};",
+      "        const D = {\"version\":2,\"steps\":[{\"id\":\"0\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Why Change the Process\",\"label\":\"Why Change the Process\",\"group\":\"prep\"},{\"id\":\"0a\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Markdown, Git, GitLab\",\"label\":\"Markdown, Git, GitLab\",\"group\":\"prep\"},{\"id\":\"sdd\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"SDD and OpenSpec\",\"label\":\"SDD and OpenSpec\",\"group\":\"prep\"},{\"id\":\"metarepo\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Metarepository\",\"label\":\"Metarepository\",\"group\":\"prep\"}],\"branches\":[],\"groups\":{\"prep\":\"Preparation\"},\"here\":\"0\"};"
+    ],
+    [
+      "        title.textContent = \"Маршрут подготовки\";",
+      "        title.textContent = \"Preparation Route\";"
+    ],
+    [
+      "        show(el(\"mp-prep\", \"Если ещё не работали с Markdown, Git и SDD\", { position: \"absolute\", left: \"96px\", top: \"100px\", fontSize: \"26px\", color: \"var(--k-text-2)\" }), 0.05, 0.25, 0);",
+      "        show(el(\"mp-prep\", \"New to Markdown, Git, and SDD?\", { position: \"absolute\", left: \"96px\", top: \"100px\", fontSize: \"26px\", color: \"var(--k-text-2)\" }), 0.05, 0.25, 0);"
+    ],
+    [
+      "        const pin = el(\"mp-pin\", hereBranch ? \"\" : \"вы здесь\", { left: cx(focus) - 80 + \"px\" });",
+      "        const pin = el(\"mp-pin\", hereBranch ? \"\" : \"you are here\", { left: cx(focus) - 80 + \"px\" });"
+    ],
+    [
+      "              const bp = el(\"mp-pin\", \"вы здесь\", { left: bx + 12 + \"px\", top: \"482px\", textAlign: \"left\", width: \"123px\", fontSize: \"24px\" }); show(bp, t(\"Тема\") + 0.6, 0.4, 10);",
+      "              const bp = el(\"mp-pin\", \"you are here\", { left: bx + 12 + \"px\", top: \"482px\", textAlign: \"left\", width: \"123px\", fontSize: \"24px\" }); show(bp, t(\"Тема\") + 0.6, 0.4, 10);"
+    ],
+    [
+      "text-align: center; font-size: 25px; font-weight: 600; line-height: 1.2;",
+      "text-align: center; font-size: 22px; overflow-wrap: anywhere; font-weight: 600; line-height: 1.2;"
+    ],
+    [
+      "top: 196px; width: 160px; text-align: center; font-size: 28px;",
+      "top: 188px; width: 180px; text-align: center; white-space: nowrap; font-size: 25px;"
+    ],
+    [
+      "left: cx(focus) - 80 + \"px\"",
+      "left: cx(focus) - 90 + \"px\""
+    ],
+    [
+      "top: \"482px\", textAlign: \"left\", width: \"123px\", fontSize: \"24px\"",
+      "top: \"468px\", textAlign: \"left\", width: \"175px\", fontSize: \"22px\""
+    ]
+  ],
+  "compositions/scene-10.html": [
+    [
+      "        if (DUR - S.speechEnd < 3.0 - 0.05) throw new Error(\"Хвост сцены короче 3 с\");",
+      "        if (DUR - S.speechEnd < 3.0 - 0.05) throw new Error(\"The scene needs a 3-second tail\");"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"Первый шаг\", step: null, mode: \"done\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"First Step\", step: null, mode: \"done\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "          { icon: \"file\", text: \"запрос\", at: T_REQ }, { icon: \"check\", text: \"проверяемые требования\", at: T_OK }] });",
+      "          { icon: \"file\", text: \"request\", at: T_REQ }, { icon: \"check\", text: \"verifiable requirements\", at: T_OK }] });"
+    ],
+    [
+      "        read(\"запрос\", T_REQ, DUR, 0.5); read(\"проверяемые требования\", T_OK, DUR, 0.5);",
+      "        read(\"request\", T_REQ, DUR, 0.5); read(\"verifiable requirements\", T_OK, DUR, 0.5);"
+    ],
+    [
+      "        const head = mk(s1, \"sc-abs sc-head\", \"Первый шаг\"); head.style.cssText = \"left:740px;top:410px\"; hid(head);",
+      "        const head = mk(s1, \"sc-abs sc-head\", \"First Step\"); head.style.cssText = \"left:740px;top:410px\"; hid(head);"
+    ],
+    [
+      "        const step = Kit.aside(S, { parent: s1, x: 740, y: 484, w: 1084, tail: false, text: \"возьмите готовый запрос и запишите замысел\" });",
+      "        const step = Kit.aside(S, { parent: s1, x: 740, y: 484, w: 1084, tail: false, text: \"take an existing request and record the intent\" });"
+    ],
+    [
+      "        read(\"Первый шаг\", t(\"первый шаг\") - 0.1, DUR, 0.5);",
+      "        read(\"First Step\", t(\"первый шаг\") - 0.1, DUR, 0.5);"
+    ],
+    [
+      "        read(\"возьмите готовый запрос и запишите замысел\", T_TASK, DUR, 0.5);",
+      "        read(\"take an existing request and record the intent\", T_TASK, DUR, 0.5);"
+    ],
+    [
+      "        const PARTS = [\"Проблема\", \"Результат\", \"Границы\", \"Признаки успеха\", \"Открытые вопросы\"];",
+      "        const PARTS = [\"Problem\", \"Outcome\", \"Scope\", \"Success Criteria\", \"Open Questions\"];"
+    ],
+    [
+      "        read(\"Открытые вопросы\", t(\"открытые\"), T_OUT, 0.5);",
+      "        read(\"Open Questions\", t(\"открытые\"), T_OUT, 0.5);"
+    ],
+    [
+      "        read(\"Признаки успеха\", t(\"признаки\"), T_OUT, 0.5);",
+      "        read(\"Success Criteria\", t(\"признаки\"), T_OUT, 0.5);"
+    ],
+    [
+      "          html: `<div class=\"lead\">Дальше:</div><div class=\"k-tile md\">${Kit.icons.file}Markdown</div><div class=\"and\">и</div><div class=\"k-tile git\">${Kit.icons.branch}Git</div>` });",
+      "          html: `<div class=\"lead\">Next:</div><div class=\"k-tile md\">${Kit.icons.file}Markdown</div><div class=\"and\">and</div><div class=\"k-tile git\">${Kit.icons.branch}Git</div>` });"
+    ],
+    [
+      "        read(\"Дальше: Markdown и Git\", T_OUT + 1.1, DUR, 0.5);",
+      "        read(\"Next: Markdown and Git\", T_OUT + 1.1, DUR, 0.5);"
+    ],
+    [
+      "          html: '<div class=\"lbl\">следующий ролик</div><div class=\"ttl\">Markdown, Git и совместная работа в GitLab с нуля</div>' });",
+      "          html: \"<div class=\\\"lbl\\\">Next Video</div><div class=\\\"ttl\\\">Markdown, Git, and GitLab from Scratch</div>\" });"
+    ],
+    [
+      "        read(\"Markdown, Git и совместная работа в GitLab с нуля\", T_FILM, DUR, 0.6);",
+      "        read(\"Markdown, Git, and GitLab from Scratch\", T_FILM, DUR, 0.6);"
+    ],
+    [
+      "        const lastSubtitle = S.root.querySelector(\".k-sub:last-child\");",
+      ""
+    ],
+    [
+      "        S.tl.getTweensOf(lastSubtitle).find((tw) => tw.vars.autoAlpha === 0).kill();",
+      ""
+    ]
+  ],
+  "compositions/scene-poster.html": [
+    [
+      "        el(\"p-kicker\", \"Курс анализа · Подготовка\"); el(\"p-rule\");",
+      "        el(\"p-kicker\", \"Analysis Course · Preparation\"); el(\"p-rule\");"
+    ],
+    [
+      "        el(\"p-title\", \"Зачем меняем процесс и как устроен анализ\");",
+      "        el(\"p-title\", \"Why Change the Process and How Analysis Works\");"
+    ],
+    [
+      "        const sk = el(\"p-sketch\"); sk.innerHTML = (window.SKETCHES || {})[\"intro-idea\"] || \"\"; if (!sk.innerHTML) throw new Error(\"scene-poster: нет скетча intro-idea\");",
+      "        const sk = el(\"p-sketch\"); sk.innerHTML = (window.SKETCHES || {})[\"intro-idea\"] || \"\"; if (!sk.innerHTML) throw new Error(\"scene-poster: missing intro sketch\");"
+    ]
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "compositions/scene-0m.html": [
+    [
+      "        const D = {\"version\":2,\"steps\":[{\"id\":\"0\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Зачем меняем процесс\",\"label\":\"Зачем меняем процесс\",\"group\":\"prep\"},{\"id\":\"0a\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Markdown, Git, GitLab\",\"label\":\"Markdown, Git, GitLab\",\"group\":\"prep\"},{\"id\":\"sdd\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"SDD и OpenSpec\",\"label\":\"SDD и OpenSpec\",\"group\":\"prep\"},{\"id\":\"metarepo\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Мета-репозиторий\",\"label\":\"Мета-репозиторий\",\"group\":\"prep\"},{\"id\":\"1\",\"num\":\"1\",\"code\":\"Шаг 1\",\"title\":\"Требования в Git\",\"label\":\"Требования в Git\",\"group\":\"practice\"},{\"id\":\"2\",\"num\":\"2\",\"code\":\"Шаг 2\",\"title\":\"Проверяем и согласуем\",\"label\":\"Проверяем и согласуем\",\"group\":\"practice\"},{\"id\":\"3\",\"num\":\"3\",\"code\":\"Шаг 3\",\"title\":\"Изменение в OpenSpec\",\"label\":\"Изменение в OpenSpec\",\"group\":\"practice\"},{\"id\":\"4-team\",\"num\":\"4\",\"code\":\"Шаг 4\",\"title\":\"Команда продукта\",\"label\":\"Команда продукта\",\"group\":\"practice\"},{\"id\":\"3-star\",\"num\":\"5\",\"code\":\"Шаг 5\",\"title\":\"Контекст продукта\",\"label\":\"Контекст продукта\",\"group\":\"practice\"},{\"id\":\"delivery\",\"num\":\"7\",\"code\":\"Шаг 7\",\"title\":\"Практикум разработки\",\"label\":\"Практикум разработки\",\"group\":\"after\"}],\"branches\":[{\"id\":\"dark\",\"num\":\"\",\"code\":\"Дополнение к подготовке\",\"title\":\"Перспектива: фабрика\",\"label\":\"Перспектива: фабрика\",\"group\":\"prep\",\"parent\":\"sdd\",\"extra\":true}],\"groups\":{\"prep\":\"Подготовка\",\"practice\":\"Шаги курса\",\"after\":\"Разработка\"},\"here\":\"dark\",\"goal\":\"Куда ведёт процесс: петля самоулучшения, где проверка остаётся за людьми.\",\"goalAnchor\":\"Вы\"};",
+      "        const D = {\"version\":2,\"steps\":[{\"id\":\"0\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Why Change the Process\",\"label\":\"Why Change the Process\",\"group\":\"prep\"},{\"id\":\"0a\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Markdown, Git, GitLab\",\"label\":\"Markdown, Git, GitLab\",\"group\":\"prep\"},{\"id\":\"sdd\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"SDD and OpenSpec\",\"label\":\"SDD and OpenSpec\",\"group\":\"prep\"},{\"id\":\"metarepo\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Metarepository\",\"label\":\"Metarepository\",\"group\":\"prep\"},{\"id\":\"1\",\"num\":\"1\",\"code\":\"Step 1\",\"title\":\"Requirements in Git\",\"label\":\"Requirements in Git\",\"group\":\"practice\"},{\"id\":\"2\",\"num\":\"2\",\"code\":\"Step 2\",\"title\":\"Review and Agree\",\"label\":\"Review and Agree\",\"group\":\"practice\"},{\"id\":\"3\",\"num\":\"3\",\"code\":\"Step 3\",\"title\":\"Change with OpenSpec\",\"label\":\"Change with OpenSpec\",\"group\":\"practice\"},{\"id\":\"4-team\",\"num\":\"4\",\"code\":\"Step 4\",\"title\":\"Product Team\",\"label\":\"Product Team\",\"group\":\"practice\"},{\"id\":\"3-star\",\"num\":\"5\",\"code\":\"Step 5\",\"title\":\"Product Context\",\"label\":\"Product Context\",\"group\":\"practice\"},{\"id\":\"delivery\",\"num\":\"7\",\"code\":\"Step 7\",\"title\":\"Development Workshop\",\"label\":\"Development Workshop\",\"group\":\"after\"}],\"branches\":[{\"id\":\"dark\",\"num\":\"\",\"code\":\"Optional Preparation\",\"title\":\"The Dark Factory\",\"label\":\"The Dark Factory\",\"group\":\"prep\",\"parent\":\"sdd\",\"extra\":true}],\"groups\":{\"prep\":\"Preparation\",\"practice\":\"Course Steps\",\"after\":\"Development\"},\"here\":\"dark\",\"goal\":\"A self-improvement loop with people in charge of review\",\"goalAnchor\":\"Вы\"};"
+    ],
+    [
+      "        title.textContent = \"Маршрут курса\";",
+      "        title.textContent = \"Course Route\";"
+    ],
+    [
+      "          show(el(\"mp-grp\", g === \"prep\" ? \"Подготовка\" : (D.groups[g] ?? g), { left: mid - w / 2 + \"px\", width: w + \"px\" }), 0.05, 0.25);",
+      "          show(el(\"mp-grp\", g === \"prep\" ? \"Preparation\" : (D.groups[g] ?? g), { left: mid - w / 2 + \"px\", width: w + \"px\" }), 0.05, 0.25);"
+    ],
+    [
+      "        show(el(\"mp-prep\", \"Подготовка — если ещё не работали с Markdown, Git и SDD\", { position: \"absolute\", left: \"96px\", top: \"100px\", fontSize: \"26px\", color: \"var(--k-text-2)\" }), 0.05, 0.25, 0);",
+      "        show(el(\"mp-prep\", \"Preparation for learners new to Markdown, Git, and SDD\", { position: \"absolute\", left: \"96px\", top: \"100px\", fontSize: \"26px\", color: \"var(--k-text-2)\" }), 0.05, 0.25, 0);"
+    ],
+    [
+      "        const pin = el(\"mp-pin\", hereBranch ? \"\" : \"вы здесь\", { left: cx(focus) - 80 + \"px\" });",
+      "        const pin = el(\"mp-pin\", hereBranch ? \"\" : \"you are here\", { left: cx(focus) - 80 + \"px\" });"
+    ],
+    [
+      "              const bp = el(\"mp-pin\", \"вы здесь\", { left: bx + 12 + \"px\", top: \"482px\", textAlign: \"left\", width: \"123px\", fontSize: \"24px\" }); show(bp, t(\"Тема\") + 0.6, 0.4, 10);",
+      "              const bp = el(\"mp-pin\", \"you are here\", { left: bx + 12 + \"px\", top: \"482px\", textAlign: \"left\", width: \"123px\", fontSize: \"24px\" }); show(bp, t(\"Тема\") + 0.6, 0.4, 10);"
+    ],
+    [
+      "        show(el(\"mp-goal\", \"<b>Что получите:</b> \" + D.goal, D.goal.length > 62 ? { fontSize: \"30px\" } : {}), t(D.goalAnchor), 0.5, 0);   // без сдвига: строка не заходит в зону субтитров во время появления",
+      "        show(el(\"mp-goal\", \"<b>You’ll Learn:</b> \" + D.goal, D.goal.length > 62 ? { fontSize: \"30px\" } : {}), t(D.goalAnchor), 0.5, 0);   // без сдвига: строка не заходит в зону субтитров во время появления"
+    ],
+    [
+      "text-align: center; font-size: 25px; font-weight: 600; line-height: 1.2;",
+      "text-align: center; font-size: 22px; overflow-wrap: anywhere; font-weight: 600; line-height: 1.2;"
+    ],
+    [
+      "top: 196px; width: 160px; text-align: center; font-size: 28px;",
+      "top: 188px; width: 180px; text-align: center; white-space: nowrap; font-size: 25px;"
+    ],
+    [
+      "left: cx(focus) - 80 + \"px\"",
+      "left: cx(focus) - 90 + \"px\""
+    ],
+    [
+      "top: \"482px\", textAlign: \"left\", width: \"123px\", fontSize: \"24px\"",
+      "top: \"468px\", textAlign: \"left\", width: \"175px\", fontSize: \"22px\""
+    ]
+  ],
+  "compositions/scene-poster.html": [
+    [
+      "        el(\"p-kicker\", \"Курс анализа · Подготовка\"); el(\"p-rule\");",
+      "        el(\"p-kicker\", \"Analysis Course · Preparation\"); el(\"p-rule\");"
+    ],
+    [
+      "        el(\"p-title\", \"Перспектива: фабрика\");",
+      "        el(\"p-title\", \"The Dark Factory\");"
+    ],
+    [
+      "        const sk = el(\"p-sketch\"); sk.innerHTML = (window.SKETCHES || {})[\"factory\"] || \"\"; if (!sk.innerHTML) throw new Error(\"scene-poster: нет скетча factory\");",
+      "        const sk = el(\"p-sketch\"); sk.innerHTML = (window.SKETCHES || {})[\"factory\"] || \"\"; if (!sk.innerHTML) throw new Error(\"scene-poster: missing factory sketch\");"
+    ]
+  ],
+  "kit/kit.js": [
+    [
+      "${total} частей",
+      "${total} Parts"
+    ],
+    [
+      "<b>Готово</b>",
+      "<b>Complete</b>"
+    ],
+    [
+      "Часть ${n} ·",
+      "Part ${n}"
+    ],
+    [
+      "Часть ${p.n}",
+      "Part ${p.n}"
+    ]
+  ],
+  "index.html": [
+    [
+      "{\"0m\":{\"n\":\"0m\",\"duration\":11.1,\"chapter\":\"Зачем это нужно\",\"step\":null,\"title\":\"Карта маршрута\",\"audio\":\"assets/vo/scene-0m.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":9.56},\"00\":{\"n\":0,\"duration\":19.3,\"chapter\":\"Зачем это нужно\",\"step\":null,\"title\":\"Крючок\",\"audio\":\"assets/vo/scene-0.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":17.68},\"01\":{\"n\":1,\"duration\":22.9,\"chapter\":\"Что такое фабрика\",\"step\":1,\"title\":\"Что такое фабрика\",\"audio\":\"assets/vo/scene-1.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":21.39},\"02\":{\"n\":2,\"duration\":23.4,\"chapter\":\"Откуда берётся работа\",\"step\":2,\"title\":\"Откуда берётся работа\",\"audio\":\"assets/vo/scene-2.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":21.84},\"03\":{\"n\":3,\"duration\":17.5,\"chapter\":\"Ночь: работают агенты\",\"step\":3,\"title\":\"Ночь: работают агенты\",\"audio\":\"assets/vo/scene-3.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":15.83},\"04\":{\"n\":4,\"duration\":22.1,\"chapter\":\"Утро: решают люди\",\"step\":4,\"title\":\"Утро: решают люди\",\"audio\":\"assets/vo/scene-4.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":20.49},\"05\":{\"n\":5,\"duration\":12.3,\"chapter\":\"Петля самоулучшения\",\"step\":5,\"title\":\"Петля самоулучшения\",\"audio\":\"assets/vo/scene-5.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":10.62},\"06\":{\"n\":6,\"duration\":15.6,\"chapter\":\"Честно о нагрузке\",\"step\":6,\"title\":\"Честно о нагрузке\",\"audio\":\"assets/vo/scene-6.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":13.92},\"07\":{\"n\":7,\"duration\":30.1,\"chapter\":\"Люди остаются\",\"step\":7,\"title\":\"Люди остаются\",\"audio\":\"assets/vo/scene-7.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":25.13}}",
+      "{\"0m\":{\"n\":\"0m\",\"duration\":11.1,\"chapter\":\"Why It Matters\",\"step\":null,\"title\":\"Course Route\",\"audio\":\"assets/vo/scene-0m.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":9.56},\"00\":{\"n\":0,\"duration\":19.3,\"chapter\":\"Why It Matters\",\"step\":null,\"title\":\"Why It Matters\",\"audio\":\"assets/vo/scene-0.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":17.68},\"01\":{\"n\":1,\"duration\":22.9,\"chapter\":\"What Is a Dark Factory?\",\"step\":1,\"title\":\"What Is a Dark Factory?\",\"audio\":\"assets/vo/scene-1.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":21.39},\"02\":{\"n\":2,\"duration\":23.4,\"chapter\":\"Where Work Comes From\",\"step\":2,\"title\":\"Where Work Comes From\",\"audio\":\"assets/vo/scene-2.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":21.84},\"03\":{\"n\":3,\"duration\":17.5,\"chapter\":\"Agents Work Overnight\",\"step\":3,\"title\":\"Agents Work Overnight\",\"audio\":\"assets/vo/scene-3.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":15.83},\"04\":{\"n\":4,\"duration\":22.1,\"chapter\":\"People Decide in the Morning\",\"step\":4,\"title\":\"People Decide in the Morning\",\"audio\":\"assets/vo/scene-4.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":20.49},\"05\":{\"n\":5,\"duration\":12.3,\"chapter\":\"Self-Improvement Loop\",\"step\":5,\"title\":\"Self-Improvement Loop\",\"audio\":\"assets/vo/scene-5.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":10.62},\"06\":{\"n\":6,\"duration\":15.6,\"chapter\":\"Review Workload\",\"step\":6,\"title\":\"Review Workload\",\"audio\":\"assets/vo/scene-6.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":13.92},\"07\":{\"n\":7,\"duration\":30.1,\"chapter\":\"People Stay Involved\",\"step\":7,\"title\":\"People Stay Involved\",\"audio\":\"assets/vo/scene-7.mp3\",\"header\":{\"mode\":\"parts\",\"total\":7},\"audioDuration\":25.13}}"
+    ]
+  ]
+}

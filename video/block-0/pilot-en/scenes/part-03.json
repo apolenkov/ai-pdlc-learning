@@ -1,0 +1,248 @@
+{
+  "compositions/scene-05.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"Проверяем\", step: 5, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"Review the Requirements\", step: 5, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const rAuthor = role(215, 576, 130, \"автор\", T_AUTHOR);",
+      "        const rAuthor = role(215, 576, 130, \"author\", T_AUTHOR);"
+    ],
+    [
+      "        const rLead = role(64, 630, 520, \"<b>техлид</b> — ведущий разработчик команды\", T_LEAD);",
+      "        const rLead = role(64, 630, 520, \"<b>Tech lead</b> — the team’s lead developer\", T_LEAD);"
+    ],
+    [
+      "        const rAn = role(64, 762, 520, \"другой аналитик\", T_AN);",
+      "        const rAn = role(64, 762, 520, \"another analyst\", T_AN);"
+    ],
+    [
+      "        read(\"автор\", T_AUTHOR, DUR, 0.5);",
+      "        read(\"author\", T_AUTHOR, DUR, 0.5);"
+    ],
+    [
+      "        read(\"техлид — ведущий разработчик команды\", T_LEAD, DUR, 0.5);",
+      "        read(\"Tech lead: the team’s lead developer\", T_LEAD, DUR, 0.5);"
+    ],
+    [
+      "        read(\"другой аналитик\", T_AN, DUR, 0.5);",
+      "        read(\"another analyst\", T_AN, DUR, 0.5);"
+    ],
+    [
+      "          html: '<div class=\"sc-doc-ttl\">Требования</div><div class=\"sc-rows\"></div>' });",
+      "          html: \"<div class=\\\"sc-doc-ttl\\\">Requirements</div><div class=\\\"sc-rows\\\"></div>\" });"
+    ],
+    [
+      "        const slot = mk(rows, \"sc-row sc-slot\", '<span class=\"sc-n\">5</span><span class=\"sc-t\">старое число исчезает и не выдаёт себя за результат новой попытки</span>');",
+      "        const slot = mk(rows, \"sc-row sc-slot\", \"<span class=\\\"sc-n\\\">5</span><span class=\\\"sc-t\\\">Clear the old amount so it cannot look like a new result</span>\");"
+    ],
+    [
+      "        read(\"старое число исчезает и не выдаёт себя за результат новой попытки\", T_OLD, DUR, 0.5);",
+      "        read(\"Clear the old amount so it cannot look like a new result\", T_OLD, DUR, 0.5);"
+    ],
+    [
+      "        const term = mk(s1, \"sc-abs sc-term\", \"ревью\"); term.style.cssText = \"left:560px;top:352px;width:216px\"; hid(term);",
+      "        const term = mk(s1, \"sc-abs sc-term\", \"review\"); term.style.cssText = \"left:560px;top:352px;width:216px\"; hid(term);"
+    ],
+    [
+      "        read(\"ревью\", T_REVIEW, DUR, 0.5);",
+      "        read(\"review\", T_REVIEW, DUR, 0.5);"
+    ],
+    [
+      "        const find = mk(s1, \"k-card sc-abs sc-find\", \"находит то, что автор не видит\"); find.style.cssText = `left:${DX}px;top:700px;width:640px`; hid(find);",
+      "        const find = mk(s1, \"k-card sc-abs sc-find\", \"spots what the author missed\"); find.style.cssText = `left:${DX}px;top:700px;width:640px`; hid(find);"
+    ],
+    [
+      "        read(\"находит то, что автор не видит\", T_FIND, T_DRAFT - 0.3, 0.4);",
+      "        read(\"spots what the author missed\", T_FIND, T_DRAFT - 0.3, 0.4);"
+    ],
+    [
+      "          html: '<div class=\"sc-q\">После успешного расчёта ввести неверный срок?</div>' });",
+      "          html: \"<div class=\\\"sc-q\\\">What if the term becomes invalid after a successful calculation?</div>\" });"
+    ],
+    [
+      "        read(\"После успешного расчёта ввести неверный срок?\", T_Q, T_DOC - 0.2, 0.6);",
+      "        read(\"What if the term becomes invalid after a successful calculation?\", T_Q, T_DOC - 0.2, 0.6);"
+    ],
+    [
+      "        const tag = mk(s1, \"sc-abs sc-tag\", \"замечание\"); tag.style.cssText = `left:${DX + DW - 240}px;top:686px`; hid(tag);",
+      "        const tag = mk(s1, \"sc-abs sc-tag\", \"comment\"); tag.style.cssText = `left:${DX + DW - 240}px;top:686px`; hid(tag);"
+    ],
+    [
+      "        chip(DX, 250, \"\", \"в документ\", T_DOC);",
+      "        chip(DX, 250, \"\", \"in the document\", T_DOC);"
+    ],
+    [
+      "        chip(DX + 280, 290, \"sc-chip-no\", \"в переписке\", T_CHAT);",
+      "        chip(DX + 280, 290, \"sc-chip-no\", \"in chat\", T_CHAT);"
+    ],
+    [
+      "        chip(DX + 600, 360, \"\", \"можно одобрять\", T_OK);",
+      "        chip(DX + 600, 360, \"\", \"ready to approve\", T_OK);"
+    ],
+    [
+      "        read(\"в документ\", T_DOC, DUR, 0.5); read(\"в переписке\", T_CHAT, DUR, 0.5); read(\"можно одобрять\", T_OK, DUR, 0.5);",
+      "        read(\"in the document\", T_DOC, DUR, 0.5); read(\"in chat\", T_CHAT, DUR, 0.5); read(\"ready to approve\", T_OK, DUR, 0.5);"
+    ],
+    [
+      "        const lastSubtitle = S.root.querySelector(\".k-sub:last-child\");",
+      ""
+    ],
+    [
+      "        S.tl.getTweensOf(lastSubtitle).find((tw) => tw.vars.autoAlpha === 0).kill();",
+      ""
+    ]
+  ],
+  "compositions/scene-06.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"Одобряем и передаём\", step: 6, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"Approve and Hand Over\", step: 6, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "          html: '<div class=\"sc-res\"><span class=\"sc-ver-t\">Версия требований</span><span class=\"sc-ver-s\">одобряет владелец продукта</span><span class=\"sc-marks\"><i class=\"sc-mark\"><b></b></i></span></div>' });",
+      "          html: \"<div class=\\\"sc-res\\\"><span class=\\\"sc-ver-t\\\">Requirements Version</span><span class=\\\"sc-ver-s\\\">product owner approves</span><span class=\\\"sc-marks\\\"><i class=\\\"sc-mark\\\"><b></b></i></span></div>\" });"
+    ],
+    [
+      "        read(\"одобряет владелец продукта\", t(\"одобряет\"), t(\"Порядок\"), 0.4);",
+      "        read(\"product owner approves\", t(\"одобряет\"), t(\"Порядок\"), 0.4);"
+    ],
+    [
+      "        read(\"Версия требований\", T_VER, t(\"Порядок\"), 0.6);",
+      "        read(\"requirements version\", T_VER, t(\"Порядок\"), 0.6);"
+    ],
+    [
+      "          { title: \"Владелец продукта\", at: t(\"владелец продукта\"), act: \"сверяет с замыслом\", actAt: t(\"сверяет\"),",
+      "          { title: \"Product Owner\", at: t(\"владелец продукта\"), act: \"checks against the intent\", actAt: t(\"сверяет\"),"
+    ],
+    [
+      "            quote: \"«это то, что я просил»\", quoteAt: t(\"это то\"), tick: t(\"просил\") + 0.45 },",
+      "            quote: \"“This is what I asked for”\", quoteAt: t(\"это то\"), tick: t(\"просил\") + 0.45 },"
+    ],
+    [
+      "          { title: \"Аналитик\", at: t(\"Аналитик\"), act: \"отвечает за смысл и полноту\", actAt: t(\"отвечает\"), note: \"комментирует\", noteAt: t(\"полноту\") + 0.45 },",
+      "          { title: \"Analyst\", at: t(\"Аналитик\"), act: \"owns meaning and completeness\", actAt: t(\"отвечает\"), note: \"comments\", noteAt: t(\"полноту\") + 0.45 },"
+    ],
+    [
+      "          { title: \"Техлид\", at: t(\"Техлид\"), act: \"оценивает, можно ли это сделать\", actAt: t(\"оценивает\"), note: \"комментирует\", noteAt: t(\"сделать\") + 0.45 },",
+      "          { title: \"Tech Lead\", at: t(\"Техлид\"), act: \"checks whether it can be built\", actAt: t(\"оценивает\"), note: \"comments\", noteAt: t(\"сделать\") + 0.45 },"
+    ],
+    [
+      "          { title: \"Архитектор\", at: t(\"Архитектора\"), act: \"если затронуты:\", actAt: t(\"если затронуты\"), opt: true,",
+      "          { title: \"Architect\", at: t(\"Архитектора\"), act: \"if the change affects:\", actAt: t(\"если затронуты\"), opt: true,"
+    ],
+    [
+      "            items: [[\"данные\", t(\"данные\")], [\"интеграции\", t(\"интеграции\")], [\"безопасность\", t(\"безопасность\")], [\"производительность\", t(\"производительность\")]] },",
+      "            items: [[\"data\", t(\"данные\")], [\"integrations\", t(\"интеграции\")], [\"security\", t(\"безопасность\")], [\"performance\", t(\"производительность\")]] },"
+    ],
+    [
+      "        const order = Kit.aside(S, { parent: s1, x: 1120, y: 660, w: 704, tail: false, text: \"Порядок одобрения определяет команда\" });",
+      "        const order = Kit.aside(S, { parent: s1, x: 1120, y: 660, w: 704, tail: false, text: \"The team sets the approval process\" });"
+    ],
+    [
+      "        read(\"Порядок одобрения определяет команда\", t(\"Порядок\"), DUR, 0.6);",
+      "        read(\"The team sets the approval process\", t(\"Порядок\"), DUR, 0.6);"
+    ],
+    [
+      "          html: '<div class=\"sc-res\"><span class=\"sc-res-t\">Принятая версия</span><span class=\"sc-chip sc-chip-link\">ссылка</span><span class=\"sc-chip sc-chip-open\">открытые вопросы</span></div><div class=\"sc-res-sub\">результат этапа анализа</div>' });",
+      "          html: \"<div class=\\\"sc-res\\\"><span class=\\\"sc-res-t\\\">Approved Version</span><span class=\\\"sc-chip sc-chip-link\\\">link</span><span class=\\\"sc-chip sc-chip-open\\\">open questions</span></div><div class=\\\"sc-res-sub\\\">analysis deliverable</div>\" });"
+    ],
+    [
+      "        read(\"Принятая версия\", T_RES, DUR, 0.6);",
+      "        read(\"approved version\", T_RES, DUR, 0.6);"
+    ],
+    [
+      "        read(\"результат этапа анализа\", t(\"результат\"), DUR, 0.45);",
+      "        read(\"analysis deliverable\", t(\"результат\"), DUR, 0.45);"
+    ],
+    [
+      "        read(\"ссылка\", t(\"по ссылке\"), DUR, 0.45);",
+      "        read(\"link\", t(\"по ссылке\"), DUR, 0.45);"
+    ],
+    [
+      "        read(\"открытые вопросы\", t(\"открытыми вопросами\"), DUR, 0.45);",
+      "        read(\"open questions\", t(\"открытыми вопросами\"), DUR, 0.45);"
+    ],
+    [
+      "        const lastSubtitle = S.root.querySelector(\".k-sub:last-child\");",
+      ""
+    ],
+    [
+      "        S.tl.getTweensOf(lastSubtitle).find((tw) => tw.vars.autoAlpha === 0).kill();",
+      ""
+    ]
+  ],
+  "compositions/scene-07.html": [
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"Версии и источники\", step: 7, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"Versions and Sources\", step: 7, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        const head = (caps) => `<div class=\"sc-ver-h\">${Kit.icons.file}<div class=\"sc-cap\">${caps}</div><span class=\"sc-ex\">пример</span></div>`;",
+      "        const head = (caps) => `<div class=\"sc-ver-h\">${Kit.icons.file}<div class=\"sc-cap\">${caps}</div><span class=\"sc-ex\">example</span></div>`;"
+    ],
+    [
+      "        const md = (extra) => `<div class=\"sc-md\"><span class=\"h\">## Границы</span>\\n- Меняется только выгрузка\\n  в продукте A.\\n- Продукт B не затронут.${extra || \"\"}</div>`;",
+      "        const md = (extra) => `<div class=\"sc-md\"><span class=\"h\">## Scope</span>\\n- Only Product A’s export\\n  changes.\\n- Product B stays as is.${extra || \"\"}</div>`;"
+    ],
+    [
+      "          html: head(\"<span class='a'>принятая версия</span><span class='b'>версия 1</span>\") + md() + '<div class=\"sc-old\">в истории</div>' });",
+      "          html: head(\"<span class='a'>approved version</span><span class='b'>version 1</span>\") + md() + \"<div class=\\\"sc-old\\\">in history</div>\" });"
+    ],
+    [
+      "        read(\"принятая версия\", 2, T_V1, 0.4);",
+      "        read(\"approved version\", 2, T_V1, 0.4);"
+    ],
+    [
+      "        read(\"версия 1\", T_V1 + 0.1, DUR, 0.4);",
+      "        read(\"version 1\", T_V1 + 0.1, DUR, 0.4);"
+    ],
+    [
+      "        read(\"в истории\", T_HIST, DUR, 0.45);",
+      "        read(\"in history\", T_HIST, DUR, 0.45);"
+    ],
+    [
+      "          html: '<div class=\"ttl\">запоминает все версии файла</div><div class=\"sub\">видно, что изменилось и почему</div>' });",
+      "          html: \"<div class=\\\"ttl\\\">Keeps every version</div><div class=\\\"sub\\\">see what changed and why</div>\" });"
+    ],
+    [
+      "        read(\"запоминает все версии файла\", T_KEEP, DUR, 0.6);",
+      "        read(\"keeps every file version\", T_KEEP, DUR, 0.6);"
+    ],
+    [
+      "        read(\"видно, что изменилось и почему\", T_WHY, DUR, 0.45);",
+      "        read(\"see what changed and why\", T_WHY, DUR, 0.45);"
+    ],
+    [
+      "          html: head(\"версия 2\") + md('<span class=\"add\">- Пустой результат\\n  выгружается файлом\\n  только с заголовками\\n  столбцов</span>') });",
+      "          html: head(\"version 2\") + md(\"<span class=\\\"add\\\">- If empty, export a file\\n  with column headers only.</span>\") });"
+    ],
+    [
+      "        read(\"версия 2\", T_V2, DUR, 0.6);",
+      "        read(\"version 2\", T_V2, DUR, 0.6);"
+    ],
+    [
+      "          html: '<div class=\"ttl\">Задача</div><div class=\"sc-li\">статус</div><div class=\"sc-li\">обсуждение</div>' });",
+      "          html: \"<div class=\\\"ttl\\\">Task</div><div class=\\\"sc-li\\\">status</div><div class=\\\"sc-li\\\">discussion</div>\" });"
+    ],
+    [
+      "        read(\"Задача\", T_TASK, DUR, 0.6); read(\"статус\", T_STATUS, DUR, 0.45); read(\"обсуждение\", T_DISC, DUR, 0.45);",
+      "        read(\"Task\", T_TASK, DUR, 0.6); read(\"status\", T_STATUS, DUR, 0.45); read(\"discussion\", T_DISC, DUR, 0.45);"
+    ],
+    [
+      "        const lblL = mk(s1, \"sc-abs sc-lbl\", \"ссылка\");",
+      "        const lblL = mk(s1, \"sc-abs sc-lbl\", \"link\");"
+    ],
+    [
+      "        read(\"ссылка\", T_LINK, DUR, 0.45);",
+      "        read(\"link\", T_LINK, DUR, 0.45);"
+    ],
+    [
+      "        const lastSubtitle = S.root.querySelector(\".k-sub:last-child\");",
+      ""
+    ],
+    [
+      "        S.tl.getTweensOf(lastSubtitle).find((tw) => tw.vars.autoAlpha === 0).kill();",
+      ""
+    ]
+  ]
+}

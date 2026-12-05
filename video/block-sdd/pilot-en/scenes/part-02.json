@@ -1,0 +1,240 @@
+{
+  "compositions/scene-05.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Куда мы идём\", step: 5, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Where We’re Heading\", step: 5, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        tile(r1, t(\"несколько\"), \"Сервис A\", \"код и тесты\", OUT1);",
+      "        tile(r1, t(\"несколько\"), \"Service A\", \"code and tests\", OUT1);"
+    ],
+    [
+      "        tile(r1, t(\"несколько\") + 0.4, \"Сервис B\", \"код и тесты\", OUT1);",
+      "        tile(r1, t(\"несколько\") + 0.4, \"Service B\", \"code and tests\", OUT1);"
+    ],
+    [
+      "        tile(r1, t(\"несколько\") + 0.8, \"Сервис C\", \"код и тесты\", OUT1);",
+      "        tile(r1, t(\"несколько\") + 0.8, \"Service C\", \"code and tests\", OUT1);"
+    ],
+    [
+      "        line(\"pr-sub\", \"Ручной поиск контекста — потеря времени\", s1, t(\"вручную\"), OUT1).style.top = \"420px\";",
+      "        line(\"pr-sub\", \"Searching for context by hand costs time\", s1, t(\"вручную\"), OUT1).style.top = \"420px\";"
+    ],
+    [
+      "        const meta = Kit.aside(S, { parent: s1, x: 96, y: 500, w: 1728, tail: false, html: '<div class=\"pr-t\">Метарепозиторий <span>— одна точка входа</span></div><div class=\"pr-chips\"></div>' });",
+      "        const meta = Kit.aside(S, { parent: s1, x: 96, y: 500, w: 1728, tail: false, html: \"<div class=\\\"pr-t\\\">Metarepository <span>— a single entry point</span></div><div class=\\\"pr-chips\\\"></div>\" });"
+    ],
+    [
+      "        read(\"Метарепозиторий — одна точка входа\", t(\"Поэтому\"), OUT1);",
+      "        read(\"Metarepository — a single entry point\", t(\"Поэтому\"), OUT1);"
+    ],
+    [
+      "        [[\"граница продукта\", \"границей\"], [\"язык\", \"языком\"], [\"правила\", \"правилами\"], [\"закреплённые версии сервисов\", \"закреплёнными\"]].forEach(([txt, w]) => {",
+      "        [[\"product boundary\", \"границей\"], [\"language\", \"языком\"], [\"rules\", \"правилами\"], [\"pinned service versions\", \"закреплёнными\"]].forEach(([txt, w]) => {"
+    ],
+    [
+      "        div(\"pr-title\", \"Как внедряем\", s2);",
+      "        div(\"pr-title\", \"Adoption\", s2);"
+    ],
+    [
+      "        tile(r2, t(\"учебном примере\"), \"Учебный пример\", \"подтверждаем подход\", DUR);",
+      "        tile(r2, t(\"учебном примере\"), \"Training Example\", \"validate the approach\", DUR);"
+    ],
+    [
+      "        tile(r2, t(\"одном реальном\"), \"Один продукт\", \"проверка в работе\", DUR);",
+      "        tile(r2, t(\"одном реальном\"), \"One Product\", \"test it in practice\", DUR);"
+    ],
+    [
+      "        tile(r2, t(\"только потом\"), \"Масштаб\", \"только после полезного результата\", DUR);",
+      "        tile(r2, t(\"только потом\"), \"Scale\", \"after it proves useful\", DUR);"
+    ]
+  ],
+  "compositions/scene-06.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Что дальше\", step: null, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Next Steps\", step: null, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        [[\"Требование — до кода\", \"требование пишется\"], [\"Знаете, где лежат требования и изменение\", \"где лежат\"], [\"Знаете стандарт и три уровня\", \"что задаёт\"]].forEach(([txt, w], i) => {",
+      "        [[\"Requirements Before Code\", \"требование пишется\"], [\"You know where requirements and changes live\", \"где лежат\"], [\"You know the standard and its three levels\", \"что задаёт\"]].forEach(([txt, w], i) => {"
+    ],
+    [
+      "          html: '<div class=\"sc-next\"><div><div class=\"lab\">Дальше</div><div class=\"nm\">Требования в Git</div></div>' +",
+      "          html: \"<div class=\\\"sc-next\\\"><div><div class=\\\"lab\\\">Next</div><div class=\\\"nm\\\">Requirements in Git</div></div>\" +"
+    ],
+    [
+      "        read(\"Дальше Требования в Git\", T_NEXT, DUR);",
+      "        read(\"Next: Requirements in Git\", T_NEXT, DUR);"
+    ]
+  ],
+  "compositions/scene-0b.html": [
+    [
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} с, нужно ${needed.toFixed(1)}`);",
+      "          if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(1)} s, need ${needed.toFixed(1)}`);"
+    ],
+    [
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"Как меняется работа\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });",
+      "        Kit.header(S, { header: { mode: \"parts\", total: 5 }, chapter: \"How Work Changes\", step: null, mode: \"intro\", duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
+    ],
+    [
+      "        line(\"pr-title\", \"SDD: сначала описание, потом код\", sA, t(\"Поэтому\") + 0.1, OUT_A);",
+      "        line(\"pr-title\", \"SDD: Describe It First, Then Code\", sA, t(\"Поэтому\") + 0.1, OUT_A);"
+    ],
+    [
+      "        tile(flow, t(\"сначала\"), \"Спецификация\", \"что должно измениться\", OUT_A);",
+      "        tile(flow, t(\"сначала\"), \"Specification\", \"what should change\", OUT_A);"
+    ],
+    [
+      "        tile(flow, t(\"потом\"), \"Код\", \"пишется после\", OUT_A);",
+      "        tile(flow, t(\"потом\"), \"Code\", \"written afterward\", OUT_A);"
+    ],
+    [
+      "        line(\"pr-sub\", \"Specification-Driven Development — разработка, управляемая спецификацией\", sA, t(\"Это\"), OUT_A).style.top = \"540px\";",
+      "        line(\"pr-sub\", \"Specification-Driven Development\", sA, t(\"Это\"), OUT_A).style.top = \"540px\";"
+    ],
+    [
+      "        tile(keep, t(\"Хранит\"), \"OpenSpec\", \"хранит спецификацию\", OUT_A, \"pr-ok\");",
+      "        tile(keep, t(\"Хранит\"), \"OpenSpec\", \"stores the specification\", OUT_A, \"pr-ok\");"
+    ],
+    [
+      "        tile(keep, t(\"по нему\"), \"Стандарт анализа\", \"\", OUT_A);",
+      "        tile(keep, t(\"по нему\"), \"Analysis Standard\", \"\", OUT_A);"
+    ],
+    [
+      "        div(\"pr-title\", \"Вы поймёте\", sC);",
+      "        div(\"pr-title\", \"You’ll Learn\", sC);"
+    ],
+    [
+      "        tile(g1, t(\"где лежат\"), \"Где лежат требования\", \"и изменение\", DUR);",
+      "        tile(g1, t(\"где лежат\"), \"Where Requirements Live\", \"and the change\", DUR);"
+    ],
+    [
+      "        tile(g1, t(\"что задаёт\"), \"Что задаёт стандарт\", \"анализа\", DUR);",
+      "        tile(g1, t(\"что задаёт\"), \"What the Standard Defines\", \"analysis\", DUR);"
+    ],
+    [
+      "        tile(g2, t(\"три уровня\"), \"Три уровня\", \"зрелости процесса\", DUR);",
+      "        tile(g2, t(\"три уровня\"), \"Three Levels\", \"process maturity\", DUR);"
+    ],
+    [
+      "        tile(g2, t(\"куда\"), \"Куда мы идём\", \"метарепозиторий\", DUR);",
+      "        tile(g2, t(\"куда\"), \"Where We’re Heading\", \"metarepository\", DUR);"
+    ]
+  ],
+  "compositions/scene-0m.html": [
+    [
+      "        const D = {\"version\":2,\"steps\":[{\"id\":\"0\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Зачем меняем процесс\",\"label\":\"Зачем меняем процесс\",\"group\":\"prep\"},{\"id\":\"0a\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Markdown, Git, GitLab\",\"label\":\"Markdown, Git, GitLab\",\"group\":\"prep\"},{\"id\":\"sdd\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"SDD и OpenSpec\",\"label\":\"SDD и OpenSpec\",\"group\":\"prep\"},{\"id\":\"metarepo\",\"num\":\"\",\"code\":\"Подготовка\",\"title\":\"Мета-репозиторий\",\"label\":\"Мета-репозиторий\",\"group\":\"prep\"}],\"branches\":[],\"groups\":{\"prep\":\"Подготовка\"},\"here\":\"sdd\"};",
+      "        const D = {\"version\":2,\"steps\":[{\"id\":\"0\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Why Change the Process\",\"label\":\"Why Change the Process\",\"group\":\"prep\"},{\"id\":\"0a\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Markdown, Git, GitLab\",\"label\":\"Markdown, Git, GitLab\",\"group\":\"prep\"},{\"id\":\"sdd\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"SDD and OpenSpec\",\"label\":\"SDD and OpenSpec\",\"group\":\"prep\"},{\"id\":\"metarepo\",\"num\":\"\",\"code\":\"Preparation\",\"title\":\"Metarepository\",\"label\":\"Metarepository\",\"group\":\"prep\"}],\"branches\":[],\"groups\":{\"prep\":\"Preparation\"},\"here\":\"sdd\"};"
+    ],
+    [
+      "        title.textContent = \"Маршрут подготовки\";",
+      "        title.textContent = \"Preparation Route\";"
+    ],
+    [
+      "        show(el(\"mp-prep\", \"Если ещё не работали с Markdown, Git и SDD\", { position: \"absolute\", left: \"96px\", top: \"100px\", fontSize: \"26px\", color: \"var(--k-text-2)\" }), 0.05, 0.25, 0);",
+      "        show(el(\"mp-prep\", \"New to Markdown, Git, and SDD?\", { position: \"absolute\", left: \"96px\", top: \"100px\", fontSize: \"26px\", color: \"var(--k-text-2)\" }), 0.05, 0.25, 0);"
+    ],
+    [
+      "        const pin = el(\"mp-pin\", hereBranch ? \"\" : \"вы здесь\", { left: cx(focus) - 80 + \"px\" });",
+      "        const pin = el(\"mp-pin\", hereBranch ? \"\" : \"you are here\", { left: cx(focus) - 80 + \"px\" });"
+    ],
+    [
+      "              const bp = el(\"mp-pin\", \"вы здесь\", { left: bx + 12 + \"px\", top: \"482px\", textAlign: \"left\", width: \"123px\", fontSize: \"24px\" }); show(bp, t(\"Тема\") + 0.6, 0.4, 10);",
+      "              const bp = el(\"mp-pin\", \"you are here\", { left: bx + 12 + \"px\", top: \"482px\", textAlign: \"left\", width: \"123px\", fontSize: \"24px\" }); show(bp, t(\"Тема\") + 0.6, 0.4, 10);"
+    ],
+    [
+      "text-align: center; font-size: 25px; font-weight: 600; line-height: 1.2;",
+      "text-align: center; font-size: 22px; overflow-wrap: anywhere; font-weight: 600; line-height: 1.2;"
+    ],
+    [
+      "top: 196px; width: 160px; text-align: center; font-size: 28px;",
+      "top: 188px; width: 180px; text-align: center; white-space: nowrap; font-size: 25px;"
+    ],
+    [
+      "left: cx(focus) - 80 + \"px\"",
+      "left: cx(focus) - 90 + \"px\""
+    ],
+    [
+      "top: \"482px\", textAlign: \"left\", width: \"123px\", fontSize: \"24px\"",
+      "top: \"468px\", textAlign: \"left\", width: \"175px\", fontSize: \"22px\""
+    ]
+  ],
+  "compositions/scene-poster.html": [
+    [
+      "        el(\"p-kicker\", \"Курс анализа · Подготовка\"); el(\"p-rule\");",
+      "        el(\"p-kicker\", \"Analysis Course · Preparation\"); el(\"p-rule\");"
+    ],
+    [
+      "        el(\"p-title\", \"Что такое SDD и OpenSpec\");",
+      "        el(\"p-title\", \"What Are SDD and OpenSpec?\");"
+    ],
+    [
+      "        const sk = el(\"p-sketch\"); sk.innerHTML = (window.SKETCHES || {})[\"thinking\"] || \"\"; if (!sk.innerHTML) throw new Error(\"scene-poster: нет скетча thinking\");",
+      "        const sk = el(\"p-sketch\"); sk.innerHTML = (window.SKETCHES || {})[\"thinking\"] || \"\"; if (!sk.innerHTML) throw new Error(\"scene-poster: missing thinking sketch\");"
+    ]
+  ],
+  "compositions/scene-t1.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Спецификация до кода\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Spec Before Code\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Дано, когда, тогда\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Given, When, Then\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t2.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Где лежат требования\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Where Requirements Live\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Главные спецификации и папка изменения\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Main Specs and Change Folder\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t3.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Стандарт анализа\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Analysis Standard\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Где хранится, кто проверяет, как накапливается\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Where It Lives, Who Reviews It, How It Builds\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ],
+  "compositions/scene-t4.html": [
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Три уровня\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 430, size: 72, text: \"Three Levels\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Шаблон, согласование, OpenSpec\", at: 0, stagger: 0, dur: 0.01 }));",
+      "        center(Kit.kinetic(S, { parent: s1, x: 0, y: 570, size: 48, color: \"var(--k-text-2)\", text: \"Template, Review, OpenSpec\", at: 0, stagger: 0, dur: 0.01 }));"
+    ],
+    [
+      "k.el.style.textAlign = \"center\"; return k;",
+      "k.el.style.textAlign = \"center\"; gsap.set(k.el, { autoAlpha: 1 }); gsap.set(k.el.querySelectorAll(\".k-wi\"), { yPercent: 0 }); return k;"
+    ]
+  ]
+}
