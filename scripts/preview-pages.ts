@@ -1,4 +1,4 @@
-import { createReadStream } from 'node:fs';
+import { createReadStream, type ReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { extname, resolve, sep } from 'node:path';
@@ -39,16 +39,27 @@ const withoutBase = (pathname: string, basePath: string): string => {
   return pathname.startsWith(`${base}/`) ? pathname.slice(base.length) : pathname;
 };
 
-/** One `bytes=start-end` range of a file of `size` bytes, or undefined when it is absent or unusable. */
+/**
+ * One `bytes=start-end` range of a file of `size` bytes. A header the preview does not serve
+ * (absent, another unit, several ranges, malformed) gives undefined, and the whole file is sent
+ * with 200, as RFC 9110 allows. A well-formed range outside the file is 'unsatisfiable' (416).
+ */
 export const parseRange = (
   header: string | undefined,
   size: number,
-): { start: number; end: number } | undefined => {
+): { start: number; end: number } | 'unsatisfiable' | undefined => {
   const match = header ? /^bytes=(\d*)-(\d*)$/u.exec(header.trim()) : null;
   if (!match || (!match[1] && !match[2])) return undefined;
-  const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
-  const end = match[1] && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
-  return start <= end && start < size ? { start, end } : undefined;
+  if (!match[1]) {
+    const suffix = Number(match[2]);
+    return suffix > 0 && size > 0
+      ? { start: Math.max(0, size - suffix), end: size - 1 }
+      : 'unsatisfiable';
+  }
+  const start = Number(match[1]);
+  if (match[2] && Number(match[2]) < start) return undefined;
+  if (start >= size) return 'unsatisfiable';
+  return { start, end: match[2] ? Math.min(Number(match[2]), size - 1) : size - 1 };
 };
 
 /**
@@ -63,6 +74,12 @@ export const resolveRequest = (
   const decoded = withoutBase(decodeURIComponent(pathname), basePath);
   const target = resolve(siteDir, `.${decoded.endsWith('/') ? `${decoded}index.html` : decoded}`);
   return target.startsWith(siteDir + sep) ? target : undefined;
+};
+
+/** Pipe a file to the response; a read error after the headers ends the connection instead of hanging it. */
+const send = (stream: ReadStream, response: ServerResponse): void => {
+  stream.on('error', (error) => response.destroy(error));
+  stream.pipe(response);
 };
 
 export const serve = async (
@@ -87,7 +104,7 @@ export const serve = async (
   };
   // Video players seek with Range requests; one range is enough for them.
   const range = parseRange(request.headers.range, entry.size);
-  if (request.headers.range && !range) {
+  if (range === 'unsatisfiable') {
     response.writeHead(416, { 'content-range': `bytes */${entry.size}` }).end();
     return;
   }
@@ -97,11 +114,11 @@ export const serve = async (
       'content-length': range.end - range.start + 1,
       'content-range': `bytes ${range.start}-${range.end}/${entry.size}`,
     });
-    createReadStream(file, range).pipe(response);
+    send(createReadStream(file, range), response);
     return;
   }
   response.writeHead(200, { ...headers, 'content-length': entry.size });
-  createReadStream(file).pipe(response);
+  send(createReadStream(file), response);
 };
 
 export const startPreview = (siteDir: string, port: number, basePath = '') =>

@@ -33,16 +33,19 @@ await test('the preview serves the site under the GitHub Pages base path and fro
   );
 });
 
-await test('one byte range is parsed; an unusable range is refused', () => {
+await test('one byte range is parsed; a range outside the file is unsatisfiable; any other header is ignored', () => {
   assert.deepEqual(parseRange('bytes=2-4', 10), { start: 2, end: 4 });
   assert.deepEqual(parseRange('bytes=7-', 10), { start: 7, end: 9 });
   assert.deepEqual(parseRange('bytes=-3', 10), { start: 7, end: 9 });
   assert.deepEqual(parseRange('bytes=8-99', 10), { start: 8, end: 9 });
   assert.equal(parseRange(undefined, 10), undefined);
+  assert.equal(parseRange('bytes=10-', 10), 'unsatisfiable');
+  assert.equal(parseRange('bytes=-0', 10), 'unsatisfiable');
+  assert.equal(parseRange('bytes=-3', 0), 'unsatisfiable');
   assert.equal(parseRange('bytes=-', 10), undefined);
   assert.equal(parseRange('bytes=5-2', 10), undefined);
-  assert.equal(parseRange('bytes=10-', 10), undefined);
   assert.equal(parseRange('bytes=0-1,4-5', 10), undefined);
+  assert.equal(parseRange('items=0-1', 10), undefined);
 });
 
 await test('the preview answers with types, lengths and byte ranges a video player needs', async (t) => {
@@ -79,6 +82,11 @@ await test('the preview answers with types, lengths and byte ranges a video play
   assert.equal(outside.status, 416);
   assert.equal(outside.headers.get('content-range'), 'bytes */10');
   await outside.arrayBuffer();
+
+  // Several ranges are not served: the player gets the whole file, as from a server without ranges.
+  const several = await fetch(`${origin}/en/film.mp4`, { headers: { range: 'bytes=0-1,4-5' } });
+  assert.equal(several.status, 200);
+  assert.equal(await several.text(), '0123456789');
 
   const captions = await fetch(`${origin}/en/film.vtt`);
   assert.equal(captions.headers.get('content-type'), 'text/vtt; charset=utf-8');
