@@ -2,8 +2,9 @@
 
 Changes come in as pull requests. Anyone who can see the project may send one. The course text is written in
 Russian. English and Hebrew come from phrase catalogs in `scripts/i18n/`: when you change Russian text, update
-the matching catalog entries too, or `npm test` reports Russian text left on an English page. The Russian steps
-are in the [README](README.md#как-внести-правку).
+the matching catalog entries too, or `npm test` reports Russian text left on an English page. A few examples keep
+ready English (`.en.md`) and Hebrew (`.he.md`) files beside the Russian ones; change those as well. The Russian
+steps are in the [README](README.md#как-внести-правку).
 
 ## Steps
 
