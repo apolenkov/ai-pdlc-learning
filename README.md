@@ -12,6 +12,8 @@ One fictional product runs through the whole course: a credit calculator.
 
 ![From a customer request to checkable requirements in Git and OpenSpec](docs/media/demo.gif)
 
+<sub>The demo shows the Russian pages. The course is also in English and Hebrew.</sub>
+
 ## One worked example
 
 | | |
@@ -55,7 +57,7 @@ checks on every pull request ──► GitHub Pages, published from main only
 | ESLint, Prettier, TypeScript (strict) | yes | yes |
 | Module boundaries (dependency-cruiser) | yes | yes |
 | OpenSpec specs (`openspec validate --strict`) | yes | yes |
-| 1,100+ tests, page checks in headless Chrome; coverage floor 72% lines, 78% branches | yes | yes |
+| 1,100+ tests: build, calculator, and text and layout checks of the pages in headless Chrome; coverage floor 72% lines, 78% branches | yes | yes |
 | Secrets in history and tree (gitleaks), `npm audit` (high) | yes | yes |
 | Commit messages (commitlint, Conventional Commits) | yes, and the pull request title | yes |
 | Mutation testing (Stryker): calculator, build output guard, course map | yes | yes |
@@ -64,7 +66,7 @@ checks on every pull request ──► GitHub Pages, published from main only
 
 ## What else is here
 
-- `openspec/`: requirements for this repository, as accepted specs and change proposals. The course teaches this method, and the repository follows it. The change folders are working records, kept as they were written: they name internal task numbers, the models that did the work and the maintainer's local paths. One accepted spec also cites the task it came from.
+- `openspec/`: requirements for this repository, as accepted specs and change proposals. The course teaches this method, and the repository follows it. The change folders are working records, kept as they were written: they name internal task numbers, the models that did the work and the maintainer's local paths. One accepted spec also cites the task it came from. `customdev` is the name of the maintainer's private team repository: the build has a second navigation mode for it (`COURSE_NAV=customdev`), and the reading-progress keys keep that prefix so learners keep their progress.
 - `docs/decisions/`: architecture decision records.
 - `AGENTS.md` and `skills/`: instructions and skills for the AI coding agents that the course shows at work.
 - `standards/sdlc-analysis-standard/`: the analyst workspace standard and its checks.
