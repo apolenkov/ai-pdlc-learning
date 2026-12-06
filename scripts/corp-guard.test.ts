@@ -9,13 +9,18 @@ import test from 'node:test';
 const GUARD = join(process.cwd(), 'scripts', 'corp-guard.py');
 const HOST = 'secret.example.invalid';
 const ZERO = '0'.repeat(40);
-// A git identity of its own: a runner or a fresh machine may have none, and git refuses to commit.
+// A git identity of its own: a runner or a fresh machine may have none, and then git refuses to
+// commit and the hook's `git var GIT_AUTHOR_IDENT` fails.
 const IDENTITY = {
   GIT_AUTHOR_NAME: 't',
   GIT_AUTHOR_EMAIL: 't@example.com',
   GIT_COMMITTER_NAME: 't',
   GIT_COMMITTER_EMAIL: 't@example.com',
 };
+
+/** The shell environment without GIT_* variables: a hook that runs these tests must not point git elsewhere. */
+const withoutGit = (): Record<string, string | undefined> =>
+  Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')));
 
 interface Run {
   status: number | null;
@@ -128,7 +133,7 @@ await test('without a stop list the message names the opt-out; CORP_GUARD_STOPLI
     const result = spawnSync('python3', [GUARD, ...args], {
       cwd: repo.work,
       // A home without the default stop list: the contributor's machine.
-      env: { ...process.env, ...IDENTITY, CORP_GUARD_STOPLIST: 'none', HOME: repo.root },
+      env: { ...withoutGit(), ...IDENTITY, CORP_GUARD_STOPLIST: 'none', HOME: repo.root },
       input: '',
       encoding: 'utf8',
     });
@@ -151,7 +156,7 @@ await test('a stop list at the default path wins over CORP_GUARD_STOPLIST=none l
   const result = spawnSync('python3', [GUARD, 'pre-commit'], {
     cwd: repo.work,
     env: {
-      ...process.env,
+      ...withoutGit(),
       ...IDENTITY,
       CORP_GUARD_STOPLIST: 'none',
       HOME: join(repo.root, 'home'),

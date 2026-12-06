@@ -88,6 +88,14 @@ await test('the preview answers with types, lengths and byte ranges a video play
   assert.equal(several.status, 200);
   assert.equal(await several.text(), '0123456789');
 
+  // Range is defined for GET only: a HEAD request with it gets the headers of the whole file.
+  const head = await fetch(`${origin}/en/film.mp4`, {
+    method: 'HEAD',
+    headers: { range: 'bytes=2-4' },
+  });
+  assert.equal(head.status, 200);
+  assert.equal(head.headers.get('content-length'), '10');
+
   const captions = await fetch(`${origin}/en/film.vtt`);
   assert.equal(captions.headers.get('content-type'), 'text/vtt; charset=utf-8');
   await captions.arrayBuffer();

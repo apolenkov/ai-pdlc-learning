@@ -39,8 +39,8 @@ jobs:
           node-version-file: .nvmrc
       - run: npx --yes npm@12.2.0 ci --ignore-scripts --no-audit --no-fund
       # The audio tests call ffmpeg and ffprobe. The page width tests measure text in Inter, the first
-      # font of the site's stack; the pre-push hook on macOS measures the same pages in SF Pro. Without
-      # Inter the runner would measure DejaVu Sans, a Linux fallback wider than both.
+      # font of the site's stack; on a Mac without Inter the pre-push hook measures the same pages in
+      # SF Pro. Without Inter the runner would measure DejaVu Sans, a Linux fallback wider than both.
       - name: ffmpeg and the Inter font
         run: |
           sudo apt-get update -qq

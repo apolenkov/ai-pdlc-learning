@@ -31,7 +31,7 @@ Needs Node.js from `.nvmrc` (26.12) and npm.
 npm ci
 npm run build:site    # writes dist/site
 npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning/
-npm test              # needs Chrome or Chromium, ffmpeg, gitleaks, Python 3, Inter: see CONTRIBUTING.md
+npm test              # needs Chrome or Chromium, ffmpeg, gitleaks, Python 3: see CONTRIBUTING.md
 ```
 
 ## How it is built
@@ -64,7 +64,7 @@ checks on every pull request ──► GitHub Pages, published from main only
 
 ## What else is here
 
-- `openspec/`: requirements for this repository, as accepted specs and change proposals. The course teaches this method, and the repository follows it. The change folders are working records, kept as they were written: they name internal task numbers, the models that did the work and the maintainer's local paths.
+- `openspec/`: requirements for this repository, as accepted specs and change proposals. The course teaches this method, and the repository follows it. The change folders are working records, kept as they were written: they name internal task numbers, the models that did the work and the maintainer's local paths. A few accepted specs also cite the task they came from.
 - `docs/decisions/`: architecture decision records.
 - `AGENTS.md` and `skills/`: instructions and skills for the AI coding agents that the course shows at work.
 - `standards/sdlc-analysis-standard/`: the analyst workspace standard and its checks.

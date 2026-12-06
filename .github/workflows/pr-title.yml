@@ -1,6 +1,6 @@
-# The pull request title becomes the commit message on main after a squash merge, so it follows
-# Conventional Commits like every commit. Its own workflow runs again when the title is edited,
-# without repeating the source checks.
+# A squash merge can turn the pull request title into the commit message on main, so the title
+# follows Conventional Commits like every commit. This workflow runs again when the title is edited,
+# without repeating the source checks; an edit of the description alone is skipped.
 name: pr-title
 
 on:
@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   commitlint:
+    if: github.event.action != 'edited' || github.event.changes.title
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
