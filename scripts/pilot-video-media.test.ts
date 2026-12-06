@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import fs, { type ReadStream } from 'node:fs';
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, truncate, writeFile } from 'node:fs/promises';
 import { createServer, get, type Server } from 'node:http';
 import { syncBuiltinESMExports } from 'node:module';
 import { tmpdir } from 'node:os';
@@ -9,14 +9,24 @@ import { join } from 'node:path';
 import { mock, test } from 'node:test';
 import { media } from './pilot-video-media.ts';
 
-const base = await mkdtemp(join(tmpdir(), 'pilot-video-media-'));
-const root = join(base, 'site');
-await mkdir(root);
-// A real film next to the root: a request must not reach it.
-await writeFile(join(base, 'outside.mp4'), Buffer.from('secret'));
-await writeFile(join(root, 'film.mp4'), Buffer.from('0123456789'));
-await writeFile(join(root, 'film.txt'), 'not a film');
-await writeFile(join(root, 'big.mp4'), Buffer.alloc(8 * 1024 * 1024));
+// A sparse file: far more than the socket buffers of both sides hold, so the player always leaves
+// while most of the file is unread, and creating it costs nothing.
+const bigSize = 256 * 1024 * 1024;
+
+/** A scratch site; its directory goes away with the test, whether the test passes or fails. */
+const site = async (t: test.TestContext): Promise<string> => {
+  const base = await mkdtemp(join(tmpdir(), 'pilot-video-media-'));
+  t.after(() => rm(base, { recursive: true, force: true }));
+  const root = join(base, 'site');
+  await mkdir(root);
+  // A real film next to the root: a request must not reach it.
+  await writeFile(join(base, 'outside.mp4'), Buffer.from('secret'));
+  await writeFile(join(root, 'film.mp4'), Buffer.from('0123456789'));
+  await writeFile(join(root, 'film.txt'), 'not a film');
+  await writeFile(join(root, 'big.mp4'), '');
+  await truncate(join(root, 'big.mp4'), bigSize);
+  return root;
+};
 
 const portOf = (server: Server): number => {
   const address = server.address();
@@ -25,7 +35,7 @@ const portOf = (server: Server): number => {
 };
 
 /** A server that answers every request with the media handler of the pilot preview. */
-const listen = async (t: test.TestContext): Promise<string> => {
+const listen = async (t: test.TestContext, root: string): Promise<string> => {
   const server = createServer((request, response) => {
     const path = new URL(request.url ?? '/', 'http://127.0.0.1').pathname;
     media(root, path, request, response).catch((error: unknown) =>
@@ -58,7 +68,7 @@ const spyOnOpenedFiles = (t: test.TestContext, replacement?: () => ReadStream) =
 };
 
 await test('a film is served whole, by byte range, and a HEAD request does not open the file', async (t) => {
-  const origin = await listen(t);
+  const origin = await listen(t, await site(t));
   const opened = spyOnOpenedFiles(t);
 
   const head = await fetch(`${origin}/film.mp4`, { method: 'HEAD' });
@@ -91,7 +101,7 @@ await test('a film is served whole, by byte range, and a HEAD request does not o
 });
 
 await test('only known media types inside the root are served, and nothing outside it', async (t) => {
-  const origin = await listen(t);
+  const origin = await listen(t, await site(t));
   // %2F stays in one path segment, so the URL parser does not fold the dots away.
   for (const path of ['/film.txt', '/missing.mp4', '/..%2Foutside.mp4']) {
     assert.equal((await fetch(`${origin}${path}`)).status, 404, path);
@@ -102,7 +112,7 @@ await test(
   'the file is closed when the player drops the connection before the end',
   { timeout: 5000 },
   async (t) => {
-    const origin = await listen(t);
+    const origin = await listen(t, await site(t));
     const opened = spyOnOpenedFiles(t);
     const request = get(`${origin}/big.mp4`, (response) => {
       // The first bytes arrived, then the player gives up, as a video element does when it seeks.
@@ -116,6 +126,9 @@ await test(
     if (!stream.closed)
       await new Promise<void>((resolveClosed) => stream.once('close', () => resolveClosed()));
     assert.equal(stream.destroyed, true);
+    // The player left at the start. A file that was sent to the end would close by itself, with or
+    // without the fix, and the test would prove nothing.
+    assert.ok(stream.bytesRead < bigSize, 'the whole file was read before the player left');
   },
 );
 
@@ -123,7 +136,8 @@ await test(
   'a read error after the headers ends the connection instead of hanging it',
   { timeout: 5000 },
   async (t) => {
-    const origin = await listen(t);
+    const root = await site(t);
+    const origin = await listen(t, root);
     // The file passes the size check and then cannot be read.
     const original = fs.createReadStream;
     spyOnOpenedFiles(t, () => original(join(root, 'gone.mp4')));
@@ -138,5 +152,3 @@ await test(
     assert.equal(outcome, 'aborted');
   },
 );
-
-await rm(base, { recursive: true, force: true });
