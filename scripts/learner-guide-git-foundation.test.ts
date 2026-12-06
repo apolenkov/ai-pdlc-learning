@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { levels0a } from '../docs/pages/sdlc-development/guides/renderer/levels0a.ts';
 import { guideContent } from './guide-content.ts';
+import { isolatedGitEnv } from './git-test-env.ts';
 import { steps as reviewSteps } from '../docs/pages/sdlc-development/guides/content/stage-0a-gitlab-review-feedback-merge.ts';
 
 const decode = (value: string) =>
@@ -123,9 +124,11 @@ await test('consecutive command blocks after an expert paragraph belong to that 
 
 await test('expert gitignore commands preserve all three exclusions even with git add dot', () => {
   const directory = mkdtempSync(join(tmpdir(), 'course-git-ignore-'));
+  // The published commands run in a scratch directory, never in the repository that runs the tests.
+  const env = isolatedGitEnv();
   try {
     const git = (...args: string[]) =>
-      execFileSync('git', args, { cwd: directory, encoding: 'utf8' });
+      execFileSync('git', args, { cwd: directory, encoding: 'utf8', env });
     git('init', '-b', 'main');
     git('config', 'user.name', 'Course test');
     git('config', 'user.email', 'course@example.invalid');
@@ -134,7 +137,7 @@ await test('expert gitignore commands preserve all three exclusions even with gi
     git('commit', '-m', 'Initial');
     writeFileSync(join(directory, '.gitignore'), '.existing-secret\n');
     for (const command of commands(levels0a['step-05']!.known)) {
-      execFileSync('sh', ['-c', command], { cwd: directory });
+      execFileSync('sh', ['-c', command], { cwd: directory, env });
     }
     assert.equal(
       readFileSync(join(directory, '.gitignore'), 'utf8'),
@@ -146,7 +149,11 @@ await test('expert gitignore commands preserve all three exclusions even with gi
     ]);
     assert.equal(git('status', '--short'), '');
     for (const file of ['.env', 'node_modules/example.js', 'черновик.txt']) {
-      assert.equal(spawnSync('git', ['check-ignore', file], { cwd: directory }).status, 0, file);
+      assert.equal(
+        spawnSync('git', ['check-ignore', file], { cwd: directory, env }).status,
+        0,
+        file,
+      );
     }
   } finally {
     assert.ok(directory.startsWith(join(tmpdir(), 'course-git-ignore-')));
