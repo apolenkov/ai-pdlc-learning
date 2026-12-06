@@ -1,0 +1,31 @@
+# A squash merge can turn the pull request title into the commit message on main, so the title
+# follows Conventional Commits like the commits of the branch. This workflow runs again on every edit
+# of the pull request, without repeating the source checks. It has no skip condition: a skipped job
+# reports success and would hide a red title check of the same commit.
+name: pr-title
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-title-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  commitlint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - run: npx --yes npm@12.2.0 ci --ignore-scripts --no-audit --no-fund
+      - name: Pull request title (Conventional Commits)
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE" | npx commitlint --verbose

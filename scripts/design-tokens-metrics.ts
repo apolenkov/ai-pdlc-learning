@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-/** Design-token metrics of the core pages (TASK-568 P0): the numbers may only go down. Same file in customdev and in the course. */
+/** Design-token metrics of the core pages: the numbers may only go down. */
 export type CoreMetrics = Readonly<{
   rawColors: number;
   radiusOffScale: number;

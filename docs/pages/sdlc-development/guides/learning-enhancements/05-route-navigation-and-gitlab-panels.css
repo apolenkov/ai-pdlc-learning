@@ -1,12 +1,12 @@
 /* Optional step disclosures render as one quiet row of closed siblings after the result. */
 .step-copy>details{margin-top:12px}
 .step-copy>details>summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.step-copy>.beginner-extra:not(.beginner-extra--secondary){border:1px solid var(--line);border-radius:var(--customdev-radius-md);background:var(--raised)}
+.step-copy>.beginner-extra:not(.beginner-extra--secondary){border:1px solid var(--line);border-radius:var(--course-radius-md);background:var(--raised)}
 .step-copy>.beginner-extra:not(.beginner-extra--secondary)>summary{padding:11px 13px;font-size:.84rem}
 .step-copy>.beginner-extra:not(.beginner-extra--secondary)>.beginner-extra__body{padding:2px 14px 14px}
 
 /* Model help belongs to its step and remains closed until the learner asks for it. */
-.step-model{border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:var(--customdev-radius-md);background:var(--blue-soft);color:var(--ink)}
+.step-model{border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:var(--course-radius-md);background:var(--blue-soft);color:var(--ink)}
 .step-model>summary{padding:11px 13px;color:var(--blue);font-size:.84rem;font-weight:850;cursor:pointer}
 .step-model[open]>summary{border-bottom:1px solid var(--line)}
 .step-model__icon{flex:none;margin-right:7px}
@@ -49,7 +49,7 @@
 @media(max-width:760px){.git-process-map{grid-template-columns:1fr}}
 
 /* Route position, step table of contents, disclosure markers, terminal copy blocks (desktop). */
-.step-toc{grid-column:1/-1;padding:18px 24px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb, var(--customdev-surface) 96%, transparent)}
+.step-toc{grid-column:1/-1;padding:18px 24px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb, var(--course-surface) 96%, transparent)}
 .step-toc h2{margin:0 0 12px;font:700 1.15rem/1.2 var(--display)}
 .footer-nav__prev{display:inline-flex;min-height:44px;align-items:center;font-weight:800}
 .step-toc ol{margin:0;padding-left:1.6rem;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
@@ -81,7 +81,7 @@
 .shot-dialog{max-width:96vw;max-height:94vh;padding:0;overflow:auto;border:1px solid var(--line-strong);border-radius:12px;background:#fff}
 .shot-dialog::backdrop{background:rgba(20,24,28,.7)}
 .shot-dialog img{display:block;max-width:none}
-.shot-dialog__close{position:sticky;top:8px;left:8px;z-index:1;min-height:44px;margin:8px;padding:0 16px;border:0;border-radius:var(--customdev-radius-sm);background:var(--ink);color:#fff;font:800 .9rem var(--utility);cursor:pointer}
+.shot-dialog__close{position:sticky;top:8px;left:8px;z-index:1;min-height:44px;margin:8px;padding:0 16px;border:0;border-radius:var(--course-radius-sm);background:var(--ink);color:#fff;font:800 .9rem var(--utility);cursor:pointer}
 
 /* Static teaching panels use GitLab field names and keep every branch readable. */
 .mockup-gitlab{padding:16px;font:400 .9rem/1.5 var(--body)}
@@ -90,14 +90,14 @@
 .mockup-gitlab__fields--branches{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mockup-gitlab__field{min-width:0}
 .mockup-gitlab__field dt{margin-bottom:4px;font-weight:750}
-.mockup-gitlab__field dd{margin:0;padding:10px 12px;border:1px solid var(--line-strong);border-radius:var(--customdev-radius-xs);background:var(--paper);overflow-wrap:anywhere}
+.mockup-gitlab__field dd{margin:0;padding:10px 12px;border:1px solid var(--line-strong);border-radius:var(--course-radius-xs);background:var(--paper);overflow-wrap:anywhere}
 .mockup-gitlab__cue{margin:0 0 12px}
-.mockup-gitlab__button{display:inline-block;padding:8px 14px;border-radius:var(--customdev-radius-xs);background:var(--green);color:#fff;font-weight:750}
-.mockup-gitlab__reviewers{display:grid;gap:0;list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--customdev-radius-xs)}
+.mockup-gitlab__button{display:inline-block;padding:8px 14px;border-radius:var(--course-radius-xs);background:var(--green);color:#fff;font-weight:750}
+.mockup-gitlab__reviewers{display:grid;gap:0;list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--course-radius-xs)}
 .mockup-gitlab__reviewer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px;overflow-wrap:anywhere}
 .mockup-gitlab__reviewer+.mockup-gitlab__reviewer{border-top:1px solid var(--line)}
 .mockup-gitlab__note{grid-column:1/-1;color:var(--muted)}
-.mockup-gitlab__approved{display:inline-block;margin:12px 0 0;padding:5px 12px;border:1px solid var(--green);border-radius:var(--customdev-radius-xs);background:var(--green-soft);color:var(--green);font-weight:750}
+.mockup-gitlab__approved{display:inline-block;margin:12px 0 0;padding:5px 12px;border:1px solid var(--green);border-radius:var(--course-radius-xs);background:var(--green-soft);color:var(--green);font-weight:750}
 .step-mockup:has(.mockup-gitlab) .step-mockup__fiction{font:750 .875rem/1.5 var(--body);letter-spacing:normal;text-transform:none}
 .step-mockup:has(.mockup-gitlab) .mockup-state{font:750 .875rem/1.5 var(--body)}
 @media(max-width:620px){

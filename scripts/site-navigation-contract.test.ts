@@ -114,7 +114,8 @@ await test('a built public page turns into the same page written for CustomDev',
 });
 
 await test('CustomDev menu markup remains byte-identical to the published course row', () => {
-  // SHA-256 of the three original navigation variants at 16d167cb, before path resolution.
+  // SHA-256 of the three original navigation variants at 16d167cb, before path resolution. The
+  // root marker was __CUSTOMDEV_ROOT__ then; it is mapped back so the digests stay the original ones.
   for (const [target, digest] of [
     [{ section: 'sdlc' }, '1921685f5e3d9fe2bf1c724f6e9adc3b6011be07650514f3c9ee7bc9668f92d4'],
     [{ section: 'help' }, '4b21c1dc5c2efb52052ad23e334ddb4601aef49f70a06d78cf3f9ae44bcdac46'],
@@ -123,7 +124,10 @@ await test('CustomDev menu markup remains byte-identical to the published course
       '6f3a6e3b00290b899450ad3536562746a95e1317fb6cb4d1ee8791e756321d36',
     ],
   ] as const) {
-    const html = renderSiteNavigation({ ...target, row: 'customdev' });
+    const html = renderSiteNavigation({ ...target, row: 'customdev' }).replaceAll(
+      PUBLIC_ROOT,
+      '__CUSTOMDEV_ROOT__',
+    );
     assert.equal(createHash('sha256').update(html).digest('hex'), digest);
   }
 });

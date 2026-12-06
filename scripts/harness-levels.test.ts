@@ -9,7 +9,7 @@ import { pageOutputPaths } from './pages-route-manifest.ts';
 const SOURCE = resolve('docs/pages/sdlc-development');
 const page = await readFile(resolve(SOURCE, 'harness-levels.html'), 'utf8');
 
-/** The only external sources the page may cite: each one was checked for the concept of TASK-621. */
+/** The only external sources the page may cite: each one was checked for the concept of the page. */
 const ALLOWED_EXTERNAL = [
   'https://www.anthropic.com/engineering/building-effective-agents',
   'https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/',

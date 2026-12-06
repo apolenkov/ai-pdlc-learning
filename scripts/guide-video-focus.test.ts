@@ -60,8 +60,8 @@ await test('the film attribution summary keeps a whole focus ring of at least 3:
     ruleBodies(guide, '.lesson-goal').every((body) => !/overflow/u.test(body)),
     '.lesson-goal leaves the ring of the summary unclipped',
   );
-  const blue = tokenColour(tokens, 'customdev-blue');
-  for (const background of ['customdev-paper-0', 'customdev-paper-1'])
+  const blue = tokenColour(tokens, 'course-blue');
+  for (const background of ['course-paper-0', 'course-paper-1'])
     assert.ok(
       contrastRatio(blue, tokenColour(tokens, background)) >= 3,
       `the ring of the summary keeps 3:1 on ${background}`,
@@ -99,8 +99,8 @@ await test('the chapter buttons keep the focus ring inside the scroll box and at
         ),
         `${corner} follows the rounded clip of the list (${side})`,
       );
-  const blue = tokenColour(tokens, 'customdev-blue');
-  for (const surface of ['customdev-paper-1', 'customdev-green-soft'])
+  const blue = tokenColour(tokens, 'course-blue');
+  for (const surface of ['course-paper-1', 'course-green-soft'])
     assert.ok(
       contrastRatio(blue, tokenColour(tokens, surface)) >= 3,
       `the ring of a chapter button keeps 3:1 on ${surface}`,

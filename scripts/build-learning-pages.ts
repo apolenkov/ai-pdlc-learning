@@ -46,6 +46,7 @@ import { addSocialPreview } from './social-preview.ts';
 import { addHebrewRoutes } from './i18n/hebrew/routes.ts';
 import { addBilingualRoutes } from './bilingual-routes.ts';
 
+// Stryker disable all: mutation:guard mutates only the region that "Stryker restore all" opens below.
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = 'docs/pages/sdlc-development';
 const GUIDES = `${SOURCE}/guides`;
@@ -131,6 +132,7 @@ const allowNavigationHandlers = (html: string): string => {
   const hashes = [NAV_ESCAPE_HANDLER, MORE_TOGGLE_HANDLER]
     .map((handler) => `'sha256-${createHash('sha256').update(handler).digest('base64')}'`)
     .join(' ');
+  // Stryker restore all: the CSP handler rewrite, the motion bundle and the output guard.
   return html.replace(
     /(<meta\s+http-equiv="Content-Security-Policy"\s+content=")([^"]+)(")/iu,
     (_match, start: string, policy: string, end: string) =>
@@ -243,6 +245,7 @@ export const assertSafeOutputDir = async (
     throw new Error('Refusing output outside its allowed physical directory');
   return target;
 };
+// Stryker disable all: end of the mutation:guard region.
 
 const missing = (path: string, error: unknown): unknown =>
   error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT'
@@ -398,7 +401,7 @@ export const planLearningSite = async (): Promise<SiteEntry[]> => {
           ).join('\n')
         : name.endsWith('.html')
           ? // Large pages are a shell plus parts, and the course maps of index.html and intent.html are
-            // generated parts (TASK-718, TASK-1065): the published page gets them put back in.
+            // generated parts: the published page gets them put back in.
             await readPageSource(resolve(ROOT, GUIDES, name))
           : await read(resolve(ROOT, GUIDES, name));
     if (name === 'index.html') content = renderComparisonTable(content);

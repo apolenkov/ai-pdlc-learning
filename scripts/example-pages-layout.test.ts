@@ -20,7 +20,7 @@ await test('only intent-plan tables get a keyboard-accessible scroll region name
   assert.match(other, /<h2>План изменений<\/h2>\s*<table>/u);
 });
 
-// TASK-904 (B18, B19): an example page reads as one column under a title that does not wrap at 24ch.
+// An example page reads as one column under a title that does not wrap at 24ch.
 await test('example pages keep one reading column and a full-width title', async () => {
   const css = await readFile('docs/pages/sdlc-development/guides/metarepository.css', 'utf8');
   const html = renderExamplePage('# Заголовок\n\n- пункт\n', 'a.md', '../../');
@@ -41,7 +41,7 @@ await test('example pages keep one reading column and a full-width title', async
   );
 });
 
-await test('TASK-904 B22/B23 table and checklist adjustments are limited to example pages', async () => {
+await test('table and checklist adjustments are limited to example pages', async () => {
   const css = await readFile('docs/pages/sdlc-development/guides/metarepository.css', 'utf8');
   assert.match(
     css,
@@ -55,7 +55,7 @@ await test('TASK-904 B22/B23 table and checklist adjustments are limited to exam
   );
   assert.match(
     css,
-    /\.meta-content:not\(#metarepository-guide\) li > label > input\[type="checkbox"\] \{[^}]*appearance: none;[^}]*border: 2px solid var\(--customdev-green\);[^}]*opacity: 1;/u,
+    /\.meta-content:not\(#metarepository-guide\) li > label > input\[type="checkbox"\] \{[^}]*appearance: none;[^}]*border: 2px solid var\(--course-green\);[^}]*opacity: 1;/u,
     'example checklist controls keep their green accent and full opacity',
   );
 });

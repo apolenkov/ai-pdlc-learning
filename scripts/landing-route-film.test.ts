@@ -49,7 +49,7 @@ const chapters = parseList(read('landing-route.chapters.json')).map((c) => ({
 const durations = parseList(read('film/scenes.json')).map((scene) => num(scene, 'duration'));
 const total = r3(durations.reduce((sum, value) => sum + value, 0));
 
-// Chapters follow the order of the public home page (TASK-923).
+// Chapters follow the order of the public home page.
 const TITLES = ['Главная', 'Карта PDLC', 'Намерение и план', 'Анализ', 'Справка'];
 
 await test('landing-route: 5 глав по порядку публичной главной', () => {

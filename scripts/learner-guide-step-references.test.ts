@@ -17,7 +17,7 @@ import {
 } from './learner-guide-step-reference-rules.ts';
 import { readPageSource } from './page-parts.ts';
 
-/* TASK-571: runs of the «шаг N «Имя»» rule over the course. The tables and the checker live
+/* Runs of the «шаг N «Имя»» rule over the course. The tables and the checker live
    in learner-guide-step-reference-rules.ts; this file owns the sources, the floors that stop
    a green run on an empty scan, and the negative controls that prove each rule can fail.
    Out of scope, deliberately: a name registered under the same number in the other course

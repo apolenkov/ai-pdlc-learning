@@ -145,7 +145,7 @@
   color: var(--catalog-muted);
   font-size: 0.88rem;
 }
-/* TASK-904 #3: значок и заголовок в одной строке. */
+/* Значок и заголовок в одной строке. */
 .catalog-card > div:first-child {
   display: grid;
   grid-template-columns: 43px minmax(0, 1fr);

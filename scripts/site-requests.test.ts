@@ -88,7 +88,7 @@ await test('links, local files, lesson samples and the media release are not out
     ['a.html', `<img src="data:image/png;base64,AAAA">`],
     // Lesson text that shows code is inert.
     ['a.html', `<pre><code>fetch("${OUT}/sample")\n&lt;img src="${OUT}.png"&gt;</code></pre>`],
-    // A stylesheet may use a poster from the release (Codex review item 19).
+    // A stylesheet may use a poster from the release.
     ['a.css', `.film{background:url("${MEDIA_RELEASE}poster.jpg")}`],
     ['guides/a.css', `.x{background:url(../atmosphere-contours.svg)}`],
     ['a.js', `const film = new URL('${FILM}'); const link = '<a href="${OUT}">';`],
@@ -128,7 +128,7 @@ await test('the published-site check fails on an outside request or a marker in 
   );
   await rm(join(root, 'guides/bad.css'));
   // A subtitle file added with the players is text too.
-  await writeFile(join(root, 'guides/assets/video/block-1.vtt'), 'WEBVTT\n\n__CUSTOMDEV_ROOT__\n');
+  await writeFile(join(root, 'guides/assets/video/block-1.vtt'), 'WEBVTT\n\n__COURSE_ROOT__\n');
   assert.equal((await publishedTextProblems(root)).length, 1);
   const marked = run();
   assert.equal(marked.status, 1, 'a text finding alone fails the check');

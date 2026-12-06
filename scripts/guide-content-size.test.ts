@@ -3,7 +3,7 @@ import { readdir, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 
-// agent-size-guard stops a commit that grows a file over 20 000 bytes (TASK-916). Guide step texts
+// agent-size-guard stops a commit that grows a file over 20 000 bytes. Guide step texts
 // are written by hand, so a stage that outgrows the limit gets one more step module instead.
 const LIMIT = 20_000;
 const CONTENT_DIR = resolve(import.meta.dirname, '../docs/pages/sdlc-development/guides/content');

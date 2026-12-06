@@ -12,7 +12,7 @@ const INTENT_HEADER_BREAK = new RegExp(
   'gmu',
 );
 
-/** The line under the title of each example page: what the file is and which course step uses it (TASK-904). */
+/** The line under the title of each example page: what the file is and which course step uses it. */
 export const EXAMPLE_CAPTIONS: Readonly<Record<string, string>> = {
   'examples/credit-calculator-intents/README.md':
     'Материалы учебного кредитного калькулятора: обращение, шаблоны и образцы.',

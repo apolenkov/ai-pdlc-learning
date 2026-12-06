@@ -1,7 +1,7 @@
 # Справка собирается в курсе
 
 - Статус: принято владельцем 24.11.2026
-- Контекст: TASK-951.01, [OpenSpec change `help-reference-in-course`](../../openspec/changes/help-reference-in-course/proposal.md)
+- Контекст: [OpenSpec change `help-reference-in-course`](../../openspec/changes/archive/2026-11-24-help-reference-in-course/proposal.md)
 
 ## Контекст
 

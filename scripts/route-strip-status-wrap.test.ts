@@ -56,7 +56,7 @@ await test('on 761-807px the strip uses 28px steps and tighter groups, so the la
     Number(block?.[1]) >= 807,
     'the small steps reach 807px, where the 32px strip first fits',
   );
-  assert.match(block?.[2] ?? '', /\.course-route__groups \{ gap: var\(--customdev-space-3\); \}/u);
+  assert.match(block?.[2] ?? '', /\.course-route__groups \{ gap: var\(--course-space-3\); \}/u);
 });
 
 await test('only a completed self-check adds a check mark and a spoken description to the route symbol', () => {

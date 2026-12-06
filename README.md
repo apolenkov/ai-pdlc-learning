@@ -1,16 +1,89 @@
 # ai-pdlc-learning
 
 [![License: MIT](https://img.shields.io/github/license/apolenkov/ai-pdlc-learning)](LICENSE)
-[![Сборка сайта](https://github.com/apolenkov/ai-pdlc-learning/actions/workflows/pages.yml/badge.svg)](https://github.com/apolenkov/ai-pdlc-learning/actions/workflows/pages.yml)
+[![checks](https://github.com/apolenkov/ai-pdlc-learning/actions/workflows/checks.yml/badge.svg)](https://github.com/apolenkov/ai-pdlc-learning/actions/workflows/checks.yml)
+[![pages](https://github.com/apolenkov/ai-pdlc-learning/actions/workflows/pages.yml/badge.svg)](https://github.com/apolenkov/ai-pdlc-learning/actions/workflows/pages.yml)
+
+An open course on requirements analysis with AI agents. An analyst learns to turn a business request into
+checkable requirements kept in Git, with Markdown, GitLab, spec-driven development (SDD) and OpenSpec.
+One fictional product runs through the whole course: a credit calculator.
+
+[Open the course: English · Русский · עברית](https://apolenkov.github.io/ai-pdlc-learning/) · [По-русски ↓](#по-русски)
+
+![From a customer request to checkable requirements in Git and OpenSpec](docs/media/demo.gif)
+
+<sub>The demo shows the Russian pages. The course is also in English and Hebrew.</sub>
+
+## One worked example
+
+| | |
+|---|---|
+| Request | After invalid input the customer still sees the old payment. Add a "Clear" button, explain errors, allow the term in years. Leave the formula unchanged. |
+| What the analyst writes | An Intent: the problem, the outcome, the boundaries (formula, fees and other bank systems stay out) and the answers agreed with the initiator. |
+| How it is accepted | 120,000 ₽ at 0% for 12 months gives 10,000 ₽. Changing the term to 1.5 months removes the old payment and shows a message by the field. Reset restores the initial values. Two years and 24 months give the same term. |
+
+Read it in full: [request and answers](docs/pages/sdlc-development/guides/examples/credit-calculator-intents/request-and-answers.en.md) → [worked Intent](docs/pages/sdlc-development/guides/examples/credit-calculator-intents/intents/clear-calculation-result.en.md).
+The calculator itself ships with the course, with unit tests and mutation testing.
+
+## Try it
+
+Needs Node.js from `.nvmrc` (26.12) and npm.
+
+```sh
+npm ci
+npm run build:site    # writes dist/site
+npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning/
+npm test              # needs Chrome or Chromium, ffmpeg, gitleaks, Python 3: see CONTRIBUTING.md
+```
+
+## How it is built
+
+```text
+docs/pages/sdlc-development/     HTML, CSS and TypeScript of the course, written in Russian
+        │
+        │  npm run build:site    TypeScript run directly by Node, no site framework
+        ▼
+dist/site/                       English (root), /ru/ and /he/ pages; English and Hebrew come from
+        │                        phrase catalogs in scripts/i18n/; films are pinned by SHA-256
+        │                        to the media-v1 release
+        ▼
+checks on every pull request ──► GitHub Pages, published from main only
+```
+
+## Quality gates
+
+| Check | Pull request (`checks`, `pages`, `pr-title`) | Local pre-push hook |
+|---|---|---|
+| ESLint, Prettier, TypeScript (strict) | yes | yes |
+| Module boundaries (dependency-cruiser) | yes | yes |
+| OpenSpec specs (`openspec validate --strict`) | yes | yes |
+| 1,100+ tests (build, calculator, hooks, text and layout of the pages in headless Chrome); coverage floor 72% lines, 78% branches | yes | yes |
+| Secrets in history and tree (gitleaks), `npm audit` (high) | yes | yes |
+| Commit messages (commitlint, Conventional Commits) | yes, and the pull request title | yes |
+| Mutation testing (Stryker): calculator, build output guard, course map | yes | yes |
+| Built site: no outside requests, no internal names | yes | yes |
+| Films on the built pages match their manifests | yes | no |
+
+## What else is here
+
+- `openspec/`: requirements for this repository, as accepted specs and change proposals. The course teaches this method, and the repository follows it. The change folders are working records, kept as they were written: they name internal task numbers, the models that did the work and the maintainer's local paths. One accepted spec also cites the task it came from.
+- `docs/decisions/`: architecture decision records, with an English index.
+- Some files mention `customdev`, the name of a private team repository where the course lived before it was published. The build has a second navigation mode for it (`COURSE_NAV=customdev`), and the reading-progress keys in localStorage keep that prefix so learners keep their progress.
+- `AGENTS.md` and `skills/`: instructions and skills for the AI coding agents that the course shows at work.
+- `standards/sdlc-analysis-standard/`: the analyst workspace standard and its checks.
+- `video/`: sources of the course films, frozen with the published films; their briefs and notes are the agents' working files and may name task numbers and local paths. The rendered mp4 files are in the [media-v1 release](https://github.com/apolenkov/ai-pdlc-learning/releases/tag/media-v1).
+
+MIT [license](LICENSE). Third-party code keeps its own license, see [docs/BOUNDARIES.md](docs/BOUNDARIES.md).
+How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## По-русски
 
 Курс «Анализ с ИИ-агентами»: путь аналитика от запроса бизнеса к проверяемым требованиям в Git.
 Markdown, Git, GitLab, SDD и OpenSpec на одном учебном примере — кредитном калькуляторе.
 
-![Путь от запроса заказчика до проверяемых требований в Git и OpenSpec](docs/media/demo.gif)
-
 [Открыть курс](https://apolenkov.github.io/ai-pdlc-learning/) · [Исходники на GitHub](https://github.com/apolenkov/ai-pdlc-learning)
 
-## Что здесь
+### Что здесь
 
 ```text
 docs/pages/sdlc-development/     исходники сайта курса (HTML, CSS, TS), единственный источник
@@ -26,27 +99,30 @@ docs/pages/sdlc-development/     исходники сайта курса (HTML,
 standards/sdlc-analysis-standard/  стандарт и шаблоны рабочей папки аналитика
 skills/setup-analysis-workspace/   учебный навык подготовки рабочего места
 skills/course-video/              правила производства роликов курса
-video/                           исходники роликов (озвучка, сцены, раскадровки); mp4 в Git нет
-scripts/                         сборка сайта, предпросмотр, проверки
+video/                           исходники роликов: сцены, раскадровки, субтитры, озвучка (mp3); mp4 в Git нет
+scripts/                         сборка сайта, предпросмотр, проверки и их тесты
+openspec/                        требования к самому репозиторию: принятые спецификации и изменения
+docs/decisions/                  архитектурные решения (ADR)
 docs/COURSE-RULES.md              правила оформления курса (проверки в npm test)
+AGENTS.md                        правила для ИИ-агентов, которые правят репозиторий
 dist/                            результат сборки (в Git не попадает)
 ```
 
 Исходники и результат сборки разделены: сборка только читает исходники и пишет в `dist/site`.
 
-## Быстрый старт
+### Быстрый старт
 
 Нужен Node.js из `.nvmrc` и npm.
 
 ```sh
 npm ci
 npm run build:site    # собирает сайт в dist/site
-npm run preview       # http://127.0.0.1:4177/
-npm test              # тесты сборки, гайдов, калькулятора и стандарта
+npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning/
+npm test              # тесты сборки, гайдов, калькулятора и стандарта (что нужно, см. CONTRIBUTING.md)
 npm run typecheck
 ```
 
-## Видео
+### Видео
 
 Готовые ролики лежат в [релизе media-v1](https://github.com/apolenkov/ai-pdlc-learning/releases/tag/media-v1).
 Имя файла в релизе начинается с первых 12 символов SHA-256. Полная контрольная сумма и размер указаны в `video-manifest.json`.
@@ -57,30 +133,33 @@ npm run build:site
 ```
 
 Первая команда скачивает ролики без авторизации и проверяет размер и SHA-256. Без локального mp4 сборка скрывает плеер.
-Ролик П2 (`block-0a`) исключён из выпуска. Записи экрана и озвучка остаются у автора. Правила производства — в [руководстве по видео](skills/course-video/SKILL.md).
+Ролик П2 (`block-0a`) в выпуск не вошел. Исходники роликов, включая озвучку в mp3, лежат в `video/`; исходные записи экрана в Git не входят. Правила производства — в [руководстве по видео](skills/course-video/SKILL.md).
 
-## Публикация
+### Проверки и публикация
 
+[Workflow checks](.github/workflows/checks.yml) на каждый pull request и на `main` повторяет проверки исходников из хука pre-push.
+Это lint, форматирование, типы, границы модулей, OpenSpec, тесты с покрытием, gitleaks, npm audit и три мутационных прогона Stryker.
+На pull request commitlint проверяет его коммиты и заголовок. Стоп-лист `corp-guard` закрытый, эта проверка есть только в локальных хуках.
 [Workflow Pages](.github/workflows/pages.yml) скачивает ролики, собирает сайт и сверяет готовые файлы с манифестами.
 Для pull request он проверяет сборку. Из `main` публикует её на [GitHub Pages](https://apolenkov.github.io/ai-pdlc-learning/).
 В настройках репозитория для Pages выберите источник GitHub Actions.
 
-## Как посмотреть свою правку
+### Как посмотреть свою правку
 
 ```sh
 git switch <ветка вашей правки>
 npm ci
 npm run build:site
-npm run preview       # http://127.0.0.1:4177/
+npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning/
 ```
 
 Остановить — `Ctrl+C`. Если правки не видно, обновите страницу без кэша (`Cmd+Shift+R` / `Ctrl+Shift+R`).
 
-## Ревью курса
+### Ревью курса
 
 Для замечания откройте issue и укажите страницу и шаг. Исправления присылайте через pull request. Что проверять на каждой странице — [docs/review/CHECKLIST.md](docs/review/CHECKLIST.md).
 
-## Как внести правку
+### Как внести правку
 
 1. Сделайте fork проекта на GitHub и ветку от `main`.
 2. Правьте исходники в `docs/pages/sdlc-development/`; `dist/` не коммитьте.
@@ -88,12 +167,12 @@ npm run preview       # http://127.0.0.1:4177/
 4. Сообщение коммита по Conventional Commits, например `docs(guides): уточнить шаг 3 в С1`.
 5. Откройте pull request в `main`. Подробнее — в [CONTRIBUTING.md](CONTRIBUTING.md), правила для ИИ-агентов — в [AGENTS.md](AGENTS.md).
 
-## Генерируемые страницы
+### Генерируемые страницы
 
 Роли и глоссарий правьте в `scripts/help-reference/`. Соберите страницы командой `npm run help:build`,
 затем обновите меню командой `npm run site-nav:update`. Карту намерений правьте прямо в
 `docs/pages/sdlc-development/intent-maturity-map.html`.
 
-## Что в курс не входит
+### Что в курс не входит
 
 Командные материалы, корпоративные навыки, внутренние данные и защищённые страницы остаются за [границами публикации](docs/BOUNDARIES.md).

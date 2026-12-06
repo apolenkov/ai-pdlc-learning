@@ -45,7 +45,7 @@ await test('the map film plays in the #howto-film slot of the course map, withou
   assert.match(html, /<script src="assets\/video\/guide-video\.js"><\/script><\/body>/u);
 });
 
-await test('the intent overview film has its slot inside the «Как пользоваться картой» block, which stays hidden until the slot is filled (TASK-563)', async (t) => {
+await test('the intent overview film has its slot inside the «Как пользоваться картой» block, which stays hidden until the slot is filled', async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'guide-video-intent-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const out = join(root, 'out');

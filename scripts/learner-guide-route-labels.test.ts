@@ -117,7 +117,7 @@ const assertRouteLabels = (html: string, page: string): void => {
   for (const match of text.matchAll(
     /[Шш]аг(?:а|е|и|у|ов|ам|ах|ами|ом)?\s+(\d+[аб]?)\s*·\s*([^\n.!?;:()—→·«»]*)/gu,
   )) {
-    // TASK-571: the "N · Title" form is navigation-only (route strip, position rail,
+    // The "N · Title" form is navigation-only (route strip, position rail,
     // catalog menu, page header); prose references quote the step name instead.
     problems.push(`${match[1]} · ${normalize(match[2] ?? '')}`);
   }

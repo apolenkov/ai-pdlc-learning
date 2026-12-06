@@ -29,7 +29,7 @@ await test('an example page is UTF-8 HTML with a download link and Markdown link
     html,
     /<a class="meta-download" href="a\.md" download aria-label="Скачать \.md \(a\.md\)"/u,
   );
-  // TASK-904: the download names itself on screen, and the line under the title is the page's own caption.
+  // The download names itself on screen, and the line under the title is the page's own caption.
   assert.match(html, /<\/svg>Скачать \.md<\/a>/u);
   assert.match(html, /<p class="meta-note">Подпись «примера» &amp; ссылка<\/p>/u);
   assert.doesNotMatch(html, /Редактировать файл — в VS Code/u);
@@ -63,7 +63,7 @@ const walk = async (dir: string): Promise<string[]> =>
     )
   ).flat();
 
-// Approved page captions (TASK-904, examples-5..15).
+// Approved page captions.
 const expectedCaptions: Readonly<Record<string, string>> = {
   'examples/credit-calculator-intents/README.md':
     'Материалы учебного кредитного калькулятора: обращение, шаблоны и образцы.',

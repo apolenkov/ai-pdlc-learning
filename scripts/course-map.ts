@@ -1,3 +1,4 @@
+// Stryker disable all: mutation:course-map mutates only the region that "Stryker restore all" opens below.
 import { readFile, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { dirname, resolve } from 'node:path';
@@ -12,6 +13,7 @@ import {
   type CourseId,
 } from '../docs/pages/sdlc-development/route-strip/model.ts';
 
+// Stryker restore all: the course names, the map renderer and the reader of course-names.json.
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const NAMES = 'docs/pages/sdlc-development/course-names.json';
 const INDEX = 'docs/pages/sdlc-development/guides/index.html';
@@ -339,6 +341,7 @@ export const readCourseNames = async (root: string = ROOT): Promise<CourseNames>
     guides: Object.fromEntries(guides),
   };
 };
+// Stryker disable all: end of the mutation:course-map region.
 
 /** `node scripts/course-map.ts --write` writes the analysis and intent map parts; the tests fail when either differs from the generated block. */
 export const spliceCourseMap = (html: string, map: string, source: string = INDEX): string => {
@@ -380,12 +383,12 @@ export const renderRouteSteps = async (
 
 export const INTENT_INDEX = 'docs/pages/sdlc-development/guides/intent.html';
 /**
- * The intent course map lives in its own generated part (TASK-718): the hand-written page has only
+ * The intent course map lives in its own generated part: the hand-written page has only
  * empty `course-map:start/end` markers, so it stays below the agent-size-guard limit; the build
  * splices this part in. Written by `course-map.ts --write`, never edited by hand.
  */
 export const INTENT_MAP_PART = 'docs/pages/sdlc-development/guides/intent/course-map.html';
-/** The generated analysis map part of guides/index.html (TASK-1065), spliced in like the intent map. */
+/** The generated analysis map part of guides/index.html, spliced in like the intent map. */
 export const INDEX_MAP_PART = 'docs/pages/sdlc-development/guides/index/course-map.html';
 
 /** The generated intent map part. */

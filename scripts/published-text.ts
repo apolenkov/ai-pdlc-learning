@@ -43,7 +43,7 @@ export const hasInternalName = (text: string): boolean => {
 
 /* Real internal hosts are not named here: corp-guard checks them from the stop list outside Git. */
 export const FORBIDDEN_TEXT = [
-  /__CUSTOMDEV_ROOT__/u,
+  /__COURSE_ROOT__/u,
   // Public addresses of the course and its example repositories are allowed; any other owner route is not,
   // including a name that continues after dots (`ai-pdlc-learning.archive`, `..archive`). A clone address may end in `.git`.
   /apolenkov(?!\.github\.io\/ai-pdlc-learning\/|\/(?:ai-pdlc-learning|ai-pdlc-learning-stage-(?:1|2|3|4-code|4-requirements)|git-markdown-intent)(?:\.git)?(?![\w-]|\.+[\w-]))/u,

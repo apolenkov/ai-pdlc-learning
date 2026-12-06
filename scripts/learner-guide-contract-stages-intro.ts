@@ -4,7 +4,7 @@ import type { LearnerGuides } from './learner-guide-types.ts';
 
 /** The intro block owns the transition after step 2 and leads to Store. */
 export const assertIntroBlock = (guides: LearnerGuides): void => {
-  /* Route after TASK-494: Preparation → steps 1–5; step 3 is mandatory, so no stage carries an optional branch. */
+  /* Route: Preparation → steps 1–5; step 3 is mandatory, so no stage carries an optional branch. */
   const intro = guides.sdd;
   const fourthText = prose(guides['3-star']);
   assert.equal(guides['2'].next, '3', '2: the primary transition after step 2 leads to step 3');

@@ -232,10 +232,7 @@ await Promise.all([
     assert.match(html, /<html[^>]*lang="en"/u);
     assert.match(html, /<title>PDLC Map · AI PDLC Learning<\/title>/u);
     assert.match(html, /<h1>One path from intent to a working product<\/h1>/u);
-    assert.match(
-      html,
-      /<!-- landing-film: the film of the public landing goes here \(TASK-923, session 944\) -->/u,
-    );
+    assert.match(html, /<!-- landing-film: the film of the public landing goes here -->/u);
     assert.doesNotMatch(html, /<video|http-equiv="refresh"|id="enabling"|dark-factory\.html/iu);
     const css = await readFile(join(outputDir, 'landing.css'), 'utf8');
     assert.doesNotMatch(html + css, /custom ?dev|контур|grafana|site-offline/iu);

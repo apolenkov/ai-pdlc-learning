@@ -12,18 +12,18 @@
 .calculator-page .workbench-head>p{max-width:390px;font-size:.84rem;text-align:right}
 .calculator-page .calculator-layout .proof{grid-column:1/-1;align-self:start}
 .calculator-page .calculator-layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(22rem,1.08fr);gap:16px;padding:16px;background:#f7f4ec}
-.calculator-page .calc-form{display:flex;min-width:0;flex-direction:column;justify-content:center;padding:22px;border:1px solid var(--line);border-radius:var(--customdev-radius-md);background:var(--raised)}
+.calculator-page .calc-form{display:flex;min-width:0;flex-direction:column;justify-content:center;padding:22px;border:1px solid var(--line);border-radius:var(--course-radius-md);background:var(--raised)}
 .calculator-page .field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
 .calculator-page .field-grid label:first-child{grid-column:1/-1}
 .calculator-page .calc-form label{display:grid;align-content:start;gap:6px;font-size:.9rem;font-weight:800}
 .calculator-page .calc-form label span{color:var(--muted);font-size:13px;font-weight:600}
-.calculator-page .calc-form input{width:100%;min-height:48px;padding:9px 12px;border:1px solid var(--line-strong);border-radius:var(--customdev-radius-sm);background:#fff;color:var(--ink);font:700 1rem inherit;font-variant-numeric:tabular-nums}
+.calculator-page .calc-form input{width:100%;min-height:48px;padding:9px 12px;border:1px solid var(--line-strong);border-radius:var(--course-radius-sm);background:#fff;color:var(--ink);font:700 1rem inherit;font-variant-numeric:tabular-nums}
 .calculator-page .calc-form input:hover{border-color:var(--green)}
 .calculator-page .calc-form input[aria-invalid="true"]{border-color:var(--coral);background:#fff8f6}
-.calculator-page .calc-form button{width:100%;min-height:46px;margin-top:12px;padding:10px 18px;border:0;border-radius:var(--customdev-radius-sm);background:var(--green);color:#fff;font:800 .94rem inherit;cursor:pointer;transition:background-color .16s ease,transform .16s ease}
+.calculator-page .calc-form button{width:100%;min-height:46px;margin-top:12px;padding:10px 18px;border:0;border-radius:var(--course-radius-sm);background:var(--green);color:#fff;font:800 .94rem inherit;cursor:pointer;transition:background-color .16s ease,transform .16s ease}
 .calculator-page .calc-form button:hover{background:#174b3c;transform:translateY(-1px)}
 .calculator-page .calc-form .form-error{min-height:1.5em;margin:10px 0 0;color:var(--coral);font-size:13px;overflow-wrap:anywhere}
-.calculator-page .result{display:flex;min-width:0;min-height:310px;flex-direction:column;justify-content:center;padding:28px;border:1px solid color-mix(in srgb, var(--customdev-green) 50%, transparent);border-radius:var(--customdev-radius-md);background:linear-gradient(150deg,#edf6f1 0%,#dcece4 100%);text-align:left;box-shadow:inset 5px 0 0 var(--green)}
+.calculator-page .result{display:flex;min-width:0;min-height:310px;flex-direction:column;justify-content:center;padding:28px;border:1px solid color-mix(in srgb, var(--course-green) 50%, transparent);border-radius:var(--course-radius-md);background:linear-gradient(150deg,#edf6f1 0%,#dcece4 100%);text-align:left;box-shadow:inset 5px 0 0 var(--green)}
 .calculator-page main .eyebrow,.calculator-page .result-kicker{margin:0 0 4px;color:var(--muted);font:inherit;letter-spacing:normal;text-transform:none}
 .calculator-page .result h2{margin:0;color:var(--ink);font-size:.92rem;font-weight:750}
 .calculator-page .result output{display:block;margin:8px 0 5px;color:var(--green);font-size:clamp(2.8rem,5vw,4rem);font-weight:880;letter-spacing:-.055em;line-height:1.02;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -32,7 +32,7 @@
 .calculator-page .result output[data-state="empty"]~.formula-strip{display:none}
 .calculator-page .result-context{max-width:34rem;font-size:13px}
 .calculator-page .formula-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
-.calculator-page .formula-strip span{display:grid;gap:2px;min-width:0;padding:9px 10px;border:1px solid color-mix(in srgb, var(--customdev-green) 22%, transparent);border-radius:8px;background:color-mix(255,255,255,.58);color:var(--muted);font-size:13px}
+.calculator-page .formula-strip span{display:grid;gap:2px;min-width:0;padding:9px 10px;border:1px solid color-mix(in srgb, var(--course-green) 22%, transparent);border-radius:8px;background:color-mix(255,255,255,.58);color:var(--muted);font-size:13px}
 .calculator-page .formula-strip b{overflow-wrap:anywhere;color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
 .calculator-page .rule-card,.calculator-page .readiness-card{padding:24px}
 .calculator-page .rule-card h2,.calculator-page .readiness-card h2{margin-bottom:7px}
@@ -41,7 +41,7 @@
 /* Условия готовности — список с точками, а не пустые квадраты-флажки, которые хочется отметить; текст по краю заголовка. */
 .calculator-page .readiness-card .check li{padding-left:16px}
 .calculator-page .readiness-card .check li::before{top:.62em;width:6px;height:6px;border:0;border-radius:50%;background:var(--green);content:""}
-/* 1440×900 first screen (TASK-904 hubs-55): on wide screens the workbench keeps its own head, so the hero frame and the form sheet take a tighter vertical rhythm and the «Рассчитать» button stays fully visible without scrolling. */
+/* 1440×900 first screen: on wide screens the workbench keeps its own head, so the hero frame and the form sheet take a tighter vertical rhythm and the «Рассчитать» button stays fully visible without scrolling. */
 @media(min-width:901px){.calculator-page .hero{padding:8px 32px 24px;margin-bottom:8px}.calculator-page .workbench-head{padding:12px 24px}.calculator-page .calc-form{padding:18px}.calculator-page .field-grid{gap:10px 12px}}
 @media(min-width:901px){.calculator-page .calculator-layout .result{grid-area:1 / 2}}
 @media(max-width:900px){.calculator-page .shell{width:min(100% - 28px,1180px)}.calculator-page .calculator-hero{grid-template-columns:1fr}.calculator-page .calculator-layout{grid-template-columns:1fr}.calculator-page .workbench-head{align-items:start;flex-direction:column}.calculator-page .workbench-head>p{text-align:left}}

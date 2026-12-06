@@ -9,7 +9,7 @@ import { readPageSource } from './page-parts.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-// TASK-951: the analysis maturity map left the course; its three levels on the course home lead to steps 1–3.
+// The analysis maturity map left the course; its three levels on the course home lead to steps 1–3.
 await test('the analysis levels on the course home lead to steps 1, 2 and 3 in order', async () => {
   const html = resolveCourseNames(
     await readPageSource(resolve(root, 'docs/pages/sdlc-development/guides/index.html')),

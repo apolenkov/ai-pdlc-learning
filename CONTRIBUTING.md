@@ -1,27 +1,44 @@
-# Как участвовать
+# Contributing
 
-Правки принимаются через pull request. Вносить их может любой, кто видит проект.
+Changes come in as pull requests. Anyone can send one. The course text is written in
+Russian. English and Hebrew come from phrase catalogs in `scripts/i18n/`: when you change Russian text, update
+the matching catalog entries too, or `npm test` reports Russian text left on an English page. Some pages and examples keep
+ready-made English (`.en.md`) and Hebrew (`.he.md`) files beside the Russian ones; change those as well. The Russian
+steps are in the [README](README.md#как-внести-правку).
 
-## Порядок
+## Steps
 
-1. Создайте fork проекта и ветку от `main` (`course/<кратко-что-меняете>`).
-2. Установите окружение: Node.js из `.nvmrc`, затем `npm ci`.
-3. Внесите правку в исходники (`docs/pages/sdlc-development/`, см. структуру в [README.md](README.md)).
-4. Проверьте: `npm test`, `npm run typecheck`, `npm run build:site`, затем `npm run preview` и откройте изменённые страницы.
-5. Закоммитьте по Conventional Commits, например `docs(guides): добавить проверку результата в С2`.
-   Хуки `lefthook` проверяют типы, сообщение и тесты перед push; обходить их нельзя.
-   Хук `corp-guard` сверяет правки со стоп-листом сопровождающего, которого в репозитории нет.
-   Без стоп-листа задайте `export CORP_GUARD_STOPLIST=none`: хук напишет, что пропущен, а правку
-   проверит сопровождающий.
-6. Откройте pull request в `main`. В описании: что изменилось, на какую страницу смотреть, как проверили.
+1. Fork the project and branch from `main` (`course/<what-you-change>`).
+2. Set up: Node.js from `.nvmrc`, then `npm ci`. What else the tests and hooks need is in the table below.
+3. Change the sources (`docs/pages/sdlc-development/`, layout in the [README](README.md)).
+4. Check: `npm test`, `npm run typecheck`, `npm run build:site`, then `npm run preview` and open the pages you changed.
+5. Commit with Conventional Commits, for example `docs(guides): add result check to stage 2`.
+   The `lefthook` hooks check lint, format and types when you commit, the message with commitlint, and run the tests
+   before a push; do not bypass them.
+   The `corp-guard` hook compares changes with the maintainer's stop list, which is not in the repository.
+   Without it, set `export CORP_GUARD_STOPLIST=none`: the hook says it was skipped, and the maintainer
+   checks the change instead.
+6. Open a pull request to `main`. Say what changed, which page to look at and how you checked it.
 
-## Что принимается
+## What the machine needs
 
-- Исправления текстов, шагов, примеров и ошибок в гайдах; новые учебные материалы по теме курса.
-- Исправления сборки и проверок.
+| For | What you need |
+|---|---|
+| Build and view the site | Node.js from `.nvmrc`, `npm ci`, then `npm run build:site` and `npm run preview` |
+| `npm test` | Google Chrome or Chromium: pages are checked in a headless browser (`puppeteer-core`, no browser is downloaded). Set `CHROME_PATH` for a browser in a non-standard place. Also `ffmpeg` and `ffprobe` for the audio tests, `gitleaks` and Python 3 for the hook tests. The page width tests at 320 and 390 px measure text in Inter, the first font of the site's stack (package `fonts-inter` on Linux); on macOS without Inter they measure SF Pro |
+| Commit (`lefthook` hooks) | Python 3 for `corp-guard` |
+| Push (pre-push hook) | [gitleaks](https://github.com/gitleaks/gitleaks). The hook repeats all checks, including three Stryker mutation runs, and takes about 15 minutes |
 
-## Что не принимается
+The same source checks, mutation runs included, run in GitHub Actions on every pull request ([checks](.github/workflows/checks.yml)).
+Only the local hooks run the `corp-guard` check.
 
-- Пароли, токены, персональные данные, внутренние выгрузки, материалы закрытых проектов (см. [docs/BOUNDARIES.md](docs/BOUNDARIES.md)).
-- Снимки экрана с реальными именами, учётными записями и адресами сессий.
-- Изменения лицензии и авторских условий: их определяет владелец.
+## What is accepted
+
+- Fixes to texts, steps, examples and mistakes in the guides; new learning material on the course topic.
+- Fixes to the build and the checks.
+
+## What is not accepted
+
+- Passwords, tokens, personal data, internal exports, material from private projects (see [docs/BOUNDARIES.md](docs/BOUNDARIES.md)).
+- Screenshots with real names, accounts and session URLs.
+- Changes to the license or the authorship terms: the maintainer decides them.

@@ -40,7 +40,7 @@ dist/
 
 coverage/
 
-# Local, unpublished TASK-558 render packages.
+# Local, unpublished render packages.
 /renders/
 
 # Music sources stay outside Git (video/_shared/music/credits.txt)

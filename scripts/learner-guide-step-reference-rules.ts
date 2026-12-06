@@ -2,7 +2,7 @@ import courseNames from '../docs/pages/sdlc-development/course-names.json' with 
 import routeSteps from '../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
 import { guideContent } from './guide-content.ts';
 
-/* TASK-571 rule engine: a numbered step is named in «ёлочках», and the word «шаг» takes the
+/* Rule engine: a numbered step is named in «ёлочках», and the word «шаг» takes the
    case the preposition before it requires (OWNER-1658, 16.10 16:59): из/от/до/для/после →
    «шага N», в/на/при → «шаге N», к/по → «шагу N», перед/над/за/между/под → «шагом N»,
    without a preposition → «шаг N»; a range is plural («шагов 1–3»), and a verb right after

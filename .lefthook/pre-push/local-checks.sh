@@ -12,15 +12,6 @@ if [ -z "$hook_input" ]; then echo "pre-push: nothing to push, checks skipped" >
 printf '%s\n' "$hook_input" | python3 scripts/corp-guard.py pre-push "$1" "$2"
 gitleaks git --no-banner --redact
 gitleaks dir --no-banner --redact .
-if [ "$(uname -s)" = "Linux" ]; then
-  shim_dir=$(mktemp -d)
-  trap 'rm -rf "$shim_dir"' EXIT
-  cc -shared -fPIC -O2 -o "$shim_dir/pwrite-shim.so" scripts/ci/seccomp-pwrite-shim.c
-  cc -O2 -o "$shim_dir/pwrite-shim-test" scripts/ci/seccomp-pwrite-shim.test.c
-  LD_PRELOAD="$shim_dir/pwrite-shim.so" "$shim_dir/pwrite-shim-test"
-else
-  echo "NOT VERIFIED: seccomp shim runtime requires Linux"
-fi
 npm run audit:high
 npm run lint
 npm run boundaries

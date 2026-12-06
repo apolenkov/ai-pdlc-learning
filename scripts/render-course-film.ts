@@ -1,4 +1,4 @@
-// Run from the repository root. Heavy phases require the coordinator's render lane.
+// Run from the repository root. Heavy phases take the shared render lane (skills/course-video/SKILL.md, step 4).
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
@@ -44,7 +44,7 @@ if (
   process.argv.length > 4
 ) {
   console.error(
-    'Usage: node --experimental-strip-types scripts/render-course-film.ts BLOCK [prepare|check|render|report|all]\nRun heavy phases under the coordinator lane; set HYPERFRAMES_BIN and HYPERFRAMES_VERSION to an installed CLI.',
+    'Usage: node --experimental-strip-types scripts/render-course-film.ts BLOCK [prepare|check|render|report|all]\nRun heavy phases under the shared render lane; set HYPERFRAMES_BIN and HYPERFRAMES_VERSION to an installed CLI.',
   );
   process.exit(1);
 }

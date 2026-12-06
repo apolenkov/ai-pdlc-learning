@@ -3,119 +3,119 @@
   /* Shared visual foundation: primitives → semantic roles → frame component.
      Page-specific area colours may vary, but the digest keeps one paper,
      typography, rhythm and fixed navigation contract. */
-  --customdev-paper-0: #f4f1e8;
-  --customdev-paper-1: #fffdf8;
-  --customdev-paper-2: #eef3ef;
-  --customdev-ink-strong: #1f2d2a;
-  --customdev-ink-muted: #626862;
-  --customdev-line: #d6d0c4;
-  --customdev-green: #216650;
-  --customdev-green-soft: #e3f0ea;
-  --customdev-blue: #3f6f88;
-  --customdev-blue-soft: #e8f0f5;
-  --customdev-amber-soft: #fff0d1;
-  --customdev-amber: #a86716;
-  /* Text-only amber: 5.3:1 on amber tints, 6.0:1 on white. Fills/icons keep --customdev-amber. */
-  --customdev-amber-text: #8f5610;
-  /* Control-only border: 3.11:1 on #fffdf8, 3.16:1 on #fff. Dividers keep --customdev-line. */
-  --customdev-line-control: #8a938d;
+  --course-paper-0: #f4f1e8;
+  --course-paper-1: #fffdf8;
+  --course-paper-2: #eef3ef;
+  --course-ink-strong: #1f2d2a;
+  --course-ink-muted: #626862;
+  --course-line: #d6d0c4;
+  --course-green: #216650;
+  --course-green-soft: #e3f0ea;
+  --course-blue: #3f6f88;
+  --course-blue-soft: #e8f0f5;
+  --course-amber-soft: #fff0d1;
+  --course-amber: #a86716;
+  /* Text-only amber: 5.3:1 on amber tints, 6.0:1 on white. Fills/icons keep --course-amber. */
+  --course-amber-text: #8f5610;
+  /* Control-only border: 3.11:1 on #fffdf8, 3.16:1 on #fff. Dividers keep --course-line. */
+  --course-line-control: #8a938d;
   /* Control-only border for paper/subtle fills: 3.91:1 on #f3f0e8, 4.38:1 on #fffdf8. */
-  --customdev-line-control-paper: #6f7a75;
-  --customdev-risk: #9b4a3d;
+  --course-line-control-paper: #6f7a75;
+  --course-risk: #9b4a3d;
   /* Poster palette (course films, catalog hero): paper-0, ink-strong and green above, plus this amber for text on paper (4.9:1 on paper-0, 5.4:1 on paper-1). */
-  --customdev-amber-ink: #965b0d;
+  --course-amber-ink: #965b0d;
   /* Neutral steps that the guides used as local literals. */
-  --customdev-line-strong: #aeb7b1;
-  --customdev-graphite: #17231f;
+  --course-line-strong: #aeb7b1;
+  --course-graphite: #17231f;
   /* 589: steps that pages carried as literals; values unchanged, notation tokenized */
-  --customdev-white: #fff;
-  --customdev-paper-tint: #f8faf7;
-  --customdev-line-green: #a9bdb5;
+  --course-white: #fff;
+  --course-paper-tint: #f8faf7;
+  --course-line-green: #a9bdb5;
   /* the "was" side of the was/now compare block */
-  --customdev-gray-line: #b9b2a4;
-  --customdev-gray-line-soft: #d8d3c8;
-  --customdev-gray-fill: #eceae4;
-  --customdev-gray-ink: #55504a;
-  --customdev-gray-ink-muted: #6d675c;
-  --customdev-scheme-line: #173229;
-  --customdev-ink-caption: #5b6b63;
-  /* 589 wave B2a (Fable decision 19.10 14:44): roles for the remaining colour literals.
-     Each value is the approved cluster colour from TOKEN-CANDIDATES §3; the split
-     steps below keep every replacement inside the token within ΔE2000 ≤ 2. */
-  --customdev-green-ink: #2e8a68;
+  --course-gray-line: #b9b2a4;
+  --course-gray-line-soft: #d8d3c8;
+  --course-gray-fill: #eceae4;
+  --course-gray-ink: #55504a;
+  --course-gray-ink-muted: #6d675c;
+  --course-scheme-line: #173229;
+  --course-ink-caption: #5b6b63;
+  /* Roles for the remaining colour literals. Each value is the approved colour of its
+     cluster; the split steps below keep every replacement inside the token within
+     ΔE2000 ≤ 2. */
+  --course-green-ink: #2e8a68;
   /* Split of green-ink: the hover step of the green action button. */
-  --customdev-green-deep: #1a5443;
+  --course-green-deep: #1a5443;
   /* Split of green-ink: the reference badge border and its translucent overlay. */
-  --customdev-reference-border-green: #3d6758;
-  --customdev-surface-quiet: #f5f8f1;
-  --customdev-surface-blue: #eef4f8;
-  --customdev-reference-ink: #315f79;
+  --course-reference-border-green: #3d6758;
+  --course-surface-quiet: #f5f8f1;
+  --course-surface-blue: #eef4f8;
+  --course-reference-ink: #315f79;
   /* Split of reference-ink: the table-head slate of the help reference. */
-  --customdev-reference-slate: #496674;
-  --customdev-team-plum: #765474;
+  --course-reference-slate: #496674;
+  --course-team-plum: #765474;
   /* Split of team-plum: the darker ink step on the team pages. */
-  --customdev-team-plum-ink: #563e55;
-  --customdev-team-soft: #f1e8ef;
+  --course-team-plum-ink: #563e55;
+  --course-team-soft: #f1e8ef;
   /* Split of team-soft: the blush background of the gap label. */
-  --customdev-team-soft-blush: #f6e1dd;
-  --customdev-tint-warm: #fffaf0;
-  --customdev-warning-ink: #7a2a1f;
+  --course-team-soft-blush: #f6e1dd;
+  --course-tint-warm: #fffaf0;
+  --course-warning-ink: #7a2a1f;
   /* Split of warning-ink: the pending block heading keeps its own amber step. */
-  --customdev-pending-ink: #694a1a;
-  --customdev-line-muted: #c7afc2;
+  --course-pending-ink: #694a1a;
+  --course-line-muted: #c7afc2;
   /* Split of line-muted: the pending dotted frame on the team pages. */
-  --customdev-team-line: #c4b79f;
+  --course-team-line: #c4b79f;
   /* Poster island (catalog + pdlc only): the poster palette does not extend to canon pages. */
-  --customdev-poster-route: #172b26;
+  --course-poster-route: #172b26;
   /* Split of poster-route: the video backdrop step of the poster island. */
-  --customdev-video-bg: #0b0e11;
-  --customdev-poster-mint: #b1eccb;
-  --customdev-poster-mint-pale: #dbf0e2;
+  --course-video-bg: #0b0e11;
+  --course-poster-mint: #b1eccb;
+  --course-poster-mint-pale: #dbf0e2;
   /* Split of poster-mint-pale: the quiet mint hover of the pdlc bridge. */
-  --customdev-poster-mint-quiet: #d3e8de;
-  --customdev-poster-gold: #ffd98a;
-  --customdev-poster-paper: #f3f7f2;
-  --customdev-space-1: 4px;
-  --customdev-space-2: 8px;
-  --customdev-space-3: 12px;
-  --customdev-space-4: 16px;
-  --customdev-space-6: 24px;
-  --customdev-space-8: 32px;
-  --customdev-radius-xs: 4px;
-  --customdev-radius-sm: 8px;
-  --customdev-radius-md: 12px;
-  --customdev-radius-lg: 16px;
-  --customdev-shadow-frame: 0 10px 32px rgb(31 45 42 / .08);
-  --customdev-shadow-card: 0 10px 24px rgb(31 45 42 / .08);
-  --customdev-page-bg: var(--customdev-paper-0);
-  --customdev-surface: var(--customdev-paper-1);
-  --customdev-surface-subtle: var(--customdev-paper-2);
-  --customdev-ink: var(--customdev-ink-strong);
-  --customdev-muted: var(--customdev-ink-muted);
+  --course-poster-mint-quiet: #d3e8de;
+  --course-poster-gold: #ffd98a;
+  --course-poster-paper: #f3f7f2;
+  --course-space-1: 4px;
+  --course-space-2: 8px;
+  --course-space-3: 12px;
+  --course-space-4: 16px;
+  --course-space-6: 24px;
+  --course-space-8: 32px;
+  --course-radius-xs: 4px;
+  --course-radius-sm: 8px;
+  --course-radius-md: 12px;
+  --course-radius-lg: 16px;
+  --course-shadow-frame: 0 10px 32px rgb(31 45 42 / .08);
+  --course-shadow-card: 0 10px 24px rgb(31 45 42 / .08);
+  --course-page-bg: var(--course-paper-0);
+  --course-surface: var(--course-paper-1);
+  --course-surface-subtle: var(--course-paper-2);
+  --course-ink: var(--course-ink-strong);
+  --course-muted: var(--course-ink-muted);
   /* Подпись: свёрнутая светлее, раскрытая — прежняя (CC BY). */
-  --customdev-credit-ink: #b0b0b0;
-  --customdev-credit-ink-open: #9a9a9a;
-  --customdev-accent: var(--customdev-green);
-  --customdev-accent-soft: var(--customdev-green-soft);
+  --course-credit-ink: #b0b0b0;
+  --course-credit-ink-open: #9a9a9a;
+  --course-accent: var(--course-green);
+  --course-accent-soft: var(--course-green-soft);
   /* One font stack for body copy, headings and code on every site page. */
-  --customdev-font-body: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --customdev-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --course-font-body: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --course-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   /* One desktop contract for the catalog, maps, decks and guides. */
   --site-shell-max: 1408px;
   --site-page-gutter: 16px;
   /* A 64px panel + breathing room. Content starts below the opaque backing
      strip instead of visibly sliding behind it while scrolling. */
   --site-nav-reserve: 112px;
-  --site-nav-bg: var(--raised, var(--surface, var(--customdev-surface)));
+  --site-nav-bg: var(--raised, var(--surface, var(--course-surface)));
   /* A full-width paper veil joins the floating navigation to the page instead
      of leaving the scrolling document visible through its rounded outer gaps. */
-  --site-nav-veil: var(--customdev-page-bg, var(--site-nav-bg));
-  --site-nav-ink: var(--ink, var(--color-ink, var(--customdev-ink)));
-  --site-nav-muted: var(--muted, var(--color-muted, var(--customdev-muted)));
-  --site-nav-line: var(--line, var(--color-line, var(--customdev-line)));
-  --site-nav-accent: var(--green, var(--color-managed-strong, var(--customdev-accent)));
-  --site-nav-accent-soft: var(--green-soft, var(--color-forest-soft, var(--customdev-accent-soft)));
-  --site-nav-focus: var(--blue, var(--color-focus, var(--customdev-blue)));
+  --site-nav-veil: var(--course-page-bg, var(--site-nav-bg));
+  --site-nav-ink: var(--ink, var(--color-ink, var(--course-ink)));
+  --site-nav-muted: var(--muted, var(--color-muted, var(--course-muted)));
+  --site-nav-line: var(--line, var(--color-line, var(--course-line)));
+  --site-nav-accent: var(--green, var(--color-managed-strong, var(--course-accent)));
+  --site-nav-accent-soft: var(--green-soft, var(--color-forest-soft, var(--course-accent-soft)));
+  --site-nav-focus: var(--blue, var(--color-focus, var(--course-blue)));
   /* One control contract for every presentation deck. Page-local palettes may
      change the colours, but geometry and typography must not jump between
      SDD, business-case, or future slide materials. */
@@ -124,7 +124,7 @@
   --deck-control-pad-y: 8px;
   --deck-control-pad-x: 12px;
   --deck-control-radius: 8px;
-  --deck-control-font: var(--customdev-font-body);
+  --deck-control-font: var(--course-font-body);
   --deck-control-font-size: clamp(13px, .84vw, .9rem);
   --deck-control-font-weight: 700;
   --deck-slide-radius: 28px;
@@ -162,10 +162,10 @@ html:has([data-global-nav])::before {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
-  border-radius: var(--customdev-radius-sm);
+  border-radius: var(--course-radius-sm);
   background: var(--site-nav-accent);
   color: #fff;
-  box-shadow: var(--customdev-shadow-frame);
+  box-shadow: var(--course-shadow-frame);
   font-weight: 800;
   text-decoration: none;
 }
@@ -207,12 +207,12 @@ html:has([data-global-nav])::before {
   transform: translateX(-50%);
   padding: 9px 12px;
   border: 1px solid color-mix(in srgb, var(--site-nav-line) 92%, transparent);
-  border-radius: var(--customdev-radius-lg);
+  border-radius: var(--course-radius-lg);
   background: var(--site-nav-bg);
   background-clip: padding-box;
   color: var(--site-nav-ink);
-  box-shadow: var(--customdev-shadow-frame);
-  font-family: var(--customdev-font-body);
+  box-shadow: var(--course-shadow-frame);
+  font-family: var(--course-font-body);
   line-height: 1.2;
   /* The backing veil already masks the scrolling document. Keep the frame
      opaque so text does not smear through its rounded surface. */
@@ -253,7 +253,7 @@ html:has([data-global-nav])::before {
   min-height: 36px;
   align-items: center;
   padding: 7px 9px;
-  border-radius: var(--customdev-radius-sm);
+  border-radius: var(--course-radius-sm);
   color: var(--site-nav-muted);
   font-size: 13px;
   font-weight: 800;
@@ -283,7 +283,7 @@ html:has([data-global-nav])::before {
   min-height: 36px;
   align-items: center;
   padding: 7px 10px;
-  border-radius: var(--customdev-radius-sm);
+  border-radius: var(--course-radius-sm);
   font-size: 13px;
   font-weight: 800;
   white-space: nowrap;
@@ -323,7 +323,7 @@ html:has([data-global-nav])::before {
   gap: 2px;
   padding: 7px 9px;
   border: 1px solid color-mix(in srgb, var(--site-nav-line) 92%, transparent);
-  border-radius: var(--customdev-radius-sm);
+  border-radius: var(--course-radius-sm);
   background: var(--site-nav-bg);
   color: var(--site-nav-muted);
   font-size: 13px;
@@ -352,11 +352,11 @@ html:has([data-global-nav])::before {
   min-height: 36px;
   align-items: center;
   padding: 7px 12px;
-  border: 1px solid var(--customdev-line-control, var(--site-nav-line));
-  border-radius: var(--customdev-radius-sm);
+  border: 1px solid var(--course-line-control, var(--site-nav-line));
+  border-radius: var(--course-radius-sm);
   background: var(--site-nav-bg);
   color: var(--site-nav-muted);
-  font-family: var(--customdev-font-body);
+  font-family: var(--course-font-body);
   font-size: 13px;
   font-weight: 800;
   white-space: nowrap;

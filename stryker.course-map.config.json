@@ -4,7 +4,7 @@
   "commandRunner": {
     "command": "node --experimental-strip-types --test scripts/course-map.test.ts"
   },
-  "mutate": ["scripts/course-map.ts:11-329"],
+  "mutate": ["scripts/course-map.ts"],
   "coverageAnalysis": "off",
   "concurrency": 1,
   "timeoutMS": 5000,

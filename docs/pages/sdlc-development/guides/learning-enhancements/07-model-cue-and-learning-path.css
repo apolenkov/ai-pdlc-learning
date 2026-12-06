@@ -16,7 +16,7 @@
 .git-rationale-flow h3{margin:8px 0 16px;font-size:1.1rem;line-height:1.35}
 .git-rationale-flow p{margin:16px 0 0;font-size:.93rem}
 .context-sources{display:flex;min-height:136px;align-content:center;align-items:center;flex-wrap:wrap;gap:8px}
-.context-sources span{padding:8px 10px;border:1px solid var(--line-strong);border-radius:var(--customdev-radius-sm);background:var(--raised);font-size:.83rem}
+.context-sources span{padding:8px 10px;border:1px solid var(--line-strong);border-radius:var(--course-radius-sm);background:var(--raised);font-size:.83rem}
 .context-version{display:flex;min-height:136px;align-items:center;gap:14px;padding:16px;border:1px solid var(--green);border-radius:8px;background:var(--green-soft);font-size:.9rem}
 .context-version .intro-icon{width:36px;height:36px;color:var(--green)}
 .context-repository{min-height:136px;padding:12px;border:1px solid var(--blue);border-radius:8px;background:var(--blue-soft);font-size:.85rem}
@@ -48,10 +48,10 @@
 .guide-reading ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 32px;margin:0;padding-left:20px}
 .guide-reading li{padding-left:3px;font-size:.95rem}
 .route-preparation-details{margin:0 0 28px;border:1px solid var(--line-strong);border-radius:12px;background:var(--raised)}
-.route-preparation-details>summary{display:flex;min-height:56px;padding:16px 24px;align-items:center;cursor:pointer;font-weight:750;color:var(--green);border-radius:var(--customdev-radius-md)}
+.route-preparation-details>summary{display:flex;min-height:56px;padding:16px 24px;align-items:center;cursor:pointer;font-weight:750;color:var(--green);border-radius:var(--course-radius-md)}
 .route-preparation-details>summary::before{content:"+";margin-right:10px}
 .route-preparation-details[open]>summary::before{content:"−"}
-.route-preparation-details[open]>summary{border-bottom:1px solid var(--line);border-radius:var(--customdev-radius-md) var(--customdev-radius-md) 0 0;background:var(--green-soft)}
+.route-preparation-details[open]>summary{border-bottom:1px solid var(--line);border-radius:var(--course-radius-md) var(--course-radius-md) 0 0;background:var(--green-soft)}
 .route-preparation-body{padding:20px 24px 24px}
 .route-preparation-body>p,.route-preparation-body>.route-before{max-width:78ch}
 .route-preparation-body>.route-before{margin:12px 0 20px;padding-left:24px}
@@ -75,23 +75,23 @@
 
 
 /* Learning outcomes stay outside navigation and reuse the reading surface. */
-.lesson-goal { grid-column: 1 / -1; padding: 1.25rem 1.5rem; background: var(--paper, var(--customdev-surface)); border: 1px solid var(--line, #d8d5ca); border-radius: var(--customdev-radius-md); }
+.lesson-goal { grid-column: 1 / -1; padding: 1.25rem 1.5rem; background: var(--paper, var(--course-surface)); border: 1px solid var(--line, #d8d5ca); border-radius: var(--course-radius-md); }
 .lesson-goal h2 { margin-top: 0; }
 .lesson-goal p, .lesson-goal ul, .step-self-check, .step-next-use { max-width: 72ch; }
 .lesson-goal__links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
 .step-self-check { margin: 1rem 0; }
 .step-self-check ul { padding-left: 1.2rem; margin: .35rem 0; }
 .step-next-use { margin-bottom: 1.5rem; }
-.beginner-extra[open], .step-trouble[open], .step-platforms[open], .step-advanced[open], .step-model[open], .step-screenshots[open] { background: var(--paper, var(--customdev-surface)); border: 1px solid var(--line, #d8d5ca); border-radius: 12px; padding: 1rem 1.25rem; }
+.beginner-extra[open], .step-trouble[open], .step-platforms[open], .step-advanced[open], .step-model[open], .step-screenshots[open] { background: var(--paper, var(--course-surface)); border: 1px solid var(--line, #d8d5ca); border-radius: 12px; padding: 1rem 1.25rem; }
 
 .sdlc-overview { display: flex; flex-wrap: wrap; align-items: stretch; gap: .6rem; padding: 0; list-style: none; margin: 1.25rem 0; }
-.sdlc-overview li { padding: .65rem .8rem; border: 1px solid var(--line, #d8d5ca); border-radius: var(--customdev-radius-md); background: var(--paper, var(--customdev-surface)); }
-.sdlc-overview__current { color: #174d3d; background: var(--customdev-green-soft) !important; }
+.sdlc-overview li { padding: .65rem .8rem; border: 1px solid var(--line, #d8d5ca); border-radius: var(--course-radius-md); background: var(--paper, var(--course-surface)); }
+.sdlc-overview__current { color: #174d3d; background: var(--course-green-soft) !important; }
 .sdlc-overview__current span { display: block; font-size: 13px; margin-top: .15rem; }
 
 .hero h1 { font-size: clamp(2.5rem, 4vw, 4rem); max-width: 24ch; }
 
-/* Level choice card (TASK-457): links sit under the option text. */
+/* Level choice card: links sit under the option text. */
 .level-choice__links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px!important}
 
 .layout-shift .layout-shift__narrow { display: none; }

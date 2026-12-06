@@ -25,7 +25,7 @@ const assertText = (text: string) => {
   else assertAction(text);
 };
 
-await test('w7 actions and collapsed alternatives keep local UI/CLI pairs and one command', () => {
+await test('git guide actions and collapsed alternatives keep local UI/CLI pairs and one command', () => {
   for (const steps of [entry, pull, publish, preparation.slice(1), transfer]) {
     for (const step of steps) {
       step.actions.forEach(assertAction);
@@ -41,7 +41,7 @@ await test('w7 actions and collapsed alternatives keep local UI/CLI pairs and on
   );
 });
 
-await test('w7 publication and transfer preserve action ordering and separate the sample path', () => {
+await test('git guide publication and transfer preserve action ordering and separate the sample path', () => {
   const actions = publish[0]!.actions.join(' ');
   assert.match(
     actions,
@@ -57,10 +57,10 @@ await test('w7 publication and transfer preserve action ordering and separate th
   assert.match(transfer[0]!.advanced!, /не содержимое новых файлов/u);
 });
 
-await test('w7 Clone/Pull exercise works in two independent local copies and stages deletion once', async () => {
-  const temp = await mkdtemp(join(tmpdir(), 'course-w7-sequence-'));
+await test('the git guide Clone/Pull exercise works in two independent local copies and stages deletion once', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'course-git-sequence-'));
   const resolved = await realpath(temp);
-  assert.match(resolved, /\/course-w7-sequence-[^/]+$/u);
+  assert.match(resolved, /\/course-git-sequence-[^/]+$/u);
   const git = (cwd: string, ...args: string[]) =>
     execFileSync('git', ['-C', cwd, ...args], {
       encoding: 'utf8',

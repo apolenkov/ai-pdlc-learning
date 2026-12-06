@@ -1,7 +1,7 @@
 import courseNames from '../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 
 /** Build marker resolved to the relative site root for each page. */
-export const PUBLIC_ROOT = '__CUSTOMDEV_ROOT__';
+export const PUBLIC_ROOT = '__COURSE_ROOT__';
 
 export type SiteSection = 'sdlc' | 'teams' | 'help';
 type GlobalNavigationId = 'home' | 'teams' | 'help';

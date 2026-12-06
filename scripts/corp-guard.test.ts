@@ -9,6 +9,22 @@ import test from 'node:test';
 const GUARD = join(process.cwd(), 'scripts', 'corp-guard.py');
 const HOST = 'secret.example.invalid';
 const ZERO = '0'.repeat(40);
+// A git identity of its own: a runner or a fresh machine may have none, and then git refuses to
+// commit and the hook's `git var GIT_AUTHOR_IDENT` fails.
+const IDENTITY = {
+  GIT_AUTHOR_NAME: 't',
+  GIT_AUTHOR_EMAIL: 't@example.com',
+  GIT_COMMITTER_NAME: 't',
+  GIT_COMMITTER_EMAIL: 't@example.com',
+};
+
+/** The shell environment without GIT_* variables: a hook that runs these tests must not point git elsewhere. */
+const withoutGit = (): Record<string, string | undefined> =>
+  Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')));
+
+/** git outside the test repositories, without the GIT_* variables of the shell that runs the tests. */
+const rawGit = (...args: string[]): number | null =>
+  spawnSync('git', args, { env: withoutGit() }).status;
 
 interface Run {
   status: number | null;
@@ -30,13 +46,9 @@ const makeRepo = async (t: test.TestContext): Promise<Repo> => {
   const root = await mkdtemp(join(tmpdir(), 'corp-guard-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const work = join(root, 'work');
-  const env = { ...process.env } as Record<string, string | undefined>;
-  for (const key of Object.keys(env)) if (key.startsWith('GIT_')) delete env[key];
+  const env = withoutGit();
   Object.assign(env, {
-    GIT_AUTHOR_NAME: 't',
-    GIT_AUTHOR_EMAIL: 't@example.com',
-    GIT_COMMITTER_NAME: 't',
-    GIT_COMMITTER_EMAIL: 't@example.com',
+    ...IDENTITY,
     CORP_GUARD_STOPLIST: join(root, 'stoplist.tsv'),
     CORP_GUARD_ALLOW: join(root, 'allow.tsv'),
   });
@@ -124,7 +136,7 @@ await test('without a stop list the message names the opt-out; CORP_GUARD_STOPLI
     const result = spawnSync('python3', [GUARD, ...args], {
       cwd: repo.work,
       // A home without the default stop list: the contributor's machine.
-      env: { ...process.env, CORP_GUARD_STOPLIST: 'none', HOME: repo.root },
+      env: { ...withoutGit(), ...IDENTITY, CORP_GUARD_STOPLIST: 'none', HOME: repo.root },
       input: '',
       encoding: 'utf8',
     });
@@ -146,7 +158,12 @@ await test('a stop list at the default path wins over CORP_GUARD_STOPLIST=none l
   repo.git('add', '-A');
   const result = spawnSync('python3', [GUARD, 'pre-commit'], {
     cwd: repo.work,
-    env: { ...process.env, CORP_GUARD_STOPLIST: 'none', HOME: join(repo.root, 'home') },
+    env: {
+      ...withoutGit(),
+      ...IDENTITY,
+      CORP_GUARD_STOPLIST: 'none',
+      HOME: join(repo.root, 'home'),
+    },
     encoding: 'utf8',
   });
   assert.match(result.stderr, /CORP_GUARD_STOPLIST=none ignored/u);
@@ -189,7 +206,7 @@ await test('commit-msg checks the message, case rules keep their case', async (t
 await test('a new branch is checked against its whole history, not against other remotes', async (t) => {
   const repo = await makeRepo(t);
   const bare = join(repo.root, 'corp.git');
-  assert.equal(spawnSync('git', ['init', '-q', '--bare', bare]).status, 0);
+  assert.equal(rawGit('init', '-q', '--bare', bare), 0);
   await repo.write('old.md', `${HOST}\n`);
   repo.commit('old history');
   repo.git('remote', 'add', 'corp', bare);
@@ -210,7 +227,7 @@ await test('a new branch is checked against its whole history, not against other
 await test('published history is what the target server lists now, not stale tracking refs', async (t) => {
   const repo = await makeRepo(t);
   const bare = join(repo.root, 'corp.git');
-  assert.equal(spawnSync('git', ['init', '-q', '--bare', bare]).status, 0);
+  assert.equal(rawGit('init', '-q', '--bare', bare), 0);
   repo.git('remote', 'add', 'corp', bare);
   repo.commit('clean base');
   repo.git('push', '-q', 'corp', 'main');
@@ -219,10 +236,7 @@ await test('published history is what the target server lists now, not stale tra
   const retired = repo.commit('old history');
   repo.git('push', '-q', 'corp', 'retired');
   // The server drops the branch; the local refs/remotes/corp/retired stays behind.
-  assert.equal(
-    spawnSync('git', ['--git-dir', bare, 'update-ref', '-d', 'refs/heads/retired']).status,
-    0,
-  );
+  assert.equal(rawGit('--git-dir', bare, 'update-ref', '-d', 'refs/heads/retired'), 0);
   blocked(repo.push('corp', bare, [ref(retired, ZERO, 'refs/heads/again')]), 'host');
   // The server has a commit with no local tracking ref for it: it is published all the same.
   repo.git('push', '-q', bare, 'retired:refs/heads/kept');
@@ -362,4 +376,35 @@ await test('a value split into quoted pieces is checked as one string', async (t
   await repo.write('a.ts', "const list = ['secret', 'example'];\n");
   repo.git('add', '-A');
   assert.equal(repo.guard(['pre-commit']).status, 0);
+});
+
+await test('the git calls of these tests ignore GIT_* of the shell that runs them, as in a git hook', async (t) => {
+  // A hook runs with GIT_DIR and the like in its environment. The two tests that call git outside
+  // a test repository must still pass when the variables point somewhere else.
+  const root = await mkdtemp(join(tmpdir(), 'corp-guard-env-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const result = spawnSync(
+    process.execPath,
+    [
+      '--experimental-strip-types',
+      '--test',
+      '--test-reporter=tap',
+      '--test-name-pattern=a new branch is checked against its whole history|published history is what the target server lists now',
+      join(process.cwd(), 'scripts', 'corp-guard.test.ts'),
+    ],
+    {
+      encoding: 'utf8',
+      // NODE_TEST_CONTEXT would make the nested run report to this one instead of printing.
+      env: {
+        ...Object.fromEntries(
+          Object.entries(process.env).filter(([key]) => key !== 'NODE_TEST_CONTEXT'),
+        ),
+        GIT_DIR: join(root, 'elsewhere.git'),
+        GIT_WORK_TREE: join(root, 'elsewhere'),
+      },
+    },
+  );
+  assert.match(result.stdout, /^# pass 2$/mu, result.stdout);
+  assert.match(result.stdout, /^# fail 0$/mu, result.stdout);
+  assert.equal(result.status, 0, result.stderr);
 });

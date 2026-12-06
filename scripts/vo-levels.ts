@@ -6,7 +6,7 @@
 //   node --experimental-strip-types scripts/vo-levels.ts --film block-0  только один ролик
 //   node --experimental-strip-types scripts/vo-levels.ts --json <path>   та же таблица в JSON
 //
-// Приёмка Fable: разброс громкости сцен внутри ролика ≤ SPREAD_MAX дБ, пик каждой сцены ≤ PEAK_MAX dBTP.
+// Приёмка: разброс громкости сцен внутри ролика ≤ SPREAD_MAX дБ, пик каждой сцены ≤ PEAK_MAX dBTP.
 // Гейн = TARGET_LUFS − I, ограничен так, чтобы Peak + gain ≤ PEAK_CAP; при |gain| < SKIP_DB файл не
 // перекодируется, поэтому повторный прогон ничего не меняет (идемпотентность).
 import { execFileSync, spawnSync } from 'node:child_process';

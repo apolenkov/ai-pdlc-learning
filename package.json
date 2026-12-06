@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Course on analysis with AI agents: Git, Markdown, SDD and OpenSpec. Source of the course site.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "homepage": "https://apolenkov.github.io/ai-pdlc-learning/",
   "repository": {
     "type": "git",

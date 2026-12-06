@@ -1,0 +1,86 @@
+# Source checks for every pull request and for main: the "source-checks job" of the source-quality
+# spec. The pre-push hook (lefthook.yml) runs the same source checks locally; here they also cover a
+# change made in the web editor or from a fork, where no local hook runs. The corp-guard stop list is
+# private and stays in the local hook; pages.yml builds the site and checks the published files.
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # A new commit of a pull request replaces the run of the older one. Every other run (main, weekly,
+  # manual) has a group of its own, so none of them is cancelled or dropped while it waits.
+  group: ${{ github.event_name == 'pull_request' && format('checks-pr-{0}', github.ref) || format('checks-run-{0}', github.run_id) }}
+  cancel-in-progress: true
+
+env:
+  GITLEAKS_VERSION: 8.30.1
+  GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+
+jobs:
+  source-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history: gitleaks scans every commit and commitlint reads the pull request range.
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - run: npx --yes npm@12.2.0 ci --ignore-scripts --no-audit --no-fund
+      # The audio tests call ffmpeg and ffprobe. The page width tests measure text in Inter, the first
+      # font of the site's stack; on a Mac without Inter the pre-push hook measures the same pages in
+      # SF Pro. Without Inter the runner would measure DejaVu Sans, a Linux fallback wider than both.
+      - name: ffmpeg and the Inter font
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-inter
+      - name: Commit messages of the pull request (Conventional Commits)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: npx commitlint --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
+      - name: Secrets in history and tree (gitleaks)
+        run: |
+          curl -fsSL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum --check --strict
+          mkdir -p "${RUNNER_TEMP}/bin"
+          tar -xzf gitleaks.tar.gz -C "${RUNNER_TEMP}/bin" gitleaks
+          rm gitleaks.tar.gz
+          # The secret-scan tests call gitleaks by name.
+          echo "${RUNNER_TEMP}/bin" >> "$GITHUB_PATH"
+          "${RUNNER_TEMP}/bin/gitleaks" git --no-banner --redact
+          "${RUNNER_TEMP}/bin/gitleaks" dir --no-banner --redact .
+      - run: npm run audit:high
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm run boundaries
+      - run: npm run spec:check
+      # Unit, contract and browser tests (system Chrome of the runner) with the coverage thresholds of .c8rc.json.
+      - run: npm run test:coverage
+
+  # Each Stryker run takes a few minutes, so all three run beside the source checks on every event.
+  mutation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - run: npx --yes npm@12.2.0 ci --ignore-scripts --no-audit --no-fund
+      - run: npm run mutation:credit
+      - run: npm run mutation:guard
+      - run: npm run mutation:course-map

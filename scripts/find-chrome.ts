@@ -2,7 +2,7 @@
  * @file Locate a system Chrome/Chromium binary for puppeteer-core.
  *
  * Used by the site and map QA scripts. Discovery order:
- *   1. env DTP_PDF_CHROME (explicit override)
+ *   1. env CHROME_PATH (explicit override)
  *   2. well-known per-platform install paths
  *   3. `which` over common binary names on PATH
  *
@@ -75,7 +75,7 @@ const NOT_FOUND_MESSAGE = [
   'Проверки сайта используют системный браузер (puppeteer-core), свой Chromium не скачивается.',
   'Варианты:',
   '  • установите Google Chrome или Chromium, либо',
-  '  • укажите путь явно: DTP_PDF_CHROME="/path/to/chrome" npm run qa:pages-release',
+  '  • укажите путь явно: CHROME_PATH="/path/to/chrome" npm test',
 ].join('\n');
 
 /**
@@ -87,13 +87,13 @@ export const findChrome = async (
   platform: NodeJS.Platform = process.platform,
   env: NodeJS.ProcessEnv = process.env,
 ): Promise<string> => {
-  const override = env.DTP_PDF_CHROME?.trim();
+  const override = env.CHROME_PATH?.trim();
   if (override !== undefined && override.length > 0) {
     if (await canExecute(override)) {
       return override;
     }
     throw new Error(
-      `find-chrome: DTP_PDF_CHROME указывает на «${override}», но это не исполняемый файл.`,
+      `find-chrome: CHROME_PATH указывает на «${override}», но это не исполняемый файл.`,
     );
   }
 

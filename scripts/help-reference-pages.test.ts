@@ -261,7 +261,7 @@ await test('reference pages use the shared fixed navigation and no duplicate con
     );
     assert.equal((html.match(/data-global-nav/gu) ?? []).length, 1);
     assert.doesNotMatch(html, /data-context-nav|site-contextbar/u);
-    assert.match(html, /href="__CUSTOMDEV_ROOT__#sdlc"/u);
+    assert.match(html, /href="__COURSE_ROOT__#sdlc"/u);
   }
 });
 
@@ -284,7 +284,7 @@ await test('reference pages use the desktop canvas without horizontal-scroll aff
   );
   assert.match(
     styles,
-    /\.reference-role-card \{[^}]*border: 1px solid var\(--reference-line\);[^}]*background: var\(--customdev-white\);/u,
+    /\.reference-role-card \{[^}]*border: 1px solid var\(--reference-line\);[^}]*background: var\(--course-white\);/u,
   );
   assert.match(
     styles,
@@ -307,7 +307,7 @@ await test('reference pages use the desktop canvas without horizontal-scroll aff
   assert.match(styles, /\* \{ box-sizing: border-box; \}/u);
   assert.match(
     styles,
-    /\.reference-glossary-group \{[^}]*border: 1px solid var\(--reference-line\);[^}]*background: var\(--customdev-white\);/u,
+    /\.reference-glossary-group \{[^}]*border: 1px solid var\(--reference-line\);[^}]*background: var\(--course-white\);/u,
   );
   assert.match(
     styles,
@@ -315,14 +315,14 @@ await test('reference pages use the desktop canvas without horizontal-scroll aff
   );
   assert.match(
     styles,
-    /body\.reference-page \{[^}]*background: var\(--customdev-page-bg, #f6f3eb\);/u,
+    /body\.reference-page \{[^}]*background: var\(--course-page-bg, #f6f3eb\);/u,
   );
   assert.match(
     styles,
     /\.reference-section \{ border: 0; border-radius: 0; background: transparent; box-shadow: none; \}/u,
   );
   assert.doesNotMatch(styles, /tbody tr:nth-child\(even\)/u);
-  assert.match(styles, /--reference-paper: var\(--customdev-page-bg\);/u);
+  assert.match(styles, /--reference-paper: var\(--course-page-bg\);/u);
   const narrowBlocks = [
     ...styles.matchAll(/@media\s*\(max-width:\s*([^)]*)\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/gu),
   ];

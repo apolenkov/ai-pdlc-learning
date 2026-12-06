@@ -134,7 +134,7 @@ await test('the reference check catches injected violations (negative control)',
     'a page-level reference may point across steps',
   );
 
-  // Astra repro 1: a figure is not a table — the candidate field name alone must not prove the kind.
+  // Repro 1: a figure is not a table — the candidate field name alone must not prove the kind.
   const imageInsteadOfTable = guide([
     step({
       why: 'Смотрите таблицу ниже.',
@@ -158,7 +158,7 @@ await test('the reference check catches injected violations (negative control)',
 });
 
 await test('the reference check follows the renderer order of platform actions (negative control)', () => {
-  // Astra repro 2: platformActions.gitlab renders after the result, not with actions.
+  // Repro 2: platformActions.gitlab renders after the result, not with actions.
   const platformActionBelow = guide([
     step({
       result: 'Выполните команду ниже.',

@@ -30,7 +30,7 @@ await test('guide terms live only in the glossary and retain the stage-specific 
       /<details class="card card--wide beginner-extra">[\s\S]*?<\/details>/u,
     )?.[0];
     assert.ok(card, `${id}: supplementary card remains`);
-    // TASK-904: a stage without official references shows no empty «Официальные справки» heading.
+    // A stage without official references shows no empty «Официальные справки» heading.
     const hasReferences = (guideContent.guideReferences[id] ?? []).length > 0;
     assert.match(
       card,
