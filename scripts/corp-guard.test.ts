@@ -9,6 +9,13 @@ import test from 'node:test';
 const GUARD = join(process.cwd(), 'scripts', 'corp-guard.py');
 const HOST = 'secret.example.invalid';
 const ZERO = '0'.repeat(40);
+// A git identity of its own: a runner or a fresh machine may have none, and git refuses to commit.
+const IDENTITY = {
+  GIT_AUTHOR_NAME: 't',
+  GIT_AUTHOR_EMAIL: 't@example.com',
+  GIT_COMMITTER_NAME: 't',
+  GIT_COMMITTER_EMAIL: 't@example.com',
+};
 
 interface Run {
   status: number | null;
@@ -33,10 +40,7 @@ const makeRepo = async (t: test.TestContext): Promise<Repo> => {
   const env = { ...process.env } as Record<string, string | undefined>;
   for (const key of Object.keys(env)) if (key.startsWith('GIT_')) delete env[key];
   Object.assign(env, {
-    GIT_AUTHOR_NAME: 't',
-    GIT_AUTHOR_EMAIL: 't@example.com',
-    GIT_COMMITTER_NAME: 't',
-    GIT_COMMITTER_EMAIL: 't@example.com',
+    ...IDENTITY,
     CORP_GUARD_STOPLIST: join(root, 'stoplist.tsv'),
     CORP_GUARD_ALLOW: join(root, 'allow.tsv'),
   });
@@ -124,7 +128,7 @@ await test('without a stop list the message names the opt-out; CORP_GUARD_STOPLI
     const result = spawnSync('python3', [GUARD, ...args], {
       cwd: repo.work,
       // A home without the default stop list: the contributor's machine.
-      env: { ...process.env, CORP_GUARD_STOPLIST: 'none', HOME: repo.root },
+      env: { ...process.env, ...IDENTITY, CORP_GUARD_STOPLIST: 'none', HOME: repo.root },
       input: '',
       encoding: 'utf8',
     });
@@ -146,7 +150,12 @@ await test('a stop list at the default path wins over CORP_GUARD_STOPLIST=none l
   repo.git('add', '-A');
   const result = spawnSync('python3', [GUARD, 'pre-commit'], {
     cwd: repo.work,
-    env: { ...process.env, CORP_GUARD_STOPLIST: 'none', HOME: join(repo.root, 'home') },
+    env: {
+      ...process.env,
+      ...IDENTITY,
+      CORP_GUARD_STOPLIST: 'none',
+      HOME: join(repo.root, 'home'),
+    },
     encoding: 'utf8',
   });
   assert.match(result.stderr, /CORP_GUARD_STOPLIST=none ignored/u);
