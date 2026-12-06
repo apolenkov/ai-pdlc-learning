@@ -29,5 +29,5 @@
 
 ## Ссылки
 
-- `openspec/changes/require-architecture-review-header/` (`openspec validate --strict`)
+- `openspec/changes/archive/2026-12-06-require-architecture-review-header/` (`openspec validate --strict`)
 - `standards/sdlc-analysis-standard/templates/specification.md`, `tools/standard-cli.ts`
