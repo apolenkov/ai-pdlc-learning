@@ -16,6 +16,7 @@ const config: UserConfig = {
         'site',
         'scripts',
         'docs',
+        'review',
         'licensing',
         'repo',
         'ci',

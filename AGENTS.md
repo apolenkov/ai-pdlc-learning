@@ -20,7 +20,7 @@
 
 ## Правила изменений
 
-- Используйте Conventional Commits с областями `course`, `guides`, `examples`, `standards`, `skills`, `site`, `scripts`, `docs`, `repo`, `ci`, `deps`.
+- Используйте Conventional Commits с областями `course`, `guides`, `examples`, `standards`, `skills`, `site`, `scripts`, `docs`, `review`, `licensing`, `repo`, `ci`, `deps`.
 - Сверяйте зависимости, Node, npm и образы CI с реестром на дату правки и используйте последние стабильные версии.
 - Меняйте скриншот `*.png` вместе с `*-600.webp` и `*-1200.webp`. Для скрытого снимка оставляйте файл-заглушку.
 - Один файл в одном pull request правит один автор. Параллельные изменения файла согласуйте в обсуждении.
