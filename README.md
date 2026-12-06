@@ -16,7 +16,7 @@ One fictional product runs through the whole course: a credit calculator.
 
 | | |
 |---|---|
-| Request | After invalid input the customer still sees the old payment. Add a «Clear» button, explain errors, allow the term in years. Leave the formula unchanged. |
+| Request | After invalid input the customer still sees the old payment. Add a "Clear" button, explain errors, allow the term in years. Leave the formula unchanged. |
 | What the analyst writes | An Intent: the problem, the outcome, the boundaries (formula, fees and other bank systems stay out) and the answers agreed with the initiator. |
 | How it is accepted | 120,000 ₽ at 0% for 12 months gives 10,000 ₽. Changing the term to 1.5 months removes the old payment and shows a message by the field. Reset restores the initial values. Two years and 24 months give the same term. |
 
@@ -129,11 +129,12 @@ npm run build:site
 ```
 
 Первая команда скачивает ролики без авторизации и проверяет размер и SHA-256. Без локального mp4 сборка скрывает плеер.
-Ролик П2 (`block-0a`) в выпуск не вошёл. Исходники роликов, включая озвучку в mp3, лежат в `video/`; исходные записи экрана в Git не входят. Правила производства — в [руководстве по видео](skills/course-video/SKILL.md).
+Ролик П2 (`block-0a`) в выпуск не вошел. Исходники роликов, включая озвучку в mp3, лежат в `video/`; исходные записи экрана в Git не входят. Правила производства — в [руководстве по видео](skills/course-video/SKILL.md).
 
 ### Проверки и публикация
 
-[Workflow checks](.github/workflows/checks.yml) запускает на каждый pull request и на `main` те же проверки, что и хук pre-push: lint, форматирование, типы, границы модулей, OpenSpec, тесты с покрытием, gitleaks, npm audit и commitlint. Мутационные прогоны Stryker идут раз в неделю и вручную.
+[Workflow checks](.github/workflows/checks.yml) запускает на каждый pull request и на `main` те же проверки, что и хук pre-push.
+Это lint, форматирование, типы, границы модулей, OpenSpec, тесты с покрытием, gitleaks, npm audit и commitlint. Мутационные прогоны Stryker идут раз в неделю и вручную.
 [Workflow Pages](.github/workflows/pages.yml) скачивает ролики, собирает сайт и сверяет готовые файлы с манифестами.
 Для pull request он проверяет сборку. Из `main` публикует её на [GitHub Pages](https://apolenkov.github.io/ai-pdlc-learning/).
 В настройках репозитория для Pages выберите источник GitHub Actions.

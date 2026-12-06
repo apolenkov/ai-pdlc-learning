@@ -5,7 +5,7 @@
 ## Порядок
 
 1. Создайте fork проекта и ветку от `main` (`course/<кратко-что-меняете>`).
-2. Установите окружение: Node.js из `.nvmrc`, затем `npm ci`. Что ещё нужно для тестов и хуков — в таблице ниже.
+2. Установите окружение: Node.js из `.nvmrc`, затем `npm ci`. Что еще нужно для тестов и хуков, смотрите в таблице ниже.
 3. Внесите правку в исходники (`docs/pages/sdlc-development/`, см. структуру в [README.md](README.md)).
 4. Проверьте: `npm test`, `npm run typecheck`, `npm run build:site`, затем `npm run preview` и откройте изменённые страницы.
 5. Закоммитьте по Conventional Commits, например `docs(guides): добавить проверку результата в С2`.
@@ -22,7 +22,7 @@
 | Собрать и посмотреть сайт | Node.js из `.nvmrc`, `npm ci`, затем `npm run build:site` и `npm run preview` |
 | `npm test` | Google Chrome или Chromium: страницы проверяются в браузере без окна (`puppeteer-core`, свой Chromium не скачивается). Нестандартный путь к браузеру задайте в `DTP_PDF_CHROME` |
 | Коммит (хуки `lefthook`) | Python 3 для `corp-guard` |
-| Push (хук pre-push) | [gitleaks](https://github.com/gitleaks/gitleaks). Хук повторяет все проверки, включая три мутационных прогона Stryker, и идёт около 15 минут |
+| Push (хук pre-push) | [gitleaks](https://github.com/gitleaks/gitleaks). Хук повторяет все проверки, включая три мутационных прогона Stryker, и идет около 15 минут |
 
 Те же проверки, кроме мутационных, идут в GitHub Actions на каждый pull request ([checks](.github/workflows/checks.yml)).
 
