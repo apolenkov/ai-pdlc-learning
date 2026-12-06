@@ -2,6 +2,7 @@ import { createReadStream, type ReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { extname, resolve, sep } from 'node:path';
+import { pipeline } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 
 import { PUBLIC_BASE_PATH } from './bilingual-locales.ts';
@@ -76,10 +77,12 @@ export const resolveRequest = (
   return target.startsWith(siteDir + sep) ? target : undefined;
 };
 
-/** Pipe a file to the response; a read error after the headers ends the connection instead of hanging it. */
-const send = (stream: ReadStream, response: ServerResponse): void => {
-  stream.on('error', (error) => response.destroy(error));
-  stream.pipe(response);
+/**
+ * Pipe a file to the response. The file is closed when the client drops the connection, and a read
+ * error after the headers ends the connection instead of hanging it.
+ */
+export const send = (stream: ReadStream, response: ServerResponse): void => {
+  pipeline(stream, response, () => undefined);
 };
 
 export const serve = async (
@@ -120,7 +123,9 @@ export const serve = async (
     return;
   }
   response.writeHead(200, { ...headers, 'content-length': entry.size });
-  send(createReadStream(file), response);
+  // A HEAD answer has the headers of the GET answer and no body: the file is not opened.
+  if (request.method === 'HEAD') response.end();
+  else send(createReadStream(file), response);
 };
 
 export const startPreview = (siteDir: string, port: number, basePath = '') =>

@@ -22,6 +22,10 @@ const IDENTITY = {
 const withoutGit = (): Record<string, string | undefined> =>
   Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')));
 
+/** git outside the test repositories, without the GIT_* variables of the shell that runs the tests. */
+const rawGit = (...args: string[]): number | null =>
+  spawnSync('git', args, { env: withoutGit() }).status;
+
 interface Run {
   status: number | null;
   stderr: string;
@@ -202,7 +206,7 @@ await test('commit-msg checks the message, case rules keep their case', async (t
 await test('a new branch is checked against its whole history, not against other remotes', async (t) => {
   const repo = await makeRepo(t);
   const bare = join(repo.root, 'corp.git');
-  assert.equal(spawnSync('git', ['init', '-q', '--bare', bare]).status, 0);
+  assert.equal(rawGit('init', '-q', '--bare', bare), 0);
   await repo.write('old.md', `${HOST}\n`);
   repo.commit('old history');
   repo.git('remote', 'add', 'corp', bare);
@@ -223,7 +227,7 @@ await test('a new branch is checked against its whole history, not against other
 await test('published history is what the target server lists now, not stale tracking refs', async (t) => {
   const repo = await makeRepo(t);
   const bare = join(repo.root, 'corp.git');
-  assert.equal(spawnSync('git', ['init', '-q', '--bare', bare]).status, 0);
+  assert.equal(rawGit('init', '-q', '--bare', bare), 0);
   repo.git('remote', 'add', 'corp', bare);
   repo.commit('clean base');
   repo.git('push', '-q', 'corp', 'main');
@@ -232,10 +236,7 @@ await test('published history is what the target server lists now, not stale tra
   const retired = repo.commit('old history');
   repo.git('push', '-q', 'corp', 'retired');
   // The server drops the branch; the local refs/remotes/corp/retired stays behind.
-  assert.equal(
-    spawnSync('git', ['--git-dir', bare, 'update-ref', '-d', 'refs/heads/retired']).status,
-    0,
-  );
+  assert.equal(rawGit('--git-dir', bare, 'update-ref', '-d', 'refs/heads/retired'), 0);
   blocked(repo.push('corp', bare, [ref(retired, ZERO, 'refs/heads/again')]), 'host');
   // The server has a commit with no local tracking ref for it: it is published all the same.
   repo.git('push', '-q', bare, 'retired:refs/heads/kept');
@@ -375,4 +376,35 @@ await test('a value split into quoted pieces is checked as one string', async (t
   await repo.write('a.ts', "const list = ['secret', 'example'];\n");
   repo.git('add', '-A');
   assert.equal(repo.guard(['pre-commit']).status, 0);
+});
+
+await test('the git calls of these tests ignore GIT_* of the shell that runs them, as in a git hook', async (t) => {
+  // A hook runs with GIT_DIR and the like in its environment. The two tests that call git outside
+  // a test repository must still pass when the variables point somewhere else.
+  const root = await mkdtemp(join(tmpdir(), 'corp-guard-env-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const result = spawnSync(
+    process.execPath,
+    [
+      '--experimental-strip-types',
+      '--test',
+      '--test-reporter=tap',
+      '--test-name-pattern=a new branch is checked against its whole history|published history is what the target server lists now',
+      join(process.cwd(), 'scripts', 'corp-guard.test.ts'),
+    ],
+    {
+      encoding: 'utf8',
+      // NODE_TEST_CONTEXT would make the nested run report to this one instead of printing.
+      env: {
+        ...Object.fromEntries(
+          Object.entries(process.env).filter(([key]) => key !== 'NODE_TEST_CONTEXT'),
+        ),
+        GIT_DIR: join(root, 'elsewhere.git'),
+        GIT_WORK_TREE: join(root, 'elsewhere'),
+      },
+    },
+  );
+  assert.match(result.stdout, /^# pass 2$/mu, result.stdout);
+  assert.match(result.stdout, /^# fail 0$/mu, result.stdout);
+  assert.equal(result.status, 0, result.stderr);
 });

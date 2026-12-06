@@ -1,11 +1,15 @@
 import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import fs, { createReadStream, type ReadStream } from 'node:fs';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { createServer, get, type Server, type ServerResponse } from 'node:http';
+import { syncBuiltinESMExports } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { test } from 'node:test';
+import { mock, test } from 'node:test';
 
 import { PUBLIC_BASE_PATH } from './bilingual-locales.ts';
-import { parseRange, resolveRequest, startPreview } from './preview-pages.ts';
+import { parseRange, resolveRequest, send, startPreview } from './preview-pages.ts';
 
 const site = await mkdtemp(join(tmpdir(), 'preview-pages-'));
 await mkdir(join(site, 'en'), { recursive: true });
@@ -13,6 +17,7 @@ await writeFile(join(site, 'index.html'), '<!doctype html><title>root</title>');
 await writeFile(join(site, 'en/index.html'), '<!doctype html><title>en</title>');
 await writeFile(join(site, 'en/film.mp4'), Buffer.from('0123456789'));
 await writeFile(join(site, 'en/film.vtt'), 'WEBVTT\n');
+await writeFile(join(site, 'en/big.bin'), Buffer.alloc(8 * 1024 * 1024));
 
 await test('the preview serves the site under the GitHub Pages base path and from the root', () => {
   const base = PUBLIC_BASE_PATH;
@@ -53,7 +58,6 @@ await test('the preview answers with types, lengths and byte ranges a video play
   await new Promise<void>((resolveListening) => server.once('listening', resolveListening));
   t.after(async () => {
     await new Promise<void>((resolveClose) => server.close(() => resolveClose()));
-    await rm(site, { recursive: true, force: true });
   });
   const address = server.address();
   assert.ok(address && typeof address !== 'string');
@@ -95,6 +99,7 @@ await test('the preview answers with types, lengths and byte ranges a video play
   });
   assert.equal(head.status, 200);
   assert.equal(head.headers.get('content-length'), '10');
+  assert.equal(await head.text(), '');
 
   const captions = await fetch(`${origin}/en/film.vtt`);
   assert.equal(captions.headers.get('content-type'), 'text/vtt; charset=utf-8');
@@ -104,3 +109,97 @@ await test('the preview answers with types, lengths and byte ranges a video play
   assert.equal(missing.status, 404);
   await missing.arrayBuffer();
 });
+
+const portOf = (server: Server): number => {
+  const address = server.address();
+  assert.ok(address && typeof address !== 'string');
+  return address.port;
+};
+
+/** A server that answers every request with `handle`; the second value is its origin. */
+const listen = async (
+  t: test.TestContext,
+  handle: (response: ServerResponse) => void,
+): Promise<string> => {
+  const server = createServer((_request, response) => handle(response));
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  t.after(() => {
+    server.closeAllConnections();
+    server.close();
+  });
+  return `http://127.0.0.1:${portOf(server)}/`;
+};
+
+await test(
+  'the file is closed when the client drops the connection before the end',
+  { timeout: 5000 },
+  async (t) => {
+    let stream: ReadStream | undefined;
+    const origin = await listen(t, (response) => {
+      stream = createReadStream(join(site, 'en/big.bin'));
+      // pipeline reports the early end of the response as an error of the file stream.
+      stream.on('error', () => undefined);
+      response.writeHead(200, { 'content-type': 'application/octet-stream' });
+      send(stream, response);
+    });
+    const request = get(origin, (response) => {
+      // The first bytes arrived, then the player gives up, as a video element does after the header.
+      response.once('data', () => request.destroy());
+    });
+    request.on('error', () => undefined);
+    await new Promise<void>((resolveClosed) => request.once('close', () => resolveClosed()));
+    const opened = stream;
+    assert.ok(opened, 'the server opened the file');
+    // The test fails by its timeout when the file is never closed.
+    if (!opened.closed)
+      await new Promise<void>((resolveClosed) => opened.once('close', () => resolveClosed()));
+    assert.equal(opened.destroyed, true);
+  },
+);
+
+await test('a read error after the headers ends the connection instead of hanging it', async (t) => {
+  const origin = await listen(t, (response) => {
+    response.writeHead(200, { 'content-length': 10 });
+    send(createReadStream(join(site, 'en/missing.mp4')), response);
+  });
+  const outcome = await new Promise<string>((resolveOutcome) => {
+    const request = get(origin, (response) => {
+      response.resume();
+      response.on('error', () => resolveOutcome('aborted'));
+      response.on('close', () => resolveOutcome(response.complete ? 'complete' : 'aborted'));
+    });
+    request.on('error', () => resolveOutcome('aborted'));
+  });
+  assert.equal(outcome, 'aborted');
+});
+
+await test('a HEAD request is answered without opening the file', async (t) => {
+  const server = startPreview(site, 0, PUBLIC_BASE_PATH);
+  await once(server, 'listening');
+  t.after(() => {
+    server.closeAllConnections();
+    server.close();
+  });
+  const origin = `http://127.0.0.1:${portOf(server)}`;
+  // preview-pages.ts imports createReadStream by name; syncBuiltinESMExports passes the spy to it.
+  const opened = mock.method(fs, 'createReadStream');
+  syncBuiltinESMExports();
+  t.after(() => {
+    opened.mock.restore();
+    syncBuiltinESMExports();
+  });
+
+  const head = await fetch(`${origin}/en/film.mp4`, { method: 'HEAD' });
+  assert.equal(head.status, 200);
+  assert.equal(head.headers.get('content-length'), '10');
+  assert.equal(head.headers.get('content-type'), 'video/mp4');
+  assert.equal(await head.text(), '');
+  assert.equal(opened.mock.callCount(), 0, 'HEAD opened the file');
+
+  const get = await fetch(`${origin}/en/film.mp4`);
+  assert.equal(await get.text(), '0123456789');
+  assert.equal(opened.mock.callCount(), 1, 'GET opens the file, so the spy sees the calls');
+});
+
+await rm(site, { recursive: true, force: true });
