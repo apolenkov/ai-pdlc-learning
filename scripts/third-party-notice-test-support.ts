@@ -29,7 +29,7 @@ export function trackedGsapCopies(): GsapCopy[] {
     }));
 }
 
-/** Раздел GSAP файла сторонних лицензий: от заголовка «## GSAP <версия>» до следующего заголовка второго уровня. */
+/** Раздел GSAP файла сторонних лицензий: от заголовка "## GSAP <версия>" до следующего заголовка второго уровня. */
 export function gsapSection(notice: string): { version: string; text: string } | undefined {
   const start = /^## GSAP (\d+\.\d+\.\d+)$/m.exec(notice);
   if (start === null) return undefined;
@@ -38,15 +38,15 @@ export function gsapSection(notice: string): { version: string; text: string } |
   return { version: start[1] ?? '', text: next === null ? rest : rest.slice(0, next.index) };
 }
 
-/** Пути из списка вида «- `путь/gsap.min.js`». */
+/** Пути из списка вида "- `путь/gsap.min.js`". */
 export function listedPaths(sectionText: string): string[] {
   return [...sectionText.matchAll(/^- `([^`]+)`$/gm)].map((m) => m[1] ?? '');
 }
 
-/** Расхождения между файлом сторонних лицензий и файлами GSAP в дереве; пустой список — всё сходится. */
+/** Расхождения между файлом сторонних лицензий и файлами GSAP в дереве; пустой список значит, что все сходится. */
 export function noticeProblems(notice: string, copies: readonly GsapCopy[]): string[] {
   const section = gsapSection(notice);
-  if (section === undefined) return [`в ${NOTICE_FILE} нет раздела «## GSAP <версия>»`];
+  if (section === undefined) return [`в ${NOTICE_FILE} нет раздела "## GSAP <версия>"`];
   const problems: string[] = [];
   const listed = listedPaths(section.text);
   const tracked = new Set(copies.map((copy) => copy.path));

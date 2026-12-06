@@ -19,8 +19,8 @@ films load it from `assets/gsap.min.js` and draw their animation with it before 
 - Origin: 31 of the 32 copies are byte-identical to `dist/gsap.min.js` of the npm package
   `gsap@3.14.2` (sha256 `c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280`). The copy in
   `video/landing-pdlc/film/assets/gsap.min.js` (sha256
-  `19e3ad578c9c583ddf9bdca2ad87bb55c3d70b331058e28abacab898f799b2ee`) differs from it by a trailing space in
-  the header comment and one final empty line, 2 bytes in all. To check, run `npm pack gsap@3.14.2` in an empty
+  `19e3ad578c9c583ddf9bdca2ad87bb55c3d70b331058e28abacab898f799b2ee`) is 2 bytes shorter: it lacks a
+  trailing space in the header comment and the final empty line that the npm file has (72,777 and 72,779 bytes). To check, run `npm pack gsap@3.14.2` in an empty
   folder, unpack the archive and run `shasum -a 256 package/dist/gsap.min.js`.
 
 ### Where the copies are

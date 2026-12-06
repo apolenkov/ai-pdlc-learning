@@ -20,7 +20,7 @@ await test('каждый файл GSAP в дереве назван в THIRD_PAR
   assert.deepEqual(noticeProblems(notice, trackedGsapCopies()), []);
 });
 
-await test('THIRD_PARTY_NOTICES.md называет лицензию GSAP, её адрес и правообладателя', () => {
+await test('THIRD_PARTY_NOTICES.md называет лицензию GSAP, ее адрес и правообладателя', () => {
   const notice = readFileSync(resolve(ROOT, NOTICE_FILE), 'utf8');
   const section = gsapSection(notice);
   assert.ok(section, 'нет раздела GSAP');
@@ -35,7 +35,7 @@ await test('THIRD_PARTY_NOTICES.md называет лицензию GSAP, её 
   }
 });
 
-await test('копия GSAP, не названная в списке, даёт расхождение', () => {
+await test('копия GSAP, не названная в списке, дает расхождение', () => {
   const copies = [
     { path: 'a/gsap.min.js', header: HEADER },
     { path: 'b/gsap.min.js', header: HEADER },
@@ -45,14 +45,14 @@ await test('копия GSAP, не названная в списке, даёт �
   ]);
 });
 
-await test('путь из списка, которого нет в дереве, даёт расхождение', () => {
+await test('путь из списка, которого нет в дереве, дает расхождение', () => {
   const copies = [{ path: 'a/gsap.min.js', header: HEADER }];
   assert.deepEqual(noticeProblems(NOTICE(['a/gsap.min.js', 'gone/gsap.min.js']), copies), [
     'в списке путь, которого нет в дереве: gone/gsap.min.js',
   ]);
 });
 
-await test('копия без заголовка с лицензией или другой версии даёт расхождение', () => {
+await test('копия без заголовка с лицензией или другой версии дает расхождение', () => {
   const copies = [
     { path: 'a/gsap.min.js', header: '!function(){}' },
     { path: 'b/gsap.min.js', header: HEADER.replace('3.14.2', '3.13.0') },
@@ -63,13 +63,13 @@ await test('копия без заголовка с лицензией или д
   ]);
 });
 
-await test('путь другого раздела не считается списком GSAP, а отсутствие раздела — расхождение', () => {
+await test('путь другого раздела не считается списком GSAP, а отсутствие раздела тоже расхождение', () => {
   const copies = [{ path: 'other/gsap.min.js', header: HEADER }];
   assert.deepEqual(noticeProblems(NOTICE(['a/gsap.min.js']), copies), [
     'путь не назван в списке: other/gsap.min.js',
     'в списке путь, которого нет в дереве: a/gsap.min.js',
   ]);
   assert.deepEqual(noticeProblems('# Third-party notices\n', copies), [
-    'в THIRD_PARTY_NOTICES.md нет раздела «## GSAP <версия>»',
+    'в THIRD_PARTY_NOTICES.md нет раздела "## GSAP <версия>"',
   ]);
 });
