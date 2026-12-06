@@ -66,12 +66,40 @@ checks on every pull request ──► GitHub Pages, published from main only
 
 ## How this project was made
 
-- One author keeps the course and this repository; every commit on `main` so far is under that author's name.
-- Most changes were written together with AI coding agents. Commits made with Claude carry a `Co-Authored-By: Claude` trailer, and `git log -i --grep='co-authored-by: claude' --oneline main | wc -l` counts them. Commits made with Codex carry no trailer, so the count is a lower bound.
-- Decisions are recorded in [docs/decisions/](docs/decisions/) with their status. Requirements for the repository itself are accepted specs and change proposals in [openspec/](openspec/).
-- The table above shows where each check runs. The `checks` and `pr-title` workflows were added in December 2026. Before that, a pull request ran only the `pages` workflow (the site build, the checks of the built pages and a few test files), and the other checks ran in the local pre-push hook.
-- [REVIEW.md](REVIEW.md) asks for a reviewer separate from the author, in a fresh context. Before merge, a change written by a model is reviewed by a model from a different family.
-- The public history starts on 23 November 2026 with one commit of 5,193 files. Before that the course lived in private repositories ([decision of 10.10.2026](docs/decisions/2026-10-10-open-learning-public-boundary.md)); that history is not public.
+The maintainer sets the work and accepts every change: all 31 pull requests merged by 2026-12-06 were merged from
+the maintainer's account (`gh pr list --state merged --json mergedBy`), and three of the four
+[decision records](docs/decisions/) are marked as accepted by the owner, with a date. Coding agents write
+code and documents together with the maintainer. At commit `946a320` (2026-12-06), 42 of the 71 commits
+on `main` carry a `Co-Authored-By: Claude` trailer. The trailer shows participation, not a share of the
+code, so this text gives no share. Codex is named in the messages of three commits (`49b56de`, `008f9f1`,
+`dff858b`); no commit carries a Codex trailer. Requirements for the repository itself are accepted specs
+and change proposals in [openspec/](openspec/).
+
+Since 2026-11-25 (#1, `d8cc8b2`) each change goes through a pull request; #1 to #32 are numbered, 31 merged,
+one closed without merging. Since 2026-12-06 (#29, `6b13237`) the `checks` and `pr-title` workflows run the
+source checks on every pull request. The table above shows what runs where. The [review rules](REVIEW.md) ask
+for a reviewer separate from the author, in a fresh context, and for a model from another family when a model
+wrote the change. GitHub holds no review or comment on the merged pull requests, so it does not show who
+reviewed what. Some change records list a review as a task, for example Codex in
+[landing-route-film](openspec/changes/archive/2026-11-23-landing-route-film/tasks.md).
+
+Decisions are recorded in [docs/decisions/](docs/decisions/). Three changed the direction of the project:
+
+- [2026-10-10](docs/decisions/2026-10-10-open-learning-public-boundary.md), accepted by the owner: all
+  learning material is open and team material stays in a private repository. This repository follows from it.
+  Its public history starts on 2026-11-23 with one commit of 5,193 files (`996bc80`); the earlier history
+  lives in private repositories and is not public.
+- [2026-10-15](docs/decisions/2026-10-15-blocking-quality-gates.md): checks run automatically and a failure
+  fails the CI run. On 20 and 27 October 2026 they moved from CI to a local pre-push hook. On 2026-12-06
+  they came back to CI as GitHub Actions workflows, because the hook does not run for a web-editor edit,
+  a fork or `git push --no-verify`.
+- [2026-11-24](docs/decisions/2026-11-24-help-reference-in-course.md), accepted by the owner: the help pages
+  (roles and glossary) are generated in this repository, not in a private one.
+
+What did not go well. The first 19 commits on `main` (2026-11-23 and 2026-11-24) were pushed straight to
+`main`, before the first pull request. Until 2026-12-06 a pull request ran only the `pages` workflow
+(the site build and the checks of the built pages); the other checks ran in the local hook, which a web-editor
+edit, a fork or `--no-verify` skips.
 
 ## What else is here
 
@@ -188,9 +216,37 @@ npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning/
 
 ### Как сделан проект
 
-- Курс и репозиторий ведет один автор: все коммиты в `main` на сегодня сделаны под именем автора.
-- Большую часть правок автор писал вместе с ИИ-агентами. В коммитах, сделанных с Claude, есть строка `Co-Authored-By: Claude`, их считает команда `git log -i --grep='co-authored-by: claude' --oneline main | wc -l`. У коммитов, сделанных с Codex, такой строки нет, поэтому команда дает нижнюю границу.
-- Решения записаны в [docs/decisions/](docs/decisions/) со статусом. Требования к самому репозиторию описаны принятыми спецификациями и изменениями OpenSpec в [openspec/](openspec/).
-- Где идет каждая проверка, показывает таблица Quality gates в английской части README. Workflow-файлы `checks` и `pr-title` появились в декабре 2026 года. До этого pull request запускал только workflow `pages` (сборку сайта, проверки собранных страниц и несколько файлов тестов), остальные проверки шли в локальном хуке pre-push.
-- По [REVIEW.md](REVIEW.md) ревьюер работает отдельно от автора, в свежем контексте. Перед слиянием изменение, написанное моделью, смотрит модель другого семейства.
-- Открытая история начинается 23.11.2026 одним коммитом на 5193 файла. До этого курс жил в закрытых репозиториях ([решение от 10.10.2026](docs/decisions/2026-10-10-open-learning-public-boundary.md)), та история не публикуется.
+Автор задает работу и принимает каждое изменение: все 31 pull request, слитый к 06.12.2026, слит с его аккаунта
+(`gh pr list --state merged --json mergedBy`), а три из четырех [записей решений](docs/decisions/) помечены
+как принятые владельцем, с датой. Код и документы ИИ-агенты пишут вместе с автором.
+
+На коммите `946a320` (06.12.2026) 42 из 71 коммита в `main` содержат строку `Co-Authored-By: Claude`.
+Строка показывает участие, а не долю кода, поэтому долю текст не называет. Codex назван в сообщениях трех
+коммитов (`49b56de`, `008f9f1`, `dff858b`), строки Codex в коммитах нет. Требования к самому репозиторию описаны принятыми
+спецификациями и изменениями OpenSpec в [openspec/](openspec/).
+
+С 25.11.2026 (#1, `d8cc8b2`) каждое изменение идет через pull request: с #1 по #32 слито 31, один закрыт без
+слияния. С 06.12.2026 (#29, `6b13237`) workflow `checks` и `pr-title` запускают проверки исходников на каждом
+pull request. Где идет каждая проверка, показывает таблица Quality gates в английской части README.
+
+По [REVIEW.md](REVIEW.md) ревьюер работает отдельно от автора, в свежем контексте, а если изменение написала модель,
+его смотрит модель другого семейства. На GitHub у слитых pull request нет ни ревью, ни комментариев, поэтому там
+не видно, кто что смотрел. В некоторых записях изменений ревью стоит задачей, например Codex в
+[landing-route-film](openspec/changes/archive/2026-11-23-landing-route-film/tasks.md).
+
+Решения записаны в [docs/decisions/](docs/decisions/). Направление проекта менялось тремя из них:
+
+- [10.10.2026](docs/decisions/2026-10-10-open-learning-public-boundary.md), принято владельцем: весь учебный
+  материал открыт, командный остается в закрытом репозитории. Из этого решения вырос этот репозиторий. Его
+  открытая история начинается 23.11.2026 одним коммитом на 5193 файла (`996bc80`), более ранняя история лежит
+  в закрытых репозиториях и не публикуется.
+- [15.10.2026](docs/decisions/2026-10-15-blocking-quality-gates.md): проверки запускаются автоматически и
+  краснят прогон CI. 20 и 27 октября 2026 их перенесли из CI в локальный хук pre-push.
+  06.12.2026 вернули в CI как workflow GitHub Actions: хук не срабатывает при правке в веб-редакторе, в fork и при `git push --no-verify`.
+- [24.11.2026](docs/decisions/2026-11-24-help-reference-in-course.md), принято владельцем: справочные страницы
+  (роли и глоссарий) собираются в этом репозитории, а не в закрытом.
+
+Что не получилось. Первые 19 коммитов в `main` (23 и 24 ноября 2026) ушли прямо в `main`, до первого pull
+request. До 06.12.2026 pull request запускал только workflow `pages` (сборку сайта и проверки собранных
+страниц), остальные проверки шли в локальном хуке, который правка в веб-редакторе, fork и `--no-verify`
+пропускают.
