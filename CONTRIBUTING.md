@@ -11,7 +11,7 @@ steps are in the [README](README.md#как-внести-правку).
 1. Fork the project and branch from `main` (`course/<what-you-change>`).
 2. Set up: Node.js from `.nvmrc`, then `npm ci`. What else the tests and hooks need is in the table below.
 3. Change the sources (`docs/pages/sdlc-development/`, layout in the [README](README.md)).
-4. Check: `npm test`, `npm run typecheck`, `npm run build:site`, then `npm run preview` and open the pages you changed.
+4. Check: `npm test`, `npm run typecheck`, `npm run build:site`, then `npm run preview` and open the pages you changed. When every task of a change in `openspec/changes/` is ticked, archive it with `npx --yes @fission-ai/openspec@2.3.0 archive <name> --yes`; `npm test` fails until you do. A new capability arrives with a placeholder Purpose: replace it in `openspec/specs/<name>/spec.md`, or `npm run spec:check` fails.
 5. Commit with Conventional Commits, for example `docs(guides): add result check to stage 2`.
    The `lefthook` hooks check lint, format and types when you commit, the message with commitlint, and run the tests
    before a push; do not bypass them.
