@@ -73,7 +73,7 @@ checks on every pull request ──► GitHub Pages, published from main only
 - `standards/sdlc-analysis-standard/`: the analyst workspace standard and its checks.
 - `video/`: sources of the course films, frozen with the published films; their briefs and notes are the agents' working files and may name task numbers and local paths. The rendered mp4 files are in the [media-v1 release](https://github.com/apolenkov/ai-pdlc-learning/releases/tag/media-v1).
 
-MIT [license](LICENSE). Third-party code keeps its own license, see [docs/BOUNDARIES.md](docs/BOUNDARIES.md).
+MIT [license](LICENSE). Third-party code keeps its own license: GSAP is named with its license text in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), the rest in [docs/BOUNDARIES.md](docs/BOUNDARIES.md).
 How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## По-русски
