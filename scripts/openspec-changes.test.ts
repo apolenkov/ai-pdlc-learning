@@ -10,7 +10,7 @@ const CHANGES = resolve(import.meta.dirname, '../openspec/changes');
  * A task line as OpenSpec 2.3.0 reads it (`dist/utils/task-progress.js`): any list marker
  * (`-`, `*`, `+`, `1.`, `1)`), then a box with at most one mark. Only `x` or `X` means done.
  */
-const TASK_LINE = /^\s*(?:[-*+]|\d{1,9}[.)])\s*\[(?:\s*([^\]\s]?)\s*\](?![([])|\s+\])/u;
+const TASK_LINE = /^\s*(?:[-*+]|\d{1,9}[.)])\s*\[(?:\s*([^\]\s]?)\s*\](?![([])|\s+\])/; // no `u`, as in OpenSpec
 
 /** Ticked and open tasks of a `tasks.md`. */
 const taskCounts = (text: string): { done: number; open: number } => {
