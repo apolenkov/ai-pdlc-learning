@@ -24,20 +24,20 @@ body:has(.site-topbar) :is(#main-content, #guide-content, #content) {
    text, underline only on hover. */
 .site-crumbs {
   margin: 0;
-  padding: 0 0 var(--customdev-space-1, 4px);
-  font: 500 13px/1.45 var(--customdev-font-body, system-ui, sans-serif);
-  color: var(--customdev-muted, #576460);
+  padding: 0 0 var(--course-space-1, 4px);
+  font: 500 13px/1.45 var(--course-font-body, system-ui, sans-serif);
+  color: var(--course-muted, #576460);
 }
 .site-crumbs ol {
   display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
   margin: 0; padding: 0; list-style: none;
 }
 .site-crumbs li { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.site-crumbs li + li::before { content: "→"; color: var(--customdev-line); }
+.site-crumbs li + li::before { content: "→"; color: var(--course-line); }
 .site-crumbs a { color: inherit; text-decoration: none; }
-.site-crumbs a:hover { color: var(--customdev-green); text-decoration: underline; text-underline-offset: .18em; }
-.site-crumbs a:focus-visible { outline: 2px solid var(--customdev-green); outline-offset: 2px; border-radius: var(--customdev-radius-xs); }
-.site-crumbs [aria-current] { color: var(--customdev-ink); }
+.site-crumbs a:hover { color: var(--course-green); text-decoration: underline; text-underline-offset: .18em; }
+.site-crumbs a:focus-visible { outline: 2px solid var(--course-green); outline-offset: 2px; border-radius: var(--course-radius-xs); }
+.site-crumbs [aria-current] { color: var(--course-ink); }
 @media print {
   .site-crumbs { display: none; }
 }
@@ -56,12 +56,12 @@ body:has(.site-topbar) :is(#main-content, #guide-content, #content) {
   border-color: var(--site-nav-line) !important;
   background: var(--site-nav-bg) !important;
   color: var(--site-nav-ink) !important;
-  box-shadow: var(--customdev-shadow-frame) !important;
+  box-shadow: var(--course-shadow-frame) !important;
 }
 
 /* Slide decks run a dark surface, so their backing band matches it (not paper). */
 html:has(.site-topbar--deck),
-html:has(.deck-topbar) { --site-nav-veil: var(--color-ink, var(--customdev-graphite)); }
+html:has(.deck-topbar) { --site-nav-veil: var(--color-ink, var(--course-graphite)); }
 /* The deck keeps only the strip above its floating bar: no slide text in the gap, no fade over the slide. */
 html:has(.deck-topbar)::before { height: 12px; background: var(--site-nav-veil); }
 
@@ -85,7 +85,7 @@ html:has(.deck-topbar)::before { height: 12px; background: var(--site-nav-veil);
   border-color: var(--site-nav-line) !important;
   background: var(--site-nav-bg) !important;
   color: var(--site-nav-ink) !important;
-  box-shadow: var(--customdev-shadow-frame) !important;
+  box-shadow: var(--course-shadow-frame) !important;
 }
 
 /* The deck keeps its slide controls on the right. A compact visual label

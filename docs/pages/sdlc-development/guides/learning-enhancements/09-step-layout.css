@@ -28,7 +28,7 @@
 
 /* Copy feedback is on the button; the status line is read by screen readers only, unless copying failed. */
 .copy-status:not([data-copy-state="error"]){position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.copy-status[data-copy-state="error"]{margin-top:6px;color:var(--customdev-risk)}
+.copy-status[data-copy-state="error"]{margin-top:6px;color:var(--course-risk)}
 .copy-example[data-copied]{background:var(--green-soft)}
 
 @media(max-width:760px){
@@ -124,7 +124,7 @@ body[data-stage]:not(.route-page) .lesson-goal>.lesson-video .lesson-video__intr
 .step-copy .course-figure.is-enhanced[data-figure-stepper]>.course-figure__panel{grid-area:2/1}
 .step-copy .course-figure[data-figure-stepper]>p{margin:10px 0 0}
 .step-copy .course-figure[data-figure-stepper]>figcaption{margin-top:10px}
-.step-copy .course-figure .stepper button{min-height:44px;padding:7px 14px;border:1px solid var(--green);border-radius:var(--customdev-radius-sm);background:var(--raised);color:var(--green);font-size:.9rem;font-weight:800}
+.step-copy .course-figure .stepper button{min-height:44px;padding:7px 14px;border:1px solid var(--green);border-radius:var(--course-radius-sm);background:var(--raised);color:var(--green);font-size:.9rem;font-weight:800}
 .step-copy .course-figure .stepper button:disabled{border-color:var(--line);color:var(--muted)}
 
 /* Paragraphs of «Зачем» after the first one: ordinary step text, plaques with air around them. */
@@ -177,7 +177,7 @@ body[data-stage]:not(.route-page) .proof>strong{font-size:1rem;color:var(--ink)}
 .step-copy>.step-mockup{width:min(100%,40rem)}
 #guide-content.mode-enhanced[data-mode="b"] .step-instructions--mode-a+.step-mockup{display:none}
 
-.step-list .step-tail>details.step-trouble[open]>div{border-inline-start:3px solid var(--amber);background:var(--customdev-amber-soft)}
+.step-list .step-tail>details.step-trouble[open]>div{border-inline-start:3px solid var(--amber);background:var(--course-amber-soft)}
 .step-list .step-tail>details.step-trouble:not(.example-details)>div,
 .step-list .step-tail>details.step-trouble:not(.example-details)>div p{font-size:15px!important;max-width:78ch}
 .step-additional>div>section.step-model{padding:12px;border-inline-start:3px solid var(--blue);background:var(--blue-soft)}

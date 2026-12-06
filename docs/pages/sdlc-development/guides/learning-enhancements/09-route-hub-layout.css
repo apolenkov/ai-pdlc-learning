@@ -29,11 +29,11 @@
 
 /* 9. Номера на линии маршрута у шагов 5, 6а, 6б и 7, как у шагов 1–4. */
 .route-page [data-route-marker]{position:relative}
-.route-page [data-route-marker]::before{box-sizing:border-box;position:absolute;top:24px;left:-83px;display:grid;width:68px;height:68px;place-items:center;border:2px solid var(--green);border-radius:var(--customdev-radius-lg);background:var(--raised);color:var(--green);font:900 1.15rem var(--utility);box-shadow:0 0 0 8px var(--paper);content:attr(data-route-marker)}
+.route-page [data-route-marker]::before{box-sizing:border-box;position:absolute;top:24px;left:-83px;display:grid;width:68px;height:68px;place-items:center;border:2px solid var(--green);border-radius:var(--course-radius-lg);background:var(--raised);color:var(--green);font:900 1.15rem var(--utility);box-shadow:0 0 0 8px var(--paper);content:attr(data-route-marker)}
 /* У ветвей левая граница 5 px, у практикума 1 px: отступ считается от внутреннего края рамки. */
 .route-page .r4-entries>.star-route[data-route-marker]::before{left:-87px}
 @media(max-width:1000px){.route-page [data-route-marker]::before{left:-73px;width:58px;height:58px}.route-page .r4-entries>.star-route[data-route-marker]::before{left:-77px}}
-@media(max-width:760px){.route-page [data-route-marker]::before{left:-63px;width:52px;height:52px;border-radius:var(--customdev-radius-md);font-size:1rem}.route-page .r4-entries>.star-route[data-route-marker]::before{left:-67px}}
+@media(max-width:760px){.route-page [data-route-marker]::before{left:-63px;width:52px;height:52px;border-radius:var(--course-radius-md);font-size:1rem}.route-page .r4-entries>.star-route[data-route-marker]::before{left:-67px}}
 
 /* 11. Практикум: обычный нумерованный список, номер в строке с текстом, без рамок. */
 .route-page #implementation ol{display:block;margin:12px 0 0;padding-left:1.6em;list-style:decimal}

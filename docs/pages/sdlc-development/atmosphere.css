@@ -10,13 +10,13 @@
    'none') use the inline `data-atmos="inline"` variant; others use the shared
    SVG file. */
 html[data-atmos] {
-  background: var(--customdev-page-bg, var(--color-paper, #f4f1e8));
+  background: var(--course-page-bg, var(--color-paper, #f4f1e8));
 }
 html[data-atmos] body { background: transparent !important; }
 
-html[data-section="analysis"]    { --atmos-tint: color-mix(in srgb, var(--customdev-green) 9%, transparent); }
+html[data-section="analysis"]    { --atmos-tint: color-mix(in srgb, var(--course-green) 9%, transparent); }
 html[data-section="teams"]       { --atmos-tint: var(--atmos-teams-tint); }
-html[data-section="help"]        { --atmos-tint: color-mix(in srgb, var(--customdev-blue) 8%, transparent); }
+html[data-section="help"]        { --atmos-tint: color-mix(in srgb, var(--course-blue) 8%, transparent); }
 
 /* Contour layer from the shared SVG file (relative to this stylesheet). */
 html[data-atmos] body::before {
@@ -41,4 +41,4 @@ html[data-atmos] .atmos-topo {
           mask-image: radial-gradient(120% 100% at 50% 38%, transparent 18%, var(--atmos-mask-ink) 72%);
 }
 html[data-atmos] .atmos-topo .line  { fill: none; stroke: var(--atmos-topo-line); stroke-width: 1.2; }
-html[data-atmos] .atmos-topo .index { fill: none; stroke: color-mix(in srgb, var(--customdev-green) 32%, transparent); stroke-width: 1.6; }
+html[data-atmos] .atmos-topo .index { fill: none; stroke: color-mix(in srgb, var(--course-green) 32%, transparent); stroke-width: 1.6; }

@@ -32,45 +32,45 @@ const BASELINE: Readonly<Record<string, CoreMetrics>> = {
   },
 };
 
-/** Same table as customdev `scripts/design-tokens-baseline.test.ts`: the course copy of site-nav.css repeats it value for value. */
+/** Same table as the archived team site (`CUSTOMDEV_DIR`), where the tokens carry the `--customdev-` prefix: the course copy of site-nav.css repeats it value for value. */
 const TOKEN_CONTRACT: Readonly<Record<string, string>> = {
-  '--customdev-paper-0': '#f4f1e8',
-  '--customdev-paper-1': '#fffdf8',
-  '--customdev-ink-strong': '#1f2d2a',
-  '--customdev-green': '#216650',
-  '--customdev-amber-ink': '#965b0d',
-  '--customdev-amber-text': '#8f5610',
-  '--customdev-line-control': '#8a938d',
-  '--customdev-line-control-paper': '#6f7a75',
-  '--customdev-line-strong': '#aeb7b1',
-  '--customdev-graphite': '#17231f',
-  '--customdev-credit-ink': '#b0b0b0',
-  '--customdev-credit-ink-open': '#9a9a9a',
-  '--customdev-radius-xs': '4px',
-  '--customdev-shadow-card': '0 10px 24px rgb(31 45 42 / .08)',
-  '--customdev-green-ink': '#2e8a68',
-  '--customdev-reference-border-green': '#3d6758',
-  '--customdev-surface-quiet': '#f5f8f1',
-  '--customdev-surface-blue': '#eef4f8',
-  '--customdev-reference-ink': '#315f79',
-  '--customdev-team-plum': '#765474',
-  '--customdev-team-soft': '#f1e8ef',
-  '--customdev-tint-warm': '#fffaf0',
-  '--customdev-warning-ink': '#7a2a1f',
-  '--customdev-pending-ink': '#694a1a',
-  '--customdev-line-muted': '#c7afc2',
-  '--customdev-team-line': '#c4b79f',
-  '--customdev-poster-route': '#172b26',
-  '--customdev-video-bg': '#0b0e11',
-  '--customdev-poster-mint': '#b1eccb',
-  '--customdev-poster-mint-pale': '#dbf0e2',
-  '--customdev-poster-gold': '#ffd98a',
-  '--customdev-poster-paper': '#f3f7f2',
-  '--customdev-team-plum-ink': '#563e55',
-  '--customdev-team-soft-blush': '#f6e1dd',
-  '--customdev-green-deep': '#1a5443',
-  '--customdev-reference-slate': '#496674',
-  '--customdev-poster-mint-quiet': '#d3e8de',
+  '--course-paper-0': '#f4f1e8',
+  '--course-paper-1': '#fffdf8',
+  '--course-ink-strong': '#1f2d2a',
+  '--course-green': '#216650',
+  '--course-amber-ink': '#965b0d',
+  '--course-amber-text': '#8f5610',
+  '--course-line-control': '#8a938d',
+  '--course-line-control-paper': '#6f7a75',
+  '--course-line-strong': '#aeb7b1',
+  '--course-graphite': '#17231f',
+  '--course-credit-ink': '#b0b0b0',
+  '--course-credit-ink-open': '#9a9a9a',
+  '--course-radius-xs': '4px',
+  '--course-shadow-card': '0 10px 24px rgb(31 45 42 / .08)',
+  '--course-green-ink': '#2e8a68',
+  '--course-reference-border-green': '#3d6758',
+  '--course-surface-quiet': '#f5f8f1',
+  '--course-surface-blue': '#eef4f8',
+  '--course-reference-ink': '#315f79',
+  '--course-team-plum': '#765474',
+  '--course-team-soft': '#f1e8ef',
+  '--course-tint-warm': '#fffaf0',
+  '--course-warning-ink': '#7a2a1f',
+  '--course-pending-ink': '#694a1a',
+  '--course-line-muted': '#c7afc2',
+  '--course-team-line': '#c4b79f',
+  '--course-poster-route': '#172b26',
+  '--course-video-bg': '#0b0e11',
+  '--course-poster-mint': '#b1eccb',
+  '--course-poster-mint-pale': '#dbf0e2',
+  '--course-poster-gold': '#ffd98a',
+  '--course-poster-paper': '#f3f7f2',
+  '--course-team-plum-ink': '#563e55',
+  '--course-team-soft-blush': '#f6e1dd',
+  '--course-green-deep': '#1a5443',
+  '--course-reference-slate': '#496674',
+  '--course-poster-mint-quiet': '#d3e8de',
 };
 
 await test('course styles do not use more raw colours, off-scale radii or literal shadows than the baseline', () => {
@@ -121,17 +121,22 @@ await test('the course root tokens equal the customdev ones when CUSTOMDEV_DIR p
   const theirs = rootTokens(
     readFileSync(resolve(source, 'docs/pages/sdlc-development/site-nav.css'), 'utf8'),
   );
-  assert.deepEqual([...mine], [...theirs]);
+  // The team site named the same tokens --customdev-*; the course renamed them to --course-*.
+  const renamed = (text: string): string => text.replaceAll('--customdev-', '--course-');
+  assert.deepEqual(
+    [...mine],
+    [...theirs].map(([name, value]) => [renamed(name), renamed(value)]),
+  );
 });
 
 await test('the route strip and the guide use the tokens of the contract, not local copies', () => {
   const motion = readFileSync(resolve(PAGES, 'course-motion.css'), 'utf8');
   assert.match(
     motion,
-    /\.course-route__group--after \.course-route__word \{ color: var\(--customdev-amber-text\)/u,
+    /\.course-route__group--after \.course-route__word \{ color: var\(--course-amber-text\)/u,
   );
-  assert.match(motion, /border: 2px solid var\(--customdev-line-control\)/u);
+  assert.match(motion, /border: 2px solid var\(--course-line-control\)/u);
   const guide = readFileSync(resolve(PAGES, 'guides/guide.css'), 'utf8');
-  assert.match(guide, /--line-strong: var\(--customdev-line-strong\)/u);
-  assert.match(guide, /--graphite: var\(--customdev-graphite\)/u);
+  assert.match(guide, /--line-strong: var\(--course-line-strong\)/u);
+  assert.match(guide, /--graphite: var\(--course-graphite\)/u);
 });

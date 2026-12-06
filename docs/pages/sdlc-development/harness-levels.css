@@ -1,13 +1,13 @@
 /* Ступени harness и Dark Factory: поверх help-reference.css, только то, чего в нём нет. */
 .reference-panel > header { border: 0; background: transparent; padding-bottom: 0; }
 .harness-lead { margin: 0; padding: 16px 20px; color: var(--reference-ink); font-size: .92rem; }
-.harness-quote { margin: 0; padding: 14px 18px; border-left: 4px solid var(--reference-green); border-radius: 0 var(--customdev-radius-sm) var(--customdev-radius-sm) 0; background: var(--customdev-green-soft); color: var(--reference-ink); font-size: .9rem; line-height: 1.55; }
+.harness-quote { margin: 0; padding: 14px 18px; border-left: 4px solid var(--reference-green); border-radius: 0 var(--course-radius-sm) var(--course-radius-sm) 0; background: var(--course-green-soft); color: var(--reference-ink); font-size: .9rem; line-height: 1.55; }
 .harness-quote footer { margin-top: 6px; color: var(--reference-muted); font-size: .76rem; }
 .harness-quotes { display: grid; gap: 12px; padding: 16px; }
-.harness-quotes .harness-quote { border-radius: var(--customdev-radius-sm); }
+.harness-quotes .harness-quote { border-radius: var(--course-radius-sm); }
 
 .harness-stages { display: grid; gap: 10px; margin: 0; padding: 16px; list-style: none; }
-.harness-stages > li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 1.6fr); gap: 0; overflow: hidden; border: 1px solid var(--reference-line); border-radius: var(--customdev-radius-sm); background: var(--customdev-white); }
+.harness-stages > li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 1.6fr); gap: 0; overflow: hidden; border: 1px solid var(--reference-line); border-radius: var(--course-radius-sm); background: var(--course-white); }
 .harness-stages > li > * { min-width: 0; padding: 12px 14px; overflow-wrap: anywhere; font-size: .84rem; }
 .harness-stages > li > :not(:last-child) { border-right: 1px solid var(--reference-line); }
 .harness-stages h3 { margin: 0; color: var(--reference-blue); font-size: .95rem; letter-spacing: -.015em; }
@@ -16,7 +16,7 @@
 .harness-stages p { margin: 0; color: var(--reference-ink); }
 
 .harness-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 16px; margin: 0; list-style: none; counter-reset: step; }
-.harness-steps > li { position: relative; min-width: 0; overflow-wrap: anywhere; padding: 16px 18px; border: 1px solid var(--reference-line); border-radius: var(--customdev-radius-sm); background: var(--customdev-white); }
+.harness-steps > li { position: relative; min-width: 0; overflow-wrap: anywhere; padding: 16px 18px; border: 1px solid var(--reference-line); border-radius: var(--course-radius-sm); background: var(--course-white); }
 .harness-steps > li::before { display: block; margin-bottom: 6px; color: var(--reference-green); font-size: .72rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; counter-increment: step; content: "Ступень " counter(step); }
 .harness-steps h3 { margin: 0; color: var(--reference-blue); font-size: 1rem; letter-spacing: -.015em; }
 .harness-steps p { margin: 8px 0 0; color: var(--reference-ink); font-size: .84rem; }
@@ -26,7 +26,7 @@
 .harness-prose { display: grid; gap: 12px; padding: 16px; }
 .harness-prose p { margin: 0; color: var(--reference-ink); font-size: .9rem; line-height: 1.55; }
 .harness-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; padding: 16px; }
-.harness-pair > div { min-width: 0; overflow-wrap: anywhere; padding: 16px 18px; border: 1px solid var(--reference-line); border-radius: var(--customdev-radius-sm); }
+.harness-pair > div { min-width: 0; overflow-wrap: anywhere; padding: 16px 18px; border: 1px solid var(--reference-line); border-radius: var(--course-radius-sm); }
 .harness-pair h3 { margin: 0; color: var(--reference-blue); font-size: 1rem; }
 .harness-pair p { margin: 6px 0 0; color: var(--reference-ink); font-size: .86rem; }
 .harness-pair ul { display: grid; gap: 6px; margin: 8px 0 0; padding-left: 18px; color: var(--reference-ink); font-size: .86rem; }
@@ -34,13 +34,13 @@
 
 .harness-figure { margin: 0; padding: 16px; }
 /* Схема в натуральную величину (подписи около 13 px): рамка прокручивается, а не сжимает картинку до 6 px. */
-.harness-figure-scroll { overflow: auto; max-height: min(75vh, 1660px); border: 1px solid var(--reference-line); border-radius: var(--customdev-radius-sm); background: var(--customdev-white); overscroll-behavior-x: contain; }
+.harness-figure-scroll { overflow: auto; max-height: min(75vh, 1660px); border: 1px solid var(--reference-line); border-radius: var(--course-radius-sm); background: var(--course-white); overscroll-behavior-x: contain; }
 .harness-figure-scroll:focus-visible { outline: 3px solid var(--reference-green); outline-offset: 2px; }
 .harness-figure img { display: block; width: 3094px; max-width: none; height: auto; }
 .harness-figure figcaption { margin-bottom: 10px; color: var(--reference-muted); font-size: .8rem; }
 
 .harness-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 10px; margin: 0; padding: 16px; list-style: none; }
-.harness-compare > li { padding: 12px 16px; border: 1px solid var(--reference-line); border-radius: var(--customdev-radius-sm); color: var(--reference-ink); font-size: .88rem; overflow-wrap: anywhere; }
+.harness-compare > li { padding: 12px 16px; border: 1px solid var(--reference-line); border-radius: var(--course-radius-sm); color: var(--reference-ink); font-size: .88rem; overflow-wrap: anywhere; }
 /* Абзацы и пункты разделов — строкой до 72 знаков, а не во всю карточку (было до 170). */
 .harness-compare p { margin: 0; }
 .harness-prose p, .harness-compare p, .reference-panel > header p { max-width: 72ch; }

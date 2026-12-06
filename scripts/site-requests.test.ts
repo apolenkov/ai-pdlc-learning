@@ -128,7 +128,7 @@ await test('the published-site check fails on an outside request or a marker in 
   );
   await rm(join(root, 'guides/bad.css'));
   // A subtitle file added with the players is text too.
-  await writeFile(join(root, 'guides/assets/video/block-1.vtt'), 'WEBVTT\n\n__CUSTOMDEV_ROOT__\n');
+  await writeFile(join(root, 'guides/assets/video/block-1.vtt'), 'WEBVTT\n\n__COURSE_ROOT__\n');
   assert.equal((await publishedTextProblems(root)).length, 1);
   const marked = run();
   assert.equal(marked.status, 1, 'a text finding alone fails the check');

@@ -55,7 +55,7 @@ await test('TASK-904 B22/B23 table and checklist adjustments are limited to exam
   );
   assert.match(
     css,
-    /\.meta-content:not\(#metarepository-guide\) li > label > input\[type="checkbox"\] \{[^}]*appearance: none;[^}]*border: 2px solid var\(--customdev-green\);[^}]*opacity: 1;/u,
+    /\.meta-content:not\(#metarepository-guide\) li > label > input\[type="checkbox"\] \{[^}]*appearance: none;[^}]*border: 2px solid var\(--course-green\);[^}]*opacity: 1;/u,
     'example checklist controls keep their green accent and full opacity',
   );
 });

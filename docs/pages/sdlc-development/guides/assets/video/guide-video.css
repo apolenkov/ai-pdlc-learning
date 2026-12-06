@@ -46,8 +46,8 @@
 .lesson-video__disclosure[open] > summary { margin-bottom: .75rem; }
 .lesson-goal > .lesson-video { margin-top: 20px; padding: 0; border: 0; background: none; }
 /* Film attribution (CC BY): the folded label is smaller and paler; the opened attribution keeps the previous ink and size. Owner's word 19.10 23:14. No disclosure marker, as on the home page. */
-.lesson-video__credit { margin: 8px 0 0; color: var(--customdev-credit-ink-open); font-size: .6875rem; font-weight: 400; line-height: 1.4; }
-.lesson-video__credit summary { list-style: none; cursor: pointer; font-weight: 400; color: var(--customdev-credit-ink); font-size: .625rem; }
+.lesson-video__credit { margin: 8px 0 0; color: var(--course-credit-ink-open); font-size: .6875rem; font-weight: 400; line-height: 1.4; }
+.lesson-video__credit summary { list-style: none; cursor: pointer; font-weight: 400; color: var(--course-credit-ink); font-size: .625rem; }
 .lesson-video__credit summary::-webkit-details-marker { display: none; }
 .lesson-video__credit summary::marker { content: ""; }
 .lesson-video__credit summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
