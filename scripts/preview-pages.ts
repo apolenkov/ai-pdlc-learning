@@ -103,7 +103,9 @@ export const serve = async (
     'content-type': CONTENT_TYPES[extname(file)] ?? 'application/octet-stream',
   };
   // Video players seek with Range requests; one range is enough for them.
-  const range = parseRange(request.headers.range, entry.size);
+  // RFC 9110 defines Range for GET only; any other method gets the whole response.
+  const range =
+    request.method === 'GET' ? parseRange(request.headers.range, entry.size) : undefined;
   if (range === 'unsatisfiable') {
     response.writeHead(416, { 'content-range': `bytes */${entry.size}` }).end();
     return;
