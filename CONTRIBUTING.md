@@ -1,8 +1,9 @@
 # Contributing
 
 Changes come in as pull requests. Anyone who can see the project may send one. The course text is written in
-Russian and translated to English and Hebrew at build time, so most edits happen in Russian files; the Russian
-steps are in the [README](README.md#как-внести-правку).
+Russian. English and Hebrew come from phrase catalogs in `scripts/i18n/`: when you change Russian text, update
+the matching catalog entries too, or `npm test` reports Russian text left on an English page. The Russian steps
+are in the [README](README.md#как-внести-правку).
 
 ## Steps
 
@@ -36,6 +37,6 @@ Only the local hooks run the `corp-guard` check.
 
 ## What is not accepted
 
-- Passwords, tokens, personal data, internal exports, material of closed projects (see [docs/BOUNDARIES.md](docs/BOUNDARIES.md)).
-- Screenshots with real names, accounts and session addresses.
-- Changes to the license or the authorship terms: the owner decides them.
+- Passwords, tokens, personal data, internal exports, material from private projects (see [docs/BOUNDARIES.md](docs/BOUNDARIES.md)).
+- Screenshots with real names, accounts and session URLs.
+- Changes to the license or the authorship terms: the maintainer decides them.

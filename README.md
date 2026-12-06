@@ -57,7 +57,7 @@ checks on every pull request ──► GitHub Pages, published from main only
 | ESLint, Prettier, TypeScript (strict) | yes | yes |
 | Module boundaries (dependency-cruiser) | yes | yes |
 | OpenSpec specs (`openspec validate --strict`) | yes | yes |
-| 1,100+ tests: build, calculator, and text and layout checks of the pages in headless Chrome; coverage floor 72% lines, 78% branches | yes | yes |
+| 1,100+ tests (build, calculator, hooks, text and layout of the pages in headless Chrome); coverage floor 72% lines, 78% branches | yes | yes |
 | Secrets in history and tree (gitleaks), `npm audit` (high) | yes | yes |
 | Commit messages (commitlint, Conventional Commits) | yes, and the pull request title | yes |
 | Mutation testing (Stryker): calculator, build output guard, course map | yes | yes |
@@ -66,8 +66,8 @@ checks on every pull request ──► GitHub Pages, published from main only
 
 ## What else is here
 
-- `openspec/`: requirements for this repository, as accepted specs and change proposals. The course teaches this method, and the repository follows it. The change folders are working records, kept as they were written: they name internal task numbers, the models that did the work and the maintainer's local paths. One accepted spec also cites the task it came from. `customdev` is the name of the maintainer's private team repository: the build has a second navigation mode for it (`COURSE_NAV=customdev`), and the reading-progress keys keep that prefix so learners keep their progress.
-- `docs/decisions/`: architecture decision records.
+- `openspec/`: requirements for this repository, as accepted specs and change proposals. The course teaches this method, and the repository follows it. The change folders are working records, kept as they were written: they name internal task numbers, the models that did the work and the maintainer's local paths. One accepted spec also cites the task it came from.- `docs/decisions/`: architecture decision records, with an English index.
+- Some scripts, tests and specs mention `customdev`, the name of the maintainer's private team repository, where the course lived before it was published. The build has a second navigation mode for it (`COURSE_NAV=customdev`), and the reading-progress keys in localStorage keep that prefix so learners keep their progress.
 - `AGENTS.md` and `skills/`: instructions and skills for the AI coding agents that the course shows at work.
 - `standards/sdlc-analysis-standard/`: the analyst workspace standard and its checks.
 - `video/`: sources of the course films, frozen with the published films; their briefs and notes are the agents' working files. The rendered mp4 files are in the [media-v1 release](https://github.com/apolenkov/ai-pdlc-learning/releases/tag/media-v1).
