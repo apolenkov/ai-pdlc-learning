@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile, readdir, stat } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
@@ -41,21 +41,8 @@ await test('visible course pages use titles instead of numbered block labels', a
     'examples/credit-calculator.html',
     'guides/examples/credit-calculator-intents/README.md',
   ];
-  // Files missing from this checkout are skipped.
-  const present = (
-    await Promise.all(
-      files.map(async (file) =>
-        (await stat(resolve(directory, file)).then(
-          () => true,
-          () => false,
-        ))
-          ? file
-          : undefined,
-      ),
-    )
-  ).filter((file): file is string => file !== undefined);
   const violations: string[] = [];
-  for (const file of present)
+  for (const file of files)
     checkVisibleCourseText(
       file,
       file.endsWith('.html')
