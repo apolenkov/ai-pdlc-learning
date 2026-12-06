@@ -70,6 +70,14 @@ checks on every pull request ──► GitHub Pages, published from main only
 - `standards/sdlc-analysis-standard/`: the analyst workspace standard and its checks.
 - `video/`: sources of the course films, frozen with the published films; their briefs and notes are the agents' working files. The rendered mp4 files are in the [media-v1 release](https://github.com/apolenkov/ai-pdlc-learning/releases/tag/media-v1).
 
+## How this project was made
+
+- One author keeps the course and this repository. All 68 commits on `main` as of 6 December 2026 are under that author's name.
+- Most changes were written together with AI coding agents: 39 of the 68 commits carry a `Co-Authored-By: Claude` trailer (Sonnet 20, Opus 19).
+- Lasting decisions are recorded in [docs/decisions/](docs/decisions/). Three of the four are marked «принято владельцем» (accepted by the owner) with a date. Requirements for the repository itself are OpenSpec changes in [openspec/](openspec/).
+- Every change, whoever wrote it, passes the gates in the table above. Review runs in a fresh context, separate from the author ([REVIEW.md](REVIEW.md)).
+- The public history starts on 23 November 2026 with one commit of 5,193 files. Before that the course lived in a private team site ([decision of 10.10.2026](docs/decisions/2026-10-10-open-learning-public-boundary.md)); that history is not public.
+
 MIT [license](LICENSE). Third-party code keeps its own license, see [docs/BOUNDARIES.md](docs/BOUNDARIES.md).
 How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -173,3 +181,11 @@ npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning/
 ### Что в курс не входит
 
 Командные материалы, корпоративные навыки, внутренние данные и защищённые страницы остаются за [границами публикации](docs/BOUNDARIES.md).
+
+### Как сделан проект
+
+- Курс и репозиторий ведет один автор: все 68 коммитов в `main` на 06.12.2026 сделаны под именем автора.
+- Большую часть правок автор писал вместе с ИИ-агентами: в 39 коммитах из 68 есть строка `Co-Authored-By: Claude` (20 с Sonnet, 19 с Opus).
+- Долгосрочные решения записаны в [docs/decisions/](docs/decisions/), три из четырех помечены как принятые владельцем, с датой. Требования к самому репозиторию описаны изменениями OpenSpec в [openspec/](openspec/).
+- Любая правка, кто бы ее ни написал, проходит те же проверки, что описаны в разделе о проверках и публикации. Ревью делает свежий контекст, отдельный от автора ([REVIEW.md](REVIEW.md)).
+- Открытая история начинается 23.11.2026 одним коммитом на 5193 файла. До этого курс жил в закрытом командном сайте ([решение от 10.10.2026](docs/decisions/2026-10-10-open-learning-public-boundary.md)), та история не публикуется.
