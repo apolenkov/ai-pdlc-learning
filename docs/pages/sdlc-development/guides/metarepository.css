@@ -8,7 +8,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, pre:focus-visible 
 /* Article sits on the same 1408 surface as the guides; prose keeps its own measure (p: 78ch). */
 .page-shell { width: min(var(--site-shell-max), calc(100% - 2 * var(--site-page-gutter))); margin-inline: auto; padding-top: calc(var(--site-nav-reserve) - 8px); }
 @media (max-width: 1023px) { .page-shell { width: 100%; } .meta-shell { margin-inline: 16px; } }
-/* Same head budget as the guide hero (TASK-578): the title keeps the 1408 card,
+/* Same head budget as the guide hero: the title keeps the 1408 card,
    but its top air is trimmed so the H1 stays within ~200px of the page top. */
 .meta-shell { margin: 0 0 64px; padding: 16px 40px 40px; border: 1px solid var(--customdev-line); border-radius: 12px; background: var(--customdev-surface); }
 .meta-shell :where(div, article, nav, li, p, dt, dd) { min-width: 0; }
@@ -45,7 +45,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, pre:focus-visible 
 .meta-content table { width: 100%; margin-block: 24px; table-layout: fixed; border-collapse: collapse; text-align: left; }
 .meta-content th, .meta-content td { padding: 12px 14px; border-bottom: 1px solid var(--customdev-line); vertical-align: top; }
 .meta-content th { background: var(--meta-soft); }
-/* Example pages (TASK-904): short sections read as one document, lists keep the prose measure; the metarepository page keeps its chapters. */
+/* Example pages: short sections read as one document, lists keep the prose measure; the metarepository page keeps its chapters. */
 .meta-content--example h1 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); }
 .meta-content--example h2 { margin: 28px 0 6px; font-size: 1.35rem; padding-top: 0; border-top: 0; }
 .meta-content--example ul, .meta-content--example ol { max-width: 78ch; }

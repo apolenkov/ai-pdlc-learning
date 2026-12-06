@@ -141,7 +141,7 @@ body.reference-page { min-width: 320px; margin: 0; background: var(--customdev-p
   .reference-intro h1 { font-size: clamp(2rem, 8.8vw, 2.5rem); }
 }
 
-/* Роль ≠ человек, состав команды продукта и шаблон «роль → кто держит» (TASK-590) */
+/* Роль ≠ человек, состав команды продукта и шаблон «роль → кто держит» */
 .reference-panel { margin-top: 24px; overflow: hidden; border: 1px solid var(--reference-line); border-radius: var(--customdev-radius-sm); background: var(--reference-raised); }
 .reference-panel + .reference-section { margin-top: 24px; }
 .reference-panel > header { padding: 17px 20px; }
@@ -163,7 +163,7 @@ body.reference-page { min-width: 320px; margin: 0; background: var(--customdev-p
 .reference-role-map dd { display: flex; align-items: center; margin: 0; padding: 13px 18px; }
 .reference-role-map__slot { flex: 1; min-height: 22px; border-bottom: 1px dashed var(--customdev-line-control); color: var(--reference-muted); font-size: .78rem; }
 
-/* Чипы ролей в контурах (TASK-570) */
+/* Чипы ролей в контурах */
 .reference-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .reference-chips i { padding: 3px 9px; border: 1px solid var(--reference-line); border-radius: 999px; background: var(--customdev-surface-quiet); font-size: .75rem; font-style: normal; font-weight: 700; color: var(--reference-ink); }
 .reference-role-index a:nth-child(even) .reference-chips i { background: var(--customdev-surface-blue); }

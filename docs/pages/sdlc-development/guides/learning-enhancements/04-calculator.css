@@ -41,7 +41,7 @@
 /* Условия готовности — список с точками, а не пустые квадраты-флажки, которые хочется отметить; текст по краю заголовка. */
 .calculator-page .readiness-card .check li{padding-left:16px}
 .calculator-page .readiness-card .check li::before{top:.62em;width:6px;height:6px;border:0;border-radius:50%;background:var(--green);content:""}
-/* 1440×900 first screen (TASK-904 hubs-55): on wide screens the workbench keeps its own head, so the hero frame and the form sheet take a tighter vertical rhythm and the «Рассчитать» button stays fully visible without scrolling. */
+/* 1440×900 first screen: on wide screens the workbench keeps its own head, so the hero frame and the form sheet take a tighter vertical rhythm and the «Рассчитать» button stays fully visible without scrolling. */
 @media(min-width:901px){.calculator-page .hero{padding:8px 32px 24px;margin-bottom:8px}.calculator-page .workbench-head{padding:12px 24px}.calculator-page .calc-form{padding:18px}.calculator-page .field-grid{gap:10px 12px}}
 @media(min-width:901px){.calculator-page .calculator-layout .result{grid-area:1 / 2}}
 @media(max-width:900px){.calculator-page .shell{width:min(100% - 28px,1180px)}.calculator-page .calculator-hero{grid-template-columns:1fr}.calculator-page .calculator-layout{grid-template-columns:1fr}.calculator-page .workbench-head{align-items:start;flex-direction:column}.calculator-page .workbench-head>p{text-align:left}}

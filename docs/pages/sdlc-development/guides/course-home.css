@@ -1,5 +1,5 @@
-/* Course home only (guides/index.html), TASK-951. Loaded after guide.css. */
-/* Route backdrop of the course home (TASK-951): decoration above the result card, hidden from readers. */
+/* Course home only (guides/index.html). Loaded after guide.css. */
+/* Route backdrop of the course home: decoration above the result card, hidden from readers. */
 .hero-route { display: none; } /* shown only from 1001 px: no fractional width falls between two queries */
 .hero-route__relief { fill: none; stroke: var(--green); stroke-opacity: .07; stroke-width: 1.5; }
 .hero-route__path { fill: none; stroke: var(--green); stroke-opacity: .35; stroke-width: 3; stroke-dasharray: 2 8; stroke-linecap: round; }

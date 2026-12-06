@@ -1,5 +1,5 @@
 :root {
-  /* Shared color tokens from TASK-589. */
+  /* Shared color tokens. */
   --atmos-teams-tint: rgb(118 84 116 / .08);
   --atmos-mask-ink: #000;
   --atmos-topo-line: rgb(23 43 38 / .17);

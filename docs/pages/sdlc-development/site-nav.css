@@ -368,7 +368,7 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
   body .reference-chips i { white-space: normal; }
 }
 
-/* TASK-562: the resting phone header, including its top inset, stays within 64px. */
+/* The resting phone header, including its top inset, stays within 64px. */
 @media (max-width: 480px) {
   :root { --site-nav-reserve: 64px; }
   body .site-topbar[data-global-nav] {

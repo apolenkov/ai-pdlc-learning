@@ -1,4 +1,4 @@
-/* Step layout (TASK-904, W5): one reading column per step, compact command blocks. */
+/* Step layout: one reading column per step, compact command blocks. */
 /* Every text block of a step keeps one measure, so the frames line up at one right edge.
    Course figures, screenshots and blocks with a table keep the full width of the step. */
 .step-list{--step-measure:50rem}

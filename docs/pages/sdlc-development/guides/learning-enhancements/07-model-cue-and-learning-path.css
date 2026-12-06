@@ -91,7 +91,7 @@
 
 .hero h1 { font-size: clamp(2.5rem, 4vw, 4rem); max-width: 24ch; }
 
-/* Level choice card (TASK-457): links sit under the option text. */
+/* Level choice card: links sit under the option text. */
 .level-choice__links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px!important}
 
 .layout-shift .layout-shift__narrow { display: none; }

@@ -1,4 +1,4 @@
-// Reading time per guide (TASK-557): counted only while the tab is visible, kept only in this browser, never sent.
+// Reading time per guide: counted only while the tab is visible, kept only in this browser, never sent.
 import { safeStorage } from './progress.ts';
 import { STEPS } from './strip.ts';
 

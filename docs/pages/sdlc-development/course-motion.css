@@ -250,7 +250,7 @@ html.has-course-route [data-global-nav].is-route-menu-hidden:not(:focus-within) 
 .is-celebrating .check__toast { animation: check-note .4s ease-out .12s both; }
 @keyframes check-tick { 0% { transform: scale(1); } 45% { transform: scale(1.28); } 100% { transform: scale(1); } }
 @keyframes check-note { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-/* Reading time (TASK-557): a quiet note under the self-check, counted only in this browser. */
+/* Reading time: a quiet note under the self-check, counted only in this browser. */
 .card .reading-time, .reading-time { margin: 14px 0 0; color: var(--muted, #5b6560); font-size: .9rem; }
 .reading-time:empty { display: none; }
 

@@ -43,8 +43,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
 
 /* Course head: the fixed menu, the route strip and the crumb already carry the
    page's top chrome, so the hero frame keeps its 32px side/bottom padding but
-   only 16px on top — the H1 stays within ~200px of the top of a step page
-   (NAV-HIERARCHY, TASK-578). The grid rows start at the top: a tall «наблюдаемый
+   only 16px on top — the H1 stays within ~200px of the top of a step page.
+   The grid rows start at the top: a tall «наблюдаемый
    результат» panel must not push the H1 down. */
 .hero {
   position: relative;

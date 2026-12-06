@@ -115,7 +115,7 @@
 #guide-content.mode-enhanced[data-mode="a"] [data-mode-b]{display:none}
 #guide-content.mode-enhanced[data-mode="b"] .step-actions--mode-a{display:none}
 #guide-content.mode-enhanced[data-mode="b"] .step-instructions--mode-a{display:none}
-/* Intent course (TASK-563): the how-to block lives only with its film. */
+/* Intent course: the how-to block lives only with its film. */
 .map-howto--film-gated:has(.map-howto__film:empty){display:none}
 .route-page[data-course="intent"] .route-outcome{margin-left:0}
 /* Section rhythm (owner, 19.10): every course page separates its top-level sections by one 24px gap,
