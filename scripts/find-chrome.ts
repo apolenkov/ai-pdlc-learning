@@ -75,7 +75,7 @@ const NOT_FOUND_MESSAGE = [
   'Проверки сайта используют системный браузер (puppeteer-core), свой Chromium не скачивается.',
   'Варианты:',
   '  • установите Google Chrome или Chromium, либо',
-  '  • укажите путь явно: DTP_PDF_CHROME="/path/to/chrome" npm run qa:pages-release',
+  '  • укажите путь явно: DTP_PDF_CHROME="/path/to/chrome" npm test',
 ].join('\n');
 
 /**
