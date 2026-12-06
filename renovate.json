@@ -5,6 +5,6 @@
   "schedule": ["before 6am on monday"],
   "packageRules": [
     { "matchManagers": ["npm"], "groupName": "npm dependencies" },
-    { "matchManagers": ["gitlabci", "dockerfile"], "groupName": "runtime image" }
+    { "matchManagers": ["github-actions"], "groupName": "github actions" }
   ]
 }
