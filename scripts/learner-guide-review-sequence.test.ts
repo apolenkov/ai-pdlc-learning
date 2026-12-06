@@ -4,6 +4,7 @@ import { mkdtemp, mkdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
+import { isolatedGitEnv } from './git-test-env.ts';
 import { steps as branch } from '../docs/pages/sdlc-development/guides/content/stage-1-step-branch.ts';
 import { steps as entry } from '../docs/pages/sdlc-development/guides/content/stage-2-entry.ts';
 import { steps as review } from '../docs/pages/sdlc-development/guides/content/stage-2-review.ts';
@@ -83,7 +84,7 @@ await test('published branch instructions match actual short tracking status in 
   const git = (cwd: string, ...args: string[]) =>
     execFileSync('git', ['-C', cwd, ...args], {
       encoding: 'utf8',
-      env: { ...process.env, GIT_CONFIG_NOSYSTEM: '1' },
+      env: isolatedGitEnv(),
       stdio: ['ignore', 'pipe', 'pipe'],
     }).trim();
   try {
