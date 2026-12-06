@@ -66,21 +66,22 @@ checks on every pull request ──► GitHub Pages, published from main only
 
 ## How this project was made
 
-The maintainer sets the work and accepts every change: all 31 pull requests merged by 2026-12-06 were merged from
-the maintainer's account (`gh pr list --state merged --json mergedBy`), and three of the four
+The maintainer (the owner in the decision records) sets the work and merges every pull request: all 31 pull
+requests merged up to `946a320` were merged from the maintainer's account
+(`gh pr list --state merged --limit 100 --json mergedBy` lists them; later ones are not counted). Three of the four
 [decision records](docs/decisions/) are marked as accepted by the owner, with a date. Coding agents write
 code and documents together with the maintainer. At commit `946a320` (2026-12-06), 42 of the 71 commits
 on `main` carry a `Co-Authored-By: Claude` trailer. The trailer shows participation, not a share of the
 code, so this text gives no share. Codex is named in the messages of three commits (`49b56de`, `008f9f1`,
-`dff858b`); no commit carries a Codex trailer. Requirements for the repository itself are accepted specs
-and change proposals in [openspec/](openspec/).
+`dff858b`); no commit carries a Codex trailer.
 
-Since 2026-11-25 (#1, `d8cc8b2`) each change goes through a pull request; #1 to #32 are numbered, 31 merged,
-one closed without merging. Since 2026-12-06 (#29, `6b13237`) the `checks` and `pr-title` workflows run the
-source checks on every pull request. The table above shows what runs where. The [review rules](REVIEW.md) ask
-for a reviewer separate from the author, in a fresh context, and for a model from another family when a model
-wrote the change. GitHub holds no review or comment on the merged pull requests, so it does not show who
-reviewed what. Some change records list a review as a task, for example Codex in
+Since 2026-11-25 (#1, `d8cc8b2`) only merges of pull requests reach `main`; #1 to #32 are numbered, 31 merged,
+one closed without merging. Since 2026-12-06 (#29, `6b13237`) the `checks` workflow runs the source checks on
+every pull request and `pr-title` checks its title.
+
+The [review rules](REVIEW.md) ask for a reviewer separate from the author of the change, in a fresh context, and for
+a model from another family when a model wrote the change. GitHub holds no review or comment on the merged
+pull requests, so it does not show who reviewed what. Some change records list a review as a task, for example Codex in
 [landing-route-film](openspec/changes/archive/2026-11-23-landing-route-film/tasks.md).
 
 Decisions are recorded in [docs/decisions/](docs/decisions/). Three changed the direction of the project:
@@ -90,8 +91,8 @@ Decisions are recorded in [docs/decisions/](docs/decisions/). Three changed the 
   Its public history starts on 2026-11-23 with one commit of 5,193 files (`996bc80`); the earlier history
   lives in private repositories and is not public.
 - [2026-10-15](docs/decisions/2026-10-15-blocking-quality-gates.md): checks run automatically and a failure
-  fails the CI run. On 20 and 27 October 2026 they moved from CI to a local pre-push hook. On 2026-12-06
-  they came back to CI as GitHub Actions workflows, because the hook does not run for a web-editor edit,
+  fails the CI run. On 20 and 27 October 2026, in GitLab before this repository was public, they moved from CI to
+  a local pre-push hook. On 2026-12-06 they came back to CI as GitHub Actions workflows, because the hook does not run for a web-editor edit,
   a fork or `git push --no-verify`.
 - [2026-11-24](docs/decisions/2026-11-24-help-reference-in-course.md), accepted by the owner: the help pages
   (roles and glossary) are generated in this repository, not in a private one.
@@ -216,21 +217,21 @@ npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning/
 
 ### Как сделан проект
 
-Автор задает работу и принимает каждое изменение: все 31 pull request, слитый к 06.12.2026, слит с его аккаунта
-(`gh pr list --state merged --json mergedBy`), а три из четырех [записей решений](docs/decisions/) помечены
-как принятые владельцем, с датой. Код и документы ИИ-агенты пишут вместе с автором.
+Сопровождающий (в записях решений он назван владельцем) задает работу и сливает каждый pull request: все 31 pull
+request, слитые до `946a320`, слиты с его аккаунта
+(`gh pr list --state merged --limit 100 --json mergedBy` показывает их, более поздние не считаются). Три из четырех [записей решений](docs/decisions/)
+помечены как принятые владельцем, с датой. Код и документы ИИ-агенты пишут вместе с сопровождающим.
 
 На коммите `946a320` (06.12.2026) 42 из 71 коммита в `main` содержат строку `Co-Authored-By: Claude`.
 Строка показывает участие, а не долю кода, поэтому долю текст не называет. Codex назван в сообщениях трех
-коммитов (`49b56de`, `008f9f1`, `dff858b`), строки Codex в коммитах нет. Требования к самому репозиторию описаны принятыми
-спецификациями и изменениями OpenSpec в [openspec/](openspec/).
+коммитов (`49b56de`, `008f9f1`, `dff858b`), строки Codex в коммитах нет.
 
-С 25.11.2026 (#1, `d8cc8b2`) каждое изменение идет через pull request: с #1 по #32 слито 31, один закрыт без
-слияния. С 06.12.2026 (#29, `6b13237`) workflow `checks` и `pr-title` запускают проверки исходников на каждом
-pull request. Где идет каждая проверка, показывает таблица Quality gates в английской части README.
+С 25.11.2026 (#1, `d8cc8b2`) в `main` попадают только слияния pull request: с #1 по #32 слито 31, один закрыт без
+слияния. С 06.12.2026 (#29, `6b13237`) workflow `checks` запускает проверки исходников на каждом pull request,
+а `pr-title` проверяет его заголовок.
 
-По [REVIEW.md](REVIEW.md) ревьюер работает отдельно от автора, в свежем контексте, а если изменение написала модель,
-его смотрит модель другого семейства. На GitHub у слитых pull request нет ни ревью, ни комментариев, поэтому там
+[REVIEW.md](REVIEW.md) требует, чтобы ревьюер работал отдельно от автора изменения, в свежем контексте, а изменение,
+написанное моделью, смотрела модель другого семейства. На GitHub у слитых pull request нет ни ревью, ни комментариев, поэтому там
 не видно, кто что смотрел. В некоторых записях изменений ревью стоит задачей, например Codex в
 [landing-route-film](openspec/changes/archive/2026-11-23-landing-route-film/tasks.md).
 
@@ -241,7 +242,7 @@ pull request. Где идет каждая проверка, показывае�
   открытая история начинается 23.11.2026 одним коммитом на 5193 файла (`996bc80`), более ранняя история лежит
   в закрытых репозиториях и не публикуется.
 - [15.10.2026](docs/decisions/2026-10-15-blocking-quality-gates.md): проверки запускаются автоматически и
-  краснят прогон CI. 20 и 27 октября 2026 их перенесли из CI в локальный хук pre-push.
+  краснят прогон CI. 20 и 27 октября 2026 (в GitLab, до открытия репозитория) их перенесли из CI в локальный хук pre-push.
   06.12.2026 вернули в CI как workflow GitHub Actions: хук не срабатывает при правке в веб-редакторе, в fork и при `git push --no-verify`.
 - [24.11.2026](docs/decisions/2026-11-24-help-reference-in-course.md), принято владельцем: справочные страницы
   (роли и глоссарий) собираются в этом репозитории, а не в закрытом.
