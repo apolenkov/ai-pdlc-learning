@@ -1,7 +1,7 @@
 # Доставка роликов в Registry
 
 Документ описывает доставку роликов на закрытый командный сайт сопровождающего (CD) и в его GitLab Registry.
-Открытый сайт берет ролики из релиза GitHub `media-v1`, см. README.
+Открытый сайт получает ролики из релиза GitHub `media-v1`, см. README.
 
 `scripts/video-delivery-manifests.ts` пересчитывает пины `video/<ролик>/video-manifest.json`; имя web-рендера берётся из поля `webFile` манифеста, иначе — `video/<ролик>/film/renders/<ролик>-720p.mp4`. Ролики `landing-*` без режима `--landing-manifest` скрипт не обрабатывает: их пины лежат в CD (`landing-video-manifest.json`).
 

@@ -64,7 +64,7 @@ checks on every pull request ──► GitHub Pages, published from main only
 
 ## What else is here
 
-- `openspec/`: requirements for this repository, as accepted specs and change proposals. The course teaches this method, and the repository follows it. The change folders are working records, kept as they were written: they name internal task numbers, the models that did the work and the maintainer's local paths. A few accepted specs also cite the task they came from.
+- `openspec/`: requirements for this repository, as accepted specs and change proposals. The course teaches this method, and the repository follows it. The change folders are working records, kept as they were written: they name internal task numbers, the models that did the work and the maintainer's local paths. One accepted spec also cites the task it came from.
 - `docs/decisions/`: architecture decision records.
 - `AGENTS.md` and `skills/`: instructions and skills for the AI coding agents that the course shows at work.
 - `standards/sdlc-analysis-standard/`: the analyst workspace standard and its checks.

@@ -42,8 +42,7 @@ const makeRepo = async (t: test.TestContext): Promise<Repo> => {
   const root = await mkdtemp(join(tmpdir(), 'corp-guard-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const work = join(root, 'work');
-  const env = { ...process.env } as Record<string, string | undefined>;
-  for (const key of Object.keys(env)) if (key.startsWith('GIT_')) delete env[key];
+  const env = withoutGit();
   Object.assign(env, {
     ...IDENTITY,
     CORP_GUARD_STOPLIST: join(root, 'stoplist.tsv'),
