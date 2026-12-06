@@ -31,7 +31,7 @@ Needs Node.js from `.nvmrc` (26.12) and npm.
 npm ci
 npm run build:site    # writes dist/site
 npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning/
-npm test              # Google Chrome or Chromium is needed for the page checks
+npm test              # needs Chrome or Chromium, ffmpeg and gitleaks: see CONTRIBUTING.md
 ```
 
 ## How it is built
@@ -50,16 +50,17 @@ checks on every pull request ──► GitHub Pages, published from main only
 
 ## Quality gates
 
-| Check | Pull request (`checks`) | Local pre-push hook |
+| Check | Pull request (`checks`, `pages`) | Local pre-push hook |
 |---|---|---|
 | ESLint, Prettier, TypeScript (strict) | yes | yes |
 | Module boundaries (dependency-cruiser) | yes | yes |
 | OpenSpec specs (`openspec validate --strict`) | yes | yes |
 | 1,100+ tests, page checks in headless Chrome; coverage floor 72% lines, 78% branches | yes | yes |
 | Secrets in history and tree (gitleaks), `npm audit` (high) | yes | yes |
-| Commit messages (commitlint, Conventional Commits) | yes | yes |
-| Mutation testing (Stryker): calculator, build output guard, course map | weekly and manual | yes |
-| Built site: no outside requests, files match their manifests | Pages workflow | yes |
+| Commit messages (commitlint, Conventional Commits) | yes, and the pull request title | yes |
+| Mutation testing (Stryker): calculator, build output guard, course map | yes | yes |
+| Built site: no outside requests, no internal names | yes | yes |
+| Films on the built pages match their manifests | yes | no |
 
 ## What else is here
 
@@ -133,8 +134,9 @@ npm run build:site
 
 ### Проверки и публикация
 
-[Workflow checks](.github/workflows/checks.yml) запускает на каждый pull request и на `main` те же проверки, что и хук pre-push.
-Это lint, форматирование, типы, границы модулей, OpenSpec, тесты с покрытием, gitleaks, npm audit и commitlint. Мутационные прогоны Stryker идут раз в неделю и вручную.
+[Workflow checks](.github/workflows/checks.yml) на каждый pull request и на `main` повторяет проверки исходников из хука pre-push.
+Это lint, форматирование, типы, границы модулей, OpenSpec, тесты с покрытием, gitleaks, npm audit и три мутационных прогона Stryker.
+На pull request commitlint проверяет его коммиты и заголовок. Стоп-лист `corp-guard` закрытый, эта проверка есть только в локальных хуках.
 [Workflow Pages](.github/workflows/pages.yml) скачивает ролики, собирает сайт и сверяет готовые файлы с манифестами.
 Для pull request он проверяет сборку. Из `main` публикует её на [GitHub Pages](https://apolenkov.github.io/ai-pdlc-learning/).
 В настройках репозитория для Pages выберите источник GitHub Actions.
