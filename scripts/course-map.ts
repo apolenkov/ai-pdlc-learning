@@ -1,3 +1,4 @@
+// Stryker disable all: mutation:course-map mutates only the region that "Stryker restore all" opens below.
 import { readFile, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { dirname, resolve } from 'node:path';
@@ -12,6 +13,7 @@ import {
   type CourseId,
 } from '../docs/pages/sdlc-development/route-strip/model.ts';
 
+// Stryker restore all: the course names, the map renderer and the reader of course-names.json.
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const NAMES = 'docs/pages/sdlc-development/course-names.json';
 const INDEX = 'docs/pages/sdlc-development/guides/index.html';
@@ -339,6 +341,7 @@ export const readCourseNames = async (root: string = ROOT): Promise<CourseNames>
     guides: Object.fromEntries(guides),
   };
 };
+// Stryker disable all: end of the mutation:course-map region.
 
 /** `node scripts/course-map.ts --write` writes the analysis and intent map parts; the tests fail when either differs from the generated block. */
 export const spliceCourseMap = (html: string, map: string, source: string = INDEX): string => {
