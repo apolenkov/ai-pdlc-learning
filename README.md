@@ -62,6 +62,15 @@ checks on every pull request ──► GitHub Pages, published from main only
 | Built site: no outside requests, no internal names | yes | yes |
 | Films on the built pages match their manifests | yes | no |
 
+## How this project was made
+
+- One author keeps the course and this repository; every commit on `main` so far is under that author's name.
+- Most changes were written together with AI coding agents. Such commits carry a `Co-Authored-By: Claude` trailer; `git log -i --grep='co-authored-by: claude' --oneline | wc -l` counts them.
+- Decisions are recorded in [docs/decisions/](docs/decisions/) with status and date. Requirements for the repository itself are accepted specs and change proposals in [openspec/](openspec/).
+- The checks in the table above run on every pull request and every push to `main` (the `checks` workflow, since December 2026), and the local hooks run them before each push. Before that, a pull request ran only the site build and three test files; the rest ran in the local hooks.
+- [REVIEW.md](REVIEW.md) asks for a reviewer separate from the author, in a context that has not seen the work: work by Claude goes to Codex or to a new Claude session.
+- The public history starts on 23 November 2026 with one commit of 5,193 files. Before that the course lived in a private team repository ([decision of 10.10.2026](docs/decisions/2026-10-10-open-learning-public-boundary.md)); that history is not public.
+
 ## What else is here
 
 - `openspec/`: requirements for this repository, as accepted specs and change proposals. The course teaches this method, and the repository follows it. The change folders are working records, kept as they were written: they name internal task numbers, the models that did the work and the maintainer's local paths.
@@ -69,14 +78,6 @@ checks on every pull request ──► GitHub Pages, published from main only
 - `AGENTS.md` and `skills/`: instructions and skills for the AI coding agents that the course shows at work.
 - `standards/sdlc-analysis-standard/`: the analyst workspace standard and its checks.
 - `video/`: sources of the course films, frozen with the published films; their briefs and notes are the agents' working files. The rendered mp4 files are in the [media-v1 release](https://github.com/apolenkov/ai-pdlc-learning/releases/tag/media-v1).
-
-## How this project was made
-
-- One author keeps the course and this repository. All 68 commits on `main` as of 6 December 2026 are under that author's name.
-- Most changes were written together with AI coding agents: 39 of the 68 commits carry a `Co-Authored-By: Claude` trailer (Sonnet 20, Opus 19).
-- Lasting decisions are recorded in [docs/decisions/](docs/decisions/). Three of the four are marked «принято владельцем» (accepted by the owner) with a date. Requirements for the repository itself are OpenSpec changes in [openspec/](openspec/).
-- Every change, whoever wrote it, passes the gates in the table above. Review runs in a fresh context, separate from the author ([REVIEW.md](REVIEW.md)).
-- The public history starts on 23 November 2026 with one commit of 5,193 files. Before that the course lived in a private team site ([decision of 10.10.2026](docs/decisions/2026-10-10-open-learning-public-boundary.md)); that history is not public.
 
 MIT [license](LICENSE). Third-party code keeps its own license, see [docs/BOUNDARIES.md](docs/BOUNDARIES.md).
 How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -184,8 +185,9 @@ npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning/
 
 ### Как сделан проект
 
-- Курс и репозиторий ведет один автор: все 68 коммитов в `main` на 06.12.2026 сделаны под именем автора.
-- Большую часть правок автор писал вместе с ИИ-агентами: в 39 коммитах из 68 есть строка `Co-Authored-By: Claude` (20 с Sonnet, 19 с Opus).
-- Долгосрочные решения записаны в [docs/decisions/](docs/decisions/), три из четырех помечены как принятые владельцем, с датой. Требования к самому репозиторию описаны изменениями OpenSpec в [openspec/](openspec/).
-- Любая правка, кто бы ее ни написал, проходит те же проверки, что описаны в разделе о проверках и публикации. Ревью делает свежий контекст, отдельный от автора ([REVIEW.md](REVIEW.md)).
-- Открытая история начинается 23.11.2026 одним коммитом на 5193 файла. До этого курс жил в закрытом командном сайте ([решение от 10.10.2026](docs/decisions/2026-10-10-open-learning-public-boundary.md)), та история не публикуется.
+- Курс и репозиторий ведет один автор: все коммиты в `main` на сегодня сделаны под именем автора.
+- Большую часть правок автор писал вместе с ИИ-агентами. В таких коммитах есть строка `Co-Authored-By: Claude`; посчитать их можно командой `git log -i --grep='co-authored-by: claude' --oneline | wc -l`.
+- Решения записаны в [docs/decisions/](docs/decisions/) со статусом и датой. Требования к самому репозиторию описаны принятыми спецификациями и изменениями OpenSpec в [openspec/](openspec/).
+- Проверки из раздела о проверках и публикации идут на каждый pull request и на каждый push в `main` (workflow `checks` с декабря 2026 года), а локальные хуки запускают их перед каждым push. Раньше pull request проверял только сборку сайта и три файла тестов, остальное шло в локальных хуках.
+- По [REVIEW.md](REVIEW.md) ревьюер работает отдельно от автора и не видел его работы: работу Claude смотрит Codex или новая сессия Claude.
+- Открытая история начинается 23.11.2026 одним коммитом на 5193 файла. До этого курс жил в закрытом командном репозитории ([решение от 10.10.2026](docs/decisions/2026-10-10-open-learning-public-boundary.md)), та история не публикуется.
