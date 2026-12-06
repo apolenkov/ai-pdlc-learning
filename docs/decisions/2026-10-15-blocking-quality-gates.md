@@ -11,7 +11,8 @@
 `git push --no-verify`. Поэтому workflow `.github/workflows/checks.yml` на каждом pull request и на
 `main` повторяет проверки исходников из `pre-push`: gitleaks по истории и дереву, audit, ESLint,
 Prettier, типы, boundaries, OpenSpec и тесты с порогами покрытия. Это и есть job `source-checks`
-из спецификации `source-quality`. На pull request commitlint проверяет его коммиты и заголовок.
+из спецификации `source-quality`. На pull request commitlint проверяет его коммиты, а workflow
+`pr-title.yml` проверяет заголовок и повторяет проверку, когда заголовок меняют.
 Три мутационных гейта идут отдельным job рядом с ним, каждый занимает несколько минут. Стоп-лист
 `corp-guard` закрытый, поэтому эта проверка остается в локальных хуках. Workflow `pages.yml`
 собирает сайт с роликами, проверяет опубликованные файлы и публикует их. Локальный `pre-push`
