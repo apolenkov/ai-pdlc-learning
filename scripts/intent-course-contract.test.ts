@@ -193,7 +193,7 @@ await test('the intent course scale takes its level names from the maturity map 
   assert.match(i4, /достичь уровня 3 «В/u, 'the last lesson names level 3 as the course goal');
 });
 
-await test('the intent course verifies structure with the real linter and keeps the manual meaning check (TASK-685)', async () => {
+await test('the intent course verifies structure with the real linter and keeps the manual meaning check', async () => {
   const i4 = plain(await readI4());
   assert.ok(i4.includes('intent:lint'), 'step 4 names the real intent:lint command');
   assert.ok(i4.includes('--mode stage1'), 'the command runs in the stage-1 mode');
@@ -242,7 +242,7 @@ await test('the intent course page carries the generated intent map', async () =
   const page = await readSource(INTENT_INDEX);
   assert.ok(
     !page.includes('<section class="course-map"'),
-    'the generated map is a separate part, so the page stays below the size limit (TASK-718)',
+    'the generated map is a separate part, so the page stays below the size limit',
   );
   const slot = page.match(/<!-- course-map:start -->([^]*?)<!-- course-map:end -->/u);
   assert.ok(slot, 'the hand-written page keeps the map slot between the markers');
@@ -304,7 +304,7 @@ await test('the intent course page carries the generated intent map', async () =
   );
 });
 
-await test('intent pages return to the PDLC map like every course page (TASK-563/1)', async () => {
+await test('intent pages return to the PDLC map like every course page', async () => {
   const intentFiles = [
     'docs/pages/sdlc-development/guides/intent.html',
     'docs/pages/sdlc-development/guides/i1-effect.html',
@@ -320,7 +320,7 @@ await test('intent pages return to the PDLC map like every course page (TASK-563
   }
 });
 
-await test('intent strip shows no route minutes until the course has its own films (TASK-563/2)', async () => {
+await test('intent strip shows no route minutes until the course has its own films', async () => {
   const names = await readCourseNames();
   // Preparation films exist, intent films do not yet: the misleading prep-only sum must stay hidden.
   const durations = { '0': 404.3, '0a': 300.5, sdd: 233.5 };
@@ -340,7 +340,7 @@ await test('intent strip shows no route minutes until the course has its own fil
   assert.match(renderStrip(analysis, routeState(analysis, null, new Set()), null), /весь маршрут/u);
 });
 
-await test('intent course has no OS-specific note (TASK-563/3)', async () => {
+await test('intent course has no OS-specific note', async () => {
   const intent = await readIntentPageSource(root);
   assert.doesNotMatch(intent, /platform-note/u, 'no platform note on the intent course page');
   assert.doesNotMatch(
@@ -359,7 +359,7 @@ await test('intent course has no OS-specific note (TASK-563/3)', async () => {
   }
 });
 
-await test('intent route minutes follow the release switch and are shown once the films are released (TASK-563/9)', async () => {
+await test('intent route minutes follow the release switch and are shown once the films are released', async () => {
   type RouteJson = { course?: string; seconds: number | null }[];
   const parse = (json: string): RouteJson => {
     const value: unknown = JSON.parse(json);

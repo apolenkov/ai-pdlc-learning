@@ -88,7 +88,7 @@ await test('links, local files, lesson samples and the media release are not out
     ['a.html', `<img src="data:image/png;base64,AAAA">`],
     // Lesson text that shows code is inert.
     ['a.html', `<pre><code>fetch("${OUT}/sample")\n&lt;img src="${OUT}.png"&gt;</code></pre>`],
-    // A stylesheet may use a poster from the release (Codex review item 19).
+    // A stylesheet may use a poster from the release.
     ['a.css', `.film{background:url("${MEDIA_RELEASE}poster.jpg")}`],
     ['guides/a.css', `.x{background:url(../atmosphere-contours.svg)}`],
     ['a.js', `const film = new URL('${FILM}'); const link = '<a href="${OUT}">';`],

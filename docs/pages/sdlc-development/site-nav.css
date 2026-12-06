@@ -168,7 +168,7 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
    is a <button>: natively keyboard-operable, aria-expanded, Escape
    closes via the nav-level handler. Collapsed extras are display:none.
    The open menu never overlays content: both handlers set the reserve to
-   the measured menu height (as the CustomDev nav script does) and drop it
+   the measured menu height and drop it
    on close, so the page moves down on every page alike. The route strip
    below the menu remeasures itself from the nav height, so it stays tight
    under the bar. */
@@ -391,7 +391,7 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
   .site-crumbs li[aria-current]::before { margin-right: 8px; }
 }
 
-/* The maturity maps (.workspace-layout, .intent-page) are exported from customdev and must not be edited here (their inline style is pinned
+/* The maturity maps (.workspace-layout, .intent-page) are generated pages and must not be edited by hand (their inline style is pinned
    by a CSP hash): the course-side layout fixes for them live in this shared sheet. */
 @media screen and (min-width: 768px) {
   /* Below the shell width the map keeps the menu's side gutters instead of touching the window edges. */

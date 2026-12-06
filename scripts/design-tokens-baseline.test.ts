@@ -13,7 +13,7 @@ const KEYS = [
   'colorTokenDefs',
 ] as const satisfies readonly (keyof CoreMetrics)[];
 const PAGES = resolve(import.meta.dirname, '../docs/pages/sdlc-development');
-/** TASK-568 P0: the course-native styles may only get cleaner. Lower a number when a migration step lands; never raise it. */
+/** The course-native styles may only get cleaner. Lower a number when a migration step lands; never raise it. */
 const BASELINE: Readonly<Record<string, CoreMetrics>> = {
   'guides/learning-enhancements.css': {
     rawColors: 58,

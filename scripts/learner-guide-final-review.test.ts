@@ -16,7 +16,7 @@ const commands = (actions: string[]): string[] =>
     [...action.matchAll(/<pre><code>([\s\S]*?)<\/code><\/pre>/gu)].map((match) => match[1]!),
   );
 
-await test('TASK-685: branch 6 review pairs every save action and keeps new files visible', () => {
+await test('branch 6 review pairs every save action and keeps new files visible', () => {
   for (const [id, change, branch, staged] of [
     [
       '4-new',
@@ -72,7 +72,7 @@ await test('TASK-685: branch 6 review pairs every save action and keeps new file
   }
 });
 
-await test('TASK-685: GitLab CE assigns one Reviewer and re-invites the comment roles explicitly', () => {
+await test('GitLab CE assigns one Reviewer and re-invites the comment roles explicitly', () => {
   const save = guideContent.stages['3-star'].steps[9]!;
   const first = save.actions.find((text) => text.includes('одного Reviewer'))!;
   assert.match(first, /владельца продукта[\s\S]*Approve/u);
@@ -91,7 +91,7 @@ await test('TASK-685: GitLab CE assigns one Reviewer and re-invites the comment 
   assert.doesNotMatch(save.actions.join('\n'), /в Reviewers передайте запрос четырём/u);
 });
 
-await test('TASK-685: linked analysis template really contains the promised short form', async () => {
+await test('linked analysis template really contains the promised short form', async () => {
   const template = await readFile(
     new URL('credit-calculator-intents/intent-template.md', examples),
     'utf8',
@@ -121,13 +121,13 @@ await test('TASK-685: linked analysis template really contains the promised shor
   );
 });
 
-await test('TASK-685: overview diagrams and next destination agree with the full route', async () => {
+await test('overview diagrams and next destination agree with the full route', async () => {
   const figure = level[0]!.figure!.html;
   const figureStyles = await readFile(
     'docs/pages/sdlc-development/guides/learning-enhancements/06-course-figures.css',
     'utf8',
   );
-  // TASK-904: two rows (preparations, then steps) fit the 1440 reading column; narrow screens scroll the 1040 px minimum.
+  // Two rows (preparations, then steps) fit the 1440 reading column; narrow screens scroll the 1040 px minimum.
   assert.match(figure, /viewBox="0 0 1200 \d+"/u, 'the route fits the reading column in two rows');
   assert.doesNotMatch(
     figure,

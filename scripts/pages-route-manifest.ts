@@ -50,7 +50,7 @@ export const retiredHome = {
 
 /** Previous addresses of the course pages and of the retired AI stages: each one is a stub that forwards to the current page and keeps the #step anchor. */
 export const pageRedirects = [
-  // The analysis maturity map left the course (TASK-951): its address opens the three levels on the course home.
+  // The analysis maturity map left the course: its address opens the three levels on the course home.
   { outputPath: 'analysis-maturity-map.html', target: 'guides/index.html#maturity-levels' },
   { outputPath: 'guides/metarepository.html', target: 'p4-metarepository.html' },
   { outputPath: 'guides/stage-1-ai.html', target: 's1-git.html' },
@@ -67,7 +67,7 @@ export const pageRedirects = [
   { outputPath: 'guides/stage-4-new.html', target: 's4a-new.html' },
   { outputPath: 'guides/stage-4-legacy.html', target: 's4b-legacy.html' },
   { outputPath: 'guides/practicum-delivery.html', target: 'd1-delivery.html' },
-  /* Example pages that only pointed to the one intent of the route (Fable review item 9). */
+  /* Example pages that only pointed to the one intent of the route. */
   ...['', 'stage-1/', 'stage-2/', 'stage-3/'].map((stage) => ({
     outputPath: `guides/examples/credit-calculator-intents/${stage ? `${stage}intent-copy` : 'intent-1-error-result'}.html`,
     target: `${stage ? '../' : ''}intents/clear-calculation-result.html`,

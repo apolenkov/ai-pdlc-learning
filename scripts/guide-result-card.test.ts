@@ -53,7 +53,7 @@ await test('the long result rule renders the card as an explanation, not a headi
   const css = await readFile('docs/pages/sdlc-development/guides/guide.css', 'utf8');
   const rule = css.match(/\.proof strong\[data-output='long'\]\s*\{([^}]*)\}/u)?.[1] ?? '';
   assert.ok(rule, "the .proof strong[data-output='long'] rule is missing from guide.css");
-  // TASK-904 (layout review): the result is the point of the lesson, so it reads at body size in the main colour.
+  // The result is the point of the lesson, so it reads at body size in the main colour.
   assert.match(rule, /font-size:\s*\.94rem/u, 'the long result uses the body text size, 15px');
   assert.match(rule, /font-weight:\s*400/u, 'the long result is not bold, weight 400');
   assert.match(rule, /color:\s*var\(--ink\)/u, 'the long result uses the main text colour');

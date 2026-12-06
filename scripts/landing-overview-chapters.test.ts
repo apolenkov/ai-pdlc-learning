@@ -135,7 +135,7 @@ await test('overview: манифест sections пинует web v6 и master v5
   assert.equal(num(manifest, 'duration'), 87.3);
   const cues = [...read('landing-overview-sections.vtt').matchAll(/-->/gu)].length;
   assert.equal(cues, 21, 'субтитры — 21 реплика');
-  // TASK-911: the removed section is gone from the voice text, subtitles, chapters and scene 5 frames.
+  // The removed section is gone from the voice text, subtitles, chapters and scene 5 frames.
   for (const file of [
     'landing-overview-sections.vtt',
     'landing-overview-sections.chapters.vtt',

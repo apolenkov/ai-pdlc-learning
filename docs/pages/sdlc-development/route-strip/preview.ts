@@ -74,7 +74,7 @@ export const mountPreviews = (doc: Document, motion: boolean): void => {
     card.append(badge);
     if (!hover) return;
     cards.push(card);
-    // The whole card is the trigger; the loop runs faintly behind its text, so every field stays readable (Astra, 15.10).
+    // The whole card is the trigger; the loop runs faintly behind its text, so every field stays readable.
     let timer = 0;
     let stop: (() => void) | null = null;
     card.addEventListener('pointerenter', () => {

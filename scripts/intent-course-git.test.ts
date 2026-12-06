@@ -39,7 +39,7 @@ const isolatedEnv = (): NodeJS.ProcessEnv => {
   return env;
 };
 
-await test('published intent commands preserve the CSV intent and the final approved revision (TASK-685 №12/13)', async () => {
+await test('published intent commands preserve the CSV intent and the final approved revision', async () => {
   // Outside the repository: only this fixture receives the course commands and local pushes.
   const sandbox = await realpath(await mkdtemp(resolve(tmpdir(), 'intent-course-')));
   const env = isolatedEnv();

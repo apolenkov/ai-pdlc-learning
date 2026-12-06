@@ -230,7 +230,7 @@ export const leadThenClosedLazyScreenshots = (block: string, count = 1): boolean
   const groups = supplementSections(block).filter(({ html }) =>
     html.startsWith('<section class="step-screenshots"><h4>Ещё снимки шага</h4>'),
   );
-  // TASK-904: the captures illustrate the actions, so they come right after them and before the result.
+  // The captures illustrate the actions, so they come right after them and before the result.
   const end = instructionsEnd(block);
   if (end < 0 || lead < end || lead >= resultAt || resultEnd < 0) return false;
   if (groups.length !== (count > 1 ? 1 : 0)) return false;

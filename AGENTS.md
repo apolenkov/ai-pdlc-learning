@@ -14,7 +14,7 @@
 
 [Структура и источники, команды, worktree и навыки OpenSpec](docs/REPO-GUIDE.md).
 
-Цель, состояние и план ведите в личном Backlog (`~/work/backlog`, CLI `backlog`), требования и сценарии — в OpenSpec (`openspec/`). Связывайте карточку и change ссылками.
+Требования и сценарии ведите в OpenSpec (`openspec/`); цель и состояние работы — в своем трекере задач, со ссылкой на change.
 
 Перед завершением запустите `npm test` и `npm run typecheck`. Не обходите хуки Git (`lefthook`).
 

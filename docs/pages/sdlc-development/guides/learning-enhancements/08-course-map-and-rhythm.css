@@ -119,7 +119,7 @@
 .map-howto--film-gated:has(.map-howto__film:empty){display:none}
 .route-page[data-course="intent"] .route-outcome{margin-left:0}
 /* Section rhythm (owner, 19.10): every course page separates its top-level sections by one 24px gap,
-   and the margins of the blocks never add to it. The QA gate scripts/lint-ui-layout.ts (customdev) checks it. */
+   and the margins of the blocks never add to it. */
 #guide-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 #guide-content:not(.grid){grid-template-columns:minmax(0,1fr)}
 #guide-content>*{margin-block:0}

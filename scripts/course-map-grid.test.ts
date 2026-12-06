@@ -6,7 +6,7 @@ import { readPageSource } from './page-parts.ts';
 
 // The course map is a wrapping flex row of cards a third wide. A short last row used to grow its
 // cards (1440: three cards at 446px, then two at 674px), so the columns of the rows did not line up;
-// layout review TASK-904 #4 asked for one column grid: the last row keeps the 446px column width.
+// The layout review asked for one column grid: the last row keeps the 446px column width.
 // Only a card alone in its group takes the whole row.
 const ROOT = resolve(import.meta.dirname, '..');
 const MAP_CSS =

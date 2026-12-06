@@ -401,7 +401,7 @@ export const planLearningSite = async (): Promise<SiteEntry[]> => {
           ).join('\n')
         : name.endsWith('.html')
           ? // Large pages are a shell plus parts, and the course maps of index.html and intent.html are
-            // generated parts (TASK-718, TASK-1065): the published page gets them put back in.
+            // generated parts: the published page gets them put back in.
             await readPageSource(resolve(ROOT, GUIDES, name))
           : await read(resolve(ROOT, GUIDES, name));
     if (name === 'index.html') content = renderComparisonTable(content);

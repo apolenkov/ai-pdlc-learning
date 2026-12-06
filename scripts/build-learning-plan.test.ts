@@ -77,7 +77,7 @@ await test('preparation guide four ships from Markdown with adjacent steps and t
     guide,
     /<section id="lesson-check"[^]*?<ul class="check">[^]*?<\/ul>[^]*?<\/section>/u,
   );
-  // TASK-904: p1 and p2 lost their extra link past the next preparation; the course map and p3's footer lead here.
+  // p1 and p2 lost their extra link past the next preparation; the course map and p3's footer lead here.
   for (const name of ['index', 'p3-sdd'])
     assert.match(page(`ru/guides/${name}.html`), /href="p4-metarepository.html"/u);
   for (const name of ['p1-zachem', 'p2-git', 'p3-sdd'])

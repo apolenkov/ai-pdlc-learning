@@ -163,7 +163,7 @@ await test('the course links Git commands to the eight actions in the standalone
   ]) {
     assert.match(map, new RegExp(label, 'u'));
   }
-  // TASK-904: the map stands before the steps folded into one line of the eight stages.
+  // The map stands before the steps folded into one line of the eight stages.
   assert.match(
     guide,
     /<details class="git-process__fold"><summary><h2 id="git-process-title">[^]*?<span class="git-process-strip">[^]*?<\/summary>\s*<ol class="git-process-map">/u,

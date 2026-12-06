@@ -39,9 +39,9 @@
   --course-gray-ink-muted: #6d675c;
   --course-scheme-line: #173229;
   --course-ink-caption: #5b6b63;
-  /* 589 wave B2a (Fable decision 19.10 14:44): roles for the remaining colour literals.
-     Each value is the approved cluster colour from TOKEN-CANDIDATES §3; the split
-     steps below keep every replacement inside the token within ΔE2000 ≤ 2. */
+  /* Roles for the remaining colour literals. Each value is the approved colour of its
+     cluster; the split steps below keep every replacement inside the token within
+     ΔE2000 ≤ 2. */
   --course-green-ink: #2e8a68;
   /* Split of green-ink: the hover step of the green action button. */
   --course-green-deep: #1a5443;

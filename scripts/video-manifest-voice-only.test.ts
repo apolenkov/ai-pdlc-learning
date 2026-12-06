@@ -6,7 +6,7 @@ import test from 'node:test';
 const root = resolve(import.meta.dirname, '..');
 const VOICE_ONLY = 'voice-only';
 
-/** Films whose audio is not yet rebuilt as voice-only (TASK-671 rollout). The list may only shrink:
+/** Films whose audio is not yet rebuilt as voice-only. The list may only shrink:
  * a film that already carries `"audio": "voice-only"` must be removed from it.
  *
  * How a rollout release updates this file: when it adds `"audio": "voice-only"` to a film's manifest,
@@ -56,7 +56,7 @@ const films = async (): Promise<string[]> => {
 
 const exceptionDirs = Object.keys(VOICE_ONLY_EXCEPTIONS);
 
-await test('TASK-688 v3: voice-only exceptions are empty and cannot grow back', () => {
+await test('voice-only exceptions are empty and cannot grow back', () => {
   assert.deepEqual(exceptionDirs, []);
 });
 

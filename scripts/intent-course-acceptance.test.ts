@@ -8,7 +8,7 @@ const root = resolve(import.meta.dirname, '..');
 const readSource = (path: string): Promise<string> => readFile(resolve(root, path), 'utf8');
 const plain = (text: string): string => text.replaceAll('\u00a0', ' ');
 
-await test('intent acceptance commits the final state before approval and keeps the approved file immutable (TASK-685 №12)', async () => {
+await test('intent acceptance commits the final state before approval and keeps the approved file immutable', async () => {
   const acceptance = guideContent.stages.i4.steps[3]!;
   const actions = acceptance.actions.map(plain);
   const state = actions.findIndex((text) => text.includes('«Состояние: принят»'));
@@ -39,7 +39,7 @@ await test('intent acceptance commits the final state before approval and keeps 
   assert.doesNotMatch(template, /после одобрения владельца продукта — «принят»/u);
 });
 
-await test('the intent workflow separates meaning ownership from MR authorship (TASK-685 P2)', () => {
+await test('the intent workflow separates meaning ownership from MR authorship', () => {
   const publication = guideContent.stages.i4.steps[2]!;
   assert.match(plain(publication.why ?? ''), /Технический автор MR — другой человек, аналитик/u);
   assert.match(publication.actions.map(plain).join('\n'), /под своей учётной записью/u);
@@ -53,7 +53,7 @@ await test('the intent workflow separates meaning ownership from MR authorship (
   );
 });
 
-await test('each intent action has at most one command, adjacent to its UI or terminal action (TASK-685 №15)', () => {
+await test('each intent action has at most one command, adjacent to its UI or terminal action', () => {
   for (const step of guideContent.stages.i4.steps) {
     for (const action of step.actions) {
       const blocks = [...action.matchAll(/<pre><code>([^]*?)<\/code><\/pre>/gu)];
@@ -69,7 +69,7 @@ await test('each intent action has at most one command, adjacent to its UI or te
   }
 });
 
-await test('handoff lives in the MR, while analysis is explicitly a standalone exercise (TASK-685 №14)', async () => {
+await test('handoff lives in the MR, while analysis is explicitly a standalone exercise', async () => {
   const handoff = guideContent.stages.i4.steps[4]!;
   const text = plain(JSON.stringify(handoff));
   assert.match(text, /комментарии к одобренному MR/u);
@@ -96,7 +96,7 @@ await test('handoff lives in the MR, while analysis is explicitly a standalone e
   }
 });
 
-await test('linter prerequisites explain who provides the clone and its working directory (TASK-685 P2)', () => {
+await test('linter prerequisites explain who provides the clone and its working directory', () => {
   const text = plain(guideContent.prerequisites.i4.join('\n'));
   assert.match(text, /HTTPS-адрес[^]*выдаёт организатор/u);
   assert.match(text, /git clone "&lt;HTTPS-адрес от организатора&gt;" course-linter/u);

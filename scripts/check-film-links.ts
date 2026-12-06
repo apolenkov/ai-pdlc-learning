@@ -249,7 +249,7 @@ export const intentFilmLinksProblem = (
     : `${links.length} film links on the intent map, expected ${expected}`;
 };
 
-// The generated map part, not guides/intent.html: the page keeps only markers, the build splices this part in (TASK-718).
+// The generated map part, not guides/intent.html: the page keeps only markers, the build splices this part in.
 const INTENT_SOURCE = resolve(
   import.meta.dirname,
   '..',

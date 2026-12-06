@@ -7,7 +7,7 @@ import { MAP_START, spliceCourseMap } from './course-map.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-/** Course pages larger than the agent-size-guard limit are a shell plus parts (TASK-1065). */
+/** Course pages larger than the agent-size-guard limit are a shell plus parts. */
 export const PAGE_SOURCE = 'docs/pages/sdlc-development';
 /** A part marker: `<!-- page-part: name -->`, the name is a file in `<page dir>/<page name without .html>/`. */
 export const PART_MARKER = /<!-- page-part: ([A-Za-z0-9][A-Za-z0-9._-]*) -->/gu;

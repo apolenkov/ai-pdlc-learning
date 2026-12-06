@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// sfx.json курсовых роликов (TASK-588): события выводятся из scenes.json, а не из подсветок People.focus (их в курсе нет).
+// sfx.json курсовых роликов: события выводятся из scenes.json, а не из подсветок People.focus (их в курсе нет).
 //   node --experimental-strip-types scripts/sfx-course.ts [--check]
 // swipe и subdrop на хвосте добавляет сам sfx-mix.ts; здесь — выход из постера (sub) и hover по явным подсветкам focus(...).
 import assert from 'node:assert/strict';
