@@ -136,7 +136,9 @@ const parseExampleMarkdown = (
       },
       link({ href, tokens }) {
         const match = relativeMarkdown.exec(href);
-        const target = match ? `${match[1]!.replace(/\.md$/iu, '.html')}${match[2] ?? ''}` : href;
+        const target = match
+          ? `${match[1]!.replace(/(?:\.en)?\.md$/iu, '.html')}${match[2] ?? ''}`
+          : href;
         if (href === 'https://jira.example.invalid/browse/PILOT-001')
           return this.parser.parseInline(tokens);
         return `<a href="${escapeHtml(target)}">${this.parser.parseInline(tokens)}</a>`;

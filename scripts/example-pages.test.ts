@@ -165,6 +165,14 @@ await test('intent header fields render on separate lines', () => {
   );
 });
 
+await test('a link to an English file leads to the same page as a link to the Russian one', () => {
+  const markdown = 'See [one](../b/c.en.md#x) and [two](d.md).\n';
+  const english = renderExamplePage(markdown, 'a.md', '../', 'Caption', 'en');
+  assert.match(english, /href="\.\.\/b\/c\.html#x"/u);
+  assert.match(english, /href="d\.html"/u);
+  assert.doesNotMatch(english, /\.en\.html/u);
+});
+
 await test('English intent headers get separate lines and the English table fallback', () => {
   const header = renderExamplePage(
     '# Intent\n\nInitiator: A\nDecision owner: B\nAssistant (analyst): C\nStatus: draft\nSource: D\nDate: today\nAcceptance: E\n',
