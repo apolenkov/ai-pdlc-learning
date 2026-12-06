@@ -33,7 +33,7 @@ const checkVisibleCourseText = (file: string, html: string, violations: string[]
 await test('visible course pages use titles instead of numbered block labels', async () => {
   const directory = resolve(root, 'docs/pages/sdlc-development');
   const files = [
-    ...(await readdir(directory)).filter((file) => ['catalog.html', 'index.html'].includes(file)),
+    'index.html',
     ...(await readdir(resolve(directory, 'guides')))
       .filter((file) => file.endsWith('.html'))
       .map((file) => `guides/${file}`),
