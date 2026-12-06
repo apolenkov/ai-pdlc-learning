@@ -64,6 +64,15 @@ checks on every pull request ──► GitHub Pages, published from main only
 | Built site: no outside requests, no internal names | yes | yes |
 | Films on the built pages match their manifests | yes | no |
 
+## How this project was made
+
+- One author keeps the course and this repository; every commit on `main` so far is under that author's name.
+- Most changes were written together with AI coding agents. Commits made with Claude carry a `Co-Authored-By: Claude` trailer, and `git log -i --grep='co-authored-by: claude' --oneline main | wc -l` counts them. Commits made with Codex carry no trailer, so the count is a lower bound.
+- Decisions are recorded in [docs/decisions/](docs/decisions/) with their status. Requirements for the repository itself are accepted specs and change proposals in [openspec/](openspec/).
+- The table above shows where each check runs. The `checks` and `pr-title` workflows were added in December 2026. Before that, a pull request ran only the `pages` workflow (the site build, the checks of the built pages and a few test files), and the other checks ran in the local pre-push hook.
+- [REVIEW.md](REVIEW.md) asks for a reviewer separate from the author, in a fresh context. Before merge, a change written by a model is reviewed by a model from a different family.
+- The public history starts on 23 November 2026 with one commit of 5,193 files. Before that the course lived in private repositories ([decision of 10.10.2026](docs/decisions/2026-10-10-open-learning-public-boundary.md)); that history is not public.
+
 ## What else is here
 
 - `openspec/`: requirements for this repository, as accepted specs and change proposals. The course teaches this method, and the repository follows it. The change folders are working records, kept as they were written: they name internal task numbers, the models that did the work and the maintainer's local paths. One accepted spec also cites the task it came from.
@@ -176,3 +185,12 @@ npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning/
 ### Что в курс не входит
 
 Командные материалы, корпоративные навыки, внутренние данные и защищённые страницы остаются за [границами публикации](docs/BOUNDARIES.md).
+
+### Как сделан проект
+
+- Курс и репозиторий ведет один автор: все коммиты в `main` на сегодня сделаны под именем автора.
+- Большую часть правок автор писал вместе с ИИ-агентами. В коммитах, сделанных с Claude, есть строка `Co-Authored-By: Claude`, их считает команда `git log -i --grep='co-authored-by: claude' --oneline main | wc -l`. У коммитов, сделанных с Codex, такой строки нет, поэтому команда дает нижнюю границу.
+- Решения записаны в [docs/decisions/](docs/decisions/) со статусом. Требования к самому репозиторию описаны принятыми спецификациями и изменениями OpenSpec в [openspec/](openspec/).
+- Где идет каждая проверка, показывает таблица Quality gates в английской части README. Workflow-файлы `checks` и `pr-title` появились в декабре 2026 года. До этого pull request запускал только workflow `pages` (сборку сайта, проверки собранных страниц и несколько файлов тестов), остальные проверки шли в локальном хуке pre-push.
+- По [REVIEW.md](REVIEW.md) ревьюер работает отдельно от автора, в свежем контексте. Перед слиянием изменение, написанное моделью, смотрит модель другого семейства.
+- Открытая история начинается 23.11.2026 одним коммитом на 5193 файла. До этого курс жил в закрытых репозиториях ([решение от 10.10.2026](docs/decisions/2026-10-10-open-learning-public-boundary.md)), та история не публикуется.
