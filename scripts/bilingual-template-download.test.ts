@@ -6,6 +6,7 @@ import test from 'node:test';
 
 import { buildLearningSite } from './build-learning-pages.ts';
 import { compareLiteralNodes, extractMarkdownLiteralRuns } from './bilingual-literals.ts';
+import { siteMarkdownLinks } from './markdown-links.ts';
 import { lintIntent } from '../standards/sdlc-analysis-standard/tools/intent-lint.ts';
 
 const guideRoot = resolve(process.cwd(), 'docs/pages/sdlc-development/guides');
@@ -72,7 +73,11 @@ await test('built English downloads serve translated analysis and metarepository
     resolve(guideRoot, 'examples/credit-calculator-intents/intent-template.en.md'),
     'utf8',
   );
-  assert.equal(downloaded, authored);
+  assert.equal(
+    downloaded,
+    siteMarkdownLinks(authored),
+    'the download is the authored file with the site links',
+  );
   const template = extractMarkdownLiteralRuns(downloaded).find((node) => node.tag === 'pre');
   assert.ok(template);
   assert.match(template.text, /## Boundaries/u);
