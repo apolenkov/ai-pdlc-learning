@@ -9,7 +9,7 @@ import { findChrome } from './find-chrome.ts';
 import { serve as serveLearning } from './preview-pages.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
 import { SUPPORTED_LOCALES } from './bilingual-locales.ts';
-import { assertLessonLayout } from './fix5-mobile-listings.ts';
+import { assertLessonLayout } from './course-mobile-listings.ts';
 
 const siteLocaleCodes = SUPPORTED_LOCALES.map(({ code }) => code);
 const sourceRoute = (file: string): string =>
@@ -230,7 +230,7 @@ const assertDeckNavigation = async (
 
 await test('built course: navigation geometry and expanded More at all supported widths', async (t) => {
   await mkdir('.cache', { recursive: true });
-  const output = await mkdtemp(resolve('.cache/fix5-geometry-'));
+  const output = await mkdtemp(resolve('.cache/mobile-geometry-'));
   t.after(() => rm(output, { recursive: true, force: true }));
   await buildLearningSite(output);
   const filmPages = await lessonFilmAvailability(t);

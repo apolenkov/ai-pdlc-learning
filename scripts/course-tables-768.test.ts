@@ -3,10 +3,9 @@ import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 
-// P11-768: 768px sits between the phone and desktop layouts, where these blocks broke words between
+// 768px sits between the phone and desktop layouts, where these blocks broke words between
 // letters. The tests pin the layout rules that keep a word whole at 768 and check the width budget
 // against the container widths measured in headless Chrome (768x1024 window, 20.10.2026).
-// The live word-level scan of all 11 course pages is recorded in pack14/REPORT-W768.md.
 const pages = new URL('../docs/pages/sdlc-development/', import.meta.url);
 const read = (name: string): Promise<string> => readFile(new URL(name, pages), 'utf8');
 
