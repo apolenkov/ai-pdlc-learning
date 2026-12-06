@@ -31,7 +31,7 @@ Needs Node.js from `.nvmrc` (26.12) and npm.
 npm ci
 npm run build:site    # writes dist/site
 npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning/
-npm test              # needs Chrome or Chromium, ffmpeg and gitleaks: see CONTRIBUTING.md
+npm test              # needs Chrome or Chromium, ffmpeg, gitleaks, Python 3, Inter: see CONTRIBUTING.md
 ```
 
 ## How it is built
@@ -50,7 +50,7 @@ checks on every pull request ──► GitHub Pages, published from main only
 
 ## Quality gates
 
-| Check | Pull request (`checks`, `pages`) | Local pre-push hook |
+| Check | Pull request (`checks`, `pages`, `pr-title`) | Local pre-push hook |
 |---|---|---|
 | ESLint, Prettier, TypeScript (strict) | yes | yes |
 | Module boundaries (dependency-cruiser) | yes | yes |
@@ -64,11 +64,11 @@ checks on every pull request ──► GitHub Pages, published from main only
 
 ## What else is here
 
-- `openspec/`: requirements for this repository, as accepted specs and change proposals. The course teaches this method, and the repository follows it.
+- `openspec/`: requirements for this repository, as accepted specs and change proposals. The course teaches this method, and the repository follows it. The change folders are working records, kept as they were written: they name internal task numbers, the models that did the work and the maintainer's local paths.
 - `docs/decisions/`: architecture decision records.
 - `AGENTS.md` and `skills/`: instructions and skills for the AI coding agents that the course shows at work.
 - `standards/sdlc-analysis-standard/`: the analyst workspace standard and its checks.
-- `video/`: sources of the course films. The rendered mp4 files are in the [media-v1 release](https://github.com/apolenkov/ai-pdlc-learning/releases/tag/media-v1).
+- `video/`: sources of the course films, frozen with the published films; their briefs and notes are the agents' working files. The rendered mp4 files are in the [media-v1 release](https://github.com/apolenkov/ai-pdlc-learning/releases/tag/media-v1).
 
 MIT [license](LICENSE). Third-party code keeps its own license, see [docs/BOUNDARIES.md](docs/BOUNDARIES.md).
 How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -115,7 +115,7 @@ dist/                            результат сборки (в Git не п
 npm ci
 npm run build:site    # собирает сайт в dist/site
 npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning/
-npm test              # тесты сборки, гайдов, калькулятора и стандарта
+npm test              # тесты сборки, гайдов, калькулятора и стандарта (что нужно, см. CONTRIBUTING.md)
 npm run typecheck
 ```
 

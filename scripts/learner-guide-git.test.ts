@@ -362,7 +362,7 @@ await test('beginner Git course preserves linked destinations while teaching loc
   );
 });
 
-await test('beginner Git course closes the Opus gaps: missing commands, terms at first use, labelled arrows', async () => {
+await test('beginner Git course closes the review gaps: missing commands, terms at first use, labelled arrows', async () => {
   const stage = (await loadGuides())['0a'];
   const html = await renderGuide('0a');
   const step = (anchor: string) => stage.steps.find((item) => item.anchor === anchor)!;

@@ -122,7 +122,7 @@ await test('consecutive command blocks after an expert paragraph belong to that 
 });
 
 await test('expert gitignore commands preserve all three exclusions even with git add dot', () => {
-  const directory = mkdtempSync(join(tmpdir(), 'task-685-git-ignore-'));
+  const directory = mkdtempSync(join(tmpdir(), 'course-git-ignore-'));
   try {
     const git = (...args: string[]) =>
       execFileSync('git', args, { cwd: directory, encoding: 'utf8' });
@@ -149,7 +149,7 @@ await test('expert gitignore commands preserve all three exclusions even with gi
       assert.equal(spawnSync('git', ['check-ignore', file], { cwd: directory }).status, 0, file);
     }
   } finally {
-    assert.ok(directory.startsWith(join(tmpdir(), 'task-685-git-ignore-')));
+    assert.ok(directory.startsWith(join(tmpdir(), 'course-git-ignore-')));
     rmSync(directory, { recursive: true, force: true });
   }
 });

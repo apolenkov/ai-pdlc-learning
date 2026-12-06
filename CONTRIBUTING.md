@@ -20,7 +20,7 @@
 | Для чего | Что нужно |
 |---|---|
 | Собрать и посмотреть сайт | Node.js из `.nvmrc`, `npm ci`, затем `npm run build:site` и `npm run preview` |
-| `npm test` | Google Chrome или Chromium: страницы проверяются в браузере без окна (`puppeteer-core`, свой Chromium не скачивается). Нестандартный путь к браузеру задайте в `CHROME_PATH`. Еще нужны `ffmpeg` и `ffprobe` для тестов звука, `gitleaks` и Python 3 для тестов хуков |
+| `npm test` | Google Chrome или Chromium: страницы проверяются в браузере без окна (`puppeteer-core`, свой Chromium не скачивается). Нестандартный путь к браузеру задайте в `CHROME_PATH`. Еще нужны `ffmpeg` и `ffprobe` для тестов звука, `gitleaks` и Python 3 для тестов хуков. Тесты ширины страниц на 320 и 390 px меряют текст в шрифте Inter, первом в стеке сайта (на Linux пакет `fonts-inter`); на macOS без Inter они меряют SF Pro |
 | Коммит (хуки `lefthook`) | Python 3 для `corp-guard` |
 | Push (хук pre-push) | [gitleaks](https://github.com/gitleaks/gitleaks). Хук повторяет все проверки, включая три мутационных прогона Stryker, и идет около 15 минут |
 
