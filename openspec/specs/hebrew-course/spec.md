@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Читатель из Израиля проходит тот же курс на иврите: страницы справа налево, код и команды слева направо, дорожки и главы роликов.
+Readers in Israel take the same course in Hebrew: pages read right to left, code and commands stay left to right, and every film has Hebrew captions and chapters.
 
 ## Requirements
 
