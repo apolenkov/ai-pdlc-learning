@@ -82,7 +82,12 @@ export const resolveRequest = (
  * error after the headers ends the connection instead of hanging it.
  */
 export const send = (stream: ReadStream, response: ServerResponse): void => {
-  pipeline(stream, response, () => undefined);
+  // The client may leave while the file is being opened; pipeline refuses a closed response.
+  if (response.destroyed) {
+    // A file that fails to open still reports its error, and nothing else listens for it here.
+    stream.on('error', () => undefined);
+    stream.destroy();
+  } else pipeline(stream, response, () => undefined);
 };
 
 export const serve = async (

@@ -116,7 +116,7 @@ const portOf = (server: Server): number => {
   return address.port;
 };
 
-/** A server that answers every request with `handle`; the second value is its origin. */
+/** A server that answers every request with `handle`; resolves to its origin. */
 const listen = async (
   t: test.TestContext,
   handle: (response: ServerResponse) => void,
@@ -138,8 +138,6 @@ await test(
     let stream: ReadStream | undefined;
     const origin = await listen(t, (response) => {
       stream = createReadStream(join(site, 'en/big.bin'));
-      // pipeline reports the early end of the response as an error of the file stream.
-      stream.on('error', () => undefined);
       response.writeHead(200, { 'content-type': 'application/octet-stream' });
       send(stream, response);
     });
@@ -158,21 +156,52 @@ await test(
   },
 );
 
-await test('a read error after the headers ends the connection instead of hanging it', async (t) => {
-  const origin = await listen(t, (response) => {
-    response.writeHead(200, { 'content-length': 10 });
-    send(createReadStream(join(site, 'en/missing.mp4')), response);
-  });
-  const outcome = await new Promise<string>((resolveOutcome) => {
-    const request = get(origin, (response) => {
-      response.resume();
-      response.on('error', () => resolveOutcome('aborted'));
-      response.on('close', () => resolveOutcome(response.complete ? 'complete' : 'aborted'));
+for (const name of ['big.bin', 'missing.bin']) {
+  await test(
+    `the file ${name} is closed when the client is already gone when it is handed over`,
+    { timeout: 5000 },
+    async (t) => {
+      let stream: ReadStream | undefined;
+      const origin = await listen(t, (response) => {
+        response.once('close', () => {
+          stream = createReadStream(join(site, 'en', name));
+          send(stream, response);
+        });
+      });
+      const request = get(origin);
+      request.on('error', () => undefined);
+      setTimeout(() => request.destroy(), 50);
+      await new Promise<void>((resolveClosed) => request.once('close', () => resolveClosed()));
+      // The server opens the file only after it saw the connection close. A file that does not
+      // open must not end the process with an unhandled error either.
+      while (!stream) await new Promise((resolveTick) => setTimeout(resolveTick, 10));
+      const opened = stream;
+      if (!opened.closed)
+        await new Promise<void>((resolveClosed) => opened.once('close', () => resolveClosed()));
+      assert.equal(opened.destroyed, true);
+    },
+  );
+}
+
+await test(
+  'a read error after the headers ends the connection instead of hanging it',
+  { timeout: 5000 },
+  async (t) => {
+    const origin = await listen(t, (response) => {
+      response.writeHead(200, { 'content-length': 10 });
+      send(createReadStream(join(site, 'en/missing.mp4')), response);
     });
-    request.on('error', () => resolveOutcome('aborted'));
-  });
-  assert.equal(outcome, 'aborted');
-});
+    const outcome = await new Promise<string>((resolveOutcome) => {
+      const request = get(origin, (response) => {
+        response.resume();
+        response.on('error', () => resolveOutcome('aborted'));
+        response.on('close', () => resolveOutcome(response.complete ? 'complete' : 'aborted'));
+      });
+      request.on('error', () => resolveOutcome('aborted'));
+    });
+    assert.equal(outcome, 'aborted');
+  },
+);
 
 await test('a HEAD request is answered without opening the file', async (t) => {
   const server = startPreview(site, 0, PUBLIC_BASE_PATH);
