@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join, relative, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { test } from 'node:test';
 
 import { buildLearningSite } from './build-learning-pages.ts';
@@ -13,6 +14,7 @@ import {
 } from './example-pages.ts';
 import { EXAMPLE_MARKDOWN, guideContent } from './guide-content.ts';
 import { renderGuide } from './learner-guide-test-support.ts';
+import { markdownTargets } from './markdown-links.ts';
 
 await test('an example page is UTF-8 HTML with a download link and Markdown links turned into page links', () => {
   const html = renderExamplePage(
@@ -147,6 +149,13 @@ await test('the built site has a page for every example file and no link opens a
       [],
       'every link to an example opens its HTML page; the .md file is offered only as a download',
     );
+    const dead: string[] = [];
+    for (const file of (await walk(out)).filter((item) => item.endsWith('.md'))) {
+      for (const target of markdownTargets(await readFile(file, 'utf8')))
+        if (!existsSync(resolve(dirname(file), target)))
+          dead.push(`${relative(out, file)} → ${target}`);
+    }
+    assert.deepEqual(dead, [], 'a downloadable .md file links only to files that the site serves');
   } finally {
     await rm(out, { recursive: true, force: true });
   }

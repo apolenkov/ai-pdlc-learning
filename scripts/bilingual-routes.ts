@@ -1,10 +1,11 @@
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { dirname, posix } from 'node:path';
 import { build } from 'esbuild';
 
 import { examplePagePath } from './example-pages.ts';
+import { siteMarkdownLinks } from './markdown-links.ts';
 import { EXAMPLE_MARKDOWN } from './guide-content.ts';
 import { LANGUAGE_SWITCH_CSS, languageSwitchScript } from './bilingual-language-switch.ts';
 import { addLanguageSwitch } from './bilingual-ui.ts';
@@ -354,6 +355,10 @@ const localizedRedirectPage = (
   };
 };
 
+/** English Markdown is served as `X.md`, so its links to `Y.en.md` name `Y.md` on the site. */
+const siteText = (path: string, text: string): string =>
+  path.endsWith('.md') ? siteMarkdownLinks(text) : text;
+
 const localizedAssetPage = (
   entry: SiteEntry,
   root: string,
@@ -366,9 +371,11 @@ const localizedAssetPage = (
   const alternate = sourcePath.slice(0, -extension.length) + `.en${extension}`;
   return SUPPORTED_LOCALES.map(({ code }) =>
     code === PRIMARY_LOCALE && englishAssets.has(path)
-      ? { path: `${code}/${path}`, content: englishAssets.get(path)! }
+      ? { path: `${code}/${path}`, content: siteText(path, englishAssets.get(path)!) }
       : code === PRIMARY_LOCALE && existsSync(alternate)
-        ? { path: `${code}/${path}`, from: alternate }
+        ? extension === '.md'
+          ? { path: `${code}/${path}`, content: siteText(path, readFileSync(alternate, 'utf8')) }
+          : { path: `${code}/${path}`, from: alternate }
         : { ...entry, path: `${code}/${path}` },
   );
 };
