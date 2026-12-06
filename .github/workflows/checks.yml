@@ -1,7 +1,7 @@
 # Source checks for every pull request and for main: the "source-checks job" of the source-quality
-# spec. The same commands run locally in the pre-push hook (lefthook.yml); here they also cover a
-# change made in the web editor or from a fork, where no local hook runs.
-# The three mutation gates take longer than a review cycle, so they run weekly and on demand.
+# spec. The pre-push hook (lefthook.yml) runs the same source checks locally; here they also cover a
+# change made in the web editor or from a fork, where no local hook runs. The corp-guard stop list is
+# private and stays in the local hook; pages.yml builds the site and checks the published files.
 name: checks
 
 on:
@@ -16,8 +16,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: checks-${{ github.ref }}
-  cancel-in-progress: true
+  # A new commit of a pull request replaces the run of the older one. Runs on main, weekly and manual
+  # runs are never cancelled, so every commit of main keeps its result.
+  group: checks-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   GITLEAKS_VERSION: 8.30.1
@@ -25,9 +27,14 @@ env:
 
 jobs:
   source-checks:
-    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      # Tests commit in temporary repositories with their own HOME, where no git identity is set.
+      GIT_AUTHOR_NAME: checks
+      GIT_AUTHOR_EMAIL: checks@users.noreply.github.com
+      GIT_COMMITTER_NAME: checks
+      GIT_COMMITTER_EMAIL: checks@users.noreply.github.com
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -37,17 +44,32 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npx --yes npm@12.2.0 ci --ignore-scripts --no-audit --no-fund
-      - name: Commit messages (Conventional Commits)
+      # The audio tests call ffmpeg and ffprobe. The page geometry tests measure text in Inter, the
+      # first font of the site; without it the runner falls back to the much wider DejaVu Sans.
+      - name: ffmpeg and the Inter font
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-inter
+      - name: Commit messages and pull request title (Conventional Commits)
         if: github.event_name == 'pull_request'
-        run: npx commitlint --from "${{ github.event.pull_request.base.sha }}" --to "${{ github.event.pull_request.head.sha }}" --verbose
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          npx commitlint --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
+          printf '%s\n' "$PR_TITLE" | npx commitlint --verbose
       - name: Secrets in history and tree (gitleaks)
         run: |
           curl -fsSL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
           echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum --check --strict
-          tar -xzf gitleaks.tar.gz -C "${RUNNER_TEMP}" gitleaks
+          mkdir -p "${RUNNER_TEMP}/bin"
+          tar -xzf gitleaks.tar.gz -C "${RUNNER_TEMP}/bin" gitleaks
           rm gitleaks.tar.gz
-          "${RUNNER_TEMP}/gitleaks" git --no-banner --redact
-          "${RUNNER_TEMP}/gitleaks" dir --no-banner --redact .
+          # The secret-scan tests call gitleaks by name.
+          echo "${RUNNER_TEMP}/bin" >> "$GITHUB_PATH"
+          "${RUNNER_TEMP}/bin/gitleaks" git --no-banner --redact
+          "${RUNNER_TEMP}/bin/gitleaks" dir --no-banner --redact .
       - run: npm run audit:high
       - run: npm run lint
       - run: npm run format:check
@@ -57,8 +79,8 @@ jobs:
       # Unit, contract and browser tests (system Chrome of the runner) with the coverage thresholds of .c8rc.json.
       - run: npm run test:coverage
 
+  # Each Stryker run takes a few minutes, so all three run beside the source checks on every event.
   mutation:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
