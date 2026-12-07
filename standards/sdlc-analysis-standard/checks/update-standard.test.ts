@@ -9,6 +9,11 @@ import { createUpdatePlan } from '../tools/update-standard.ts';
 
 const standardRoot = fileURLToPath(new URL('../', import.meta.url));
 const repositoryRoot = resolve(standardRoot, '../..');
+// GIT_DIR would send the git commands of a scratch product to the repository that runs the tests, and
+// GIT_INDEX_FILE would send them to its index. The package stays self-contained.
+const gitEnvironment = Object.fromEntries(
+  Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_')),
+);
 
 await test('dry-run patch changes only the version pin and preserves local context', async () => {
   const root = await mkdtemp(join(tmpdir(), 'sdlc-standard-'));
@@ -57,7 +62,11 @@ await test('update CLI emits an applicable patch and preserves quoted lock conte
     const updatedLock =
       'schema: sdlc-guide-lock/v1\nstandard_version: "0.1.0-draft" # owner note\nproduct_extension: keep this field\n';
     await writeFile(lockPath, sourceLock);
-    execFileSync('git', ['init', '--quiet'], { cwd: product, encoding: 'utf8' });
+    execFileSync('git', ['init', '--quiet'], {
+      cwd: product,
+      encoding: 'utf8',
+      env: gitEnvironment,
+    });
 
     const cliOutput = execFileSync(
       process.execPath,
@@ -71,12 +80,16 @@ await test('update CLI emits an applicable patch and preserves quoted lock conte
         '--output',
         patchPath,
       ],
-      { cwd: standard, encoding: 'utf8' },
+      { cwd: standard, encoding: 'utf8', env: gitEnvironment },
     );
     assert.match(cliOutput, /diff --git a\/guides\.lock\.yaml b\/guides\.lock\.yaml/u);
     assert.match(await readFile(patchPath, 'utf8'), /-standard_version: "0\.0\.8" # owner note/u);
-    execFileSync('git', ['apply', '--check', patchPath], { cwd: product, encoding: 'utf8' });
-    execFileSync('git', ['apply', patchPath], { cwd: product, encoding: 'utf8' });
+    for (const args of [
+      ['apply', '--check', patchPath],
+      ['apply', patchPath],
+    ]) {
+      execFileSync('git', args, { cwd: product, encoding: 'utf8', env: gitEnvironment });
+    }
     assert.equal(await readFile(lockPath, 'utf8'), updatedLock);
   } finally {
     await rm(temporaryRoot, { recursive: true, force: true });

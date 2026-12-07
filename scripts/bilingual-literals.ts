@@ -25,11 +25,16 @@ const artifactPatterns = [
   /(?<![\p{L}\p{N}])(?:feat|feature|fix|change|release|main|master|develop)[/-][\p{L}\p{N}_./-]+(?![\p{L}\p{N}])/giu,
 ];
 
-/** Find literal file paths, filenames, and branch-like names even when prose omits code marks. */
+/**
+ * Find literal file paths, filenames, and branch-like names even when prose omits code marks.
+ * `X.en.md` is the English file of `X.md`, so both give the same identifier.
+ */
 export const extractMarkdownArtifactIdentifiers = (markdown: string): string[] =>
   artifactPatterns.flatMap((pattern) =>
     // A sentence-final period is prose, not part of the path: "SKILL.md." equals "SKILL.md".
-    [...markdown.matchAll(pattern)].map((match) => match[0].replace(/\.+$/u, '')),
+    [...markdown.replaceAll(/\.en\.md(?![\p{L}\p{N}])/gu, '.md').matchAll(pattern)].map((match) =>
+      match[0].replace(/\.+$/u, ''),
+    ),
   );
 
 /** Compare code/pre nodes as the browser receives them, preserving their exact text. */
