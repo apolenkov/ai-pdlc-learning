@@ -1,0 +1,28 @@
+{
+  "file": "pdlc-guide-short-sources.tar",
+  "sha256": "3aa30bf6cc87c07ec9787f6c8cf952b4651b0b33e784c12e216a22bbdd929a96",
+  "size": 2078720,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/3aa30bf6cc87-pdlc-guide-short-sources.tar",
+  "version": "3aa30bf6cc87",
+  "excluded": [],
+  "files": [
+    { "path": "vo/scene-01.alignment.js", "sha256": "2b1a9ab5b764802e200b037ac236e9c3171bb42da3997af0d21a8ae5d0930373" },
+    { "path": "vo/scene-01.mp3", "sha256": "c4f6fbddd917f243347be9b2d2f1dfb474e8e34eaebbd13594eccaeb6c6cd884" },
+    { "path": "vo/scene-02.alignment.js", "sha256": "da514e1477b44112ad2d5bad655d29c05d16105b6ef954a7607b05a351b2616f" },
+    { "path": "vo/scene-02.mp3", "sha256": "f530b71f3a4eb2ba727b521f5c37814a779545dafb3d4f0fd63e0c94546a5356" },
+    { "path": "vo/scene-03.alignment.js", "sha256": "7ac288e53c235839b5ecff29702af6f6b9d03e106da18798fc79b07f88bb8b98" },
+    { "path": "vo/scene-03.mp3", "sha256": "aacebba7ee16c8c921ea587c1795f01c12b1200899d9c138f56e5e2d9b215a4d" },
+    { "path": "vo/scene-04.alignment.js", "sha256": "da23acbbb161345ebcb7e5c3d4c08b73237548e21169a393f2c67face25cb63f" },
+    { "path": "vo/scene-04.mp3", "sha256": "af44cc46a862cee741d8ee41112b2b08741bb73274edb41de1b8f9b5d50af573" },
+    { "path": "vo/scene-05.alignment.js", "sha256": "e9d80523f6399dccc74e0108371f5177b7856af1423c23d49576602b5f4a7cf7" },
+    { "path": "vo/scene-05.mp3", "sha256": "049644b1111c44af13d64ecb04f875bf8dc7bc31ee4696db260a0973b4b0103c" },
+    { "path": "vo/scene-06.alignment.js", "sha256": "753ce59302ec639bca5e2edd17c57a9395728e1e08a35d3171f81002a0adf60d" },
+    { "path": "vo/scene-06.mp3", "sha256": "571c7900c33910d5f8ad659200e74889939afae2707044db9ad64af2e996ac50" },
+    { "path": "vo/scene-07.alignment.js", "sha256": "ec840e790090f0cda951b2b54f4e66de4e191f2cf2dfb70a3499292b87d83edd" },
+    { "path": "vo/scene-07.mp3", "sha256": "ca675be913d936ead01a30b136885aaf46a86e4ce556ba16e211cc11f05a5fed" },
+    { "path": "vo/scene-08.alignment.js", "sha256": "ee04090b3b32caba26d225be67b004649396d86b3dcde2f528d2dd3c077945ab" },
+    { "path": "vo/scene-08.mp3", "sha256": "3448c8339cfa30e113efa63905cc00e9d292ff72d5e7a83677fc4c8ed2ca4d16" },
+    { "path": "vo/scene-09.alignment.js", "sha256": "b9c50785833cf3f4316c70f7ed57df763fe9e8ff5f2850f9a404f28da33095d9" },
+    { "path": "vo/scene-09.mp3", "sha256": "aa86d6be4ae322dda88f666b14b5842bc0061d93fe47a3dedede9f44090260ac" }
+  ]
+}
