@@ -49,6 +49,19 @@ async function segment(source: string, dir: string, name: string, stream: Stream
   );
 }
 
+const duration = async (file: string): Promise<number> =>
+  Number.parseFloat(await ffprobe(['-show_entries', 'format=duration', '-of', 'csv=p=0', file]));
+
+/** A few seconds from the middle of the picture, copied without re-encoding. */
+async function cutPreview(source: string, output: string): Promise<void> {
+  // The card loops 4 s from the middle of the file it gets: half a second to spare.
+  const start = Math.max(0, (await duration(source)) / 2 - 2.25);
+  await ffmpeg([
+    ...['-ss', start.toFixed(3), '-i', source, '-t', '4.5', '-map', '0:v', '-c', 'copy'],
+    ...['-map_metadata', '-1', '-fflags', '+bitexact', '-movflags', '+faststart', output],
+  ]);
+}
+
 /** Peak bit rate of one playlist, from the length and duration of each segment. */
 export const peakBitRate = (playlist: string): number => {
   const segments = [...playlist.matchAll(/#EXTINF:([\d.]+),\s*#EXT-X-BYTERANGE:(\d+)@/gu)];
@@ -107,7 +120,8 @@ export async function packageFilm(
     `${film.name}: RU and EN pictures differ, the film cannot share one picture`,
   );
   const dir = resolve(media, 'course-films', film.name);
-  const { picture, voices } = filmHlsNames(film);
+  const { picture, preview, voices } = filmHlsNames(film);
+  await cutPreview(sources.ru, resolve(dir, `${preview}.mp4`));
   await segment(sources.ru, dir, picture, 'v');
   for (const voice of COURSE_FILM_VOICES) await segment(sources[voice], dir, voices[voice], 'a');
   const format = await pictureFormat(sources.ru);
@@ -138,7 +152,12 @@ export async function checkPackagedFilm(
   media: string,
 ): Promise<void> {
   const dir = resolve(media, 'course-films', film.name);
-  const { picture, voices } = filmHlsNames(film);
+  const { picture, preview, voices } = filmHlsNames(film);
+  const clip = resolve(dir, `${preview}.mp4`);
+  const kinds = await ffprobe(['-show_entries', 'stream=codec_type', '-of', 'csv=p=0', clip]);
+  assert.equal(kinds, 'video', `${preview}: the map preview must be a silent picture`);
+  const seconds = await duration(clip);
+  assert.ok(seconds > 0 && seconds < 20, `${preview}: preview lasts ${seconds} s`);
   const same = async (source: string, name: string, stream: Stream) => {
     const output = resolve(dir, `${name}.mp4`);
     await checkRanges(dir, name);

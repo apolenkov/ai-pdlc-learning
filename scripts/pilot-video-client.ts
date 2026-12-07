@@ -173,9 +173,10 @@ function mount(video: HTMLVideoElement, options: PilotFilm): void {
   });
 
   const initial = editions[initialVoice];
-  // The lesson player leaves a playlist to this script: the first source is not a switch.
+  // The lesson player leaves a playlist to this script, so its first source is not a switch.
   const source = filmSource(video);
-  if (source && source !== new URL(initial.video, document.baseURI).href) {
+  const untouched = !source && initial.video.endsWith('.m3u8');
+  if (!untouched && source !== new URL(initial.video, document.baseURI).href) {
     transaction = {
       time: 0,
       rate: video.playbackRate,

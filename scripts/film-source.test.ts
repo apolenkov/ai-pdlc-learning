@@ -1,7 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { filmSource, setFilmSource, type FilmElement, type HlsLibrary } from './film-source.ts';
+import {
+  filmSource,
+  setFilmSource,
+  type FileRequest,
+  type FilmElement,
+  type HlsLibrary,
+} from './film-source.ts';
 
 const PLAYLIST = 'https://course.test/media/film.ru.m3u8';
 const OTHER = 'https://course.test/media/film.en.m3u8';
@@ -50,14 +56,49 @@ function fakeLibrary(supported = true) {
 
 const never = () => Promise.reject(new Error('the library must not load'));
 
+/** The files of one film as a static host answers for them; `missing` names a file it does not have. */
+function fakeHost(missing = '') {
+  const asked: string[] = [];
+  const files = new Map([
+    [
+      'film.ru.m3u8',
+      '#EXT-X-MEDIA:TYPE=AUDIO,URI="voice.m3u8"\n#EXT-X-STREAM-INF:X\npicture.m3u8\n',
+    ],
+    ['picture.m3u8', '#EXT-X-MAP:URI="picture.mp4"\n#EXTINF:6,\npicture.mp4\n'],
+    ['voice.m3u8', '#EXT-X-MAP:URI="voice.mp4"\n#EXTINF:6,\nvoice.mp4\n'],
+  ]);
+  const request: FileRequest = (url, init) => {
+    const name = url.slice(url.lastIndexOf('/') + 1);
+    asked.push(`${init?.method ?? 'GET'} ${name}`);
+    return Promise.resolve({
+      ok: name !== missing,
+      text: () => Promise.resolve(files.get(name) ?? ''),
+    });
+  };
+  return { asked, request };
+}
+
 await test('an MP4 and a playlist in Safari go straight to the video element', async () => {
   const mp4 = fakeVideo();
   await setFilmSource(mp4.video, 'https://course.test/film.mp4', never);
   assert.equal(mp4.state.src, 'https://course.test/film.mp4');
   const native = fakeVideo('maybe');
-  await setFilmSource(native.video, PLAYLIST, never, () => true);
+  const host = fakeHost();
+  await setFilmSource(native.video, PLAYLIST, never, () => true, host.request);
   assert.equal(native.state.src, PLAYLIST);
   assert.equal(filmSource(native.video), PLAYLIST);
+  assert.deepEqual(host.asked.filter((line) => line.startsWith('HEAD')).sort(), [
+    'HEAD picture.mp4',
+    'HEAD voice.mp4',
+  ]);
+});
+
+await test('Safari reports a video error when any file of the film is missing', async () => {
+  for (const missing of ['film.ru.m3u8', 'voice.m3u8', 'voice.mp4', 'picture.mp4']) {
+    const { state, video } = fakeVideo('maybe');
+    await setFilmSource(video, PLAYLIST, never, () => true, fakeHost(missing).request);
+    assert.deepEqual([state.src, ...state.events], ['', 'error'], missing);
+  }
 });
 
 await test('another browser plays the playlist through hls.js and switching replaces the player', async () => {

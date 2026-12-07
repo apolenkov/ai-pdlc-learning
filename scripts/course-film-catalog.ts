@@ -33,6 +33,7 @@ const short = (film: CourseFilm, voice: Voice): string =>
   film.editions[voice].video.sha256.slice(0, 12);
 export const filmHlsNames = (film: CourseFilm) => ({
   picture: `${short(film, 'ru')}-picture`,
+  preview: `${short(film, 'ru')}-preview`,
   voices: { ru: `${short(film, 'ru')}-voice-ru`, en: `${short(film, 'en')}-voice-en` },
 });
 /** What the player of one voice opens: the MP4 of the pair or the HLS playlist of that voice. */
@@ -41,10 +42,13 @@ export const filmVideo = (film: CourseFilm, voice: Voice): string => {
   const name = film.delivery === 'hls' ? file.replace(/\.mp4$/u, '.m3u8') : file;
   return `course-films/${film.name}/${short(film, voice)}-${name}`;
 };
-/** The silent preview on the course map: any browser plays the picture file directly. */
+/**
+ * The silent preview on the course map. A split film gets a short plain MP4 from its middle: the fragmented
+ * picture file states no total length, so Firefox misreads it and Chrome walks it fragment by fragment.
+ */
 export const filmPreview = (film: CourseFilm, voice: Voice): string =>
   film.delivery === 'hls'
-    ? `course-films/${film.name}/${filmHlsNames(film).picture}.mp4`
+    ? `course-films/${film.name}/${filmHlsNames(film).preview}.mp4`
     : filmVideo(film, voice);
 export const filmChaptersId = (spec: VideoSpec): string =>
   `guide-video-chapters${spec.extra ? `-${spec.extra.id}` : ''}`;

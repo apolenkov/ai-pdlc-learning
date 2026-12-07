@@ -46,11 +46,46 @@ export const filmSource = (video: FilmElement): string | undefined =>
 
 const appleBrowser = (): boolean => globalThis.navigator?.vendor?.startsWith('Apple') === true;
 
+export type FileRequest = (
+  url: string,
+  init?: { method: string },
+) => Promise<{ ok: boolean; text(): Promise<string> }>;
+
+const listed = (playlist: string, base: string): string[] => [
+  ...new Set(
+    playlist
+      .split('\n')
+      .map((line) => /URI="([^"]+)"/u.exec(line)?.[1] ?? (line.startsWith('#') ? '' : line.trim()))
+      .filter(Boolean)
+      .map((name) => new URL(name, base).href),
+  ),
+];
+
+/**
+ * Safari reports nothing when a media file behind a playlist is missing: the player just stays still. So the
+ * files are asked for before the playlist is opened, and a missing one is the same error as a missing MP4.
+ */
+async function filesAnswer(master: string, request: FileRequest): Promise<boolean> {
+  const read = async (url: string): Promise<string[]> => {
+    const response = await request(url);
+    if (!response.ok) throw new Error(url);
+    return listed(await response.text(), url);
+  };
+  try {
+    const files = (await Promise.all((await read(master)).map(read))).flat();
+    const answers = await Promise.all(files.map((url) => request(url, { method: 'HEAD' })));
+    return files.length > 0 && answers.every((answer) => answer.ok);
+  } catch {
+    return false;
+  }
+}
+
 export async function setFilmSource(
   video: FilmElement,
   url: string,
   load: () => Promise<HlsLibrary> = loadFromSite,
   apple: () => boolean = appleBrowser,
+  request: FileRequest = (target, init) => fetch(target, init),
 ): Promise<void> {
   requested.set(video, url);
   const previous = players.get(video);
@@ -59,14 +94,21 @@ export async function setFilmSource(
     previous.destroy();
   }
   const native = video.canPlayType(HLS_TYPE) !== '';
-  if (!new URL(url).pathname.endsWith('.m3u8') || (native && apple())) {
+  if (!new URL(url).pathname.endsWith('.m3u8')) {
     video.src = url;
     return;
   }
-  // The element keeps no other film while the library loads.
+  // The element keeps no other film while the files are asked for or the library loads.
   video.removeAttribute('src');
   video.load();
   const fail = () => void video.dispatchEvent(new Event('error'));
+  if (native && apple()) {
+    const complete = await filesAnswer(url, request);
+    if (requested.get(video) !== url) return;
+    if (complete) video.src = url;
+    else fail();
+    return;
+  }
   try {
     const Hls = await load();
     if (requested.get(video) !== url) return;

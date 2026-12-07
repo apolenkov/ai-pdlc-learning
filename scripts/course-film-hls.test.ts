@@ -6,7 +6,13 @@ import { resolve } from 'node:path';
 import { test } from 'node:test';
 import { promisify } from 'node:util';
 
-import { filmPreview, filmVideo, readCourseFilms, type CourseFilm } from './course-film-catalog.ts';
+import {
+  filmHlsNames,
+  filmPreview,
+  filmVideo,
+  readCourseFilms,
+  type CourseFilm,
+} from './course-film-catalog.ts';
 import { checkPackagedFilm, packageFilm, peakBitRate } from './course-film-hls.ts';
 import { makeFilmPair } from './course-film-pages-test-support.ts';
 
@@ -24,7 +30,7 @@ await test('one picture and two voices are cut from an MP4 pair without changing
   await checkPackagedFilm(film, sources, media);
 
   assert.match(filmVideo(film, 'ru'), /\.ru\.m3u8$/u);
-  assert.match(filmPreview(film, 'ru'), /-picture\.mp4$/u);
+  assert.match(filmPreview(film, 'ru'), /-preview\.mp4$/u);
   const master = await readFile(resolve(media, filmVideo(film, 'en')), 'utf8');
   assert.match(master, /CODECS="avc1\.6400[0-9a-f]{2},mp4a\.40\.2",RESOLUTION=320x180,/u);
   assert.match(master, /LANGUAGE="en".*-voice-en\.m3u8"/u);
@@ -38,8 +44,8 @@ await test('one picture and two voices are cut from an MP4 pair without changing
     );
   });
   await t.test('a playlist that does not cover its file is refused', async () => {
-    const preview = resolve(media, filmPreview(film, 'ru'));
-    await writeFile(preview, Buffer.concat([await readFile(preview), Buffer.alloc(8)]));
+    const picture = resolve(media, 'course-films', film.name, `${filmHlsNames(film).picture}.mp4`);
+    await writeFile(picture, Buffer.concat([await readFile(picture), Buffer.alloc(8)]));
     await assert.rejects(checkPackagedFilm(film, sources, media), /do not cover/u);
   });
   await t.test('different pictures cannot share one picture track', async () => {
