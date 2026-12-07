@@ -30,12 +30,10 @@ dist/
 /video/block-0/film/snapshots/
 /video/block-0/film/assets/rec/*.png
 /video/block-0a/film/assets/rec/*.png
-/video/block-0/film/assets/vo*/**
-!/video/block-0/film/assets/vo*/
-!/video/block-0/film/assets/vo*/*.alignment.json
-/video/block-map/film/assets/vo*/**
-!/video/block-map/film/assets/vo*/
-!/video/block-map/film/assets/vo*/*.alignment.json
+# Voice-over of every film is in the media release (npm run video:fetch-sources); alignment texts stay in Git.
+/video/*/film/assets/vo*/**
+!/video/*/film/assets/vo*/**/
+!/video/*/film/assets/vo*/**/*.alignment.json
 /video/landing-*/film/assets/vo-v3/raw/
 
 coverage/

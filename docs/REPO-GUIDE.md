@@ -26,7 +26,7 @@
 - Маршруты сайта перечислены в `scripts/pages-route-manifest.ts`, ресурсы гайдов — в `scripts/guide-content.ts`.
   Новая страница или файл, которых нет в этих списках, не попадут в сайт: сборка и тесты это проверяют.
 
-- Ролики: исходники в `video/block-*`, mp4 вне Git (GitHub Release `media-v1`, версии и sha256 — в `video-manifest.json`). Не коммитьте mp4 и рендеры;
+- Ролики: исходники в `video/block-*`; озвучка и mp4 вне Git, в GitHub Release `media-v1` (sha256 — в `sources-manifest.json` и `video-manifest.json`). Озвучку на место кладет `npm run video:fetch-sources`. Не коммитьте mp4, озвучку и рендеры;
   правила производства — `skills/course-video/SKILL.md`.
 
 ## Рабочие копии и навыки OpenSpec
