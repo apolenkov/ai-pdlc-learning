@@ -1,7 +1,7 @@
 # Strong Intent: a Stale Payment After Invalid Input (Learning Example)
 
 A strong example of an Intent for the course “Intent and Plan”: it describes the problem in the user’s words without prescribing a solution, gives an effect with a measure and review date, states the boundaries, and names an owner and source for each question. The people, situation, and figures are fictional. Original request:
-[Request and answers](../credit-calculator-intents/request-and-answers.md).
+[Request and answers](../credit-calculator-intents/request-and-answers.en.md).
 
 Initiator: Credit department representative
 Decision owner: Product owner
