@@ -29,8 +29,8 @@ await test('team CI selects both a change and its registered Store without promp
     /Путь в <code>Using OpenSpec root<\/code> должен вести в проверяемый клон/u,
   );
   for (const expected of [
-    'course/example/stage-4-import-base-openspec-230',
-    'IMPORT_BASE_SHA=9125ba6f66e866770928bf95b74fe428d8630cb0',
+    'course/example/stage-4-import-base-openspec-230-r2',
+    'IMPORT_BASE_SHA=4b5f2b3c102a017a0c2acf76c86e010cba22a9b4',
     'PLANNING_SHA=a304386b1a33d160cbc297de2812ddeaeddfe380',
     'SERVICE_SHA=69a6f7ac94cfc84ed04eac8072e5bf4cff2fc8e2',
   ]) {
