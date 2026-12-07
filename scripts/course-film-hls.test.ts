@@ -28,6 +28,8 @@ await test('one picture and two voices are cut from an MP4 pair without changing
   const master = await readFile(resolve(media, filmVideo(film, 'en')), 'utf8');
   assert.match(master, /CODECS="avc1\.6400[0-9a-f]{2},mp4a\.40\.2",RESOLUTION=320x180,/u);
   assert.match(master, /LANGUAGE="en".*-voice-en\.m3u8"/u);
+  // Without it WebKit adds an empty caption track of its own and turns the subtitles off on play.
+  assert.match(master, /,CLOSED-CAPTIONS=NONE$/mu);
 
   await t.test('a voice that is not the accepted one is refused', async () => {
     await assert.rejects(

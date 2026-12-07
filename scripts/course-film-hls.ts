@@ -91,7 +91,7 @@ const master = (
     '#EXT-X-VERSION:7',
     '#EXT-X-INDEPENDENT-SEGMENTS',
     `#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="voice",NAME="${voice}",LANGUAGE="${voice}",DEFAULT=YES,AUTOSELECT=YES,URI="${voicePlaylist}"`,
-    `#EXT-X-STREAM-INF:BANDWIDTH=${bandwidth},CODECS="${format.codec},mp4a.40.2",RESOLUTION=${format.resolution},AUDIO="voice"`,
+    `#EXT-X-STREAM-INF:BANDWIDTH=${bandwidth},CODECS="${format.codec},mp4a.40.2",RESOLUTION=${format.resolution},AUDIO="voice",CLOSED-CAPTIONS=NONE`,
     picturePlaylist,
     '',
   ].join('\n');
