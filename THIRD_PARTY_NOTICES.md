@@ -5,6 +5,13 @@ files named below. Code that arrives through npm keeps its license in `package-l
 repeated here. The fonts (Inter, JetBrains Mono; SIL OFL 1.1) and the Lucide icons (ISC) in `video/` have their
 license files beside them and are not repeated here.
 
+## hls.js 1.7.4
+
+Playback library for films with separate voice tracks, by Dailymotion and contributors, Apache License 2.0. It
+arrives through npm and is not stored in this repository. The site build copies `dist/hls.min.mjs` (597,142 bytes)
+to `media/guides/assets/video/hls.min.js` with the package `LICENSE` beside it as `hls.min.js.LICENSE.txt`.
+Safari and iOS play such films without it.
+
 ## GSAP 3.14.2
 
 GSAP is a JavaScript animation library by GreenSock, now a product of Webflow. The compositions of the course
