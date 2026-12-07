@@ -100,7 +100,8 @@ README, раздел «Видео». Решения владельца по те
 
 ## Пересборка сцены из чистого клона
 
-- Озвучка и выравнивание лежат в Git: `video/<ролик>/film/assets/vo-v3/block-N.{mp3,alignment.json}` (+ `raw/`) и производные `assets/vo/scene-N.*`;
+- В Git только `*.alignment.json`; озвучку (`film/assets/vo*/`) сначала скачайте: `npm run video:fetch-sources`. После переозвучки:
+  `scripts/pack-film-sources.ts <ролик>`, загрузить архив в `media-v1`, закоммитить `sources-manifest.json`.
   `MEDIA.sha256` хранит хеши всех mp3 и рендеров. Любую сцену любого ролика перерендерьте из каталога `film`:
   `node tools/scene.mjs N render`, склейка с мастером из Registry — по `video-manifest.json` (`master.url`) через ffmpeg.
 - Проверено на С2 (сцена 3): кадры совпадают с мастером, PSNR ≈ 48 дБ.
