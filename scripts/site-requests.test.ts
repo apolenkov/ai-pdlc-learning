@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -276,6 +276,14 @@ await test('tracked film sources are checked for names, with the file at its def
   const renamed = check('films');
   assert.equal(renamed.status, 1);
   assert.match(renamed.stderr, /no tracked text files/u);
+});
+
+await test('the pre-push hook checks the built site and every tracked file for names', async () => {
+  const hook = await readFile(
+    join(import.meta.dirname, '../.lefthook/pre-push/local-checks.sh'),
+    'utf8',
+  );
+  assert.match(hook, /check-published-site\.ts "\$\{PAGES_OUTPUT_DIR:-dist\/site\}" \.$/mu);
 });
 
 await test('the old request-check command fails instead of passing without looking', () => {

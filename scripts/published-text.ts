@@ -95,7 +95,7 @@ export const sourceNameProblems = async (
     maxBuffer: 64 * 1024 * 1024,
   });
   const files = list.split('\0').filter((file) => file && !BINARY.test(file));
-  // A folder that was renamed or mistyped must not pass as «nothing found».
+  // Nothing to read at all (a mistyped folder) must not pass as «nothing found».
   if (files.length === 0) throw new Error(`no tracked text files in ${folders.join(', ')}`);
   const problems: string[] = [];
   for (const file of files)

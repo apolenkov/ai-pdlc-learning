@@ -12,7 +12,8 @@ import {
 import { outsideRequests } from './site-requests.ts';
 
 const [siteDir, ...sourceFolders] = process.argv.slice(2);
-if (!siteDir) throw new Error('usage: check-published-site.ts <built site directory>');
+if (!siteDir)
+  throw new Error('usage: check-published-site.ts <built site directory> [source folder...]');
 const fingerprints = await loadInternalNameFingerprints(process.env);
 if (!fingerprints)
   process.stderr.write(
