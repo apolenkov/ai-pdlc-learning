@@ -1,7 +1,7 @@
 // The site as it is uploaded to Pages, players and subtitles included: it loads nothing outside itself and the
 // media release, and its text keeps no build marker, other owner route or internal name.
 // Usage: node --experimental-strip-types scripts/check-published-site.ts <built site directory> [source folder...]
-// Source folders (the pre-push hook passes them) are checked for internal names in their tracked files.
+// Source folders (the pre-push hook passes the repository) are checked for internal names in their tracked files.
 import { resolve } from 'node:path';
 
 import {
