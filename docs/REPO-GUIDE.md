@@ -28,6 +28,8 @@
 
 - Ролики: исходники в `video/block-*`, mp4 вне Git (GitHub Release `media-v1`, версии и sha256 — в `video-manifest.json`). Не коммитьте mp4 и рендеры;
   правила производства — `skills/course-video/SKILL.md`.
+- Прежние MP4 уроков и главной сборка скачивает и сверяет, но на сайт не кладёт: плееры открывают ролики курса
+  (`scripts/replaced-films.ts`).
 
 ## Рабочие копии и навыки OpenSpec
 
