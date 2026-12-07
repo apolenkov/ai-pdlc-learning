@@ -2,7 +2,8 @@
 
 This repository is released under the MIT license ([LICENSE](LICENSE)). The MIT license does not cover the
 files named below. Code that arrives through npm keeps its license in `package-lock.json` and is not
-repeated here.
+repeated here. The fonts (Inter, JetBrains Mono; SIL OFL 1.1) and the Lucide icons (ISC) in `video/` have their
+license files beside them and are not repeated here.
 
 ## GSAP 3.14.2
 
@@ -102,7 +103,7 @@ the FAQ of that page are not copied).
 >
 > VI. MISCELLANEOUS PROVISIONS
 >
-> General: This GSAP License is incorporated into and subject to Webflow’s Terms of Service available here ("Terms of Service"). In the event of any conflict or inconsistency between this GSAP License and the Terms of Service, the terms of this GSAP License shall govern in relation to your use of any GSAP Products.
+> General: This GSAP License is incorporated into and subject to Webflow’s Terms of Service available here (https://webflow.com/legal/terms) ("Terms of Service"). In the event of any conflict or inconsistency between this GSAP License and the Terms of Service, the terms of this GSAP License shall govern in relation to your use of any GSAP Products.
 >
 > Amendments: Webflow reserves the right to update or modify this GSAP License at any time by posting the revised terms on this website, provided that any such updates or modifications shall not result in any material degradation to the security, integrity, or functionality of any GSAP Products. You understand and agree that your continued use of any GSAP Products after such revisions to this GSAP License constitutes your acceptance of this GSAP License as revised. If you do not accept the revised GSAP License, you are prohibited from using versions of the GSAP Products released after the effective date of the revised GSAP License (as well as any updates made to previous versions). Notwithstanding, you may continue using previous versions of GSAP Products under the applicable terms licensed to you prior to the effective date of the revised GSAP License (for clarity, excluding any updates made thereto).
 >

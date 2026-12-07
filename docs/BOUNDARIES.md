@@ -55,6 +55,7 @@
 Курс распространяется по лицензии MIT ([LICENSE](../LICENSE)).
 
 - GSAP 3.14 (файлы `gsap.min.js` в исходниках роликов `video/`): сторонний код GreenSock со своей лицензией (https://gsap.com/standard-license), MIT на него не распространяется. В сайт курса GSAP не входит. Текст лицензии и список всех мест лежат в [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+- Шрифты Inter и JetBrains Mono (SIL OFL 1.1) и значки Lucide (ISC) в исходниках роликов `video/`: файлы лицензий лежат рядом с ними.
 
 - Озвучка: ElevenLabs, платный тариф (Starter), коммерческая лицензия; проверено 12.10.2026, ограничений на публичный курс нет.
 
