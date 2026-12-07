@@ -61,7 +61,7 @@ checks on every pull request ──► GitHub Pages, published from main only
 | Secrets in history and tree (gitleaks), `npm audit` (high) | yes | yes |
 | Commit messages (commitlint, Conventional Commits) | yes, and the pull request title | yes |
 | Mutation testing (Stryker): calculator, build output guard, course map | yes | yes |
-| Built site: no outside requests, no internal names | yes | yes |
+| Built site: no outside requests, no internal names | yes, requests only | yes |
 | Films on the built pages match their manifests | yes | no |
 
 ## How this project was made
