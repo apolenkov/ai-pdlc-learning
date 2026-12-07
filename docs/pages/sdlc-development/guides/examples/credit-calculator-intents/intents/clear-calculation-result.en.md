@@ -8,11 +8,11 @@ An example Intent for the analysis course. Steps 1–3 refine this same Intent i
 
 Initiator: Credit department representative. Decision owner: Product owner.  
 Status: Draft (learning example). People and situation are fictional.  
-Source: [request and answers for the exercise](../request-and-answers.md).  
+Source: [request and answers for the exercise](../request-and-answers.en.md).  
 Acceptance: the initiator checks the meaning, and the Product owner accepts the Intent.  
 When the Intent changes, check how it affects completed requirements.
 
-Success measures here are acceptance scenarios. The [strong example](../../intent-plan/strong-intent.md) from the “Intent and Plan” course shows how to measure the effect.
+Success measures here are acceptance scenarios. The [strong example](../../intent-plan/strong-intent.en.md) from the “Intent and Plan” course shows how to measure the effect.
 
 ## Problem
 
@@ -36,4 +36,4 @@ The customer sees that no calculation was performed, understands which field to 
 
 ## Open Questions
 
-None. The [request and answers](../request-and-answers.md) already cover reset, clearing the result, and years.
+None. The [request and answers](../request-and-answers.en.md) already cover reset, clearing the result, and years.

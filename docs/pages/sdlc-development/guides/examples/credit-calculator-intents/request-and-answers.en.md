@@ -21,7 +21,7 @@ A fictional request about a credit calculator and the initiator’s answers. Use
 
 What to do depends on the course.
 
-- “Intent and Plan” course: save your file as `intent.md` using the [course template](../intent-plan/intent-template.md). Example: [strong Intent](../intent-plan/strong-intent.md).
-- Analysis course: this is a separate learning example based on the same request. Create a separate `intents/clear-calculation-result.md` file using the [short analysis template](intent-template.md), then compare it with the [worked example](intents/clear-calculation-result.md). Do not change the accepted Intent from the previous course.
+- “Intent and Plan” course: save your file as `intent.md` using the [course template](../intent-plan/intent-template.en.md). Example: [strong Intent](../intent-plan/strong-intent.en.md).
+- Analysis course: this is a separate learning example based on the same request. Create a separate `intents/clear-calculation-result.md` file using the [short analysis template](intent-template.en.md), then compare it with the [worked example](intents/clear-calculation-result.en.md). Do not change the accepted Intent from the previous course.
 
 Check each conclusion against the request and answers, and leave unknowns as open questions. In real work, the initiator confirms the answers. The next lessons continue working with your document.
