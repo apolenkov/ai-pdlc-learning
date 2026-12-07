@@ -17,8 +17,10 @@ steps are in the [README](README.md#как-внести-правку).
    The `lefthook` hooks check lint, format and types when you commit, the message with commitlint, and run the tests
    before a push; do not bypass them.
    The `corp-guard` hook compares changes with the maintainer's stop list, which is not in the repository.
-   Without it, set `export CORP_GUARD_STOPLIST=none`: the hook says it was skipped, and the maintainer
-   checks the change instead.
+   The pre-push site check also reads the maintainer's private internal-name fingerprints
+   (`~/.config/customdev-learning/internal-names.sha256`, or the file named in `CORP_GUARD_FINGERPRINTS`).
+   Without them, set `export CORP_GUARD_STOPLIST=none`: the hook says it was skipped, the site check says
+   internal names were not checked, and the maintainer checks the change instead.
 6. Open a pull request to `main`. Say what changed, which page to look at and how you checked it.
 
 ## What the machine needs
@@ -31,7 +33,7 @@ steps are in the [README](README.md#как-внести-правку).
 | Push (pre-push hook) | [gitleaks](https://github.com/gitleaks/gitleaks). The hook repeats all checks, including three Stryker mutation runs, and takes about 15 minutes |
 
 The same source checks, mutation runs included, run in GitHub Actions on every pull request ([checks](.github/workflows/checks.yml)).
-Only the local hooks run the `corp-guard` check.
+Only the local hooks run the `corp-guard` check and read the internal-name fingerprints.
 
 ## What is accepted
 

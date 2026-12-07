@@ -2,7 +2,8 @@
 // (players, subtitles and scripts included): build markers, other owner routes, internal names.
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { relative } from 'node:path';
+import { homedir } from 'node:os';
+import { join, relative } from 'node:path';
 
 import { walk } from './site-requests.ts';
 
@@ -10,6 +11,44 @@ import { walk } from './site-requests.ts';
    The names themselves are not published: the check compares sha256 of every word (whole, by hyphen parts,
    without trailing digits; as written and in lower case) with fingerprints kept outside Git. */
 const sha256 = (value: string): string => createHash('sha256').update(value).digest('hex');
+
+const FINGERPRINT = /^[0-9a-f]{64}$/u;
+const DEFAULT_FILE = '.config/customdev-learning/internal-names.sha256';
+
+/** The private internal-name fingerprints, or null when the caller must skip internal names. */
+export const loadInternalNameFingerprints = async (
+  // The environment is explicit: tests can point HOME and the fingerprint file anywhere.
+  env: NodeJS.ProcessEnv,
+): Promise<ReadonlySet<string> | null> => {
+  const home = env.HOME || homedir();
+  const path = env.CORP_GUARD_FINGERPRINTS || join(home, DEFAULT_FILE);
+  let content: string;
+  try {
+    content = await readFile(path, 'utf8');
+  } catch (error) {
+    // Only a missing file may be skipped; an unreadable one fails.
+    if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error;
+    if (env.CORP_GUARD_STOPLIST === 'none') return null;
+    throw new Error(
+      `internal-name fingerprints not found at ${path}: set CORP_GUARD_FINGERPRINTS to the file ` +
+        'or CORP_GUARD_STOPLIST=none to skip internal-name checks',
+      { cause: error },
+    );
+  }
+  const fingerprints = new Set<string>();
+  for (const line of content.split(/\r?\n/u)) {
+    const value = line.trim();
+    if (!value) continue;
+    // The line itself is never named: a malformed line may be a private name.
+    if (!FINGERPRINT.test(value))
+      throw new Error(`internal-name fingerprints at ${path} has a line that is not a SHA-256`);
+    fingerprints.add(value);
+  }
+  if (fingerprints.size === 0)
+    throw new Error(`internal-name fingerprints file at ${path} is empty`);
+  return fingerprints;
+};
+
 export const hasInternalName = (
   text: string,
   fingerprints: ReadonlySet<string> = new Set(),

@@ -23,7 +23,8 @@ npm run mutation:credit
 npm run mutation:guard
 npm run mutation:course-map
 npm run build:site
-# The site just built (PAGES_OUTPUT_DIR or dist/site), players included: no outside request, marker or internal name.
+# The site just built (PAGES_OUTPUT_DIR or dist/site), players included: no outside request or marker;
+# the check reads internal names from the private fingerprint file.
 node --experimental-strip-types scripts/check-published-site.ts "${PAGES_OUTPUT_DIR:-dist/site}"
 gitleaks dir --no-banner --redact "${PAGES_OUTPUT_DIR:-dist}"
 # Exactly the pushed commits: from the remote sha; on a new branch, the commits the destination
