@@ -14,6 +14,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blockOrder, parseBlocks } from "./block-i1/film/tools/voice.mjs";
+import { assertSourcesRestored } from "./sources-restored.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const FILMS = ["i1", "i2", "i3", "i4"];
@@ -131,6 +132,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(`шаги: ${STEPS.join(" → ")}`);
     console.log(`итого: блоков ${tb}, знаков ${tc}`);
   } else {
+    if (!force) {
+      try { for (const film of only) assertSourcesRestored(`block-${film}`); }
+      catch (e) { console.error(e.message); process.exit(1); }
+    }
     preflight();
     const results = [];
     for (const film of only) {
