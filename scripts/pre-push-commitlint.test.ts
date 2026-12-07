@@ -77,6 +77,14 @@ const makeRepo = async (t: test.TestContext) => {
   return { root, env, git, commit, bare, run, push };
 };
 
+await test('the review scope of the commits that change REVIEW.md is allowed, an unknown scope is not', async (t) => {
+  const repo = await makeRepo(t);
+  const known = repo.commit('docs(review): neutral reviewer routing line for public repositories');
+  assert.equal(repo.push([`refs/heads/main ${known} refs/heads/main ${ZERO}`]), 0);
+  const unknown = repo.commit('docs(unlisted): a scope that is not in the list');
+  assert.equal(repo.push([`refs/heads/main ${unknown} refs/heads/main ${known}`]), 1);
+});
+
 await test('the first push to an empty repository lints the whole history, root included', async (t) => {
   const repo = await makeRepo(t);
   const root = repo.commit('docs(repo): first');
