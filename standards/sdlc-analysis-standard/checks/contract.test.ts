@@ -57,7 +57,7 @@ await test('standard manifest, version and platform contract are coherent', asyn
   assert.match(platforms, /Не запускайте `npm ci` в\s+каталоге стандарта/u);
   assert.doesNotMatch(
     `${manifestText}\n${readme}\n${platforms}`,
-    /DTP_JIRA_API_TOKEN|Authorization:\s*Bearer|password\s*:/i,
+    /[A-Z0-9]+_JIRA_API_TOKEN|Authorization:\s*Bearer|password\s*:/i,
   );
 });
 
