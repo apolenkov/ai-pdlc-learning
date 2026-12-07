@@ -116,6 +116,15 @@ const portOf = (server: Server): number => {
   return address.port;
 };
 
+/** A promise and the function that settles it, for a step that another part of the test waits for. */
+const deferred = <T>(): { promise: Promise<T>; resolve: (value: T) => void } => {
+  let resolve: (value: T) => void = () => undefined;
+  const promise = new Promise<T>((resolvePromise) => {
+    resolve = resolvePromise;
+  });
+  return { promise, resolve };
+};
+
 /** A server that answers every request with `handle`; resolves to its origin. */
 const listen = async (
   t: test.TestContext,
@@ -161,21 +170,24 @@ for (const name of ['big.bin', 'missing.bin']) {
     `the file ${name} is closed when the client is already gone when it is handed over`,
     { timeout: 5000 },
     async (t) => {
-      let stream: ReadStream | undefined;
+      // No timer: the client leaves when the server has the request, and the server opens the file
+      // only after it saw the connection close. A file that does not open must not end the process
+      // with an unhandled error either.
+      const arrived = deferred<void>();
+      const handedOver = deferred<ReadStream>();
       const origin = await listen(t, (response) => {
         response.once('close', () => {
-          stream = createReadStream(join(site, 'en', name));
+          const stream = createReadStream(join(site, 'en', name));
           send(stream, response);
+          handedOver.resolve(stream);
         });
+        arrived.resolve();
       });
       const request = get(origin);
       request.on('error', () => undefined);
-      setTimeout(() => request.destroy(), 50);
-      await new Promise<void>((resolveClosed) => request.once('close', () => resolveClosed()));
-      // The server opens the file only after it saw the connection close. A file that does not
-      // open must not end the process with an unhandled error either.
-      while (!stream) await new Promise((resolveTick) => setTimeout(resolveTick, 10));
-      const opened = stream;
+      await arrived.promise;
+      request.destroy();
+      const opened = await handedOver.promise;
       if (!opened.closed)
         await new Promise<void>((resolveClosed) => opened.once('close', () => resolveClosed()));
       assert.equal(opened.destroyed, true);
