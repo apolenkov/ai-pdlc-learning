@@ -1,10 +1,11 @@
 /**
  * The environment for the git commands a test runs in a scratch repository.
  *
- * When GIT_DIR or GIT_INDEX_FILE is set (a git hook, a wrapper script or the shell passes them on),
- * every git command works on that repository, whatever its working directory or `git -C`. A scratch
- * `git init`, `git config` or `git commit` then changes the real repository: a stray commit on the
- * checked-out branch, `core.bare = true`, a test identity in its shared configuration. The helper
+ * A git hook, a wrapper script or the shell may pass GIT_DIR or GIT_INDEX_FILE on. With GIT_DIR every
+ * git command works on that repository, whatever its working directory or `git -C`: a scratch
+ * `git commit` lands on its checked-out branch, `git config` writes a test identity into it, and for
+ * a linked worktree `git init` sets `core.bare = true`. With GIT_INDEX_FILE the scratch commands
+ * write into that index. The helper
  * drops every GIT_* variable and pins the configuration (no system or global file, no global ignore
  * file, no prompts), so neither the caller nor the settings of the machine (signing, default branch,
  * hooks path, ignored files) can change what a test sees.

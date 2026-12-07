@@ -9,8 +9,8 @@ import { createUpdatePlan } from '../tools/update-standard.ts';
 
 const standardRoot = fileURLToPath(new URL('../', import.meta.url));
 const repositoryRoot = resolve(standardRoot, '../..');
-// GIT_DIR, GIT_INDEX_FILE and the like would send the git commands of a scratch product to the
-// repository that runs the tests (git init would make it bare). The package stays self-contained.
+// GIT_DIR would send the git commands of a scratch product to the repository that runs the tests, and
+// GIT_INDEX_FILE would send them to its index. The package stays self-contained.
 const gitEnvironment = Object.fromEntries(
   Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_')),
 );
