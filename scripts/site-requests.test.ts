@@ -17,6 +17,10 @@ const FILM = `${MEDIA_RELEASE}0123456789ab-block-1.mp4`;
 const INVENTED_WORD = 'quibblewump';
 const fingerprintOf = (word: string): string => createHash('sha256').update(word).digest('hex');
 
+// A scratch repository must not inherit the repository of a running hook.
+const withoutGit = (): NodeJS.ProcessEnv =>
+  Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_')));
+
 // Every child gets a temp HOME and no inherited fingerprint settings.
 const runSiteCheck = (site: string, home: string, fingerprints: string, stoplist?: string) => {
   const env: NodeJS.ProcessEnv = { ...process.env, HOME: home };
@@ -234,6 +238,44 @@ await test('an empty or malformed file fails without printing its line', async (
   assert.equal(malformedRun.status, 1);
   assert.match(malformedRun.stderr, /not a SHA-256/u);
   assert.ok(!malformedRun.stderr.includes(badLine), 'the message does not print the line');
+});
+
+await test('tracked film sources are checked for names, with the file at its default path', async (t) => {
+  const repo = await mkdtemp(join(tmpdir(), 'site-sources-'));
+  const home = await mkdtemp(join(tmpdir(), 'site-sources-home-'));
+  t.after(() => rm(repo, { recursive: true, force: true }));
+  t.after(() => rm(home, { recursive: true, force: true }));
+  await mkdir(join(home, '.config/customdev-learning'), { recursive: true });
+  await writeFile(
+    join(home, '.config/customdev-learning/internal-names.sha256'),
+    `${fingerprintOf(INVENTED_WORD)}\n`,
+  );
+  await mkdir(join(repo, 'site'));
+  await mkdir(join(repo, 'video/block-1'), { recursive: true });
+  await writeFile(join(repo, 'video/block-1/block-1.vtt'), `WEBVTT\n\n${INVENTED_WORD}\n`);
+  const env: NodeJS.ProcessEnv = { ...withoutGit(), HOME: home };
+  delete env.CORP_GUARD_FINGERPRINTS;
+  delete env.CORP_GUARD_STOPLIST;
+  const check = (...folders: string[]) =>
+    spawnSync(
+      process.execPath,
+      [
+        '--experimental-strip-types',
+        join(import.meta.dirname, 'check-published-site.ts'),
+        'site',
+        ...folders,
+      ],
+      { cwd: repo, encoding: 'utf8', env },
+    );
+  assert.equal(spawnSync('git', ['init', '-q'], { cwd: repo, env }).status, 0);
+  assert.equal(spawnSync('git', ['add', 'video'], { cwd: repo, env }).status, 0);
+  assert.equal(check().status, 0, 'the built site alone is clean');
+  const failed = check('video');
+  assert.equal(failed.status, 1);
+  assert.match(failed.stderr, /published text: video\/block-1\/block-1\.vtt: internal name/u);
+  const renamed = check('films');
+  assert.equal(renamed.status, 1);
+  assert.match(renamed.stderr, /no tracked text files/u);
 });
 
 await test('the old request-check command fails instead of passing without looking', () => {

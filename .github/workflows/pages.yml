@@ -41,8 +41,8 @@ jobs:
           PAGES_WITH_VIDEO: '1'
       # Every film of the course (GUIDE_VIDEOS) is in the site with the size and sha256 of its manifest.
       - run: node --experimental-strip-types scripts/check-pages-videos.ts dist/site
-      # The uploaded artifact, players and subtitles included: no outside request, build marker or internal name.
-      # The fingerprint file is private; the local pre-push hook checks internal names.
+      # The uploaded artifact, players and subtitles included: no outside request or build marker. The internal-name
+      # fingerprints are private, so names are skipped here; the local pre-push hook checks the site and its sources.
       - run: node --experimental-strip-types scripts/check-published-site.ts dist/site
         env:
           CORP_GUARD_STOPLIST: none

@@ -10,6 +10,12 @@
 - **WHEN** это слово есть в текстовом файле собранного сайта
 - **THEN** проверка падает и называет файл сайта
 
+#### Scenario: A film text that a local build leaves out
+
+- **GIVEN** pre-push хук собирает сайт без роликов
+- **WHEN** отслеживаемый файл в `docs`, `video` или `scripts` содержит слово из файла отпечатков
+- **THEN** проверка падает и называет этот файл
+
 #### Scenario: No fingerprint file
 
 - **GIVEN** файла отпечатков нет и `CORP_GUARD_STOPLIST` не равен `none`

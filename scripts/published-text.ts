@@ -1,9 +1,10 @@
 // What the published text of the course must not carry, checked on the built site as it is uploaded
 // (players, subtitles and scripts included): build markers, other owner routes, internal names.
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
-import { join, relative } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 
 import { walk } from './site-requests.ts';
 
@@ -79,6 +80,29 @@ export const FORBIDDEN_TEXT = [
 
 /* Media and binary documents: their bytes are not text (films and pictures are checked by OCR before release). */
 const BINARY = /\.(?:png|webp|jpe?g|gif|ico|docx|pdf|mp4|webm|mp3|m4a|wav|woff2?|ttf|zip|tar)$/iu;
+
+/**
+ * Internal names in the text files Git tracks under the given folders, as «file: internal name». Subtitles,
+ * chapters and player texts reach the site only with the films, which a local build leaves out.
+ */
+export const sourceNameProblems = async (
+  root: string,
+  folders: readonly string[],
+  fingerprints: ReadonlySet<string>,
+): Promise<string[]> => {
+  const list = execFileSync('git', ['-C', root, 'ls-files', '-z', '--', ...folders], {
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  const files = list.split('\0').filter((file) => file && !BINARY.test(file));
+  // A folder that was renamed or mistyped must not pass as «nothing found».
+  if (files.length === 0) throw new Error(`no tracked text files in ${folders.join(', ')}`);
+  const problems: string[] = [];
+  for (const file of files)
+    if (hasInternalName(await readFile(resolve(root, file), 'utf8'), fingerprints))
+      problems.push(`${file}: internal name`);
+  return problems;
+};
 
 /** Every forbidden marker, route or internal name in the text files of a built site, as «file: rule». */
 export const publishedTextProblems = async (
