@@ -11,6 +11,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blockOrder, parseBlocks } from "./_shared/tools/voice.mjs";
 import { normalize } from "./_shared/tools/vo-normalize.mjs";
+import { assertSourcesRestored } from "./sources-restored.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const FILMS = [
@@ -208,6 +209,11 @@ const runStep = (name, step) => {
   sh("node", args, { cwd: dir });
 };
 
+const reusedFilms = (cfg) => [
+  ...(cfg.sharedFrom ? [cfg.sharedFrom] : []),
+  ...Object.values(cfg.reuse ?? {}).map((r) => r.film),
+];
+
 const runFilm = (name, cfg, force) => {
   console.log(`\n${name}`);
   const { blocks, ids, generated } = ensureV3(name, cfg, force);
@@ -265,9 +271,16 @@ const force = args.includes("--force");
 if (args.includes("--dry")) {
   dry(only);
 } else {
+  const selected = FILMS.filter((f) => only.includes(f.name));
+  if (!force) {
+    try {
+      for (const cfg of selected)
+        for (const film of new Set([cfg.name, ...reusedFilms(cfg)])) assertSourcesRestored(film);
+    } catch (e) { console.error(e.message); process.exit(1); }
+  }
   preflight();
   const results = [];
-  for (const cfg of FILMS.filter((f) => only.includes(f.name))) {
+  for (const cfg of selected) {
     try {
       results.push(runFilm(cfg.name, cfg, force));
     } catch (e) {

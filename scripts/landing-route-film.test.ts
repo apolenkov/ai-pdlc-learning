@@ -114,16 +114,22 @@ await test('landing-route: манифест совпадает с MEDIA.sha256, 
     assert.equal(bytes.length, entry['size'], file);
     assert.equal(sums.get(`./${file}`), entry['sha256'], `${file} в MEDIA.sha256`);
   }
-  // Every MEDIA.sha256 line that names a file kept in Git matches it (renders stay outside Git).
+  // Every MEDIA.sha256 line matches its file: voice-over by the sources archive, the rest in Git
+  // (renders stay outside Git).
+  const archived = new Map(
+    parseList(JSON.stringify(readJson('sources-manifest.json')['files'])).map((entry) => [
+      `./film/assets/${String(entry['path'])}`,
+      String(entry['sha256']),
+    ]),
+  );
   for (const [file, sum] of sums) {
     if (file.startsWith('./film/renders/')) continue;
-    assert.equal(
+    const actual =
+      archived.get(file) ??
       createHash('sha256')
         .update(readFileSync(resolve(dir, file)))
-        .digest('hex'),
-      sum,
-      file,
-    );
+        .digest('hex');
+    assert.equal(actual, sum, file);
   }
   assert.equal(manifest['version'], sha256.slice(0, 12));
   assert.equal(manifest['url'], mediaUrl('landing-route.mp4', sha256));

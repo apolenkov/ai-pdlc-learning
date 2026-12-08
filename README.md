@@ -109,7 +109,7 @@ edit, a fork or `--no-verify` skips.
 - Some files mention `customdev`, the name of a private team repository where the course lived before it was published. The build has a second navigation mode for it (`COURSE_NAV=customdev`), and the reading-progress keys in localStorage keep that prefix so learners keep their progress.
 - `AGENTS.md` and `skills/`: instructions and skills for the AI coding agents that the course shows at work.
 - `standards/sdlc-analysis-standard/`: the analyst workspace standard and its checks.
-- `video/`: sources of the course films, frozen with the published films; their briefs and notes are the agents' working files and may name task numbers and local paths. The rendered mp4 files are in the [media-v1 release](https://github.com/apolenkov/ai-pdlc-learning/releases/tag/media-v1).
+- `video/`: sources of the course films, frozen with the published films; their briefs and notes are the agents' working files and may name task numbers and local paths. The mp4 files and voice-over are in the [media-v1 release](https://github.com/apolenkov/ai-pdlc-learning/releases/tag/media-v1).
 
 MIT [license](LICENSE). Third-party code keeps its own license: GSAP is named with its license text in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); the fonts and icons in `video/` have their license files beside them; see [docs/BOUNDARIES.md](docs/BOUNDARIES.md).
 How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -137,7 +137,7 @@ docs/pages/sdlc-development/     исходники сайта курса (HTML,
 standards/sdlc-analysis-standard/  стандарт и шаблоны рабочей папки аналитика
 skills/setup-analysis-workspace/   учебный навык подготовки рабочего места
 skills/course-video/              правила производства роликов курса
-video/                           исходники роликов: сцены, раскадровки, субтитры, озвучка (mp3); mp4 в Git нет
+video/                           исходники роликов: сцены, раскадровки, субтитры; озвучка и mp4 вне Git
 scripts/                         сборка сайта, предпросмотр, проверки и их тесты
 openspec/                        требования к самому репозиторию: принятые спецификации и изменения
 docs/decisions/                  архитектурные решения (ADR)
@@ -171,7 +171,7 @@ npm run build:site
 ```
 
 Первая команда скачивает ролики без авторизации и проверяет размер и SHA-256. Без локального mp4 сборка скрывает плеер.
-Ролик П2 (`block-0a`) в выпуск не вошел. Исходники роликов, включая озвучку в mp3, лежат в `video/`; исходные записи экрана в Git не входят. Правила производства — в [руководстве по видео](skills/course-video/SKILL.md).
+Ролик П2 (`block-0a`) в выпуск не вошел. Исходники — в `video/`, озвучка — в релизе (`npm run video:fetch-sources`); записей экрана в Git нет. Правила производства — в [руководстве по видео](skills/course-video/SKILL.md).
 
 ### Проверки и публикация
 

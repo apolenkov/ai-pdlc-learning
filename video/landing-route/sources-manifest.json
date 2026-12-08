@@ -1,0 +1,25 @@
+{
+  "file": "landing-route-sources.tar",
+  "sha256": "222cd4b7988cf11f9676066ed3008230c729987d6529d8795ac44410b15829e6",
+  "size": 2764800,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/222cd4b7988c-landing-route-sources.tar",
+  "version": "222cd4b7988c",
+  "excluded": [],
+  "files": [
+    { "path": "vo-v3/block-1.mp3", "sha256": "1d0fdf31039c80fe8b248ca11edb171efa46ad219a7a2db18d618e849a4b8fe7" },
+    { "path": "vo-v3/block-2.mp3", "sha256": "8a4b3f5c1dbbf72f7154079a4c549f029238fee1c82abb00dce3c7faf79f9b51" },
+    { "path": "vo-v3/block-3.mp3", "sha256": "2d0f62442896ea4c19c54160b9a6edce9985110a1b7689ec14c5ae992b51f960" },
+    { "path": "vo-v3/block-4.mp3", "sha256": "bfcb7271b345580e582a9573b1d16d141b19bb563814a4bfcb2b65f186a89ef6" },
+    { "path": "vo-v3/block-5.mp3", "sha256": "f728153a6194c615d09562bc912b3b65ca8501c6051ca90fec385557935ab418" },
+    { "path": "vo/scene-01.alignment.js", "sha256": "245e91c9247eea3a4cebcbfb931d9a1b94675b22bea0e32dd61cdf04ba813069" },
+    { "path": "vo/scene-01.mp3", "sha256": "1d0fdf31039c80fe8b248ca11edb171efa46ad219a7a2db18d618e849a4b8fe7" },
+    { "path": "vo/scene-02.alignment.js", "sha256": "474dd70b1bd8dfea4feeaf14b8770cb6bd3e19828f431de17282f0a628d12c3a" },
+    { "path": "vo/scene-02.mp3", "sha256": "8a4b3f5c1dbbf72f7154079a4c549f029238fee1c82abb00dce3c7faf79f9b51" },
+    { "path": "vo/scene-03.alignment.js", "sha256": "07b6999728c55ba1a3a36ba5b92cf085e22ab8f2b2a2cd3bc62f3d24b3672090" },
+    { "path": "vo/scene-03.mp3", "sha256": "2d0f62442896ea4c19c54160b9a6edce9985110a1b7689ec14c5ae992b51f960" },
+    { "path": "vo/scene-04.alignment.js", "sha256": "41c195d46322387e7e543ace908078ffd9158032267425aface575b0e7bf17a6" },
+    { "path": "vo/scene-04.mp3", "sha256": "bfcb7271b345580e582a9573b1d16d141b19bb563814a4bfcb2b65f186a89ef6" },
+    { "path": "vo/scene-05.alignment.js", "sha256": "a27a75608d4cea938961de6eecc8204bb1ab959370c81ce9e8308f83b78f1449" },
+    { "path": "vo/scene-05.mp3", "sha256": "f728153a6194c615d09562bc912b3b65ca8501c6051ca90fec385557935ab418" }
+  ]
+}

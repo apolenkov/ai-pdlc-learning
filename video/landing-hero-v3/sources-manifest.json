@@ -1,0 +1,22 @@
+{
+  "file": "landing-hero-v3-sources.tar",
+  "sha256": "6d0dd8c76da02ce24bbd72338a28d0a1d8b4e5cddec1339472547ef370dab930",
+  "size": 1423360,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/6d0dd8c76da0-landing-hero-v3-sources.tar",
+  "version": "6d0dd8c76da0",
+  "excluded": [],
+  "files": [
+    { "path": "vo-v3/block-1.mp3", "sha256": "5f390d201ecd35aa7933cb4d7071f29b179ab4486670005f51171158cf05b125" },
+    { "path": "vo-v3/block-2.mp3", "sha256": "fd958eb8607ea8af67446cb4bf286ac938ac8f8f0e079a53cdd69dc197a79983" },
+    { "path": "vo-v3/block-3.mp3", "sha256": "c96bee41bba0235c2b2609bb590c98281bfb9cdd3773d8638ea397d12f5999cf" },
+    { "path": "vo-v3/block-4.mp3", "sha256": "2940e70385102bc3732076237c0e4331c28375bd4411619977b66f780841839e" },
+    { "path": "vo/scene-01.alignment.js", "sha256": "4db6014f4e9f691eefcf5bcba2c62854cb5ca96cc3fdf4bc499c34419dfbaaaa" },
+    { "path": "vo/scene-01.mp3", "sha256": "5f390d201ecd35aa7933cb4d7071f29b179ab4486670005f51171158cf05b125" },
+    { "path": "vo/scene-02.alignment.js", "sha256": "6b780a1aada12c91f8e7484c6ddf4e86482e21c8f8ee95e798134203cc3451c4" },
+    { "path": "vo/scene-02.mp3", "sha256": "fd958eb8607ea8af67446cb4bf286ac938ac8f8f0e079a53cdd69dc197a79983" },
+    { "path": "vo/scene-03.alignment.js", "sha256": "ee9e1b5368ae76cc06e6f3c305d9307c9b0297d110d329cc2a1e5a03fb0ad7a3" },
+    { "path": "vo/scene-03.mp3", "sha256": "c96bee41bba0235c2b2609bb590c98281bfb9cdd3773d8638ea397d12f5999cf" },
+    { "path": "vo/scene-04.alignment.js", "sha256": "c3393830cf22a8154c3bd1ee92a6d6672f4ea610be2c98d90f2b05baae649d48" },
+    { "path": "vo/scene-04.mp3", "sha256": "2940e70385102bc3732076237c0e4331c28375bd4411619977b66f780841839e" }
+  ]
+}

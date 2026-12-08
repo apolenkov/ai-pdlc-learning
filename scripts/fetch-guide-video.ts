@@ -40,15 +40,18 @@ const download = async (urlText: string, part: string): Promise<void> => {
 const errorText = (error: unknown): string =>
   String(error instanceof Error ? error.message : error).replace(/[\r\n]+/gu, ' ');
 
-const matches = async (path: string, sha256: string): Promise<boolean> => {
+const existingHash = async (path: string): Promise<string | undefined> => {
   try {
-    return (await hashOf(path)) === sha256;
+    return await hashOf(path);
   } catch (error) {
     if (error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT')
-      return false;
+      return undefined;
     throw error;
   }
 };
+
+const matches = async (path: string, sha256: string): Promise<boolean> =>
+  (await existingHash(path)) === sha256;
 
 async function fetchVideoAsset(
   root: string,
@@ -127,9 +130,11 @@ export const fetchSources = async (
     const manifest = await readSourcesManifest(root, block);
     const target = resolve(root, sourcesAssetsDir(block));
     const local = (path: string): string => resolve(target, path);
-    const missing: (typeof manifest.files)[number][] = [];
-    for (const file of manifest.files)
-      if (!(await matches(local(file.path), file.sha256))) missing.push(file);
+    const missing: { file: (typeof manifest.files)[number]; localHash: string | undefined }[] = [];
+    for (const file of manifest.files) {
+      const localHash = await existingHash(local(file.path));
+      if (localHash !== file.sha256) missing.push({ file, localHash });
+    }
     if (missing.length === 0) return 'present';
     if (manifest.url === undefined) throw new Error('not published, the author keeps them');
     await mkdir(target, { recursive: true });
@@ -152,9 +157,15 @@ export const fetchSources = async (
     for (const file of manifest.files)
       if (!(await matches(resolve(unpacked, file.path), file.sha256)))
         throw new Error(`${file.path} does not match the manifest`);
-    for (const file of missing) {
-      await mkdir(dirname(local(file.path)), { recursive: true });
-      await rename(resolve(unpacked, file.path), local(file.path));
+    for (const { file, localHash } of missing) {
+      const targetFile = local(file.path);
+      if (localHash !== undefined) {
+        const kept = `${file.path}.local-${localHash.slice(0, 12)}`;
+        await rename(targetFile, local(kept));
+        process.stderr.write(`fetch-guide-video: kept local ${file.path} as ${kept}\n`);
+      }
+      await mkdir(dirname(targetFile), { recursive: true });
+      await rename(resolve(unpacked, file.path), targetFile);
     }
     return 'fetched';
   } catch (error) {
