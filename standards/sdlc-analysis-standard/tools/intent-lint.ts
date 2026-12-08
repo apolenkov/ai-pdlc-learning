@@ -208,10 +208,10 @@ const findSection = (sections: Section[], name: string): Section | undefined =>
   );
 
 const fieldPrefix = (field: string): string =>
-  `(?:^|[.!?][\\t ]+)[\\t ]*(?:(?:>[\\t ]*)|(?:[-+*][\\t ]+))*${escapeRegExp(field)}[\\t ]*:`;
+  `(?:^|[.!?][\\p{Zs}\\t]+)[\\p{Zs}\\t]*(?:(?:>[\\p{Zs}\\t]*)|(?:[-+*][\\p{Zs}\\t]+))*${escapeRegExp(field)}[\\p{Zs}\\t]*:`;
 
 const fieldValue = (text: string, field: string): string | undefined =>
-  new RegExp(`${fieldPrefix(field)}[\\t ]*([^\\r\\n]*)`, 'mu').exec(text)?.[1]?.trim();
+  new RegExp(`${fieldPrefix(field)}[\\p{Zs}\\t]*([^\\r\\n]*)`, 'mu').exec(text)?.[1]?.trim();
 
 const splitRow = (line: string): string[] => {
   const cells = line

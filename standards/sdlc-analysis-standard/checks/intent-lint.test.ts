@@ -100,3 +100,8 @@ await test('a longer label and a blank source do not satisfy the source field', 
     assert.ok(lintIntent(markdown).some(ruleOf('header-field')));
   }
 });
+
+await test('intent fields accept nonbreaking spaces around the label and colon', async () => {
+  const text = (await read(strongIntent)).replace(/^Источник:/mu, '\u00a0Источник\u202f:\u00a0');
+  assert.deepEqual(lintIntent(text), []);
+});
