@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // ОЦЕНОЧНЫЙ alignment до озвучки: времена символов по темпу прежнего ролика (2,149 слова/с), чтобы собирать и проверять сцены без голоса.
 //   node tools/estimate-align.mjs      пишет assets/vo/scene-NN.alignment.json/.js с полем "estimate": true
-// Настоящая озвучка (video/voice-landing.mjs) перезаписывает эти файлы; после неё сцены перепроверить по реальным словам.
+// Настоящая озвучка (video/voice-landing.mjs --only=landing-route --synthesize --overwrite-scenes, платно) перезаписывает эти файлы; после неё сцены перепроверить по реальным словам.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";

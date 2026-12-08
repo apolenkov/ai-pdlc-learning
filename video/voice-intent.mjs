@@ -1,10 +1,14 @@
 #!/usr/bin/env node
 // Пакет озвучки курса «Намерение и план» (шаги 1–4, block-i1…i4): одна команда на все ролики.
-// Что делает: предполётная проверка прокси ElevenLabs, затем на каждый ролик подряд —
-// генерация work/vo-input.md из storyboard.md, tools/voice.mjs (озвучка блоками),
-// tools/vo-normalize.mjs, tools/build-vo.mjs, tools/sync-dur.mjs, tools/build-captions.mjs,
-// tools/build-titles.mjs, tools/build-index.mjs. Остановка при первой ошибке.
-// Как запускать: node video/voice-intent.mjs [--only i2,i3] [--force] [--dry]
+// Что делает: проверка флагов и сцен по всем выбранным роликам, затем предполётная проверка прокси
+// ElevenLabs (только при синтезе), затем на каждый ролик подряд — генерация work/vo-input.md из
+// storyboard.md, tools/voice.mjs (озвучка блоками), tools/vo-normalize.mjs, tools/build-vo.mjs,
+// tools/sync-dur.mjs, tools/build-captions.mjs, tools/build-titles.mjs, tools/build-index.mjs.
+// Остановка при первой ошибке.
+// Как запускать: node video/voice-intent.mjs [--only=i2,i3] [--synthesize] [--overwrite-scenes] [--force] [--dry]
+// Платный синтез недостающих блоков — только по --synthesize; перезапись отличающейся сцены —
+// только по --overwrite-scenes (или --force, он переозвучивает всё). Иначе запуск отказывает до
+// записи work/vo-input.md и журнала.
 // Что нужно: выключенный VPN (прокси владельца режет порт 9165), команда elevenlabs-key
 // (ключ и прокси берутся у неё и в логи, аргументы и вывод не печатаются).
 // Как оценить расход: node video/voice-intent.mjs --dry — печатает число знаков по роликам
@@ -15,6 +19,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blockOrder, parseBlocks } from "./block-i1/film/tools/voice.mjs";
 import { assertSourcesRestored } from "./sources-restored.mjs";
+import { checkSynthesis } from "./synthesis-guard.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const FILMS = ["i1", "i2", "i3", "i4"];
@@ -75,6 +80,17 @@ const pairOk = (mp3, alignment) => {
   try { return existsSync(mp3) && existsSync(alignment) && readFileSync(mp3).length > 0 && readFileSync(alignment).length > 0; } catch { return false; }
 };
 
+const pair = (mp3, alignment) => ({ mp3, alignment });
+const v3Pair = (film, id) => pair(resolve(filmDir(film), `assets/vo-v3/block-${id}.mp3`), resolve(filmDir(film), `assets/vo-v3/block-${id}.alignment.json`));
+const rawPair = (film, id) => pair(resolve(filmDir(film), `assets/vo-v3/raw/block-${id}.mp3`), resolve(filmDir(film), `assets/vo-v3/raw/block-${id}.alignment.json`));
+const scenePair = (film, id) => pair(resolve(filmDir(film), `assets/vo/scene-${id}.mp3`), resolve(filmDir(film), `assets/vo/scene-${id}.alignment.json`));
+
+// Все выбранные ролики для проверки флагов: блоки из storyboard.md, сырая запись и сцена каждому.
+const synthesisFilms = (films) => films.map((film) => {
+  const blocks = extractSpeech(readFileSync(resolve(here, `block-${film}/storyboard.md`), "utf8"));
+  return { name: film, blocks: blocks.map((b) => ({ id: b.id, v3: v3Pair(film, b.id), raw: rawPair(film, b.id), scene: scenePair(film, b.id) })) };
+});
+
 const runFilm = (film, force) => {
   const dir = filmDir(film), step = film.slice(1);
   const blocks = extractSpeech(readFileSync(resolve(here, `block-${film}/storyboard.md`), "utf8"));
@@ -108,7 +124,7 @@ const runFilm = (film, force) => {
   return { film, blocks: blocks.length, chars, speech };
 };
 
-const usage = () => console.log("Использование: node video/voice-intent.mjs [--only i2,i3] [--force] [--dry]");
+const usage = () => console.log("Использование: node video/voice-intent.mjs [--only=i2,i3] [--synthesize] [--overwrite-scenes] [--force] [--dry]");
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
@@ -118,6 +134,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const bad = only.filter((f) => !FILMS.includes(f));
   if (bad.length || !only.length) { console.error(`неизвестный ролик: ${bad.join(",") || "—"} (есть ${FILMS.join(",")})`); process.exit(1); }
   const force = args.includes("--force"), dry = args.includes("--dry");
+  const synthesize = args.includes("--synthesize"), overwriteScenes = args.includes("--overwrite-scenes");
   if (dry) {
     console.log("voice-intent --dry: план озвучки (без сети)");
     let tb = 0, tc = 0;
@@ -136,7 +153,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       try { for (const film of only) assertSourcesRestored(`block-${film}`); }
       catch (e) { console.error(e.message); process.exit(1); }
     }
-    preflight();
+    let needsSynthesis;
+    try {
+      needsSynthesis = checkSynthesis({ films: synthesisFilms(only), synthesize, overwriteScenes, force });
+    } catch (e) { console.error(e.message); process.exit(1); }
+    if ((synthesize || force) && needsSynthesis) preflight();
     const results = [];
     for (const film of only) {
       log(film, `старт${force ? " (--force)" : ""}`);
