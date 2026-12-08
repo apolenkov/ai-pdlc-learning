@@ -207,10 +207,11 @@ const findSection = (sections: Section[], name: string): Section | undefined =>
       section.title.startsWith(`${name}[`),
   );
 
-const fieldValue = (text: string, field: string): string | undefined => {
-  const match = new RegExp(`${escapeRegExp(field)}\\s*:\\s*([^\\n]+)`, 'u').exec(text);
-  return match?.[1]?.trim();
-};
+const fieldPrefix = (field: string): string =>
+  `(?:^|[.!?][\\t ]+)[\\t ]*(?:(?:>[\\t ]*)|(?:[-+*][\\t ]+))*${escapeRegExp(field)}[\\t ]*:`;
+
+const fieldValue = (text: string, field: string): string | undefined =>
+  new RegExp(`${fieldPrefix(field)}[\\t ]*([^\\r\\n]*)`, 'mu').exec(text)?.[1]?.trim();
 
 const splitRow = (line: string): string[] => {
   const cells = line
@@ -225,7 +226,7 @@ const splitRow = (line: string): string[] => {
 const allSectionLabels = (rules: LanguageRules): string[] => Object.values(rules.sections);
 
 const startsField = (text: string, field: string): boolean =>
-  new RegExp(`^\\s*(?:(?:>\\s*)|(?:[-+*]\\s+))*${escapeRegExp(field)}\\s*:`, 'mu').test(text);
+  new RegExp(fieldPrefix(field), 'mu').test(text);
 
 const hasLanguageMarkers = (rules: LanguageRules, header: string, sections: Section[]): boolean =>
   [...rules.headerFields, rules.assistantField].some((field) => startsField(header, field)) ||

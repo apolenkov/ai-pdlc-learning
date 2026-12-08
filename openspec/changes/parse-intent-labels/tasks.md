@@ -1,0 +1,1 @@
+- [x] Check fields in all three languages and preserve the existing course fixtures.

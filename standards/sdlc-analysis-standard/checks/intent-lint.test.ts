@@ -92,3 +92,11 @@ await test('intent-lint CLI exits 1 on violations and 0 on a clean file', () => 
   assert.equal(run(strongIntent), 0);
   assert.equal(run(weakIntent), 1);
 });
+
+await test('a longer label and a blank source do not satisfy the source field', async () => {
+  const text = await read(strongIntent);
+  for (const wrong of ['Запасной Источник: текст', 'Источник:\nСтрока после поля']) {
+    const markdown = text.replace(/^Источник:.*$/mu, wrong);
+    assert.ok(lintIntent(markdown).some(ruleOf('header-field')));
+  }
+});
