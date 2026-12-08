@@ -1,5 +1,6 @@
 {
   "selector": "#lesson-video-overview video",
+  "delivery": "hls",
   "poster": {
     "file": "poster.jpg",
     "size": 98045,

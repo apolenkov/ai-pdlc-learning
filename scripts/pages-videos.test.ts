@@ -410,7 +410,7 @@ await test('Pages verifies localized tracks against manifests in one shared medi
   await writeFile(newVideo, Buffer.alloc(validNewVideo.length));
   const badNewVideo = run();
   assert.notEqual(badNewVideo.status, 0);
-  assert.match(badNewVideo.stderr, /block-0\.ru\.mp4: SHA256 differs/u);
+  assert.match(badNewVideo.stderr, /landing-route\.ru\.mp4: SHA256 differs/u);
   await writeFile(newVideo, validNewVideo);
   await checkRussianDefaultMismatch(siteRoot, run);
 
