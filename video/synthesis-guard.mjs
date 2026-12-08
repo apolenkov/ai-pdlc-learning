@@ -19,7 +19,7 @@ const sameBytes = (a, b) => {
   try { return readFileSync(a).equals(readFileSync(b)); } catch { return false; }
 };
 
-// Alignment сравнивается после JSON.parse + JSON.stringify: отступы и порядок ключей не важны.
+// Alignment сравнивается после JSON.parse + JSON.stringify: отступы не важны.
 const sameAlignment = (a, b) => {
   try { return JSON.stringify(JSON.parse(readFileSync(a, "utf8"))) === JSON.stringify(JSON.parse(readFileSync(b, "utf8"))); } catch { return false; }
 };
@@ -55,7 +55,7 @@ export const checkSynthesis = ({ films, synthesize = false, overwriteScenes = fa
       if (sceneDiffers(block, missing)) sceneIds.push(block.id);
     }
     if (missingIds.length && !synthesize && !force) parts.push(`${film.name}: блоки ${missingIds.join(", ")} — нужен --synthesize`);
-    if (sceneIds.length && !overwriteScenes && !force) parts.push(`${film.name}: сцены ${sceneIds.join(", ")} — нужен --overwrite-scenes`);
+    if (sceneIds.length && !overwriteScenes && !force) parts.push(`${film.name}: сцены ${sceneIds.join(", ")} — нужен --overwrite-scenes (заменит эти записи)`);
   }
   if (force) return true;
   if (parts.length) throw new Error(`озвучка не начата: ${parts.join("; ")}`);

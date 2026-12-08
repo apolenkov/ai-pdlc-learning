@@ -26,7 +26,7 @@ node tools/make-sfx.mjs
 node tools/scene.mjs N check|snapshot|render   # тяжёлое — через heavy-slot.sh; check с зоной субтитров y>825
 ```
 
-Переозвучка v5 — только блок 5 (платно): убрать `film/assets/vo-v3/block-5.*`, затем `node video/voice-landing.mjs --only=landing-overview-sections --synthesize --overwrite-scenes` (вариант `--only` с пробелом парсер не принимает). Сборка мастера v5 — `~/work/handoffs/task-643/finalize-v5.sh`: кусок [0;64,1) из принятого v4-мастера (MP4 timescale привести к 1/15360, иначе concat молча укорачивает ролик) + свежие рендеры сцен 5–6, затем голос, микс и гейты.
+Переозвучка v5 — только блок 5 (платно): убрать `film/assets/vo-v3/block-5.alignment.json` (и `vo-v3/raw/block-5.*`, если есть; mp3 блока оставить, иначе запуск потребует восстановить исходники), затем `node video/voice-landing.mjs --only=landing-overview-sections --synthesize --overwrite-scenes` (вариант `--only` с пробелом парсер не принимает). Сборка мастера v5 — `~/work/handoffs/task-643/finalize-v5.sh`: кусок [0;64,1) из принятого v4-мастера (MP4 timescale привести к 1/15360, иначе concat молча укорачивает ролик) + свежие рендеры сцен 5–6, затем голос, микс и гейты.
 
 Сведение и рендер: `video/_shared/tools/sfx-mix.ts` (микс с подложкой, даком и loudnorm −16 LUFS / −4,5 dBTP), 720p — scale 1280×720, CRF 30, звук копируется; сборка — `pack14/ovr-v4/finalize-v4.sh` (логи — `pack14/ovr-v4/build-logs/finalize.log`).
 

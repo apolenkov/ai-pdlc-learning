@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 
 import {
-  assertNoRefusal,
+  assertBuilds,
   assertRefusedWithoutWrites,
   assertStubbed,
   fileExists,
@@ -13,8 +13,13 @@ import {
   snapshot,
   workspace,
   writeIntentFilm,
+  writeManifest,
   type Workspace,
 } from './voice-synthesis-test-support.ts';
+
+// build-vo ролика i1 раскладывает ровно блоки 0–5.
+const sixBlocks = (change: { scene?: 'different' | 'missing' } = {}) =>
+  ['0', '1', '2', '3', '4', '5'].map((id) => ({ id, text: `Блок номер ${id}.`, ...change }));
 
 const assertNoVoiceRunFiles = async (ws: Workspace): Promise<void> => {
   assert.equal(await fileExists(join(ws.video, 'block-i1/film/work/vo-input.md')), false);
@@ -62,12 +67,9 @@ await test('voice-intent does not overwrite a changed scene with --synthesize', 
 
 await test('voice-intent allows a changed scene with --overwrite-scenes', async () => {
   const ws = await workspace();
-  await writeIntentFilm(ws, 'i1', [
-    { id: '1', text: 'Первый блок.', scene: 'different' },
-    { id: '2', text: 'Второй блок.' },
-  ]);
+  await writeIntentFilm(ws, 'i1', sixBlocks({ scene: 'different' }));
   const result = runScript(ws, 'voice-intent.mjs', ['--only=i1', '--overwrite-scenes']);
-  assertNoRefusal(result);
+  assertBuilds(result);
   assert.deepEqual(await marks(ws), []);
 });
 
@@ -110,12 +112,9 @@ await test('voice-intent reports every selected film in one refusal', async () =
 await test('voice-intent skips preflight when everything is on disk', async () => {
   const check = async (extra: string[]): Promise<void> => {
     const ws = await workspace();
-    await writeIntentFilm(ws, 'i1', [
-      { id: '1', text: 'Первый блок.' },
-      { id: '2', text: 'Второй блок.' },
-    ]);
+    await writeIntentFilm(ws, 'i1', sixBlocks());
     const result = runScript(ws, 'voice-intent.mjs', ['--only=i1', ...extra]);
-    assertNoRefusal(result);
+    assertBuilds(result);
     assert.deepEqual(await marks(ws), []);
     assert.ok(!outputOf(result).includes('прокси недоступен'));
   };
@@ -173,12 +172,9 @@ await test('voice-intent refuses a missing raw take with an existing scene even 
 
 await test('voice-intent treats an absent scene as no mismatch', async () => {
   const ws = await workspace();
-  await writeIntentFilm(ws, 'i1', [
-    { id: '1', text: 'Первый блок.', scene: 'missing' },
-    { id: '2', text: 'Второй блок.', scene: 'missing' },
-  ]);
+  await writeIntentFilm(ws, 'i1', sixBlocks({ scene: 'missing' }));
   const result = runScript(ws, 'voice-intent.mjs', ['--only=i1']);
-  assertNoRefusal(result);
+  assertBuilds(result);
   assert.deepEqual(await marks(ws), []);
 });
 
@@ -214,4 +210,13 @@ await test('voice-intent --help needs no voice-over', async () => {
   assert.match(help.stdout, /--synthesize/);
   assert.match(help.stdout, /--overwrite-scenes/);
   assert.deepEqual(await marks(ws), []);
+});
+
+await test('voice-intent checks restored sources first, --synthesize does not skip it', async () => {
+  const ws = await workspace();
+  await writeIntentFilm(ws, 'i1', [{ id: '1', text: 'Первый блок.', v3: false, raw: false }]);
+  await writeManifest(ws, 'block-i1', 'vo-v3/block-1.mp3');
+  const before = await snapshot(ws.video);
+  const result = runScript(ws, 'voice-intent.mjs', ['--only=i1', '--synthesize']);
+  await assertRefusedWithoutWrites(ws, result, before, 'video:fetch-sources');
 });

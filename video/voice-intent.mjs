@@ -5,7 +5,7 @@
 // storyboard.md, tools/voice.mjs (озвучка блоками), tools/vo-normalize.mjs, tools/build-vo.mjs,
 // tools/sync-dur.mjs, tools/build-captions.mjs, tools/build-titles.mjs, tools/build-index.mjs.
 // Остановка при первой ошибке.
-// Как запускать: node video/voice-intent.mjs [--only i2,i3] [--synthesize] [--overwrite-scenes] [--force] [--dry]
+// Как запускать: node video/voice-intent.mjs [--only=i2,i3] [--synthesize] [--overwrite-scenes] [--force] [--dry]
 // Платный синтез недостающих блоков — только по --synthesize; перезапись отличающейся сцены —
 // только по --overwrite-scenes (или --force, он переозвучивает всё). Иначе запуск отказывает до
 // записи work/vo-input.md и журнала.
@@ -124,7 +124,7 @@ const runFilm = (film, force) => {
   return { film, blocks: blocks.length, chars, speech };
 };
 
-const usage = () => console.log("Использование: node video/voice-intent.mjs [--only i2,i3] [--synthesize] [--overwrite-scenes] [--force] [--dry]");
+const usage = () => console.log("Использование: node video/voice-intent.mjs [--only=i2,i3] [--synthesize] [--overwrite-scenes] [--force] [--dry]");
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);

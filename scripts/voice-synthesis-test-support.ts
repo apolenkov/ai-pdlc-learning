@@ -67,7 +67,7 @@ export const workspace = async (): Promise<Workspace> => {
   );
   await mkdir(join(video, '_shared/tools'), { recursive: true });
   await Promise.all(
-    ['voice.mjs', 'vo-normalize.mjs', 'vo-gaps.mjs'].map((file) =>
+    ['voice.mjs', 'vo-normalize.mjs', 'vo-gaps.mjs', 'json2js.mjs'].map((file) =>
       cp(join(ROOT, 'video/_shared/tools', file), join(video, '_shared/tools', file)),
     ),
   );
@@ -143,10 +143,12 @@ const assertRefused = (result: RunResult, ...needles: string[]): void => {
   }
 };
 
-export const assertNoRefusal = (result: RunResult): void => {
+// Запуск прошёл проверку и дошёл до сборки: первый инструмент, которого нет в PATH, — ffprobe.
+export const assertBuilds = (result: RunResult): void => {
   const output = outputOf(result);
   assert.ok(!output.includes('--synthesize'), output);
   assert.ok(!output.includes('--overwrite-scenes'), output);
+  assert.match(output, /ffprobe/);
 };
 
 export const assertStubbed = async (ws: Workspace): Promise<void> => {
@@ -264,4 +266,11 @@ export const writeIntentFilm = async (
     if (block.raw !== false) await writeRaw(raw, block);
     await writeScene(vo, `scene-${block.id}`, block);
   }
+};
+
+export const writeManifest = async (ws: Workspace, film: string, path: string): Promise<void> => {
+  await writeFile(
+    join(ws.video, film, 'sources-manifest.json'),
+    JSON.stringify({ files: [{ path }] }),
+  );
 };

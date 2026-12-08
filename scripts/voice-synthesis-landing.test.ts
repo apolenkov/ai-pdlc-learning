@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
-  assertNoRefusal,
+  assertBuilds,
   assertRefusedWithoutWrites,
   assertStubbed,
   marks,
@@ -11,6 +11,7 @@ import {
   snapshot,
   workspace,
   writeLandingFilm,
+  writeManifest,
 } from './voice-synthesis-test-support.ts';
 
 await test('voice-landing refuses a missing block without --synthesize and changes nothing', async () => {
@@ -56,7 +57,7 @@ await test('voice-landing allows a changed scene with --overwrite-scenes', async
     { id: '2', text: 'Второй блок.' },
   ]);
   const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route', '--overwrite-scenes']);
-  assertNoRefusal(result);
+  assertBuilds(result);
   assert.deepEqual(await marks(ws), []);
 });
 
@@ -109,7 +110,7 @@ await test('voice-landing skips preflight when everything is on disk', async () 
       { id: '2', text: 'Второй блок.' },
     ]);
     const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route', ...extra]);
-    assertNoRefusal(result);
+    assertBuilds(result);
     assert.deepEqual(await marks(ws), []);
     assert.ok(!outputOf(result).includes('прокси недоступен'));
   };
@@ -169,7 +170,7 @@ await test('voice-landing treats an absent scene as no mismatch', async () => {
     { id: '2', text: 'Второй блок.', scene: 'missing' },
   ]);
   const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route']);
-  assertNoRefusal(result);
+  assertBuilds(result);
   assert.deepEqual(await marks(ws), []);
 });
 
@@ -214,4 +215,13 @@ await test('voice-landing --help and --selftest need no voice-over', async () =>
   assert.equal(selftest.status, 0);
   assert.match(selftest.stdout, /voice-landing: ok/);
   assert.deepEqual(await marks(ws), []);
+});
+
+await test('voice-landing checks restored sources first, --synthesize does not skip it', async () => {
+  const ws = await workspace();
+  await writeLandingFilm(ws, 'landing-route', [{ id: '1', text: 'Первый блок.', v3: false }]);
+  await writeManifest(ws, 'landing-route', 'vo-v3/block-1.mp3');
+  const before = await snapshot(ws.video);
+  const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route', '--synthesize']);
+  await assertRefusedWithoutWrites(ws, result, before, 'video:fetch-sources');
 });

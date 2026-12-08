@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Пакет озвучки трёх роликов главной (Allan, eleven_v4, 0,85): один запуск на все фильмы.
-//   node video/voice-landing.mjs [--only landing-overview,landing-enabling] [--synthesize] [--overwrite-scenes] [--force] [--dry]
+//   node video/voice-landing.mjs [--only=landing-overview,landing-enabling] [--synthesize] [--overwrite-scenes] [--force] [--dry]
 // Порядок: разбор аргументов → --dry/--help/--selftest → assertSourcesRestored → проверка флагов
 // по всем выбранным роликам → preflight прокси (только при синтезе) → voice → vo-normalize →
 // build-vo → sync-dur → build-index.
@@ -267,7 +267,7 @@ const dry = (only) => {
   }
 };
 
-const usage = () => console.log("Использование: node video/voice-landing.mjs [--only landing-overview,landing-before-after,landing-enabling] [--synthesize] [--overwrite-scenes] [--force] [--dry]");
+const usage = () => console.log("Использование: node video/voice-landing.mjs [--only=landing-overview,landing-before-after,landing-enabling] [--synthesize] [--overwrite-scenes] [--force] [--dry]");
 
 if (process.argv[2] === "--selftest") {
   const { blocks, ids } = readBlocks("landing-overview");
