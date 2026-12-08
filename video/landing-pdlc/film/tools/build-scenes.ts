@@ -54,7 +54,7 @@ const contents: Record<number, string> = {
   ]
     .map(([role, stage]) => `<div class="role"><b>${role}</b><span>${stage}</span></div>`)
     .join('')}</div>`,
-  9: `<div class="detail" style="display:block"><div class="card sc-next">Пройти аудит этапа ${icon('arrow-right')}</div><div class="card sc-next" style="margin-top:20px">Страница команды развития ${icon('arrow-right')}</div><div class="brand" style="margin-top:22px"><img src="assets/brand.svg" alt="">Анализ с ИИ-агентами</div></div>`,
+  9: `<div class="detail" style="display:block"><div class="card sc-next">Пройти аудит этапа ${icon('arrow-right')}</div><div class="card sc-next" style="margin-top:20px">Страница команды развития ${icon('arrow-right')}</div><div class="brand" style="margin-top:22px"><img src="assets/brand.svg" alt="">Учебный маршрут анализа</div></div>`,
 };
 assert.equal(
   scenes.filter((s: { overlay?: boolean }) => !s.overlay).length,
