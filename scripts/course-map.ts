@@ -353,10 +353,10 @@ export const spliceCourseMap = (html: string, map: string, source: string = INDE
 };
 
 export const ROUTE_STEPS = 'docs/pages/sdlc-development/guides/route-steps.json';
-/** Steps of the sticky route strip with film seconds (null = no manifest duration); the page bundle reads only this file. */
-/** Intent films exist as manifests but are not published (Registry upload and the owner's word are pending): until this is true, the route strip shows no intent minutes. Flip it together with the release, then run `course-map.ts --write`. */
+/** Include published intent film durations when generating the route strip. */
 export const INTENT_FILMS_RELEASED = true;
 
+/** Build the route strip's step list. A null duration means the manifest supplies no running time. */
 export const renderRouteSteps = async (
   names: CourseNames,
   root: string = ROOT,
