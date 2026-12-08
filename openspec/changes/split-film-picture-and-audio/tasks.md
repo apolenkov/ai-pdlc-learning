@@ -20,10 +20,12 @@
 ## 3. Ролик `intent-overview` (TASK-1285)
 
 - [ ] 3.1 Перекодировать картинку в High один раз, собрать пару RU и EN со старым звуком; сверить
-      профиль, число кадров, SSIM (средний и худший кадр), md5 картинки RU и EN, md5 и начало звука
-- [ ] 3.2 Локальная сборка с `PAGES_WITH_VIDEO=1` и `scripts/check-course-film-pages.ts` на новой паре:
+      профиль; число кадров, fps, разрешение, длительность и цвет против старой пары; SSIM (средний и
+      худший кадр) и контрольный кадр глазами; md5 картинки RU и EN, md5 и начало звука
+- [ ] 3.2 В рабочей копии записать в `course-film.json` новые `size`, `sha256` и `delivery: hls`; локальная
+      сборка с `PAGES_WITH_VIDEO=1` и `scripts/check-course-film-pages.ts` на новой паре:
       18 фильмов раздельными дорожками, `dist/site` не больше 420 000 000 байт
 - [ ] 3.3 Выложить новую пару в `media-v1` без замены старой, сверить `digest` с sha256
-- [ ] 3.4 `course-film.json`: новые `size` и `sha256`, `delivery: hls`; `npm test`, `npm run typecheck`
+- [ ] 3.4 Закоммитить `course-film.json`; `npm test`, `npm run typecheck`
 - [ ] 3.5 Страница `guides/intent.html`: RU/EN и субтитры в Chrome и WebKit, кадры на 1440, 1024 и 390 px
 - [ ] 3.6 PR, зелёный CI с числом `dist/site bytes`, ревью DeepSeek и свежим Claude; отметить 2.1
