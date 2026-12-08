@@ -1,5 +1,6 @@
 {
   "selector": "#howto-film video",
+  "delivery": "hls",
   "poster": {
     "file": "poster.jpg",
     "size": 108415,
