@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 /**
  * pre-push: commitlint over exactly the commits a push sends. A ref whose remote sha this
- * repository has is checked from that sha. A new ref, or a remote sha this clone lacks, is
+ * repository has is checked from that sha, without the commits that the remote-tracking `main` of
+ * the destination already holds: a merge of `main` brings messages this push did not write. A new ref, or a remote sha this clone lacks, is
  * checked over the commits the destination server does not have yet, listed by one
  * `git ls-remote` that runs only then: a deletion and a push from a known remote sha never ask
  * the server. When the local clone lags behind the server the check covers more commits, never
@@ -54,7 +55,8 @@ const git = (args: string[], input?: string): GitResult => {
       ? { encoding: 'utf8', maxBuffer: MAX_BUFFER }
       : { encoding: 'utf8', maxBuffer: MAX_BUFFER, input },
   );
-  const out = result.stdout.trim();
+  // Trailing only: a message with a blank before its header must reach commitlint as it is.
+  const out = result.stdout.trimEnd();
   return result.error === undefined
     ? { status: result.status, out }
     : { status: result.status, out, error: result.error.message };
@@ -106,33 +108,45 @@ const serverCommits = (target: string): { commits: string[] } | { failure: strin
 const destination = (remote: string | undefined): string =>
   remote !== undefined && /^[\w.-]+$/u.test(remote) ? remote : 'the push destination';
 
+/** Lints every commit that `to` reaches and none of `known` does, merge messages ignored. */
+const lintAhead = (to: string, known: string[]): boolean => {
+  const ahead = git(['rev-list', '--reverse', '--stdin'], `${to}\n--not\n${known.join('\n')}\n`);
+  if (ahead.status !== 0) return false;
+  let ok = true;
+  for (const sha of ahead.out.split('\n').filter(Boolean)) {
+    const message = git(['log', '-1', '--format=%B', sha]);
+    if (message.status !== 0) return false;
+    ok = commitlint([], message.out) && ok;
+  }
+  return ok;
+};
+
+/** The remote-tracking `main` of the destination, when it is a named remote that has one. A stale
+ * copy excludes fewer commits, so the check only gets stricter. */
+const trackedMain = (remote: string | undefined): string | undefined => {
+  if (remote === undefined || !/^[\w.-]+$/u.test(remote)) return undefined;
+  const found = git(['rev-parse', '--verify', '--quiet', `refs/remotes/${remote}/main^{commit}`]);
+  return found.status === 0 ? found.out : undefined;
+};
+
 /**
  * Lints one range; returns false on any failure, including a commit that cannot be read. `server`
  * is what the push destination has, used for a new ref only; it is empty when the destination is
  * unknown or empty.
  */
-export const lintRange = (range: LintRange, server: string[] = []): boolean => {
+export const lintRange = (range: LintRange, server: string[] = [], base?: string): boolean => {
   const to = git(['rev-parse', '--verify', `${range.to}^{commit}`]);
   if (to.status !== 0) return false;
-  if (range.from) return commitlint(['--from', range.from, '--to', to.out]);
+  if (range.from) {
+    return base === undefined
+      ? commitlint(['--from', range.from, '--to', to.out])
+      : lintAhead(to.out, [range.from, base]);
+  }
   // A new ref: the commits the destination server already has are not ours to check, so a branch
   // cut from main is not blamed for old commits. Everything else is — including commits that live
   // only on some other remote. The shas go through stdin: a server can hold more refs than a
   // command line comfortably fits.
-  if (server.length > 0) {
-    const ahead = git(
-      ['rev-list', '--reverse', '--stdin'],
-      `${to.out}\n--not\n${server.join('\n')}\n`,
-    );
-    if (ahead.status !== 0) return false;
-    let ok = true;
-    for (const sha of ahead.out.split('\n').filter(Boolean)) {
-      const message = git(['log', '-1', '--format=%B', sha]);
-      if (message.status !== 0) return false;
-      ok = commitlint([], message.out) && ok;
-    }
-    return ok;
-  }
+  if (server.length > 0) return lintAhead(to.out, server);
   // The server has no refs, or was not given: the first push to an empty repository — lint the
   // whole history, root included.
   let ok = true;
@@ -165,6 +179,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     server = listed.commits;
   }
   let ok = true;
-  for (const range of ranges) ok = lintRange(range, server) && ok;
+  const base = trackedMain(remote);
+  for (const range of ranges) ok = lintRange(range, server, base) && ok;
   process.exitCode = ok ? 0 : 1;
 }

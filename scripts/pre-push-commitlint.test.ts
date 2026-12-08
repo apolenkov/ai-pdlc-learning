@@ -254,3 +254,27 @@ await test('a server listing more than 1 MiB of refs is still read', async (t) =
     0,
   );
 });
+
+await test('a pushed branch that merges main is not blamed for the commits of main', async (t) => {
+  const repo = await makeRepo(t);
+  const origin = repo.bare('origin');
+  repo.commit('docs(repo): first');
+  repo.git('push', '-q', 'origin', 'main');
+  repo.git('checkout', '-q', '-b', 'topic');
+  const pushed = repo.commit('fix(site): topic');
+  repo.git('push', '-q', 'origin', 'topic');
+  repo.git('checkout', '-q', 'main');
+  repo.commit('not a conventional message');
+  repo.git('push', '-q', 'origin', 'main');
+  repo.git('checkout', '-q', 'topic');
+  repo.git('merge', '-q', '--no-ff', '--no-edit', 'main');
+  const merged = repo.git('rev-parse', 'HEAD');
+  const line = (sha: string): string => `refs/heads/topic ${sha} refs/heads/topic ${pushed}`;
+  assert.equal(repo.push([line(merged)], ['origin', origin]), 0);
+  // The branch's own commits are still checked.
+  const bad = repo.commit('another bad message');
+  assert.equal(repo.push([line(bad)], ['origin', origin]), 1);
+  repo.git('reset', '-q', '--hard', merged);
+  repo.git('commit', '-q', '--allow-empty', '--cleanup=verbatim', '-m', '  fix(site): indented');
+  assert.equal(repo.push([line(repo.git('rev-parse', 'HEAD'))], ['origin', origin]), 1);
+});
