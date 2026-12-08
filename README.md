@@ -61,7 +61,7 @@ checks on every pull request ──► GitHub Pages, published from main only
 | Secrets in history and tree (gitleaks), `npm audit` (high) | yes | yes |
 | Commit messages (commitlint, Conventional Commits) | yes, and the pull request title | yes |
 | Mutation testing (Stryker): calculator, build output guard, course map | yes | yes |
-| Built site: no outside requests, no internal names | yes | yes |
+| Built site: no outside requests, no internal names | yes, requests only | yes |
 | Films on the built pages match their manifests | yes | no |
 
 ## How this project was made
@@ -177,7 +177,7 @@ npm run build:site
 
 [Workflow checks](.github/workflows/checks.yml) на каждый pull request и на `main` повторяет проверки исходников из хука pre-push.
 Это lint, форматирование, типы, границы модулей, OpenSpec, тесты с покрытием, gitleaks, npm audit и три мутационных прогона Stryker.
-На pull request commitlint проверяет его коммиты и заголовок. Стоп-лист `corp-guard` закрытый, эта проверка есть только в локальных хуках.
+На pull request commitlint проверяет его коммиты и заголовок. Стоп-лист `corp-guard` и отпечатки имён закрытые: их проверяют только локальные хуки.
 [Workflow Pages](.github/workflows/pages.yml) скачивает ролики, собирает сайт и сверяет готовые файлы с манифестами.
 Для pull request он проверяет сборку. Из `main` публикует её на [GitHub Pages](https://apolenkov.github.io/ai-pdlc-learning/).
 В настройках репозитория для Pages выберите источник GitHub Actions.

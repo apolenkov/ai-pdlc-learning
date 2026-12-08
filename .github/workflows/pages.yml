@@ -34,6 +34,8 @@ jobs:
           node-version-file: .nvmrc
       # The lockfile is written by npm from packageManager; `prepare` (lefthook install) is not needed here.
       - run: npx --yes npm@12.2.0 ci --ignore-scripts --no-audit --no-fund
+      # The build cuts films with separate voices from their MP4 pair (stream copy, no re-encoding).
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
       # Lesson videos come from the media release by manifest (size and sha256 checked on download).
       - run: npm run video:fetch
       - run: npm run build:site
@@ -41,8 +43,11 @@ jobs:
           PAGES_WITH_VIDEO: '1'
       # Every film of the course (GUIDE_VIDEOS) is in the site with the size and sha256 of its manifest.
       - run: node --experimental-strip-types scripts/check-pages-videos.ts dist/site
-      # The uploaded artifact, players and subtitles included: no outside request, build marker or internal name.
+      # The uploaded artifact, players and subtitles included: no outside request or build marker. The internal-name
+      # fingerprints are private, so names are skipped here; the local pre-push hook checks the site and every tracked file.
       - run: node --experimental-strip-types scripts/check-published-site.ts dist/site
+        env:
+          CORP_GUARD_STOPLIST: none
       # The publication checks also run here: a change made in the web editor skips the local pre-push hook.
       - run: node --experimental-strip-types --test scripts/build-learning-pages.test.ts scripts/site-requests.test.ts scripts/pages-publication.test.ts
       - name: Check Pages publication eligibility

@@ -81,7 +81,8 @@ const mount = (data: HTMLElement): void => {
     },
     { once: true },
   );
-  video.src = options.poster ? fileUrl : `${fileUrl}#t=5`; // the poster, or the title card, instead of a black frame
+  // A playlist (one picture, separate voices) is opened by the audio script of the course films.
+  if (!fileUrl.endsWith('.m3u8')) video.src = options.poster ? fileUrl : `${fileUrl}#t=5`; // the poster, or the title card, instead of a black frame
 };
 
 (() =>

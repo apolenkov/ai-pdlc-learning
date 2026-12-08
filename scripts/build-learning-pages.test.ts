@@ -46,7 +46,9 @@ after(async () => rm(outputDir, { recursive: true, force: true }));
 
 await Promise.all([
   // A plain item of the list: a separate top-level test lets the root after-hook remove the site too early.
-  test('the internal-name check leaves ordinary words alone', () => {
+  test('the internal-name check leaves ordinary words and finds the invented name', () => {
+    const invented = 'quibblewump';
+    const fingerprints = new Set([createHash('sha256').update(invented).digest('hex')]);
     for (const text of [
       'make it fit',
       'Fitness for a particular purpose',
@@ -54,7 +56,9 @@ await Promise.all([
       'актив',
       'DEMO-1402',
     ])
-      assert.equal(hasInternalName(text), false, text);
+      assert.equal(hasInternalName(text, fingerprints), false, text);
+    for (const text of [invented, `make-${invented}-fit`, `${invented}1402`, 'Quibblewump'])
+      assert.equal(hasInternalName(text, fingerprints), true, text);
   }),
   test('the site is exactly the declared routes and assets', async () => {
     const files = (await walk(outputDir)).map((file) => relative(outputDir, file)).sort();

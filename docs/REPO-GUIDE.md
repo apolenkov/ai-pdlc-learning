@@ -30,6 +30,8 @@
 
 - Ролики: исходники в `video/block-*`, mp4 вне Git (GitHub Release `media-v1`, версии и sha256 — в `video-manifest.json`). Не коммитьте mp4 и рендеры;
   правила производства — `skills/course-video/SKILL.md`.
+- Ролик с полем `"delivery": "hls"` в `course-film.json` сборка отдаёт как одну картинку и две звуковые дорожки,
+  нарезанные из той же пары MP4 без перекодирования (`scripts/course-film-hls.ts`, нужен `ffmpeg`).
 
 ## Рабочие копии и навыки OpenSpec
 

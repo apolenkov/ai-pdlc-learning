@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -11,6 +12,28 @@ import { fileRequests, MEDIA_RELEASE, outsideRequests } from './site-requests.ts
 // Synthetic hosts only: the guard is about the shape of a request, not about a real address.
 const OUT = 'https://cdn.example.invalid/x';
 const FILM = `${MEDIA_RELEASE}0123456789ab-block-1.mp4`;
+
+// An invented word, not a real company, product or model: only its hash goes into a fixture.
+const INVENTED_WORD = 'quibblewump';
+const fingerprintOf = (word: string): string => createHash('sha256').update(word).digest('hex');
+
+// A scratch repository must not inherit the repository of a running hook.
+const withoutGit = (): NodeJS.ProcessEnv =>
+  Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_')));
+
+// Every child gets a temp HOME and no inherited fingerprint settings.
+const runSiteCheck = (site: string, home: string, fingerprints: string, stoplist?: string) => {
+  const env: NodeJS.ProcessEnv = { ...process.env, HOME: home };
+  delete env.CORP_GUARD_FINGERPRINTS;
+  delete env.CORP_GUARD_STOPLIST;
+  env.CORP_GUARD_FINGERPRINTS = fingerprints;
+  if (stoplist) env.CORP_GUARD_STOPLIST = stoplist;
+  return spawnSync(
+    process.execPath,
+    ['--experimental-strip-types', join(import.meta.dirname, 'check-published-site.ts'), site],
+    { encoding: 'utf8', env },
+  );
+};
 
 await test('each way a page can load an outside file is caught', () => {
   const cases: [string, string][] = [
@@ -108,15 +131,14 @@ await test('links, local files, lesson samples and the media release are not out
 
 await test('the published-site check fails on an outside request or a marker in any text file, players included', async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'site-requests-'));
+  const home = await mkdtemp(join(tmpdir(), 'site-requests-home-'));
   t.after(() => rm(root, { recursive: true, force: true }));
+  t.after(() => rm(home, { recursive: true, force: true }));
   await mkdir(join(root, 'guides/assets/video'), { recursive: true });
   await writeFile(join(root, 'guides/clean.html'), `<video><source src="${FILM}"></video>`);
-  const run = () =>
-    spawnSync(
-      process.execPath,
-      ['--experimental-strip-types', join(import.meta.dirname, 'check-published-site.ts'), root],
-      { encoding: 'utf8' },
-    );
+  const fingerprints = join(home, 'internal-names.sha256');
+  await writeFile(fingerprints, `${fingerprintOf(INVENTED_WORD)}\n`);
+  const run = () => runSiteCheck(root, home, fingerprints);
   assert.equal(run().status, 0);
   await writeFile(join(root, 'guides/bad.css'), `.x{background:url(${OUT}.png)}`);
   assert.deepEqual(await outsideRequests(root), [`guides/bad.css: ${OUT}.png`]);
@@ -133,6 +155,135 @@ await test('the published-site check fails on an outside request or a marker in 
   const marked = run();
   assert.equal(marked.status, 1, 'a text finding alone fails the check');
   assert.match(marked.stderr, /published text: guides\/assets\/video\/block-1\.vtt/u);
+});
+
+await test('the check finds an invented name from the private file', async (t) => {
+  const site = await mkdtemp(join(tmpdir(), 'site-names-'));
+  const home = await mkdtemp(join(tmpdir(), 'site-names-home-'));
+  t.after(() => rm(site, { recursive: true, force: true }));
+  t.after(() => rm(home, { recursive: true, force: true }));
+  const fingerprints = join(home, 'internal-names.sha256');
+  // Blank lines are ignored; the invented word itself never enters the file.
+  await writeFile(fingerprints, `\n${fingerprintOf(INVENTED_WORD)}\n\n`);
+  await writeFile(join(site, 'clean.html'), '<p>ordinary words only</p>');
+  assert.equal(runSiteCheck(site, home, fingerprints).status, 0, 'a clean site passes');
+  await writeFile(join(site, 'page.html'), `<p>${INVENTED_WORD}</p>`);
+  const failed = runSiteCheck(site, home, fingerprints);
+  assert.equal(failed.status, 1);
+  assert.match(failed.stderr, /published text: page\.html: internal name/u);
+});
+
+await test('the check fails without the fingerprint file', async (t) => {
+  const site = await mkdtemp(join(tmpdir(), 'site-names-'));
+  const home = await mkdtemp(join(tmpdir(), 'site-names-home-'));
+  t.after(() => rm(site, { recursive: true, force: true }));
+  t.after(() => rm(home, { recursive: true, force: true }));
+  await writeFile(join(site, 'clean.html'), '<p>ordinary words only</p>');
+  const missing = join(home, 'missing.sha256');
+  const failed = runSiteCheck(site, home, missing);
+  assert.equal(failed.status, 1);
+  assert.ok(failed.stderr.includes(missing), 'the error names the expected path');
+  assert.match(failed.stderr, /CORP_GUARD_FINGERPRINTS/u);
+  assert.match(failed.stderr, /CORP_GUARD_STOPLIST=none/u);
+});
+
+await test('the check skips names with CORP_GUARD_STOPLIST=none', async (t) => {
+  const site = await mkdtemp(join(tmpdir(), 'site-names-'));
+  const home = await mkdtemp(join(tmpdir(), 'site-names-home-'));
+  t.after(() => rm(site, { recursive: true, force: true }));
+  t.after(() => rm(home, { recursive: true, force: true }));
+  const missing = join(home, 'missing.sha256');
+  await writeFile(join(site, 'bad.html'), `<img src="${OUT}.png">__COURSE_ROOT__`);
+  const skipped = runSiteCheck(site, home, missing, 'none');
+  assert.equal(skipped.status, 1);
+  assert.match(skipped.stderr, /WARNING: internal names were NOT checked/u);
+  assert.match(skipped.stderr, /outside request: bad\.html/u);
+  assert.match(skipped.stderr, /published text: bad\.html/u);
+  assert.match(skipped.stdout, /internal names were NOT checked/u);
+  await writeFile(join(site, 'bad.html'), `<p>${INVENTED_WORD}</p>`);
+  const clean = runSiteCheck(site, home, missing, 'none');
+  assert.equal(clean.status, 0, 'internal names are skipped; the rest passes');
+  assert.match(clean.stderr, /WARNING: internal names were NOT checked/u);
+});
+
+await test('the file wins over CORP_GUARD_STOPLIST=none', async (t) => {
+  const site = await mkdtemp(join(tmpdir(), 'site-names-'));
+  const home = await mkdtemp(join(tmpdir(), 'site-names-home-'));
+  t.after(() => rm(site, { recursive: true, force: true }));
+  t.after(() => rm(home, { recursive: true, force: true }));
+  const fingerprints = join(home, 'internal-names.sha256');
+  await writeFile(fingerprints, `${fingerprintOf(INVENTED_WORD)}\n`);
+  await writeFile(join(site, 'page.html'), `<p>${INVENTED_WORD}</p>`);
+  const failed = runSiteCheck(site, home, fingerprints, 'none');
+  assert.equal(failed.status, 1);
+  assert.match(failed.stderr, /published text: page\.html: internal name/u);
+  assert.doesNotMatch(failed.stderr, /NOT checked/u);
+});
+
+await test('an empty or malformed file fails without printing its line', async (t) => {
+  const site = await mkdtemp(join(tmpdir(), 'site-names-'));
+  const home = await mkdtemp(join(tmpdir(), 'site-names-home-'));
+  t.after(() => rm(site, { recursive: true, force: true }));
+  t.after(() => rm(home, { recursive: true, force: true }));
+  await writeFile(join(site, 'clean.html'), '<p>ordinary words only</p>');
+  const empty = join(home, 'empty.sha256');
+  await writeFile(empty, '');
+  const emptyRun = runSiteCheck(site, home, empty);
+  assert.equal(emptyRun.status, 1);
+  assert.match(emptyRun.stderr, /is empty/u);
+  const badLine = 'this is not a fingerprint';
+  const malformed = join(home, 'malformed.sha256');
+  await writeFile(malformed, `${badLine}\n`);
+  const malformedRun = runSiteCheck(site, home, malformed);
+  assert.equal(malformedRun.status, 1);
+  assert.match(malformedRun.stderr, /not a SHA-256/u);
+  assert.ok(!malformedRun.stderr.includes(badLine), 'the message does not print the line');
+});
+
+await test('tracked film sources are checked for names, with the file at its default path', async (t) => {
+  const repo = await mkdtemp(join(tmpdir(), 'site-sources-'));
+  const home = await mkdtemp(join(tmpdir(), 'site-sources-home-'));
+  t.after(() => rm(repo, { recursive: true, force: true }));
+  t.after(() => rm(home, { recursive: true, force: true }));
+  await mkdir(join(home, '.config/customdev-learning'), { recursive: true });
+  await writeFile(
+    join(home, '.config/customdev-learning/internal-names.sha256'),
+    `${fingerprintOf(INVENTED_WORD)}\n`,
+  );
+  await mkdir(join(repo, 'site'));
+  await mkdir(join(repo, 'video/block-1'), { recursive: true });
+  await writeFile(join(repo, 'video/block-1/block-1.vtt'), `WEBVTT\n\n${INVENTED_WORD}\n`);
+  const env: NodeJS.ProcessEnv = { ...withoutGit(), HOME: home };
+  delete env.CORP_GUARD_FINGERPRINTS;
+  delete env.CORP_GUARD_STOPLIST;
+  const check = (...folders: string[]) =>
+    spawnSync(
+      process.execPath,
+      [
+        '--experimental-strip-types',
+        join(import.meta.dirname, 'check-published-site.ts'),
+        'site',
+        ...folders,
+      ],
+      { cwd: repo, encoding: 'utf8', env },
+    );
+  assert.equal(spawnSync('git', ['init', '-q'], { cwd: repo, env }).status, 0);
+  assert.equal(spawnSync('git', ['add', 'video'], { cwd: repo, env }).status, 0);
+  assert.equal(check().status, 0, 'the built site alone is clean');
+  const failed = check('video');
+  assert.equal(failed.status, 1);
+  assert.match(failed.stderr, /published text: video\/block-1\/block-1\.vtt: internal name/u);
+  const renamed = check('films');
+  assert.equal(renamed.status, 1);
+  assert.match(renamed.stderr, /no tracked text files/u);
+});
+
+await test('the pre-push hook checks the built site and every tracked file for names', async () => {
+  const hook = await readFile(
+    join(import.meta.dirname, '../.lefthook/pre-push/local-checks.sh'),
+    'utf8',
+  );
+  assert.match(hook, /check-published-site\.ts "\$\{PAGES_OUTPUT_DIR:-dist\/site\}" \.$/mu);
 });
 
 await test('the old request-check command fails instead of passing without looking', () => {
