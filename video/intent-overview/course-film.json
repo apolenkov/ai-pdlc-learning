@@ -1,5 +1,6 @@
 {
   "selector": "#lesson-video-overview video",
+  "delivery": "hls",
   "poster": {
     "file": "poster.jpg",
     "size": 98045,
@@ -9,8 +10,8 @@
     "ru": {
       "video": {
         "file": "intent-overview.ru.mp4",
-        "size": 29689359,
-        "sha256": "2c50efbee09746ad4e513585ccd598c83d97f2841cb2c78fef3492969d5e8a75"
+        "size": 6548224,
+        "sha256": "e9e0870d70ba623c9afc1f6c85660074d36ed8862b384ca8e0fc3870f08af165"
       },
       "captions": {
         "ru": {
@@ -33,8 +34,8 @@
     "en": {
       "video": {
         "file": "intent-overview.en.mp4",
-        "size": 29892075,
-        "sha256": "81d4fb208384b839f3257e9c9115cdb01867285639d7394eab67374df1ce36ef"
+        "size": 6750940,
+        "sha256": "ad061a07789868356bc7f73111170a75f59781a0d6bfb3a7f3535c946e785843"
       },
       "captions": {
         "ru": {
