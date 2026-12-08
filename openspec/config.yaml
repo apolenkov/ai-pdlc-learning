@@ -1,7 +1,7 @@
 schema: spec-driven
 
 context: |
-  Repo: ai-pdlc-learning — исходники открытого курса «Анализ с ИИ-агентами»
+  Repo: ai-pdlc-learning — исходники открытого курса «Учебный маршрут анализа»
   (гайды, примеры, стандарт анализа, ролики). Корпоративные данные и навыки
   живут в закрытом customdev и сюда не попадают (docs/BOUNDARIES.md).
   Language: ru
