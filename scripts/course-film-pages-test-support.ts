@@ -58,7 +58,10 @@ export async function addCourseFilmFixture(
     await writeFile(resolve(folder, 'course-film.json'), JSON.stringify(film));
   }
   await addCourseFilmEditions(site, root);
-  return resolve(site, COURSE_FILM_MEDIA, filmVideo(films[0]!, 'ru'));
+  // The caller breaks this file to check the SHA-256 of a published MP4: the landing pair is always one.
+  const landing = films.find((film) => !film.guide);
+  assert.ok(landing, 'the catalog has no landing film');
+  return resolve(site, COURSE_FILM_MEDIA, filmVideo(landing, 'ru'));
 }
 
 export function localizedLandingFixture(

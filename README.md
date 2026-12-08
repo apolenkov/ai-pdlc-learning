@@ -116,7 +116,7 @@ How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## По-русски
 
-Курс «Анализ с ИИ-агентами»: путь аналитика от запроса бизнеса к проверяемым требованиям в Git.
+Курс «Учебный маршрут анализа»: путь аналитика от запроса бизнеса к проверяемым требованиям в Git.
 Markdown, Git, GitLab, SDD и OpenSpec на одном учебном примере — кредитном калькуляторе.
 
 [Открыть курс](https://apolenkov.github.io/ai-pdlc-learning/) · [Исходники на GitHub](https://github.com/apolenkov/ai-pdlc-learning)
