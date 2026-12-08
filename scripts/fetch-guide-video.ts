@@ -1,8 +1,8 @@
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { createReadStream, createWriteStream } from 'node:fs';
-import { mkdir, mkdtemp, readdir, rename, rm, stat } from 'node:fs/promises';
-import { dirname, relative, resolve, sep } from 'node:path';
+import { copyFile, mkdir, mkdtemp, readdir, rename, rm, stat } from 'node:fs/promises';
+import { dirname, posix, relative, resolve, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 
 import {
@@ -55,6 +55,29 @@ const matches = async (path: string, sha256: string): Promise<boolean> =>
 
 const staleRequestIdPattern = /^block-.*\.request-id$/u;
 const portablePath = (path: string): string => path.split(sep).join('/');
+const normalizePortablePath = (path: string): string => {
+  const normalized = posix.normalize(portablePath(path)).replace(/\/+$/u, '');
+  return normalized === '.' ? '' : normalized;
+};
+const sha256Pattern = /^[0-9a-f]{64}$/iu;
+
+/**
+ * Canonical relative path of an archive entry. The manifest spelling and exactly one leading `./`
+ * are accepted, with a single trailing `/` marking a directory. Traversal, absolute and drive
+ * paths, empty or `.` segments, repeated `./` and root entries are rejected without normalization.
+ */
+const archiveEntryPath = (entry: string): string | undefined => {
+  const withoutDirectorySlash = entry.endsWith('/') ? entry.slice(0, -1) : entry;
+  const path = withoutDirectorySlash.startsWith('./')
+    ? withoutDirectorySlash.slice(2)
+    : withoutDirectorySlash;
+  if (path === '' || path.startsWith('/') || path.startsWith('./') || /^[A-Za-z]:/u.test(path))
+    return undefined;
+  const segments = path.split('/');
+  if (segments.some((segment) => segment === '' || segment === '.' || segment === '..'))
+    return undefined;
+  return segments.join('/');
+};
 
 const collectStaleRequestIds = async (directory: string, found: string[]): Promise<void> => {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -65,14 +88,22 @@ const collectStaleRequestIds = async (directory: string, found: string[]): Promi
   }
 };
 
+interface StaleRetirement {
+  readonly path: string;
+  readonly relativePath: string;
+  readonly backup: string;
+  readonly backupMatches: boolean;
+}
+
 /**
- * Moves stale request-id files out of the active tree. Only the assets root and top-level vo*
- * directories are scanned; rec/, hidden directories and other films' assets are left alone.
+ * Plans the move of stale request-id files out of the active tree without touching the disk. Only
+ * the assets root and top-level vo* directories are scanned; rec/, hidden directories and other
+ * films' assets are left alone.
  */
-const retireStaleRequestIds = async (
+const planStaleRequestIds = async (
   target: string,
   manifestPaths: ReadonlySet<string>,
-): Promise<void> => {
+): Promise<StaleRetirement[]> => {
   const entries = await readdir(target, { withFileTypes: true }).catch((error: unknown) => {
     if (error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT') return [];
     throw error;
@@ -84,28 +115,115 @@ const retireStaleRequestIds = async (
     else if (entry.isDirectory() && entry.name.startsWith('vo'))
       await collectStaleRequestIds(path, stale);
   }
-  const pending: {
-    path: string;
-    relativePath: string;
-    backup: string;
-    backupMatches: boolean;
-  }[] = [];
+  const manifested = new Set(Array.from(manifestPaths, normalizePortablePath));
+  const pending: StaleRetirement[] = [];
   for (const path of stale) {
-    const relativePath = portablePath(relative(target, path));
-    if (manifestPaths.has(relativePath)) continue;
+    const relativePath = normalizePortablePath(relative(target, path));
+    if (manifested.has(relativePath)) continue;
     const hash = await existingHash(path);
     if (hash === undefined) continue;
     const backup = `${relativePath}.local-${hash.slice(0, 12)}`;
-    const backupHash = await existingHash(resolve(target, backup));
+    const backupHash = await existingHash(resolve(target, backup)).catch((error: unknown) => {
+      throw new Error(
+        `cannot retire ${relativePath}: ${backup} is not usable (${errorText(error)})`,
+        { cause: error },
+      );
+    });
     if (backupHash !== undefined && backupHash !== hash)
       throw new Error(`cannot retire ${relativePath}: ${backup} already exists`);
     pending.push({ path, relativePath, backup, backupMatches: backupHash === hash });
   }
-  for (const { path, relativePath, backup, backupMatches } of pending) {
-    if (backupMatches) await rm(path);
-    else await rename(path, resolve(target, backup));
-    process.stderr.write(`fetch-guide-video: retired stale ${relativePath} as ${backup}\n`);
+  return pending;
+};
+
+type RenameFile = (from: string, to: string) => Promise<void>;
+
+const applyStaleRetirement = async (
+  target: string,
+  pending: readonly StaleRetirement[],
+  renameFile: RenameFile = rename,
+): Promise<void> => {
+  const completed: StaleRetirement[] = [];
+  try {
+    for (const item of pending) {
+      if (item.backupMatches) await rm(item.path);
+      else await renameFile(item.path, resolve(target, item.backup));
+      completed.push(item);
+      process.stderr.write(
+        `fetch-guide-video: retired stale ${item.relativePath} as ${item.backup}\n`,
+      );
+    }
+  } catch (error) {
+    const rollbackFailures: string[] = [];
+    for (const item of completed.reverse()) {
+      try {
+        if (item.backupMatches) await copyFile(resolve(target, item.backup), item.path);
+        else await renameFile(resolve(target, item.backup), item.path);
+      } catch (rollbackError) {
+        rollbackFailures.push(`${item.relativePath}: ${errorText(rollbackError)}`);
+      }
+    }
+    if (rollbackFailures.length > 0)
+      throw new Error(`${errorText(error)}; rollback failed for ${rollbackFailures.join('; ')}`, {
+        cause: error,
+      });
+    throw error;
   }
+};
+
+/** Moves stale request-id files out of the active tree, rolling back a partial move. */
+export const retireStaleRequestIds = async (
+  target: string,
+  manifestPaths: ReadonlySet<string>,
+  renameFile: RenameFile = rename,
+): Promise<void> => {
+  const pending = await planStaleRequestIds(target, manifestPaths);
+  await applyStaleRetirement(target, pending, renameFile);
+};
+
+type SourcesManifest = Awaited<ReturnType<typeof readSourcesManifest>>;
+type SourcesManifestFile = SourcesManifest['files'][number];
+interface MissingSource {
+  readonly file: SourcesManifestFile;
+  readonly localHash: string | undefined;
+}
+interface LocalBackup {
+  readonly kept: string;
+  readonly keptMatches: boolean;
+}
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null;
+
+const isUnknownArray = (value: unknown): value is readonly unknown[] => Array.isArray(value);
+
+const validateSourcesManifestFile = (value: unknown, seen: Set<string>): void => {
+  if (!isRecord(value)) throw new Error('sources manifest has a file without a path');
+  const path = value.path;
+  if (typeof path !== 'string' || path.trim() === '')
+    throw new Error('sources manifest has a file without a path');
+  const normalized = normalizePortablePath(path);
+  if (
+    normalized === '' ||
+    normalized === '..' ||
+    normalized.startsWith('../') ||
+    normalized.startsWith('/') ||
+    /^[a-z]:/iu.test(normalized)
+  )
+    throw new Error(`sources manifest has an unsafe file path: ${path}`);
+  if (seen.has(normalized)) throw new Error(`sources manifest repeats ${normalized}`);
+  seen.add(normalized);
+  const sha256 = value.sha256;
+  if (typeof sha256 !== 'string' || !sha256Pattern.test(sha256))
+    throw new Error(`sources manifest has an invalid sha256 for ${normalized}`);
+};
+
+const validateSourcesManifest = (manifest: SourcesManifest): void => {
+  const files: unknown = manifest.files;
+  if (!isUnknownArray(files) || files.length === 0)
+    throw new Error('sources manifest has no files');
+  const seen = new Set<string>();
+  for (const file of files) validateSourcesManifestFile(file, seen);
 };
 
 async function fetchVideoAsset(
@@ -171,6 +289,88 @@ const untar = (tar: string, dir: string): Promise<void> =>
     extract.on('close', (code) => (code === 0 ? done() : fail(new Error('tar -x failed'))));
   });
 
+const missingSources = async (
+  target: string,
+  files: readonly SourcesManifestFile[],
+): Promise<MissingSource[]> => {
+  const missing: MissingSource[] = [];
+  for (const file of files) {
+    const localHash = await existingHash(resolve(target, file.path));
+    if (localHash !== file.sha256) missing.push({ file, localHash });
+  }
+  return missing;
+};
+
+const planLocalBackups = async (
+  target: string,
+  missing: readonly MissingSource[],
+): Promise<Map<string, LocalBackup>> => {
+  const localBackups = new Map<string, LocalBackup>();
+  for (const { file, localHash } of missing) {
+    if (localHash === undefined) continue;
+    const kept = `${file.path}.local-${localHash.slice(0, 12)}`;
+    const keptHash = await existingHash(resolve(target, kept)).catch((error: unknown) => {
+      throw new Error(
+        `cannot keep local ${file.path}: ${kept} is not usable (${errorText(error)})`,
+        { cause: error },
+      );
+    });
+    if (keptHash !== undefined && keptHash !== localHash)
+      throw new Error(`cannot keep local ${file.path}: ${kept} already exists`);
+    localBackups.set(file.path, { kept, keptMatches: keptHash === localHash });
+  }
+  return localBackups;
+};
+
+const allowedArchiveEntries = (files: readonly SourcesManifestFile[]): Set<string> =>
+  new Set(
+    files.flatMap((file) => {
+      const path = archiveEntryPath(file.path);
+      if (path === undefined) throw new Error(`invalid source path in the manifest: ${file.path}`);
+      return path.split('/').map((_, i, parts) => parts.slice(0, i + 1).join('/'));
+    }),
+  );
+
+const assertArchiveEntries = async (tar: string, allowed: ReadonlySet<string>): Promise<void> => {
+  if (
+    (await tarEntries(tar)).some((entry) => {
+      const path = archiveEntryPath(entry);
+      return path === undefined || !allowed.has(path);
+    })
+  )
+    throw new Error('archive has entries that are not in the manifest');
+};
+
+const verifyUnpackedSources = async (
+  unpacked: string,
+  files: readonly SourcesManifestFile[],
+): Promise<void> => {
+  for (const file of files)
+    if (!(await matches(resolve(unpacked, file.path), file.sha256)))
+      throw new Error(`${file.path} does not match the manifest`);
+};
+
+const installMissingSources = async (
+  unpacked: string,
+  target: string,
+  missing: readonly MissingSource[],
+  localBackups: ReadonlyMap<string, LocalBackup>,
+): Promise<void> => {
+  const local = (path: string): string => resolve(target, path);
+  for (const { file, localHash } of missing) {
+    const targetFile = local(file.path);
+    if (localHash !== undefined) {
+      const backup = localBackups.get(file.path);
+      if (backup === undefined) throw new Error(`no local backup planned for ${file.path}`);
+      if (backup.keptMatches) await rm(local(backup.kept));
+      await rename(targetFile, local(backup.kept));
+      process.stderr.write(`fetch-guide-video: kept local ${file.path} as ${backup.kept}\n`);
+    }
+    await mkdir(dirname(targetFile), { recursive: true });
+    await rename(resolve(unpacked, file.path), targetFile);
+  }
+};
+
 /**
  * Fetches the raw sources of a film (sources-manifest.json: recordings, voice-over) into the git-ignored
  * video/<block>/film/assets/. Files that already match the manifest are not touched.
@@ -183,16 +383,14 @@ export const fetchSources = async (
   let work: string | undefined;
   try {
     const manifest = await readSourcesManifest(root, block);
+    validateSourcesManifest(manifest);
     const target = resolve(root, sourcesAssetsDir(block));
-    const local = (path: string): string => resolve(target, path);
-    const manifestPaths = new Set(manifest.files.map((file) => portablePath(file.path)));
-    const missing: { file: (typeof manifest.files)[number]; localHash: string | undefined }[] = [];
-    for (const file of manifest.files) {
-      const localHash = await existingHash(local(file.path));
-      if (localHash !== file.sha256) missing.push({ file, localHash });
-    }
+    const manifestPaths = new Set(manifest.files.map((file) => normalizePortablePath(file.path)));
+    const missing = await missingSources(target, manifest.files);
+    const retirement = await planStaleRequestIds(target, manifestPaths);
+    const localBackups = await planLocalBackups(target, missing);
     if (missing.length === 0) {
-      await retireStaleRequestIds(target, manifestPaths);
+      await applyStaleRetirement(target, retirement);
       return 'present';
     }
     if (manifest.url === undefined) throw new Error('not published, the author keeps them');
@@ -203,30 +401,14 @@ export const fetchSources = async (
     const size = (await stat(tar)).size;
     if (size !== manifest.size || (await hashOf(tar)) !== manifest.sha256)
       throw new Error(`downloaded archive does not match the manifest (${size} bytes)`);
-    const allowed = new Set(
-      manifest.files.flatMap((file) =>
-        file.path.split('/').map((_, i, parts) => parts.slice(0, i + 1).join('/')),
-      ),
-    );
-    if ((await tarEntries(tar)).some((entry) => !allowed.has(entry.replace(/\/$/u, ''))))
-      throw new Error('archive has entries that are not in the manifest');
+    const allowed = allowedArchiveEntries(manifest.files);
+    await assertArchiveEntries(tar, allowed);
     const unpacked = resolve(work, 'x');
     await mkdir(unpacked);
     await untar(tar, unpacked);
-    for (const file of manifest.files)
-      if (!(await matches(resolve(unpacked, file.path), file.sha256)))
-        throw new Error(`${file.path} does not match the manifest`);
-    for (const { file, localHash } of missing) {
-      const targetFile = local(file.path);
-      if (localHash !== undefined) {
-        const kept = `${file.path}.local-${localHash.slice(0, 12)}`;
-        await rename(targetFile, local(kept));
-        process.stderr.write(`fetch-guide-video: kept local ${file.path} as ${kept}\n`);
-      }
-      await mkdir(dirname(targetFile), { recursive: true });
-      await rename(resolve(unpacked, file.path), targetFile);
-    }
-    await retireStaleRequestIds(target, manifestPaths);
+    await verifyUnpackedSources(unpacked, manifest.files);
+    await installMissingSources(unpacked, target, missing, localBackups);
+    await applyStaleRetirement(target, retirement);
     return 'fetched';
   } catch (error) {
     process.stderr.write(

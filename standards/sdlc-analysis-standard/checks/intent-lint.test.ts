@@ -112,8 +112,11 @@ await test('a longer label and a blank source do not satisfy the source field', 
   }
 });
 
-await test('a BOM at the start of the header keeps the first field', async () => {
-  const markdown = `\uFEFF${await read(strongIntent)}`;
+await test('a BOM directly before the first header field keeps that field', async () => {
+  const text = await read(strongIntent);
+  const firstField = /^Инициатор:/mu.exec(text);
+  assert.ok(firstField !== null);
+  const markdown = `\uFEFF${text.slice(firstField.index)}`;
   assert.ok(!hasDiagnostic(lintIntent(markdown), 'header-field', '«Инициатор»'));
 });
 
@@ -129,6 +132,14 @@ await test('an abbreviation period does not start an English field', async () =>
   const markdown = (await read(strongIntent)).replace(
     /^Источник:.*$/mu,
     'Источник: словарь, англ. Status: статус.',
+  );
+  assert.deepEqual(lintIntent(markdown), []);
+});
+
+await test('a comparison marker inside a value does not start an English field', async () => {
+  const markdown = (await read(strongIntent)).replace(
+    /^Источник:.*$/mu,
+    'Источник: меню Заявки > Status: статус заявки.',
   );
   assert.deepEqual(lintIntent(markdown), []);
 });
