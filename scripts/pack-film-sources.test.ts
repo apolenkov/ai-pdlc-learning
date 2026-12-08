@@ -163,3 +163,18 @@ await test('pack keeps listed files outside vo*/ and adds new takes', async () =
     await cleanup(root);
   }
 });
+
+await test('pack keeps sources unpublished when the manifest has no address', async () => {
+  const root = await makeFilm();
+  try {
+    const kept = manifestFor([{ path: 'vo/block-2.mp3', sha256: sha256(Buffer.from('x')) }]);
+    await writeManifest(root, kept);
+    const published = await readFile(manifestOf(root), 'utf8');
+    await writeFile(manifestOf(root), published.replace(/^ {2}"url": .*\n/mu, ''));
+    const packed = await packFilmSources(root, FILM);
+    assert.equal(packed.manifest.url, undefined);
+    assert.doesNotMatch(await readFile(manifestOf(root), 'utf8'), /"url"/u);
+  } finally {
+    await cleanup(root);
+  }
+});

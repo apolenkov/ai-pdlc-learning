@@ -128,7 +128,8 @@ export const packFilmSources = async (root: string, film: string): Promise<Packe
       file,
       sha256: digest,
       size: (await stat(temporary)).size,
-      url: mediaUrl(file, digest),
+      // A manifest without an address (block-0) means the author keeps the sources: stay unpublished.
+      ...(previous && previous.url === undefined ? {} : { url: mediaUrl(file, digest) }),
       version,
       files,
       excluded: previous?.excluded ?? [],
@@ -152,10 +153,14 @@ const main = async (): Promise<void> => {
     if (!film) process.exitCode = 1;
     return;
   }
-  const { archive } = await packFilmSources(ROOT, film);
+  const { archive, manifest } = await packFilmSources(ROOT, film);
   const path = relative(ROOT, archive).split(sep).join('/');
   console.log(path);
-  console.log(`gh release upload media-v1 ${path} -R apolenkov/ai-pdlc-learning`);
+  console.log(
+    manifest.url === undefined
+      ? 'not published: the author keeps these sources, do not upload them'
+      : `gh release upload media-v1 ${path} -R apolenkov/ai-pdlc-learning`,
+  );
 };
 
 if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
