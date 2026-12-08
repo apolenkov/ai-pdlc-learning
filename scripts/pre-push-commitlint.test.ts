@@ -274,4 +274,7 @@ await test('a pushed branch that merges main is not blamed for the commits of ma
   // The branch's own commits are still checked.
   const bad = repo.commit('another bad message');
   assert.equal(repo.push([line(bad)], ['origin', origin]), 1);
+  repo.git('reset', '-q', '--hard', merged);
+  repo.git('commit', '-q', '--allow-empty', '--cleanup=verbatim', '-m', '  fix(site): indented');
+  assert.equal(repo.push([line(repo.git('rev-parse', 'HEAD'))], ['origin', origin]), 1);
 });

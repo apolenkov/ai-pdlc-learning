@@ -55,7 +55,8 @@ const git = (args: string[], input?: string): GitResult => {
       ? { encoding: 'utf8', maxBuffer: MAX_BUFFER }
       : { encoding: 'utf8', maxBuffer: MAX_BUFFER, input },
   );
-  const out = result.stdout.trim();
+  // Trailing only: a message with a blank before its header must reach commitlint as it is.
+  const out = result.stdout.trimEnd();
   return result.error === undefined
     ? { status: result.status, out }
     : { status: result.status, out, error: result.error.message };
