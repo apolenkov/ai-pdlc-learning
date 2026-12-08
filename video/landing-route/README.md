@@ -16,7 +16,7 @@
 
 ```sh
 node --experimental-strip-types video/landing-route/film/tools/shoot-page.ts https://apolenkov.github.io/ai-pdlc-learning/
-node video/voice-landing.mjs --only=landing-route        # голос; нужен прокси elevenlabs-proxy из Связки ключей
+node video/voice-landing.mjs --only=landing-route        # сборка из готового голоса; платный синтез — только с --synthesize (нужен прокси elevenlabs-proxy из Связки ключей)
 cd video/landing-route/film
 node tools/wrap-scene.mjs && node tools/build-index.mjs .
 node tools/make-vtt.mjs ../landing-route.vtt && node tools/make-chapters.mjs

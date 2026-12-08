@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 // Пакет озвучки трёх роликов главной (Allan, eleven_v4, 0,85): один запуск на все фильмы.
-//   node video/voice-landing.mjs [--only landing-overview,landing-enabling] [--force] [--dry]
-// Порядок: preflight прокси → voice → vo-normalize → build-vo → sync-dur → build-index.
+//   node video/voice-landing.mjs [--only landing-overview,landing-enabling] [--synthesize] [--overwrite-scenes] [--force] [--dry]
+// Порядок: разбор аргументов → --dry/--help/--selftest → assertSourcesRestored → проверка флагов
+// по всем выбранным роликам → preflight прокси (только при синтезе) → voice → vo-normalize →
+// build-vo → sync-dur → build-index.
+// Платный синтез недостающих блоков — только по --synthesize; перезапись отличающейся сцены —
+// только по --overwrite-scenes (или --force, он переозвучивает всё). Иначе запуск отказывает до первой записи.
 // Голос обзора переиспользуется в «было → стало» без повторного синтеза: карта `reuse`
 // и сверка текста (совпал текст — копия, не совпал — синтез заново).
 // cfg.tempo — ускорение готовой озвучки ffmpeg atempo (у eleven_v4 параметр speed длину речи не меняет). Ключ и прокси берутся у `elevenlabs-key`, не печатаются.
@@ -12,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import { blockOrder, parseBlocks } from "./_shared/tools/voice.mjs";
 import { normalize } from "./_shared/tools/vo-normalize.mjs";
 import { assertSourcesRestored } from "./sources-restored.mjs";
+import { checkSynthesis } from "./synthesis-guard.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const FILMS = [
@@ -51,6 +56,13 @@ const sharedV3 = (fromName, id) => ({
   mp3: resolve(v3Dir(fromName), `block-${id}.mp3`),
   align: resolve(v3Dir(fromName), `block-${id}.alignment.json`),
 });
+
+const pair = (mp3, alignment) => ({ mp3, alignment });
+const v3Pair = (name, id) => pair(resolve(v3Dir(name), `block-${id}.mp3`), resolve(v3Dir(name), `block-${id}.alignment.json`));
+const scenePair = (name, id) => {
+  const nn = String(id).padStart(2, "0");
+  return pair(resolve(voDir(name), `scene-${nn}.mp3`), resolve(voDir(name), `scene-${nn}.alignment.json`));
+};
 
 const sh = (cmd, args, opts = {}) => {
   const r = spawnSync(cmd, args, { encoding: "utf8", stdio: "inherit", ...opts });
@@ -94,6 +106,12 @@ const readBlocks = (name) => {
   const built = new Set(JSON.parse(readFileSync(scenesPath(name), "utf8")).map((s) => String(s.n)));
   return { blocks, ids: blockOrder(Object.keys(blocks)).filter((id) => built.has(id)) };
 };
+
+// Все выбранные ролики для проверки флагов: только блоки, для которых есть сцена.
+const synthesisFilms = (selected) => selected.map((cfg) => {
+  const { ids } = readBlocks(cfg.name);
+  return { name: cfg.name, blocks: ids.map((id) => ({ id, v3: v3Pair(cfg.name, id), scene: scenePair(cfg.name, id) })) };
+});
 
 // ускорение речи: mp3 через atempo, времена символов делятся на коэффициент
 const retime = (mp3, align, k) => {
@@ -249,7 +267,7 @@ const dry = (only) => {
   }
 };
 
-const usage = () => console.log("Использование: node video/voice-landing.mjs [--only landing-overview,landing-before-after,landing-enabling] [--force] [--dry]");
+const usage = () => console.log("Использование: node video/voice-landing.mjs [--only landing-overview,landing-before-after,landing-enabling] [--synthesize] [--overwrite-scenes] [--force] [--dry]");
 
 if (process.argv[2] === "--selftest") {
   const { blocks, ids } = readBlocks("landing-overview");
@@ -267,6 +285,8 @@ const only = onlyArg ? onlyArg.split("=")[1]?.split(",") ?? [] : FILMS.filter((f
 const bad = only.filter((f) => !FILMS.some((x) => x.name === f));
 if (bad.length || !only.length) { console.error(`неизвестный ролик: ${bad.join(",") || "—"} (есть ${FILMS.map((f) => f.name).join(",")})`); process.exit(1); }
 const force = args.includes("--force");
+const synthesize = args.includes("--synthesize");
+const overwriteScenes = args.includes("--overwrite-scenes");
 
 if (args.includes("--dry")) {
   dry(only);
@@ -278,7 +298,11 @@ if (args.includes("--dry")) {
         for (const film of new Set([cfg.name, ...reusedFilms(cfg)])) assertSourcesRestored(film);
     } catch (e) { console.error(e.message); process.exit(1); }
   }
-  preflight();
+  let needsSynthesis;
+  try {
+    needsSynthesis = checkSynthesis({ films: synthesisFilms(selected), synthesize, overwriteScenes, force });
+  } catch (e) { console.error(e.message); process.exit(1); }
+  if ((synthesize || force) && needsSynthesis) preflight();
   const results = [];
   for (const cfg of selected) {
     try {

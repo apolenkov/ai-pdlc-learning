@@ -8,7 +8,7 @@
 // json/mp3 — scene-N.*, js — scene-NN.alignment.js (того ждёт build-index).
 // scenes.json пересчитывается как в build-vo.mjs (звук + хвост TAIL).
 // Всё сгенерированное — в .gitignore, в Git остаётся только этот скрипт.
-// Когда придёт реальная озвучка, `node video/voice-intent.mjs` перезапишет эти файлы.
+// Когда придёт реальная озвучка, `node video/voice-intent.mjs --synthesize --overwrite-scenes` перезапишет эти файлы (платно).
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
