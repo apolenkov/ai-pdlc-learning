@@ -3,3 +3,4 @@ renders/
 .hf/
 node_modules/
 .hyperframes/
+snapshots/

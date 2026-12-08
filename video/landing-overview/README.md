@@ -11,7 +11,7 @@ scenes.json → tools/build-index.mjs → index.html (compositions/scene-NN.html
 - 7 сцен, 1920×1080, `hyperframes@0.8.166` (latest 16.10.2026). Реплики и счёт знаков — `video/landing-films-VOICE-PACK.md` §1.
 - Синтетический alignment (`synthetic: true`, 145 слов/мин + паузы 0,3 с); `<audio>` нет — `Kit.scene` читает только `window.ALIGN`. Реальный голос перезапишет alignment + `scenes.json` тем же форматом (имена как у P7: `assets/vo-v3/block-N.mp3` → `assets/vo/scene-N.*`).
 - Сцены 1–3 переиспользуются в `video/landing-before-after` без изменений (решение 008 17:12).
-- Листы кадров: `film/snapshots/` (5 кадров + `sheet-overview.jpg`).
+- Листы кадров: `film/snapshots/`, создаются локально и в Git не идут.
 
 ```sh
 node tools/synth-alignment.mjs   # после правки реплик
