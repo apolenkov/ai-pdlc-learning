@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change parse-intent-labels. Update Purpose after archive.
+Define how the standalone intent checker identifies required fields in multilingual course documents and reports missing values.
 
 ## Requirements
 
