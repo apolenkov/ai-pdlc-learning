@@ -5,14 +5,23 @@ import { test } from 'node:test';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lintIntent } from '../tools/intent-lint.ts';
+import type { IntentViolation } from '../tools/intent-lint.ts';
 
 const standardRoot = fileURLToPath(new URL('../', import.meta.url));
 const repositoryRoot = resolve(standardRoot, '../..');
 const examplesRoot = join(repositoryRoot, 'docs/pages/sdlc-development/guides/examples');
 const read = (file: string): Promise<string> => readFile(file, 'utf8');
+const hasDiagnostic = (
+  violations: readonly IntentViolation[],
+  rule: string,
+  fragment: string,
+): boolean =>
+  violations.some(
+    ({ rule: currentRule, message }) => currentRule === rule && message.includes(fragment),
+  );
 const ruleOf =
   (rule: string) =>
-  (violation: { rule: string }): boolean =>
+  (violation: IntentViolation): boolean =>
     violation.rule === rule;
 
 const oldIntent = join(
@@ -97,8 +106,52 @@ await test('a longer label and a blank source do not satisfy the source field', 
   const text = await read(strongIntent);
   for (const wrong of ['Запасной Источник: текст', 'Источник:\nСтрока после поля']) {
     const markdown = text.replace(/^Источник:.*$/mu, wrong);
-    assert.ok(lintIntent(markdown).some(ruleOf('header-field')));
+    const violations = lintIntent(markdown);
+    assert.ok(hasDiagnostic(violations, 'header-field', '«Источник»'), wrong);
+    assert.ok(!hasDiagnostic(violations, 'header-field', '«Инициатор»'), wrong);
   }
+});
+
+await test('a BOM at the start of the header keeps the first field', async () => {
+  const markdown = `\uFEFF${await read(strongIntent)}`;
+  assert.ok(!hasDiagnostic(lintIntent(markdown), 'header-field', '«Инициатор»'));
+});
+
+await test('a closing quote without sentence punctuation does not start an English field', async () => {
+  const markdown = (await read(strongIntent)).replace(
+    /^Источник:.*$/mu,
+    'Источник: термин «Заявки» Status: статус.',
+  );
+  assert.deepEqual(lintIntent(markdown), []);
+});
+
+await test('an abbreviation period does not start an English field', async () => {
+  const markdown = (await read(strongIntent)).replace(
+    /^Источник:.*$/mu,
+    'Источник: словарь, англ. Status: статус.',
+  );
+  assert.deepEqual(lintIntent(markdown), []);
+});
+
+await test('a real English Status header is still detected beside Russian fields', async () => {
+  const markdown = (await read(strongIntent)).replace(
+    /^Источник:.*$/mu,
+    'Источник: письмо.\nStatus: статус',
+  );
+  assert.ok(lintIntent(markdown).some(ruleOf('mixed-language')));
+});
+
+await test('the source field is accepted after a numbered list marker', async () => {
+  const markdown = (await read(strongIntent)).replace(/^Источник:.*$/mu, '1) Источник: письмо');
+  assert.deepEqual(lintIntent(markdown), []);
+});
+
+await test('the source field is accepted after a quoted question', async () => {
+  const markdown = (await read(strongIntent)).replace(
+    /^Источник:.*$/mu,
+    'Заявитель спросил: «Когда запуск?» Источник: письмо.',
+  );
+  assert.deepEqual(lintIntent(markdown), []);
 });
 
 await test('intent fields accept nonbreaking spaces around the label and colon', async () => {

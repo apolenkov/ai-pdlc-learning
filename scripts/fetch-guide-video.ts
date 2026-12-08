@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { createReadStream, createWriteStream } from 'node:fs';
 import { mkdir, mkdtemp, readdir, rename, rm, stat } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { dirname, relative, resolve, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 
 import {
@@ -52,6 +52,61 @@ const existingHash = async (path: string): Promise<string | undefined> => {
 
 const matches = async (path: string, sha256: string): Promise<boolean> =>
   (await existingHash(path)) === sha256;
+
+const staleRequestIdPattern = /^block-.*\.request-id$/u;
+const portablePath = (path: string): string => path.split(sep).join('/');
+
+const collectStaleRequestIds = async (directory: string, found: string[]): Promise<void> => {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if (entry.name.startsWith('.')) continue;
+    const path = resolve(directory, entry.name);
+    if (entry.isDirectory()) await collectStaleRequestIds(path, found);
+    else if (entry.isFile() && staleRequestIdPattern.test(entry.name)) found.push(path);
+  }
+};
+
+/**
+ * Moves stale request-id files out of the active tree. Only the assets root and top-level vo*
+ * directories are scanned; rec/, hidden directories and other films' assets are left alone.
+ */
+const retireStaleRequestIds = async (
+  target: string,
+  manifestPaths: ReadonlySet<string>,
+): Promise<void> => {
+  const entries = await readdir(target, { withFileTypes: true }).catch((error: unknown) => {
+    if (error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT') return [];
+    throw error;
+  });
+  const stale: string[] = [];
+  for (const entry of entries) {
+    const path = resolve(target, entry.name);
+    if (entry.isFile() && staleRequestIdPattern.test(entry.name)) stale.push(path);
+    else if (entry.isDirectory() && entry.name.startsWith('vo'))
+      await collectStaleRequestIds(path, stale);
+  }
+  const pending: {
+    path: string;
+    relativePath: string;
+    backup: string;
+    backupMatches: boolean;
+  }[] = [];
+  for (const path of stale) {
+    const relativePath = portablePath(relative(target, path));
+    if (manifestPaths.has(relativePath)) continue;
+    const hash = await existingHash(path);
+    if (hash === undefined) continue;
+    const backup = `${relativePath}.local-${hash.slice(0, 12)}`;
+    const backupHash = await existingHash(resolve(target, backup));
+    if (backupHash !== undefined && backupHash !== hash)
+      throw new Error(`cannot retire ${relativePath}: ${backup} already exists`);
+    pending.push({ path, relativePath, backup, backupMatches: backupHash === hash });
+  }
+  for (const { path, relativePath, backup, backupMatches } of pending) {
+    if (backupMatches) await rm(path);
+    else await rename(path, resolve(target, backup));
+    process.stderr.write(`fetch-guide-video: retired stale ${relativePath} as ${backup}\n`);
+  }
+};
 
 async function fetchVideoAsset(
   root: string,
@@ -130,12 +185,16 @@ export const fetchSources = async (
     const manifest = await readSourcesManifest(root, block);
     const target = resolve(root, sourcesAssetsDir(block));
     const local = (path: string): string => resolve(target, path);
+    const manifestPaths = new Set(manifest.files.map((file) => portablePath(file.path)));
     const missing: { file: (typeof manifest.files)[number]; localHash: string | undefined }[] = [];
     for (const file of manifest.files) {
       const localHash = await existingHash(local(file.path));
       if (localHash !== file.sha256) missing.push({ file, localHash });
     }
-    if (missing.length === 0) return 'present';
+    if (missing.length === 0) {
+      await retireStaleRequestIds(target, manifestPaths);
+      return 'present';
+    }
     if (manifest.url === undefined) throw new Error('not published, the author keeps them');
     await mkdir(target, { recursive: true });
     work = await mkdtemp(resolve(target, '.sources-'));
@@ -167,6 +226,7 @@ export const fetchSources = async (
       await mkdir(dirname(targetFile), { recursive: true });
       await rename(resolve(unpacked, file.path), targetFile);
     }
+    await retireStaleRequestIds(target, manifestPaths);
     return 'fetched';
   } catch (error) {
     process.stderr.write(
