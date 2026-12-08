@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 
 import {
+  GUIDE_VIDEO_DIR,
   GUIDE_VIDEOS,
   localizedTrackPaths,
   mapKey,
@@ -12,7 +13,13 @@ import {
 import { CAPTION_LANGUAGES, readCaptionPins, type CaptionLanguage } from './caption-delivery.ts';
 import { LANDING_VIDEO, readLandingVideoManifest } from './landing-video.ts';
 import { defaultCourseVoice } from './pilot-video-manifest.ts';
-import { filmAsset, filmVideo, readCourseFilms, type CourseFilm } from './course-film-catalog.ts';
+import {
+  filmAsset,
+  filmPreview,
+  filmVideo,
+  readCourseFilms,
+  type CourseFilm,
+} from './course-film-catalog.ts';
 import {
   checkCourseFilmPages,
   checkGuideFilmConfig,
@@ -33,6 +40,15 @@ const sharedBytes = async (
   const bytes = await readFile(output);
   verifyVideoAsset(bytes, asset);
   return bytes;
+};
+/** A first render: verified where it was downloaded to, and absent from the site. */
+const replaced = async (asset: { file: string; sha256: string; size: number }, output: string) => {
+  await sharedBytes(asset, resolve(sourceRoot, GUIDE_VIDEO_DIR, asset.file));
+  const published = await stat(output).then(
+    () => true,
+    () => false,
+  );
+  assert.ok(!published, `${output}: a film replaced by a course film must not be published`);
 };
 const escape = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
 const captionPins = await readCaptionPins(sourceRoot);
@@ -110,7 +126,7 @@ const checkLegacyGuideAssets = async (
     );
   }
   const video = locale === 'en' ? (manifest.localized?.en?.video ?? manifest) : manifest;
-  await sharedBytes(video, resolve(mediaDir, video.file));
+  await replaced(video, resolve(mediaDir, video.file));
   const tracks =
     locale === 'he' ? hebrewTrackPaths(spec) : localizedTrackPaths(spec, locale, manifest);
   for (const sourceTrack of [tracks.vtt, tracks.chapters]) {
@@ -154,7 +170,9 @@ const checkGuide = async (
     html.includes('../../media/guides/assets/video/guide-video.js'),
     `${page} does not load the shared player`,
   );
-  await checkGuideMapLinks(spec, locale, { file: publishedFile });
+  await checkGuideMapLinks(spec, locale, {
+    file: filmPreview(film, defaultCourseVoice(locale)),
+  });
 };
 
 for (const spec of GUIDE_VIDEOS) {
@@ -237,7 +255,7 @@ const checkLanding = async (locale: CaptionLanguage, atRoot = false) => {
   assert.ok(figure, `${page} has no localized landing player`);
   const base = atRoot ? './media/landing-route/' : '../media/landing-route/';
   checkLandingEdition(figure, atRoot, locale);
-  await sharedBytes(video, resolve(landingTargetDir, video.file));
+  await replaced(video, resolve(landingTargetDir, video.file));
   const selected = (file: string) => (locale === 'he' ? file.replace(/\.vtt$/u, '.he.vtt') : file);
   checkLandingChapters(figure, locale, base + selected(chapters.file));
   for (const track of [chapters, ...(!pins ? [captions] : [])]) {

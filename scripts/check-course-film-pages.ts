@@ -19,7 +19,10 @@ import {
   COURSE_FILM_PLAYER,
   courseFilmBase,
   courseFilmPages,
+  filmSources,
 } from './course-film-pages.ts';
+import { checkPackagedFilm } from './course-film-hls.ts';
+import { HLS_LIBRARY } from './film-source.ts';
 import { defaultCourseVoice, parsePilotFilm, type PilotFilm } from './pilot-video-manifest.ts';
 import { verifyVideoAsset } from './video-manifest.ts';
 
@@ -64,11 +67,26 @@ export async function checkSiteSize(
   return bytes;
 }
 
-async function checkBuiltAssets(media: string, film: CourseFilm): Promise<void> {
+async function checkBuiltFilm(media: string, root: string, film: CourseFilm): Promise<void> {
+  const sources = filmSources(root, film);
   for (const voice of COURSE_FILM_VOICES) {
     const entry = film.editions[voice].video;
-    verifyVideoAsset(await readFile(resolve(media, filmVideo(film, voice))), entry);
+    const path = film.delivery ? sources[voice] : resolve(media, filmVideo(film, voice));
+    verifyVideoAsset(await readFile(path), entry);
   }
+  if (!film.delivery) return;
+  await checkPackagedFilm(film, sources, media);
+  assert.ok((await stat(resolve(media, HLS_LIBRARY))).isFile());
+  const merged = await readdir(resolve(media, 'course-films', film.name));
+  for (const voice of COURSE_FILM_VOICES)
+    assert.ok(
+      !merged.some((name) => name.endsWith(film.editions[voice].video.file)),
+      `${film.name}: the merged MP4 is still in the site`,
+    );
+}
+
+async function checkBuiltAssets(media: string, root: string, film: CourseFilm): Promise<void> {
+  await checkBuiltFilm(media, root, film);
   for (const asset of filmSupportingAssets(film))
     verifyVideoAsset(await readFile(resolve(media, filmAsset(film, asset))), asset);
 }
@@ -178,12 +196,13 @@ async function checkPlayerPages(output: string, media: string, films: readonly C
 export async function checkCourseFilmPages(
   output: string,
   films: readonly CourseFilm[],
+  root = process.cwd(),
 ): Promise<void> {
   const media = resolve(output, COURSE_FILM_MEDIA);
   assert.ok((await stat(resolve(media, COURSE_FILM_PLAYER))).isFile());
-  for (const film of films) await checkBuiltAssets(media, film);
+  for (const film of films) await checkBuiltAssets(media, root, film);
   await checkPlayerPages(output, media, films);
   process.stdout.write(
-    `Course film editions verified: ${films.length * 2} MP4 with full SHA-256, posters, tracks and player routes.\n`,
+    `Course film editions verified: ${films.length * 2} MP4 with full SHA-256 (${films.filter((film) => film.delivery).length} film(s) as one picture and two voices), posters, tracks and player routes.\n`,
   );
 }

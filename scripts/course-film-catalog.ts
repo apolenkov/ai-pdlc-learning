@@ -22,15 +22,34 @@ export type CourseFilm = {
   editions: Record<Voice, Edition>;
   chapters?: Record<'en' | 'he', Pin>;
   guide?: VideoSpec;
+  /** One picture and two voices as HLS instead of two MP4 files with the same picture. */
+  delivery?: 'hls';
 };
 export type CourseFilmLocale = CaptionLanguage;
 
 export const filmAsset = (film: CourseFilm, pin: Pin): string =>
   `course-films/${film.name}/${pin.file}`;
+const short = (film: CourseFilm, voice: Voice): string =>
+  film.editions[voice].video.sha256.slice(0, 12);
+export const filmHlsNames = (film: CourseFilm) => ({
+  picture: `${short(film, 'ru')}-picture`,
+  preview: `${short(film, 'ru')}-preview`,
+  voices: { ru: `${short(film, 'ru')}-voice-ru`, en: `${short(film, 'en')}-voice-en` },
+});
+/** What the player of one voice opens: the MP4 of the pair or the HLS playlist of that voice. */
 export const filmVideo = (film: CourseFilm, voice: Voice): string => {
-  const { file, sha256 } = film.editions[voice].video;
-  return `course-films/${film.name}/${sha256.slice(0, 12)}-${file}`;
+  const { file } = film.editions[voice].video;
+  const name = film.delivery === 'hls' ? file.replace(/\.mp4$/u, '.m3u8') : file;
+  return `course-films/${film.name}/${short(film, voice)}-${name}`;
 };
+/**
+ * The silent preview on the course map. A split film gets a short plain MP4 from its middle: the fragmented
+ * picture file states no total length, so Firefox misreads it and Chrome walks it fragment by fragment.
+ */
+export const filmPreview = (film: CourseFilm, voice: Voice): string =>
+  film.delivery === 'hls'
+    ? `course-films/${film.name}/${filmHlsNames(film).preview}.mp4`
+    : filmVideo(film, voice);
 export const filmChaptersId = (spec: VideoSpec): string =>
   `guide-video-chapters${spec.extra ? `-${spec.extra.id}` : ''}`;
 
@@ -83,6 +102,9 @@ async function readFilm(root: string, manifest: string, guide?: VideoSpec): Prom
   );
   const chapters = data.chapters === undefined ? undefined : record(data.chapters);
   assert.ok(guide || !chapters, 'Landing chapters use the existing chapter tracks');
+  const { delivery } = data;
+  assert.ok(delivery === undefined || delivery === 'hls', `${name}: unknown delivery`);
+  assert.ok(guide || !delivery, 'The landing player opens an MP4 pair only');
   return {
     name,
     selector: data.selector,
@@ -90,6 +112,7 @@ async function readFilm(root: string, manifest: string, guide?: VideoSpec): Prom
     poster: pin(data.poster, 'poster.jpg'),
     editions: { en: edition(editions.en, name, 'en'), ru: edition(editions.ru, name, 'ru') },
     ...(guide && { guide }),
+    ...(delivery && { delivery }),
     ...(chapters && {
       chapters: {
         en: pin(chapters.en, 'chapters.en.json'),

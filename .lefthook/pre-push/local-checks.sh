@@ -27,7 +27,7 @@ npm run build:site
 # come from the private fingerprint file. This build has no films, so every tracked text file is checked for names too.
 node --experimental-strip-types scripts/check-published-site.ts "${PAGES_OUTPUT_DIR:-dist/site}" .
 gitleaks dir --no-banner --redact "${PAGES_OUTPUT_DIR:-dist}"
-# Exactly the pushed commits: from the remote sha; on a new branch, the commits the destination
+# Exactly the pushed commits: from the remote sha, without what <remote>/main already has; on a new branch, the commits the destination
 # server (git ls-remote, asked only then) does not have; on an empty server or without arguments,
 # the whole history.
 printf '%s\n' "$hook_input" | node --experimental-strip-types scripts/pre-push-commitlint.ts "$1" "$2"

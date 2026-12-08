@@ -4,6 +4,7 @@ import {
   type PilotFilm,
   type Voice,
 } from './pilot-video-manifest.ts';
+import { filmSource, setFilmSource } from './film-source.ts';
 
 type Transaction = {
   time: number;
@@ -79,11 +80,8 @@ function localizedCaptionTracks(video: HTMLVideoElement, language: keyof typeof 
   return captions;
 }
 
-const configuredSource = (video: HTMLVideoElement): string | undefined =>
-  video.src || video.querySelector('source')?.src;
-
 function configuredVoice(video: HTMLVideoElement, options: PilotFilm, language: string): Voice {
-  const source = configuredSource(video);
+  const source = filmSource(video);
   for (const voice of ['en', 'ru'] as const) {
     const edition = options.editions[voice];
     if (edition && source === new URL(edition.video, document.baseURI).href) return voice;
@@ -108,7 +106,7 @@ function mount(video: HTMLVideoElement, options: PilotFilm): void {
     }
     video.poster = options.poster;
     const source = new URL(edition.video, document.baseURI).href;
-    if (configuredSource(video) !== source) video.src = source;
+    if (filmSource(video) !== source) void setFilmSource(video, source).catch(() => {});
   }
 
   const english = options.editions.en;
@@ -129,7 +127,7 @@ function mount(video: HTMLVideoElement, options: PilotFilm): void {
   video.addEventListener('loadedmetadata', () => {
     if (
       !transaction ||
-      video.currentSrc !== new URL(editions[transaction.language].video, location.href).href
+      filmSource(video) !== new URL(editions[transaction.language].video, location.href).href
     )
       return;
     const { time, paused, rate, caption, language } = transaction;
@@ -147,7 +145,7 @@ function mount(video: HTMLVideoElement, options: PilotFilm): void {
     'error',
     (event) => {
       if (!transaction || transaction.fallback) return;
-      if (video.currentSrc !== new URL(editions[transaction.language].video, location.href).href)
+      if (filmSource(video) !== new URL(editions[transaction.language].video, location.href).href)
         return;
       event.stopImmediatePropagation();
       transaction = { ...transaction, language: current, fallback: true };
@@ -175,7 +173,10 @@ function mount(video: HTMLVideoElement, options: PilotFilm): void {
   });
 
   const initial = editions[initialVoice];
-  if (configuredSource(video) !== new URL(initial.video, document.baseURI).href) {
+  // The lesson player leaves a playlist to this script, so its first source is not a switch.
+  const source = filmSource(video);
+  const untouched = !source && initial.video.endsWith('.m3u8');
+  if (!untouched && source !== new URL(initial.video, document.baseURI).href) {
     transaction = {
       time: 0,
       rate: video.playbackRate,

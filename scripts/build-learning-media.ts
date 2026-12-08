@@ -5,6 +5,7 @@ import { addCourseFilmEditions } from './course-film-pages.ts';
 import { addGuideVideos, pagesWithVideo } from './guide-video.ts';
 import { addHebrewMedia } from './i18n/hebrew/videos.ts';
 import { addLandingVideo, LANDING_VIDEO } from './landing-video.ts';
+import { dropReplacedFilms } from './replaced-films.ts';
 import { courseNavigationRow } from './site-navigation-contract.ts';
 
 export async function buildLearningMedia(outputDir: string, root: string): Promise<void> {
@@ -23,7 +24,10 @@ export async function buildLearningMedia(outputDir: string, root: string): Promi
       process.stdout.write(`Landing video ${locale}: ${added ? 'added' : 'block hidden'}\n`);
     }
     await addHebrewMedia(outputDir, root);
-    if (pagesWithVideo()) await addCourseFilmEditions(outputDir, root);
+    if (pagesWithVideo()) {
+      await addCourseFilmEditions(outputDir, root);
+      await dropReplacedFilms(outputDir, root);
+    }
   } else {
     const embedded = await addGuideVideos(outputDir, undefined, root, SOURCE_LOCALE);
     process.stdout.write(`Lesson videos ru: ${embedded.size} added\n`);

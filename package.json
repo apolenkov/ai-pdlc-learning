@@ -37,6 +37,7 @@
     "format:check": "prettier --check \"{scripts,standards/sdlc-analysis-standard/checks}/**/*.{ts,js,mjs,cjs}\" video/_shared/tools/voice-only.ts video/_shared/tools/voice-only-plan.ts video/_shared/tools/voice-only-p6.ts \"docs/pages/sdlc-development/**/*.ts\" \"*.config.ts\""
   },
   "dependencies": {
+    "hls.js": "1.7.4",
     "marked": "^18.1.1",
     "motion": "14.5.0",
     "yaml": "^2.9.1"

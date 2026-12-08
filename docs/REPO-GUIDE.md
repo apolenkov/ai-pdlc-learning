@@ -23,11 +23,15 @@
   и в `guideOrder` теста `scripts/stylesheet-part-order.test.ts`.
 - Общая навигация задаётся в `scripts/site-navigation-contract.ts`. После изменения запустите
   `node --experimental-strip-types scripts/update-site-navigation.ts`.
+- Прежние MP4 уроков и главной сборка скачивает и сверяет, но на сайт не кладёт: плееры открывают ролики курса
+  (`scripts/replaced-films.ts`).
 - Маршруты сайта перечислены в `scripts/pages-route-manifest.ts`, ресурсы гайдов — в `scripts/guide-content.ts`.
   Новая страница или файл, которых нет в этих списках, не попадут в сайт: сборка и тесты это проверяют.
 
 - Ролики: исходники в `video/block-*`; озвучка и mp4 вне Git, в GitHub Release `media-v1` (sha256 — в `sources-manifest.json` и `video-manifest.json`). Озвучку на место кладет `npm run video:fetch-sources`. Не коммитьте mp4, озвучку и рендеры;
   правила производства — `skills/course-video/SKILL.md`.
+- Ролик с полем `"delivery": "hls"` в `course-film.json` сборка отдаёт как одну картинку и две звуковые дорожки,
+  нарезанные из той же пары MP4 без перекодирования (`scripts/course-film-hls.ts`, нужен `ffmpeg`).
 
 ## Рабочие копии и навыки OpenSpec
 

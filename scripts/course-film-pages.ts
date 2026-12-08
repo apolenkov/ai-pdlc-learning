@@ -1,15 +1,19 @@
 import assert from 'node:assert/strict';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 
 import { CAPTION_LANGUAGES } from './caption-delivery.ts';
 import { courseFilmChapters } from './course-film-chapters.ts';
+import { packageFilm } from './course-film-hls.ts';
+import { HLS_LIBRARY } from './film-source.ts';
 import {
   COURSE_FILM_MEDIA,
   COURSE_FILM_VOICES,
   filmAsset,
   filmChaptersId,
+  filmPreview,
   filmSupportingAssets,
   filmVideo,
   readCourseFilms,
@@ -107,14 +111,27 @@ export function courseFilmPages(films: readonly CourseFilm[]): Map<string, Cours
   return pages;
 }
 
+export const filmSources = (root: string, film: CourseFilm): Record<Voice, string> => ({
+  en: resolve(root, GUIDE_VIDEO_DIR, film.editions.en.video.file),
+  ru: resolve(root, GUIDE_VIDEO_DIR, film.editions.ru.video.file),
+});
+
+/** hls.js for browsers without their own HLS player, with its licence beside it. */
+async function copyHlsLibrary(media: string): Promise<void> {
+  const library = dirname(fileURLToPath(import.meta.resolve('hls.js/package.json')));
+  await copyFile(resolve(library, 'dist/hls.min.mjs'), resolve(media, HLS_LIBRARY));
+  await copyFile(resolve(library, 'LICENSE'), resolve(media, `${HLS_LIBRARY}.LICENSE.txt`));
+}
+
 async function copyCourseFilm(media: string, root: string, film: CourseFilm): Promise<void> {
   await mkdir(resolve(media, 'course-films', film.name), { recursive: true });
   for (const voice of COURSE_FILM_VOICES) {
     const asset = film.editions[voice].video;
     const bytes = await readFile(resolve(root, GUIDE_VIDEO_DIR, asset.file));
     verifyVideoAsset(bytes, asset);
-    await writeFile(resolve(media, filmVideo(film, voice)), bytes);
+    if (!film.delivery) await writeFile(resolve(media, filmVideo(film, voice)), bytes);
   }
+  if (film.delivery) await packageFilm(film, filmSources(root, film), media);
   for (const asset of filmSupportingAssets(film)) {
     const bytes = await readFile(resolve(film.source, asset.file));
     verifyVideoAsset(bytes, asset);
@@ -126,6 +143,7 @@ export async function addCourseFilmEditions(output: string, root: string): Promi
   const films = await readCourseFilms(root);
   const media = resolve(output, COURSE_FILM_MEDIA);
   for (const film of films) await copyCourseFilm(media, root, film);
+  if (films.some((film) => film.delivery)) await copyHlsLibrary(media);
   await build({
     entryPoints: [resolve(import.meta.dirname, 'pilot-video-client.ts')],
     bundle: true,
@@ -151,7 +169,7 @@ export async function addCourseFilmEditions(output: string, root: string): Promi
         /<li data-film="([^"]+)" data-src="[^"]+"[^>]*>/gu,
         (tag, key: string) => {
           const film = mapPreviews.get(key);
-          return film ? setAttribute(tag, 'data-src', base + filmVideo(film, voice)) : tag;
+          return film ? setAttribute(tag, 'data-src', base + filmPreview(film, voice)) : tag;
         },
       );
     }
