@@ -3,7 +3,7 @@
 //   node video/voice-landing.mjs [--only=landing-overview,landing-enabling] [--synthesize] [--overwrite-scenes] [--force] [--dry]
 // Порядок: разбор аргументов → --dry/--help/--selftest → assertSourcesRestored → проверка флагов
 // по всем выбранным роликам → preflight прокси (только при синтезе) → voice → vo-normalize →
-// build-vo → sync-dur → build-index.
+// build-vo → sync-dur → make-chapters → build-index.
 // Платный синтез недостающих блоков — только по --synthesize; перезапись отличающейся сцены —
 // только по --overwrite-scenes (или --force, он переозвучивает всё). Иначе запуск отказывает до первой записи.
 // Голос обзора переиспользуется в «было → стало» без повторного синтеза: карта `reuse`
@@ -40,7 +40,7 @@ const FILMS = [
   // Ролик публичной главной (TASK-923 · 944): заголовок → полоса PDLC → 01 → 02 → «Справка», 5 сцен; голос без ускорения, lead — светлая заставка.
   { name: "landing-route", blocks: 5, sharedFrom: null, lead: { 1: 2.0 } },
 ];
-const STEPS = ["voice", "vo-normalize", "build-vo", "sync-dur", "build-captions", "build-titles", "build-index"];
+const STEPS = ["voice", "vo-normalize", "build-vo", "sync-dur", "build-captions", "build-titles", "make-chapters", "build-index"];
 const MODELS_URL = "https://api.elevenlabs.io/v1/models";
 const TAIL = 1.5;
 const FINAL_TAIL = 2.5;
@@ -238,7 +238,7 @@ const runFilm = (name, cfg, force) => {
   if (generated.length) console.log(`  синтезировано/скопировано блоков: ${generated.join(",")}`);
   buildVo(name, cfg);
   syncDur(name);
-  for (const step of ["build-captions", "build-titles", "build-index"]) runStep(name, step);
+  for (const step of ["build-captions", "build-titles", "make-chapters", "build-index"]) runStep(name, step);
   const scenes = JSON.parse(readFileSync(scenesPath(name), "utf8"));
   const speech = scenes.reduce((a, s) => a + (s.audioDuration ?? 0), 0);
   const chars = ids.reduce((a, id) => a + blocks[id].length, 0);

@@ -85,6 +85,28 @@ await test('«не определено» without a reason is a violation', asyn
   assert.ok(lintIntent(markdown, 'stage1').some(ruleOf('undefined-without-reason')));
 });
 
+await test('a following field label is not a reason for «не определено»', async () => {
+  const markdown = (await read(weakCompleteIntent)).replace(
+    'До: не определено — замеров нет',
+    'До: не определено. Цель: 25 обращений',
+  );
+  assert.ok(lintIntent(markdown, 'stage1').some(ruleOf('undefined-without-reason')));
+});
+
+await test('U+2028 and U+2029 terminate an empty Source field', async () => {
+  const text = await read(strongIntent);
+  for (const separator of ['\u2028', '\u2029']) {
+    const markdown = text.replace(/^Источник:.*$/mu, `Источник:${separator}Строка после поля`);
+    assert.ok(
+      lintIntent(markdown, 'stage1').some(
+        (violation) =>
+          ruleOf('header-field')(violation) && violation.message.includes('«Источник»'),
+      ),
+      `separator U+${separator.codePointAt(0)?.toString(16).toUpperCase()}`,
+    );
+  }
+});
+
 await test('intent-lint CLI exits 1 on violations and 0 on a clean file', () => {
   const run = (file: string): number =>
     spawnSync(

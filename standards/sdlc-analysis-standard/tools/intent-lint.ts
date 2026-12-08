@@ -219,8 +219,27 @@ const fieldPrefix = (field: string): string => {
   return `${boundary}${escapeRegExp(field)}[\\p{Zs}\\t]*:`;
 };
 
-const fieldValue = (text: string, field: string): string | undefined =>
-  new RegExp(`${fieldPrefix(field)}[\\p{Zs}\\t]*([^\\r\\n]*)`, 'mu').exec(text)?.[1]?.trim();
+const fieldValue = (
+  text: string,
+  field: string,
+  stopFields: readonly string[] = [],
+): string | undefined => {
+  const stops = stopFields.filter((stop) => stop !== field);
+  const boundary = `[\\r\\n\\u2028\\u2029]`;
+  const followingField = stops.length
+    ? `[.!?][\\p{Zs}\\t]+(?:(?:>[\\p{Zs}\\t]*)|(?:[-+*][\\p{Zs}\\t]+))*(?:${stops
+        .map(escapeRegExp)
+        .join('|')})[\\p{Zs}\\t]*:`
+    : '';
+  const stop = stops.length
+    ? `(?=${followingField}|${boundary}|$)`
+    : `(?=${boundary}|$)`;
+  const value = new RegExp(
+    `${fieldPrefix(field)}[\\p{Zs}\\t]*([^\\r\\n\\u2028\\u2029]*?)${stop}`,
+    'mu',
+  ).exec(text)?.[1];
+  return value?.trim();
+};
 
 const splitRow = (line: string): string[] => {
   const cells = line
@@ -306,7 +325,7 @@ const lintMeasurements = (
   violations: IntentViolation[],
 ): void => {
   for (const field of rules.measurementFields) {
-    const value = fieldValue(body, field);
+    const value = fieldValue(body, field, rules.measurementFields);
     if (value === undefined || value === '') {
       violations.push({
         rule: 'measurement-field',
