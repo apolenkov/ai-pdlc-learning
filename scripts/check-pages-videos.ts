@@ -12,7 +12,13 @@ import {
 import { CAPTION_LANGUAGES, readCaptionPins, type CaptionLanguage } from './caption-delivery.ts';
 import { LANDING_VIDEO, readLandingVideoManifest } from './landing-video.ts';
 import { defaultCourseVoice } from './pilot-video-manifest.ts';
-import { filmAsset, filmVideo, readCourseFilms, type CourseFilm } from './course-film-catalog.ts';
+import {
+  filmAsset,
+  filmPreview,
+  filmVideo,
+  readCourseFilms,
+  type CourseFilm,
+} from './course-film-catalog.ts';
 import {
   checkCourseFilmPages,
   checkGuideFilmConfig,
@@ -154,7 +160,9 @@ const checkGuide = async (
     html.includes('../../media/guides/assets/video/guide-video.js'),
     `${page} does not load the shared player`,
   );
-  await checkGuideMapLinks(spec, locale, { file: publishedFile });
+  await checkGuideMapLinks(spec, locale, {
+    file: filmPreview(film, defaultCourseVoice(locale)),
+  });
 };
 
 for (const spec of GUIDE_VIDEOS) {
