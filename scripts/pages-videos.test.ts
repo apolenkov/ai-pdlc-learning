@@ -7,7 +7,13 @@ import { basename, dirname, resolve } from 'node:path';
 import { test } from 'node:test';
 import { parse } from 'yaml';
 
-import { GUIDE_VIDEOS, localizedTrackPaths, mapKey, readVideoManifest } from './guide-video.ts';
+import {
+  GUIDE_VIDEO_DIR,
+  GUIDE_VIDEOS,
+  localizedTrackPaths,
+  mapKey,
+  readVideoManifest,
+} from './guide-video.ts';
 import type { VideoSpec } from './guide-video-spec.ts';
 import { LANDING_VIDEO } from './landing-video.ts';
 import { findTranslation } from './i18n/core.ts';
@@ -15,7 +21,6 @@ import { hebrewDictionary } from './i18n/hebrew/catalogs.ts';
 import {
   addCourseFilmFixture,
   checkRussianDefaultMismatch,
-  checkSharedFixtureFiles,
   localizedLandingFixture,
 } from './course-film-pages-test-support.ts';
 import { filmChaptersId } from './course-film-catalog.ts';
@@ -199,8 +204,7 @@ const createGuideFixture = async (
     const fixtureManifest = await readVideoManifest(root, spec);
     for (const { asset, bytes } of mediaFiles) {
       const name = stringValue(asset.file);
-      const output = resolve(guideMedia, name);
-      await writeFile(output, bytes);
+      await cacheVideo(root, name, bytes);
       guideBytes.set(name, bytes);
     }
 
@@ -269,6 +273,25 @@ const createGuideFixture = async (
   return guideBytes;
 };
 
+/** The downloaded copy of a first render, where the build and the checker read it. */
+const cacheVideo = async (root: string, name: string, bytes: Buffer): Promise<void> => {
+  await mkdir(resolve(root, GUIDE_VIDEO_DIR), { recursive: true });
+  await writeFile(resolve(root, GUIDE_VIDEO_DIR, name), bytes);
+};
+
+/** A first render copied into the site is refused. */
+const checkPublishedFirstRender = async (
+  output: string,
+  bytes: Buffer,
+  run: () => { status: number | null; stderr: string },
+): Promise<void> => {
+  await writeFile(output, bytes);
+  const shipped = run();
+  assert.notEqual(shipped.status, 0);
+  assert.match(shipped.stderr, /a film replaced by a course film must not be published/u);
+  await rm(output);
+};
+
 const createLandingFixture = async (sourceRoot: string, root: string): Promise<string[]> => {
   const siteRoot = resolve(root, 'dist/site');
   const landingMedia = resolve(siteRoot, 'media/landing-route');
@@ -291,8 +314,8 @@ const createLandingFixture = async (sourceRoot: string, root: string): Promise<s
     url: 'https://example.test/landing-en.mp4',
   };
   await writeJson(resolve(root, LANDING_VIDEO.manifest), landingManifest);
-  await writeFile(resolve(landingMedia, 'landing-ru.mp4'), landingBytes);
-  await writeFile(resolve(landingMedia, 'landing-en.mp4'), landingEnglishBytes);
+  await cacheVideo(root, 'landing-ru.mp4', landingBytes);
+  await cacheVideo(root, 'landing-en.mp4', landingEnglishBytes);
 
   const sourceLandingDir = dirname(landingManifestPath);
   const russianTracks = recordField(landingManifest, 'tracks');
@@ -389,7 +412,6 @@ await test('Pages verifies localized tracks against manifests in one shared medi
   assert.notEqual(badNewVideo.status, 0);
   assert.match(badNewVideo.stderr, /block-0\.ru\.mp4: SHA256 differs/u);
   await writeFile(newVideo, validNewVideo);
-  await checkSharedFixtureFiles(siteRoot, guideBytes.keys());
   await checkRussianDefaultMismatch(siteRoot, run);
 
   const first = GUIDE_VIDEOS[0]!;
@@ -407,7 +429,8 @@ await test('Pages verifies localized tracks against manifests in one shared medi
   assert.match(missingVariantCaptions.stderr, /must have a verified captions pin/u);
   await writeFile(firstManifestPath, firstManifestBytes);
   const firstFile = 'guide-0.mp4';
-  const firstOutput = resolve(guideMedia, firstFile);
+  await checkPublishedFirstRender(resolve(guideMedia, firstFile), guideBytes.get(firstFile)!, run);
+  const firstOutput = resolve(root, GUIDE_VIDEO_DIR, firstFile);
   const missing = await rm(firstOutput).then(() => run());
   assert.notEqual(missing.status, 0);
   assert.match(missing.stderr, /guide-0\.mp4/u);

@@ -79,18 +79,6 @@ export function localizedLandingFixture(
   return `<html><body><figure class="hero-media"><video><source src="${base}${video}">${tracks}${chapter}</video></figure></body></html>`;
 }
 
-export async function checkSharedFixtureFiles(
-  site: string,
-  names: Iterable<string>,
-): Promise<void> {
-  for (const name of names) {
-    assert.ok(await readFile(resolve(site, COURSE_FILM_MEDIA, name)));
-    await assert.rejects(readFile(resolve(site, 'en', COURSE_FILM_MEDIA, name)), {
-      code: 'ENOENT',
-    });
-  }
-}
-
 export async function checkRussianDefaultMismatch(
   site: string,
   run: () => { status: number | null; stderr: string },
