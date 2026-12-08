@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import test from 'node:test';
 
 import {
@@ -224,4 +226,50 @@ await test('voice-landing checks restored sources first, --synthesize does not s
   const before = await snapshot(ws.video);
   const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route', '--synthesize']);
   await assertRefusedWithoutWrites(ws, result, before, 'video:fetch-sources');
+});
+
+await test('voice-landing regenerates chapters from updated scene durations', async () => {
+  const ws = await workspace();
+  await writeLandingFilm(ws, 'landing-team-long', [
+    { id: '1', text: 'Первый блок.' },
+    { id: '2', text: 'Второй блок.' },
+  ]);
+  const film = join(ws.video, 'landing-team-long/film');
+  await mkdir(join(film, 'compositions'), { recursive: true });
+  await mkdir(join(film, 'tools'), { recursive: true });
+  const scene = (n: string): string =>
+    `<div data-composition-id="scene-${n}" data-duration="1"></div>\n` +
+    `<script>const S = Kit.scene("${n}"), DUR = 1;</script>\n`;
+  await Promise.all([
+    writeFile(join(film, 'compositions/scene-01.html'), scene('01')),
+    writeFile(join(film, 'compositions/scene-02.html'), scene('02')),
+    cp(
+      join(import.meta.dirname, '../video/landing-team-long/film/tools/make-chapters.mjs'),
+      join(film, 'tools/make-chapters.mjs'),
+    ),
+  ]);
+  await writeFile(
+    join(ws.video, 'landing-team-long/landing-team-long.chapters.json'),
+    JSON.stringify([
+      { n: 1, start: 0 },
+      { n: 2, start: 1 },
+    ]),
+  );
+  await writeFile(join(ws.bin, 'ffprobe'), "#!/bin/sh\nprintf '2.5\\n'\n", { mode: 0o755 });
+
+  const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-team-long']);
+  assert.equal(result.status, 0, outputOf(result));
+  const chapters: unknown = JSON.parse(
+    await readFile(join(ws.video, 'landing-team-long/landing-team-long.chapters.json'), 'utf8'),
+  );
+  const scenes: unknown = JSON.parse(await readFile(join(film, 'scenes.json'), 'utf8'));
+  assert.ok(Array.isArray(chapters));
+  assert.ok(Array.isArray(scenes));
+  const chapterTwo: unknown = chapters[1];
+  const firstScene: unknown = scenes[0];
+  assert.ok(chapterTwo !== null && typeof chapterTwo === 'object' && 'start' in chapterTwo);
+  assert.ok(firstScene !== null && typeof firstScene === 'object' && 'duration' in firstScene);
+  assert.equal(typeof chapterTwo.start, 'number');
+  assert.equal(typeof firstScene.duration, 'number');
+  assert.equal(chapterTwo.start, firstScene.duration);
 });
