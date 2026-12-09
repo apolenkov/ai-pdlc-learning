@@ -207,8 +207,17 @@ const findSection = (sections: Section[], name: string): Section | undefined =>
       section.title.startsWith(`${name}[`),
   );
 
-const fieldPrefix = (field: string): string =>
-  `(?:^|[.!?][\\p{Zs}\\t]+)[\\p{Zs}\\t]*(?:(?:>[\\p{Zs}\\t]*)|(?:[-+*][\\p{Zs}\\t]+))*${escapeRegExp(field)}[\\p{Zs}\\t]*:`;
+// A field starts a line or follows a sentence end (optionally through a closing quote
+// and list markers). A bare closing quote and an abbreviation period such as "англ."
+// are not sentence boundaries.
+const listMarker = String.raw`(?:(?:>[\p{Zs}\t]*)|(?:[-+*][\p{Zs}\t]+)|(?:\d+[.)][\p{Zs}\t]+))`;
+const lineBoundary = String.raw`^\uFEFF?[\p{Zs}\t]*(?:${listMarker})*`;
+const sentenceBoundary = String.raw`(?<!англ)(?<!Англ)[.!?][»”’"']?[\p{Zs}\t]+(?:${listMarker})*`;
+
+const fieldPrefix = (field: string): string => {
+  const boundary = `(?:${lineBoundary}|${sentenceBoundary})`;
+  return `${boundary}${escapeRegExp(field)}[\\p{Zs}\\t]*:`;
+};
 
 const fieldValue = (
   text: string,
