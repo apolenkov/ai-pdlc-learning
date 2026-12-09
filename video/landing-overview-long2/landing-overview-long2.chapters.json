@@ -37,26 +37,26 @@
     "start": 70.353,
     "titleStart": 70.353,
     "speechStart": 70.353,
-    "end": 84.8
+    "end": 84.7
   },
   {
     "n": 5,
     "title": "Анализ и наблюдение на примере",
     "step": null,
     "chapter": "Анализ и наблюдение на примере",
-    "start": 84.8,
-    "titleStart": 84.8,
-    "speechStart": 84.8,
-    "end": 108.2
+    "start": 84.7,
+    "titleStart": 84.7,
+    "speechStart": 84.7,
+    "end": 108.1
   },
   {
     "n": 6,
     "title": "Почему репозиторий",
     "step": null,
     "chapter": "Почему репозиторий",
-    "start": 108.2,
-    "titleStart": 108.2,
-    "speechStart": 108.2,
+    "start": 108.1,
+    "titleStart": 108.1,
+    "speechStart": 108.1,
     "end": 135.8
   },
   {
@@ -97,26 +97,26 @@
     "start": 194.8,
     "titleStart": 194.8,
     "speechStart": 194.8,
-    "end": 216.3
+    "end": 216.7
   },
   {
     "n": 11,
     "title": "Команда развития",
     "step": null,
     "chapter": "Команда развития",
-    "start": 216.3,
-    "titleStart": 216.3,
-    "speechStart": 216.3,
-    "end": 243.4
+    "start": 216.7,
+    "titleStart": 216.7,
+    "speechStart": 216.7,
+    "end": 243.8
   },
   {
     "n": 12,
     "title": "Справка: куда идти по роли",
     "step": null,
     "chapter": "Справка: куда идти по роли",
-    "start": 243.4,
-    "titleStart": 243.4,
-    "speechStart": 243.4,
-    "end": 287
+    "start": 243.8,
+    "titleStart": 243.8,
+    "speechStart": 243.8,
+    "end": 287.4
   }
 ]

@@ -228,8 +228,101 @@ await test('voice-landing checks restored sources first, --synthesize does not s
   await assertRefusedWithoutWrites(ws, result, before, 'video:fetch-sources');
 });
 
-await test('voice-landing regenerates chapters from updated scene durations', async () => {
-  const ws = await workspace();
+type LandingWorkspace = Awaited<ReturnType<typeof workspace>>;
+
+const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+const isUnknownArray = (value: unknown): value is readonly unknown[] => Array.isArray(value);
+
+const asArray = (value: unknown): readonly unknown[] => {
+  if (!isUnknownArray(value)) {
+    assert.fail('expected a JSON array');
+  }
+  return value;
+};
+
+const numberField = (value: unknown, key: string): number => {
+  if (!isRecord(value)) {
+    assert.fail(`expected an object with ${key}`);
+  }
+  const field = value[key];
+  if (typeof field !== 'number') {
+    assert.fail(`expected ${key} to be a number`);
+  }
+  return field;
+};
+
+const readJson = async (path: string): Promise<unknown> => {
+  const value: unknown = JSON.parse(await readFile(path, 'utf8'));
+  return value;
+};
+
+const readJsonArray = async (path: string): Promise<readonly unknown[]> =>
+  asArray(await readJson(path));
+
+const sceneHtml = (n: string): string =>
+  `<div data-composition-id="scene-${n}" data-duration="1"></div>\n` +
+  `<script>const S = Kit.scene("${n}"), DUR = 1;</script>\n`;
+
+const writeSceneFiles = async (film: string): Promise<void> => {
+  await Promise.all([
+    writeFile(join(film, 'compositions/scene-01.html'), sceneHtml('01')),
+    writeFile(join(film, 'compositions/scene-02.html'), sceneHtml('02')),
+  ]);
+};
+
+const copyTool = async (film: string, name: string): Promise<void> => {
+  const source = join(import.meta.dirname, '../video/landing-team-long/film/tools', name);
+  await cp(source, join(film, 'tools', name));
+};
+
+const installFilmTools = async (film: string): Promise<void> => {
+  await Promise.all([copyTool(film, 'make-chapters.mjs'), copyTool(film, 'make-vtt.mjs')]);
+};
+
+const isErrnoException = (error: unknown): error is NodeJS.ErrnoException =>
+  error instanceof Error && 'code' in error;
+
+const copyIfPresent = async (source: string, target: string): Promise<void> => {
+  try {
+    await cp(source, target);
+  } catch (error: unknown) {
+    if (isErrnoException(error) && error.code === 'ENOENT') {
+      return;
+    }
+    throw error instanceof Error ? error : new Error(String(error));
+  }
+};
+
+const installTerms = async (film: string, video: string): Promise<void> => {
+  const sourceFilm = join(import.meta.dirname, '../video/landing-team-long/film');
+  const sourceCourse = join(import.meta.dirname, '../video/landing-team-long');
+  const sources = [
+    join(sourceFilm, 'terms.json'),
+    join(sourceFilm, 'tools/terms.json'),
+    join(sourceCourse, 'terms.json'),
+    join(import.meta.dirname, '../video/terms.json'),
+  ];
+  const targets = [
+    join(film, 'terms.json'),
+    join(film, 'tools/terms.json'),
+    join(video, 'landing-team-long/terms.json'),
+    join(video, 'terms.json'),
+  ];
+  await Promise.all(
+    sources.flatMap((source) => targets.map((target) => copyIfPresent(source, target))),
+  );
+};
+
+const staleVtt =
+  'WEBVTT\n\n' +
+  '00:00:00.000 --> 00:00:01.000\nПервый блок.\n\n' +
+  '00:00:01.000 --> 00:00:02.000\nВторой блок.\n';
+
+const prepareRegenerationFixture = async (
+  ws: LandingWorkspace,
+): Promise<{ film: string; vtt: string }> => {
   await writeLandingFilm(ws, 'landing-team-long', [
     { id: '1', text: 'Первый блок.' },
     { id: '2', text: 'Второй блок.' },
@@ -237,17 +330,9 @@ await test('voice-landing regenerates chapters from updated scene durations', as
   const film = join(ws.video, 'landing-team-long/film');
   await mkdir(join(film, 'compositions'), { recursive: true });
   await mkdir(join(film, 'tools'), { recursive: true });
-  const scene = (n: string): string =>
-    `<div data-composition-id="scene-${n}" data-duration="1"></div>\n` +
-    `<script>const S = Kit.scene("${n}"), DUR = 1;</script>\n`;
-  await Promise.all([
-    writeFile(join(film, 'compositions/scene-01.html'), scene('01')),
-    writeFile(join(film, 'compositions/scene-02.html'), scene('02')),
-    cp(
-      join(import.meta.dirname, '../video/landing-team-long/film/tools/make-chapters.mjs'),
-      join(film, 'tools/make-chapters.mjs'),
-    ),
-  ]);
+  await Promise.all([writeSceneFiles(film), installFilmTools(film), installTerms(film, ws.video)]);
+  const vtt = join(ws.video, 'landing-team-long/landing-team-long.vtt');
+  await writeFile(vtt, staleVtt);
   await writeFile(
     join(ws.video, 'landing-team-long/landing-team-long.chapters.json'),
     JSON.stringify([
@@ -256,20 +341,60 @@ await test('voice-landing regenerates chapters from updated scene durations', as
     ]),
   );
   await writeFile(join(ws.bin, 'ffprobe'), "#!/bin/sh\nprintf '2.5\\n'\n", { mode: 0o755 });
+  return { film, vtt };
+};
 
+const clockSeconds = (clock: string): number => {
+  const [hours = '', minutes = '', seconds = ''] = clock.split(':');
+  return Number(hours) * 3600 + Number(minutes) * 60 + Number(seconds);
+};
+
+const cueStarts = (vtt: string): number[] =>
+  [...vtt.matchAll(/^(\d{2}:\d{2}:\d{2}\.\d{3}) -->/gm)].map((match) => {
+    const timestamp = match.at(1);
+    if (timestamp === undefined) {
+      assert.fail('VTT cue is missing a start timestamp');
+    }
+    return clockSeconds(timestamp);
+  });
+
+const firstSceneDuration = async (scenesPath: string): Promise<number> => {
+  const scenes = await readJsonArray(scenesPath);
+  const scene = scenes.at(0);
+  if (scene === undefined) {
+    assert.fail('missing first scene');
+  }
+  return numberField(scene, 'duration');
+};
+
+const secondChapterStart = async (chaptersPath: string): Promise<number> => {
+  const chapters = await readJsonArray(chaptersPath);
+  const chapter = chapters.at(1);
+  if (chapter === undefined) {
+    assert.fail('missing second chapter');
+  }
+  return numberField(chapter, 'start');
+};
+
+await test('voice-landing regenerates VTT and chapters from updated scene durations', async () => {
+  const ws = await workspace();
+  const { film, vtt } = await prepareRegenerationFixture(ws);
+
+  const before = await readFile(vtt, 'utf8');
   const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-team-long']);
   assert.equal(result.status, 0, outputOf(result));
-  const chapters: unknown = JSON.parse(
-    await readFile(join(ws.video, 'landing-team-long/landing-team-long.chapters.json'), 'utf8'),
+
+  const after = await readFile(vtt, 'utf8');
+  assert.notEqual(after, before);
+
+  const secondCue = cueStarts(after).at(1);
+  if (secondCue === undefined) {
+    assert.fail('regenerated VTT has no second cue');
+  }
+  const sceneDuration = await firstSceneDuration(join(film, 'scenes.json'));
+  const chapterStart = await secondChapterStart(
+    join(ws.video, 'landing-team-long/landing-team-long.chapters.json'),
   );
-  const scenes: unknown = JSON.parse(await readFile(join(film, 'scenes.json'), 'utf8'));
-  assert.ok(Array.isArray(chapters));
-  assert.ok(Array.isArray(scenes));
-  const chapterTwo: unknown = chapters[1];
-  const firstScene: unknown = scenes[0];
-  assert.ok(chapterTwo !== null && typeof chapterTwo === 'object' && 'start' in chapterTwo);
-  assert.ok(firstScene !== null && typeof firstScene === 'object' && 'duration' in firstScene);
-  assert.equal(typeof chapterTwo.start, 'number');
-  assert.equal(typeof firstScene.duration, 'number');
-  assert.equal(chapterTwo.start, firstScene.duration);
+  assert.equal(secondCue, sceneDuration);
+  assert.equal(secondCue, chapterStart);
 });

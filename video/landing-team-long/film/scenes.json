@@ -1,7 +1,7 @@
 [
   {
     "n": 1,
-    "duration": 33.6,
+    "duration": 33.9,
     "chapter": "Зачем нужна команда",
     "title": "Зачем нужна команда",
     "audio": "assets/vo/scene-01.mp3",
@@ -9,7 +9,7 @@
   },
   {
     "n": 2,
-    "duration": 96.2,
+    "duration": 96.5,
     "chapter": "Семь этапов: кто решает",
     "title": "Семь этапов: кто решает",
     "audio": "assets/vo/scene-02.mp3",
@@ -17,7 +17,7 @@
   },
   {
     "n": 3,
-    "duration": 22.6,
+    "duration": 22.9,
     "chapter": "Где лежит метод",
     "title": "Где лежит метод",
     "audio": "assets/vo/scene-03.mp3",
@@ -25,7 +25,7 @@
   },
   {
     "n": 4,
-    "duration": 32.2,
+    "duration": 32.5,
     "chapter": "Три яруса и наставник",
     "title": "Три яруса и наставник",
     "audio": "assets/vo/scene-04.mp3",
@@ -33,7 +33,7 @@
   },
   {
     "n": 5,
-    "duration": 40,
+    "duration": 40.3,
     "chapter": "Шесть задач по кругу",
     "title": "Шесть задач по кругу",
     "audio": "assets/vo/scene-05.mp3",
@@ -41,7 +41,7 @@
   },
   {
     "n": 6,
-    "duration": 68.4,
+    "duration": 68.7,
     "chapter": "План изменений",
     "title": "План изменений",
     "audio": "assets/vo/scene-06.mp3",
@@ -49,7 +49,7 @@
   },
   {
     "n": 7,
-    "duration": 46.1,
+    "duration": 46.4,
     "chapter": "Аудит этапов",
     "title": "Аудит этапов",
     "audio": "assets/vo/scene-07.mp3",
@@ -57,7 +57,7 @@
   },
   {
     "n": 8,
-    "duration": 50.7,
+    "duration": 51,
     "chapter": "Обучение по ролям",
     "title": "Обучение по ролям",
     "audio": "assets/vo/scene-08.mp3",
@@ -65,7 +65,7 @@
   },
   {
     "n": 9,
-    "duration": 24.3,
+    "duration": 24.6,
     "chapter": "Метрики до и после",
     "title": "Метрики до и после",
     "audio": "assets/vo/scene-09.mp3",
@@ -73,7 +73,7 @@
   },
   {
     "n": 10,
-    "duration": 29.2,
+    "duration": 29.5,
     "chapter": "Путь к самостоятельности",
     "title": "Путь к самостоятельности",
     "audio": "assets/vo/scene-10.mp3",
@@ -81,7 +81,7 @@
   },
   {
     "n": 11,
-    "duration": 33.2,
+    "duration": 33.5,
     "chapter": "Один путь и правило решений",
     "title": "Один путь и правило решений",
     "audio": "assets/vo/scene-11.mp3",
@@ -89,7 +89,7 @@
   },
   {
     "n": 12,
-    "duration": 30.8,
+    "duration": 31.1,
     "chapter": "До старта договориться",
     "title": "До старта договориться",
     "audio": "assets/vo/scene-12.mp3",
@@ -97,7 +97,7 @@
   },
   {
     "n": 13,
-    "duration": 15.3,
+    "duration": 16.6,
     "chapter": "С чего начать",
     "title": "С чего начать",
     "audio": "assets/vo/scene-13.mp3",
