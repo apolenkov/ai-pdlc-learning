@@ -6,9 +6,19 @@
 // kit.js собирает build-kit.mjs, а не хранит общий файл в каждом ролике.
 // Состав ролика задан манифестом film-files.json: у роликов разные наборы инструментов и kit.
 // Словари и набор скетчей заданы манифестами terms-films.json и sketch-sets.json.
+// Что подготовка разложила сама, она помнит в .cache/video-shared.json и только это удаляет.
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, unlinkSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  statSync,
+  unlinkSync,
+  writeFileSync,
+} from "node:fs";
+import { dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -141,49 +151,67 @@ export const drift = (root = ROOT) => {
 /** Копии, которых ещё нет: их создаёт `npm run video:prepare`. */
 export const missing = (root = ROOT) => copies(root).filter(({ target }) => !existsSync(target));
 
-const filesIn = (dir) =>
-  existsSync(dir) ? readdirSync(dir).filter((name) => statSync(resolve(dir, name)).isFile()).sort() : [];
+const repoRoot = (root = ROOT) => resolve(root.video, "..");
 
-/** Что `prepare` мог положить в ролик: всё, что перечислено в манифестах и каталогах-приёмниках. */
-const managed = (film, root = ROOT) => {
-  const dir = `${root.video}/${film}/film`;
-  return [
-    ...shared(root),
-    "terms.json",
-    "assets/gsap.min.js",
-    "hyperframes.json",
-    ...(film.startsWith("block-") ? ["AGENTS.md", "CLAUDE.md"] : []),
-    ...filesIn(`${dir}/assets/sketches`).filter((name) => name.endsWith(".svg")).map((name) => `assets/sketches/${name}`),
-    ...filesIn(`${dir}/assets/fonts`).map((name) => `assets/fonts/${name}`),
-  ];
+/** Учёт файлов, которые разложила подготовка: удалять она вправе только их. */
+const ledgerPath = (root = ROOT) => resolve(repoRoot(root), ".cache", "video-shared.json");
+
+const readLedger = (root = ROOT) => {
+  // Нет или повреждён учёт — удалять нечего: чужие файлы важнее оставшейся копии.
+  try {
+    const data = JSON.parse(readFileSync(ledgerPath(root), "utf8"));
+    return Array.isArray(data.files) ? data.files.filter((path) => typeof path === "string") : [];
+  } catch {
+    return [];
+  }
 };
 
 /** Отслеживаемые Git пути: их prepare не трогает, даже если имя совпало с общим файлом. */
 const trackedFiles = (root = ROOT) => {
+  const cwd = repoRoot(root);
   try {
-    const listing = execFileSync("git", ["-C", resolve(root.video, ".."), "ls-files", "-z", "--", "video"], {
+    const listing = execFileSync("git", ["-C", cwd, "ls-files", "-z", "--", "video"], {
       encoding: "utf8",
       maxBuffer: 64 * 1024 * 1024,
-      stdio: ["ignore", "pipe", "ignore"],
+      stdio: ["ignore", "pipe", "pipe"],
     });
     return new Set(listing.split("\0").filter(Boolean));
-  } catch {
-    return new Set();
+  } catch (error) {
+    const stderr = typeof error?.stderr === "string" ? error.stderr.trim() : String(error);
+    throw new Error(
+      `git ls-files не прочитал список отслеживаемых файлов в ${cwd}: ${stderr}. ` +
+        "Без него подготовка не удаляет файлы роликов; запустите команду из Git-клона.",
+      { cause: error },
+    );
   }
+};
+
+/** Записать учёт: подготовленные, существующие и не отслеживаемые Git копии. */
+const writeLedger = (root, all) => {
+  const repo = repoRoot(root);
+  const tracked = trackedFiles(root);
+  const files = all
+    .map(({ target }) => relative(repo, target).split(sep).join("/"))
+    .filter((path) => existsSync(resolve(repo, path)) && !tracked.has(path))
+    .sort();
+  const file = ledgerPath(root);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, `${JSON.stringify({ files }, null, 2)}\n`);
 };
 
 /** Копии, выпавшие из манифеста: их `prepare` удаляет, а `--check` называет расхождением. */
 export const stale = (root = ROOT) => {
   const expected = new Set(copies(root).map(({ target }) => target));
   const tracked = trackedFiles(root);
+  const repo = repoRoot(root);
   const out = [];
-  for (const film of films(root)) {
-    for (const rel of new Set(managed(film, root))) {
-      const target = `${root.video}/${film}/film/${rel}`;
-      if (expected.has(target) || !existsSync(target)) continue;
-      if (tracked.has(`video/${film}/film/${rel}`)) continue;
-      out.push({ film, rel, target });
-    }
+  for (const path of readLedger(root)) {
+    const match = /^video\/([^/]+)\/film\/(.+)$/u.exec(path);
+    if (!match) continue;
+    const [, film, rel] = match;
+    const target = resolve(repo, path);
+    if (expected.has(target) || !existsSync(target) || tracked.has(path)) continue;
+    out.push({ film, rel, target });
   }
   return out;
 };
@@ -192,6 +220,8 @@ export const stale = (root = ROOT) => {
 export const prepare = (root = ROOT) => {
   const all = copies(root);
   const found = new Set(drift(root));
+  // Сверка с Git до первой записи: вне клона команда отказывает, ничего не удаляя.
+  const gone = stale(root);
   let written = 0;
   for (const copy of all) {
     if (existsSync(copy.target) && !found.has(`${copy.film}: ${copy.rel} отличается от video/_shared`)) continue;
@@ -200,32 +230,38 @@ export const prepare = (root = ROOT) => {
     written++;
   }
   let removed = 0;
-  for (const { target } of stale(root)) {
+  for (const { target } of gone) {
     unlinkSync(target);
     removed++;
   }
+  writeLedger(root, all);
   return { written, removed, total: all.length, drift: drift(root) };
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const found = drift();
-  const absent = missing();
-  const gone = stale();
-  if (process.argv.includes("--check")) {
-    for (const line of found) console.error(line);
-    for (const { film, rel } of gone) console.error(`${film}: ${rel} устарел (нет в манифесте); npm run video:prepare`);
-    if (absent.length) console.error(`не подготовлено: ${absent.length} файл(ов); npm run video:prepare`);
-    const bad = found.length > 0 || gone.length > 0;
-    console.log(bad ? "копии расходятся с video/_shared" : `копии совпадают с video/_shared (${copies().length})`);
-    process.exit(bad ? 1 : 0);
-  }
-  const { written, removed } = prepare();
-  const left = drift();
-  if (left.length) {
-    for (const line of left) console.error(line);
-    console.error("после подготовки копии всё ещё расходятся с video/_shared.");
+  try {
+    const found = drift();
+    const absent = missing();
+    const gone = stale();
+    if (process.argv.includes("--check")) {
+      for (const line of found) console.error(line);
+      for (const { film, rel } of gone) console.error(`${film}: ${rel} устарел (нет в манифесте); npm run video:prepare`);
+      if (absent.length) console.error(`не подготовлено: ${absent.length} файл(ов); npm run video:prepare`);
+      const bad = found.length > 0 || gone.length > 0;
+      console.log(bad ? "копии расходятся с video/_shared" : `копии совпадают с video/_shared (${copies().length})`);
+      process.exit(bad ? 1 : 0);
+    }
+    const { written, removed } = prepare();
+    const left = drift();
+    if (left.length) {
+      for (const line of left) console.error(line);
+      console.error("после подготовки копии всё ещё расходятся с video/_shared.");
+      process.exit(1);
+    }
+    const cleaned = removed ? `, убрано устаревших ${removed}` : "";
+    console.log(`подготовлено ${written} файл(ов)${cleaned}; совпадает ${copies().length}`);
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : String(error));
     process.exit(1);
   }
-  const cleaned = removed ? `, убрано устаревших ${removed}` : "";
-  console.log(`подготовлено ${written} файл(ов)${cleaned}; совпадает ${copies().length}`);
 }

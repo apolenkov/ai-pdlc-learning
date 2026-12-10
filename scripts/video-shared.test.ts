@@ -276,6 +276,38 @@ await test('prepare убирает копию, выпавшую из маниф�
   });
 });
 
+await test('prepare не трогает скетч автора, которого не было в манифесте', () => {
+  withSyncFixture((root) => {
+    prepare(root);
+    const own = join(root.video, 'alpha/film/assets/sketches/new-scene.svg');
+    writeFileSync(
+      own,
+      '<svg xmlns="http://www.w3.org/2000/svg"><title>Новая сцена</title></svg>\n',
+    );
+
+    // Файла никогда не было в манифесте: подготовка не считает его своей копией.
+    assert.deepEqual(stale(root), []);
+    assert.equal(prepare(root).removed, 0);
+    assert.ok(existsSync(own));
+  });
+});
+
+await test('вне Git-клона prepare отказывает и не удаляет файлы ролика', () => {
+  withSyncFixture((root) => {
+    prepare(root);
+    const sketch = join(root.video, 'alpha/film/assets/sketches/one.svg');
+    const tool = join(root.video, 'alpha/film/tools/tool.mjs');
+    rmSync(join(root.video, '..', '.git'), { recursive: true, force: true });
+    writeFileSync(join(root.shared, 'sketch-sets.json'), `${JSON.stringify({ alpha: {} })}\n`);
+
+    // Без списка отслеживаемых файлов нельзя отличить копию от файла автора: явный отказ.
+    assert.throws(() => stale(root), /git ls-files/u);
+    assert.throws(() => prepare(root), /git ls-files/u);
+    assert.ok(existsSync(sketch));
+    assert.ok(existsSync(tool));
+  });
+});
+
 await test('порождаемые выходы, озвучка и варианты инструментов вне согласованного набора', () => {
   assert.equal(inAgreedSet('video/block-0/film/kit/kit.js'), false);
   assert.equal(inAgreedSet('video/block-0/film/kit/sketches.js'), false);
