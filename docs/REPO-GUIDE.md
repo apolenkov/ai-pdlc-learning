@@ -28,7 +28,7 @@
 - Маршруты сайта перечислены в `scripts/pages-route-manifest.ts`, ресурсы гайдов — в `scripts/guide-content.ts`.
   Новая страница или файл, которых нет в этих списках, не попадут в сайт: сборка и тесты это проверяют.
 
-- Ролики: исходники в `video/block-*`; озвучка и mp4 вне Git, в GitHub Release `media-v1` (sha256 — в `sources-manifest.json` и `video-manifest.json`). Озвучку на место кладет `npm run video:fetch-sources`. Не коммитьте mp4, озвучку и рендеры;
+- Ролики: исходники в `video/block-*`; озвучка и mp4 вне Git, в GitHub Release `media-v1` (sha256 — в `sources-manifest.json` и `video-manifest.json`). Озвучку на место кладет `npm run video:fetch-sources`. Общие файлы роликов лежат один раз в `video/_shared`; перед открытием или сборкой ролика выполните `npm run video:prepare` (копии не коммитятся), проверка — `npm run video:check`. Не коммитьте mp4, озвучку и рендеры;
   правила производства — `skills/course-video/SKILL.md`.
 - Ролик с полем `"delivery": "hls"` в `course-film.json` сборка отдаёт как одну картинку и две звуковые дорожки,
   нарезанные из той же пары MP4 без перекодирования (`scripts/course-film-hls.ts`, нужен `ffmpeg`).

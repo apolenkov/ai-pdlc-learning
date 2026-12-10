@@ -24,49 +24,21 @@ films load it from `assets/gsap.min.js` and draw their animation with it before 
   Canonical text: https://gsap.com/community/standard-license. The numbered sections are copied below.
 - Not on the site: the course site holds the rendered mp4 files and no GSAP file. After
   `npm run build:site`, `grep -rli gsap dist/site` prints nothing.
-- Origin: 31 of the 32 copies are byte-identical to `dist/gsap.min.js` of the npm package
-  `gsap@3.14.2` (sha256 `c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280`). The copy in
-  `video/landing-pdlc/film/assets/gsap.min.js` (sha256
+- Origin: the canonical source `video/_shared/assets/gsap/gsap.min.js` is byte-identical to
+  `dist/gsap.min.js` of the npm package `gsap@3.14.2` (sha256
+  `c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280`). The landing-pdlc variant
+  `video/_shared/assets/gsap-landing-pdlc/gsap.min.js` (sha256
   `19e3ad578c9c583ddf9bdca2ad87bb55c3d70b331058e28abacab898f799b2ee`) is 2 bytes shorter: it lacks a
   trailing space in the header comment and the final empty line that the npm file has (72,777 and 72,779 bytes). To check, run `npm pack gsap@3.14.2` in an empty
   folder, unpack the archive and run `shasum -a 256 package/dist/gsap.min.js`.
 
 ### Where the copies are
 
-32 copies of `gsap.min.js`, all in the sources of the course films:
+Two source files; `npm run video:prepare` materializes the right one into every film as
+`assets/gsap.min.js` (the copies are git-ignored):
 
-- `video/block-0/film/assets/gsap.min.js`
-- `video/block-0a/film/assets/gsap.min.js`
-- `video/block-dark-factory/film/assets/gsap.min.js`
-- `video/block-delivery/film/assets/gsap.min.js`
-- `video/block-i1/film/assets/gsap.min.js`
-- `video/block-i2/film/assets/gsap.min.js`
-- `video/block-i3/film/assets/gsap.min.js`
-- `video/block-i4/film/assets/gsap.min.js`
-- `video/block-map/film/assets/gsap.min.js`
-- `video/block-p4/film/assets/gsap.min.js`
-- `video/block-r1/film/assets/gsap.min.js`
-- `video/block-r2/film/assets/gsap.min.js`
-- `video/block-r3/film/assets/gsap.min.js`
-- `video/block-r4/film/assets/gsap.min.js`
-- `video/block-r4legacy/film/assets/gsap.min.js`
-- `video/block-r4new/film/assets/gsap.min.js`
-- `video/block-sdd/film/assets/gsap.min.js`
-- `video/block-team/film/assets/gsap.min.js`
-- `video/et-film-long/film/assets/gsap.min.js`
-- `video/intent-overview/film/assets/gsap.min.js`
-- `video/landing-before-after/film/assets/gsap.min.js`
-- `video/landing-enabling/film/assets/gsap.min.js`
-- `video/landing-hero-v3/film/assets/gsap.min.js`
-- `video/landing-hero/film/assets/gsap.min.js`
-- `video/landing-overview-long2/film/assets/gsap.min.js`
-- `video/landing-overview-sections/film/assets/gsap.min.js`
-- `video/landing-overview/film/assets/gsap.min.js`
-- `video/landing-pdlc/film/assets/gsap.min.js`
-- `video/landing-route/film/assets/gsap.min.js`
-- `video/landing-team-long/film/assets/gsap.min.js`
-- `video/pdlc-guide-long/film/assets/gsap.min.js`
-- `video/pdlc-guide-short/film/assets/gsap.min.js`
+- `video/_shared/assets/gsap/gsap.min.js`
+- `video/_shared/assets/gsap-landing-pdlc/gsap.min.js`
 
 ### License text
 

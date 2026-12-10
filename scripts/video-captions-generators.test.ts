@@ -13,6 +13,11 @@ import { cuesOf } from './video-captions-generators.test/cue-durations.ts';
 import { checkAlignmentSources } from './video-captions-generators.test/alignment-sources.ts';
 import { DURATION_EXCEPTIONS } from './video-captions-generators.test/duration-exceptions.ts';
 import { checkEnglishTracks } from './video-captions-generators.test/english-tracks.ts';
+import {
+  generatorOf,
+  hasTerms,
+  materializeShared,
+} from './video-captions-generators.test/shared-films.ts';
 
 const exec = promisify(execFile);
 const VIDEO = 'video';
@@ -74,13 +79,6 @@ const vttUnder = async (dir: string): Promise<string[]> => {
   return found.sort();
 };
 
-const generatorOf = (film: string, tracked: Set<string>): Generator | undefined => {
-  if (tracked.has(`${film}/tools/build-captions.mjs`)) return 'build-captions';
-  if (tracked.has(`${film}/tools/make-vtt.mjs`)) return 'make-vtt';
-  if (tracked.has(`${film}/tools/build.mjs`)) return 'build';
-  return undefined;
-};
-
 const videoOf = (name: string, tracked: Set<string>): Video => {
   const film = `${VIDEO}/${name}/film`;
   const folder = `${VIDEO}/${name}`;
@@ -93,14 +91,14 @@ const videoOf = (name: string, tracked: Set<string>): Video => {
   const chapters = [...tracked].filter(
     (path) => path.startsWith(`${folder}/`) && path.endsWith('.chapters.vtt'),
   );
-  const generator = generatorOf(film, tracked);
+  const generator = generatorOf(name, tracked);
   const alignments = [...tracked].filter(
     (path) => path.startsWith(`${film}/assets/vo/`) && path.endsWith('.alignment.json'),
   ).length;
   const ready =
     generator !== undefined &&
     tracked.has(`${film}/scenes.json`) &&
-    (generator === 'build' || tracked.has(`${film}/terms.json`)) &&
+    (generator === 'build' || hasTerms(name)) &&
     alignments > 0;
   const video: Video = {
     name,
@@ -153,6 +151,7 @@ const prepareFilm = async (
     await mkdir(dirname(target), { recursive: true });
     await cp(path, target);
   }
+  await materializeShared(video.name, film);
   return film;
 };
 

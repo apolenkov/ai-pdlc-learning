@@ -1,0 +1,262 @@
+{
+  "block-0": {
+    "ch-computer.svg": "ch-computer.svg",
+    "ch-gitlab.svg": "ch-gitlab.svg",
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "team-done.svg": "team-done.svg",
+    "thinking-folder.svg": "thinking-folder.svg",
+    "thinking.svg": "thinking.svg",
+    "was-apart.svg": "was-apart.svg",
+    "was-bridge.svg": "was-bridge.svg",
+    "was-chat.svg": "was-chat.svg",
+    "was-error.svg": "was-error.svg",
+    "was-guess.svg": "was-guess.svg"
+  },
+  "block-0a": {
+    "ch-computer.svg": "ch-computer.svg",
+    "ch-gitlab.svg": "ch-gitlab.svg",
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "team-done.svg": "team-done.svg",
+    "thinking.svg": "thinking-2.svg",
+    "was-copies.svg": "was-copies.svg"
+  },
+  "block-dark-factory": {
+    "factory.svg": "factory.svg",
+    "night-city.svg": "night-city.svg",
+    "rocket.svg": "rocket.svg",
+    "thinking.svg": "thinking-2.svg"
+  },
+  "block-delivery": {
+    "ch-computer.svg": "ch-computer.svg",
+    "ch-gitlab.svg": "ch-gitlab.svg",
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "team-done.svg": "team-done.svg",
+    "thinking.svg": "thinking-2.svg"
+  },
+  "block-i1": {
+    "ch-computer.svg": "ch-computer.svg",
+    "ch-gitlab.svg": "ch-gitlab.svg",
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "team-done.svg": "team-done.svg",
+    "thinking.svg": "thinking-2.svg"
+  },
+  "block-i2": {
+    "ch-computer.svg": "ch-computer.svg",
+    "ch-gitlab.svg": "ch-gitlab.svg",
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "team-done.svg": "team-done.svg",
+    "thinking.svg": "thinking-2.svg"
+  },
+  "block-i3": {
+    "ch-computer.svg": "ch-computer.svg",
+    "ch-gitlab.svg": "ch-gitlab.svg",
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "team-done.svg": "team-done.svg",
+    "thinking.svg": "thinking-2.svg"
+  },
+  "block-i4": {
+    "ch-computer.svg": "ch-computer.svg",
+    "ch-gitlab.svg": "ch-gitlab.svg",
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "team-done.svg": "team-done.svg",
+    "thinking.svg": "thinking-2.svg"
+  },
+  "block-p4": {
+    "ch-computer.svg": "ch-computer.svg",
+    "ch-gitlab.svg": "ch-gitlab.svg",
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "team-done.svg": "team-done.svg",
+    "thinking.svg": "thinking-2.svg"
+  },
+  "block-r1": {
+    "ch-computer.svg": "ch-computer.svg",
+    "ch-gitlab.svg": "ch-gitlab.svg",
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "team-done.svg": "team-done.svg",
+    "thinking.svg": "thinking-2.svg"
+  },
+  "block-r2": {
+    "ch-computer.svg": "ch-computer.svg",
+    "ch-gitlab.svg": "ch-gitlab.svg",
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "team-done.svg": "team-done.svg",
+    "thinking.svg": "thinking-2.svg"
+  },
+  "block-r3": {
+    "ch-computer.svg": "ch-computer.svg",
+    "ch-gitlab.svg": "ch-gitlab.svg",
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "team-done.svg": "team-done.svg",
+    "thinking.svg": "thinking-2.svg"
+  },
+  "block-r4": {
+    "ch-computer.svg": "ch-computer.svg",
+    "ch-gitlab.svg": "ch-gitlab.svg",
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "team-done.svg": "team-done.svg",
+    "thinking.svg": "thinking-2.svg"
+  },
+  "block-r4legacy": {
+    "ch-computer.svg": "ch-computer.svg",
+    "ch-gitlab.svg": "ch-gitlab.svg",
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "team-done.svg": "team-done.svg",
+    "thinking.svg": "thinking-2.svg"
+  },
+  "block-r4new": {
+    "ch-computer.svg": "ch-computer.svg",
+    "ch-gitlab.svg": "ch-gitlab.svg",
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "team-done.svg": "team-done.svg",
+    "thinking.svg": "thinking-2.svg"
+  },
+  "block-sdd": {
+    "ch-computer.svg": "ch-computer.svg",
+    "ch-gitlab.svg": "ch-gitlab.svg",
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "team-done.svg": "team-done.svg",
+    "thinking.svg": "thinking-2.svg"
+  },
+  "block-team": {
+    "ch-computer.svg": "ch-computer.svg",
+    "ch-gitlab.svg": "ch-gitlab.svg",
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "team-done.svg": "team-done.svg",
+    "thinking.svg": "thinking-2.svg"
+  },
+  "et-film-long": {
+    "ch-computer.svg": "ch-computer.svg",
+    "ch-gitlab.svg": "ch-gitlab.svg",
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "pair-analyst.svg": "pair-analyst.svg",
+    "pair-owner.svg": "pair-owner.svg",
+    "pair-start.svg": "pair-start.svg",
+    "roles-6.svg": "roles-6.svg",
+    "roles-8.svg": "roles-8.svg",
+    "row-gaps.svg": "row-gaps.svg",
+    "row-people.svg": "row-people.svg",
+    "row-robots.svg": "row-robots.svg",
+    "row-sparks.svg": "row-sparks.svg",
+    "team-done.svg": "team-done.svg",
+    "thinking.svg": "thinking.svg",
+    "was-apart.svg": "was-apart.svg"
+  },
+  "intent-overview": {
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "pair-analyst.svg": "pair-analyst.svg",
+    "pair-start.svg": "pair-start.svg",
+    "thinking.svg": "thinking.svg"
+  },
+  "landing-before-after": {
+    "ch-computer.svg": "ch-computer.svg",
+    "ch-gitlab.svg": "ch-gitlab.svg",
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "pair-analyst.svg": "pair-analyst.svg",
+    "pair-owner.svg": "pair-owner.svg",
+    "pair-start.svg": "pair-start.svg",
+    "roles-6.svg": "roles-6.svg",
+    "roles-8.svg": "roles-8.svg",
+    "row-people.svg": "row-people.svg",
+    "row-robots.svg": "row-robots.svg",
+    "team-done.svg": "team-done.svg",
+    "thinking.svg": "thinking.svg",
+    "was-apart.svg": "was-apart.svg"
+  },
+  "landing-hero-v3": {
+    "intro-idea.svg": "intro-idea.svg",
+    "pair-analyst.svg": "pair-analyst.svg",
+    "team-done.svg": "team-done.svg"
+  },
+  "landing-hero": {
+    "ch-computer.svg": "ch-computer.svg",
+    "ch-gitlab.svg": "ch-gitlab.svg",
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "pair-analyst.svg": "pair-analyst.svg",
+    "pair-owner.svg": "pair-owner.svg",
+    "pair-start.svg": "pair-start.svg",
+    "roles-6.svg": "roles-6.svg",
+    "roles-8.svg": "roles-8.svg",
+    "row-people.svg": "row-people.svg",
+    "row-robots.svg": "row-robots.svg",
+    "team-done.svg": "team-done.svg",
+    "thinking.svg": "thinking.svg",
+    "was-apart.svg": "was-apart.svg"
+  },
+  "landing-overview-long2": {
+    "ch-computer.svg": "ch-computer.svg",
+    "ch-gitlab.svg": "ch-gitlab.svg",
+    "intro-idea.svg": "intro-idea.svg",
+    "merge.svg": "merge.svg",
+    "pair-analyst.svg": "pair-analyst.svg",
+    "pair-owner.svg": "pair-owner.svg",
+    "pair-start.svg": "pair-start.svg",
+    "roles-6.svg": "roles-6.svg",
+    "roles-8.svg": "roles-8.svg",
+    "row-gaps.svg": "row-gaps.svg",
+    "row-people.svg": "row-people.svg",
+    "row-robots.svg": "row-robots.svg",
+    "row-sparks.svg": "row-sparks.svg",
+    "team-done.svg": "team-done.svg",
+    "thinking.svg": "thinking.svg",
+    "was-apart.svg": "was-apart.svg"
+  },
+  "landing-overview-sections": {
+    "intro-idea.svg": "intro-idea.svg"
+  },
+  "landing-route": {
+    "intro-idea.svg": "intro-idea.svg"
+  },
+  "landing-team-long": {
+    "home-card-team-transition.svg": "home-card-team-transition.svg",
+    "home-pdlc-overview.svg": "home-pdlc-overview.svg",
+    "pdlc-01-intent.svg": "pdlc-01-intent.svg",
+    "pdlc-02-analysis.svg": "pdlc-02-analysis.svg",
+    "pdlc-03-architecture.svg": "pdlc-03-architecture.svg",
+    "pdlc-04-build.svg": "pdlc-04-build.svg",
+    "pdlc-05-test.svg": "pdlc-05-test.svg",
+    "pdlc-06-release.svg": "pdlc-06-release.svg",
+    "pdlc-07-observe.svg": "pdlc-07-observe.svg",
+    "team-six-tasks-ring.svg": "team-six-tasks-ring.svg",
+    "team-three-tiers.svg": "team-three-tiers.svg"
+  },
+  "pdlc-guide-long": {
+    "home-pdlc-overview.svg": "home-pdlc-overview.svg",
+    "pdlc-01-intent.svg": "pdlc-01-intent.svg",
+    "pdlc-02-analysis.svg": "pdlc-02-analysis.svg",
+    "pdlc-03-architecture.svg": "pdlc-03-architecture.svg",
+    "pdlc-04-build.svg": "pdlc-04-build.svg",
+    "pdlc-05-test.svg": "pdlc-05-test.svg",
+    "pdlc-06-release.svg": "pdlc-06-release.svg",
+    "pdlc-07-observe.svg": "pdlc-07-observe.svg"
+  },
+  "pdlc-guide-short": {
+    "home-pdlc-overview.svg": "home-pdlc-overview.svg",
+    "pdlc-01-intent.svg": "pdlc-01-intent.svg",
+    "pdlc-02-analysis.svg": "pdlc-02-analysis.svg",
+    "pdlc-03-architecture.svg": "pdlc-03-architecture.svg",
+    "pdlc-04-build.svg": "pdlc-04-build.svg",
+    "pdlc-05-test.svg": "pdlc-05-test.svg",
+    "pdlc-06-release.svg": "pdlc-06-release.svg",
+    "pdlc-07-observe.svg": "pdlc-07-observe.svg"
+  }
+}

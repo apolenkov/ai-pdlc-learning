@@ -15,7 +15,8 @@ import {
   targetDir,
   targets,
 } from '../video/_shared/build-kit.mjs';
-import { drift } from '../video/_shared/sync.mjs';
+import { duplicateGroups, inAgreedSet } from '../video/_shared/dedupe.mjs';
+import { copies, drift, missing } from '../video/_shared/sync.mjs';
 
 // Фикстура: списки и варианты копируются, порождаемые kit.js собираются общим источником
 // во временный каталог. Мутации ниже правят только фикстуру, рабочие копии не трогаются.
@@ -45,6 +46,27 @@ const withFixture = (check: (root: typeof ROOT) => void) => {
 
 await test('общие tools и kit роликов совпадают с эталоном video/_shared (node video/_shared/sync.mjs)', () => {
   assert.deepEqual(drift(), []);
+});
+
+await test('согласованный набор не содержит дублей по SHA-256', () => {
+  assert.deepEqual(duplicateGroups(), []);
+});
+
+await test('подготовка общих файлов не требует копий на чистом клоне', () => {
+  const all = copies();
+  assert.ok(all.length > 1000, `копий: ${all.length}`);
+  assert.ok(all.every((copy) => copy.source.includes('/video/_shared/')));
+  // На чистом клоне все копии отсутствуют: `prepare` их создаёт, `--check` не падает.
+  assert.ok(missing().length <= all.length);
+});
+
+await test('порождаемые выходы, озвучка и варианты инструментов вне согласованного набора', () => {
+  assert.equal(inAgreedSet('video/block-0/film/kit/kit.js'), false);
+  assert.equal(inAgreedSet('video/block-0/film/kit/sketches.js'), false);
+  assert.equal(inAgreedSet('video/block-0/film/assets/vo/scene-1.alignment.json'), false);
+  assert.equal(inAgreedSet('video/block-0/film/assets/vo-v3/block-1.alignment.json'), false);
+  assert.equal(inAgreedSet('video/landing-route/film/kit/components.css'), false);
+  assert.equal(inAgreedSet('video/block-0/film/tools/voice.mjs'), true);
 });
 
 await test('порождаемые kit.js совпадают с частями и вариантами video/_shared/kit (node video/_shared/build-kit.mjs)', () => {

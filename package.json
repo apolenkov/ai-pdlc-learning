@@ -26,6 +26,8 @@
     "prepare": "lefthook install",
     "video:fetch": "node --experimental-strip-types scripts/fetch-guide-video.ts",
     "video:fetch-sources": "node --experimental-strip-types scripts/fetch-guide-video.ts --sources",
+    "video:prepare": "node video/_shared/sync.mjs && node video/_shared/build-kit.mjs",
+    "video:check": "node video/_shared/sync.mjs --check && node video/_shared/build-kit.mjs --check && node video/_shared/dedupe.mjs --check",
     "lint": "node --experimental-strip-types node_modules/eslint/bin/eslint.js --flag unstable_native_nodejs_ts_config --max-warnings 0 scripts video/_shared/tools/voice-only.ts video/_shared/tools/voice-only-plan.ts video/_shared/tools/voice-only-p6.ts video/_shared/tools/duck*.ts video/_shared/pilot-en/*.ts video/block-0/film/assets/rec/*.ts video/block-0a/film/assets/rec/*.ts video/block-map/pilot-en/*.ts video/block-r1/pilot-en/*.ts video/landing-overview-sections/film/work/v6/*.ts standards/sdlc-analysis-standard/checks \"docs/pages/sdlc-development/**/*.ts\" \"*.config.ts\"",
     "format": "prettier --write \"{scripts,standards/sdlc-analysis-standard/checks}/**/*.{ts,js,mjs,cjs}\" video/_shared/tools/voice-only.ts video/_shared/tools/voice-only-plan.ts video/_shared/tools/voice-only-p6.ts video/_shared/tools/duck*.ts video/_shared/pilot-en/*.ts video/block-0/film/assets/rec/*.ts video/block-0a/film/assets/rec/*.ts video/block-map/pilot-en/*.ts video/block-r1/pilot-en/*.ts video/landing-overview-sections/film/work/v6/*.ts \"docs/pages/sdlc-development/**/*.ts\" \"*.config.ts\"",
     "spec:check": "npx --yes @fission-ai/openspec@2.3.0 validate --all --strict",

@@ -23,8 +23,9 @@ video/_shared/
     targets/lane-N.txt      списки полос (четыре-пять роликов), источник списка порождаемых копий
     targets/INVENTORY.md    снимок 30 опубликованных копий: sha, вариант, причина расхождения
     targets/<ролик>.json    конфиг ролика: { "variant": "B", "bodySha256": "…" }
-    README.md, tokens.css, components.css, people.js, sketch.js, sketch.css — по-прежнему
-                            копируются в ролики скриптом video/_shared/sync.mjs
+    README.md, tokens.css, components.css, people.js, sketch.js, sketch.css — общие файлы,
+                            их материализует `npm run video:prepare` (`video/_shared/sync.mjs`);
+                            в Git копий нет, см. `SHARED.md`.
 ```
 
 Части — фрагменты одного замыкания `(function () { … })();`: каждая часть не самостоятельный модуль,
