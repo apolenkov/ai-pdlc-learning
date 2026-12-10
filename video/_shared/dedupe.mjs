@@ -61,12 +61,19 @@ export const duplicateGroups = (cwd = root) => {
     if (!entry) continue;
     const [meta, path] = entry.split("\t");
     const hash = meta.split(" ")[1];
-    if (!inAgreedSet(path)) continue;
     const list = byHash.get(hash) ?? [];
     list.push(path);
     byHash.set(hash, list);
   }
-  return [...byHash.values()].filter((paths) => paths.length > 1).sort((a, b) => b.length - a.length);
+  // Источник video/_shared в набор не входит, но пара «копия ролика + _shared» — дубль:
+  // именно так в индекс возвращается копия общего файла. Два и более файла набора — тоже дубль.
+  // Группы только из исключений и _shared не считаем.
+  return [...byHash.values()]
+    .filter((paths) => {
+      const agreed = paths.filter((path) => inAgreedSet(path));
+      return agreed.length > 1 || (agreed.length === 1 && paths.some((path) => path.startsWith("video/_shared/")));
+    })
+    .sort((a, b) => b.length - a.length);
 };
 
 /** Числа для реестра: группы, копии, лишние копии и байты лишних копий. */

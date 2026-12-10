@@ -11,9 +11,9 @@
 - Расхождение блока 0 «Зачем меняем процесс»: в `assets/vo` лежат файлы, совпадающие с `MEDIA.sha256` (версия мастера Registry);
   более поздняя переозвучка (части 2, 3, 6, 8) осталась у автора и в Git не входит.
 - Общие файлы роликов (`tools/*.mjs`, `kit/*`, шрифты, GSAP, скетчи, словари, `hyperframes.json`) — эталон в `video/_shared`;
-  `npm run video:prepare` раскладывает его по роликам, копии в Git не идут; `npm run video:check` и тест
-  `scripts/video-shared.test.ts` ловят расхождения и дубли. Исключения (старый вариант `block-0a`, варианты `build-index`,
-  `components.css` у landing-роликов) перечислены в `sync.mjs`.
+  `npm run video:prepare` раскладывает его по роликам по `film-files.json`, копии в Git не идут; `npm run video:check` и тест
+  `scripts/video-shared.test.ts` ловят расхождения, устаревшие копии и дубли. Исключения (старый вариант `block-0a`, варианты `build-index`,
+  `components.css` у landing-роликов, `mix-v35.ts` с пределом −4,5 dBTP) перечислены в `sync.mjs`.
   `kit/kit.js` и `kit/sketches.js` в роликах разные и не общие.
 - Записи экрана `block-0` и `block-0a`: 74 из 89 mp4 из `MEDIA.sha256` лежат в Registry (пакеты `block-0a-rec`, `block-0-rec`), список с sha256 — `video/<ролик>/rec-manifest.json`;
   `node video/_shared/fetch-rec.mjs block-0a` скачивает их в `film/assets/rec`. Остальные 15 (производные `*.v3.*` и старые черновые фильмы) в манифесте под `missing`:

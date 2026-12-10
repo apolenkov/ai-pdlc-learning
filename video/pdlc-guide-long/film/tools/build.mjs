@@ -2,7 +2,7 @@
 // Сборка «Подробно · гайд PDLC»: scenes.json (по длительности озвучки), compositions/scene-NN.html, index.html,
 // kit/sketches.js, sfx.json, VTT (по предложениям), главы. Запуск: node tools/build.mjs (из film/).
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SPEC } from "./spec.mjs";
@@ -60,8 +60,9 @@ SPEC.forEach((s, i) => {
 });
 
 // --- index.html
-const terms = [["пи-ди-эл-си", "PDLC"]];
-writeFileSync(`${root}/terms.json`, JSON.stringify(terms, null, 1) + "\n");
+// Словарь — общий источник video/_shared/terms/pdlc-guide-long.json; копию кладёт `npm run video:prepare`.
+if (!existsSync(`${root}/terms.json`)) throw new Error("нет terms.json: выполните npm run video:prepare");
+const terms = JSON.parse(readFileSync(`${root}/terms.json`, "utf8"));
 const clips = scenes.map((s, i) => `      <div id="scene-${nn(s.n)}" class="clip" data-composition-id="scene-${nn(s.n)}" data-composition-src="compositions/scene-${nn(s.n)}.html" data-start="${starts[i]}" data-duration="${s.duration}" data-track-index="${i + 1}"></div>`);
 const audios = scenes.map((s, i) => `      <audio id="vo-${nn(s.n)}" src="${s.audio}" data-start="${starts[i]}" data-duration="${s.audioDuration}" data-track-index="${scenes.length + i + 1}" data-volume="1"></audio>`);
 writeFileSync(`${root}/index.html`, `<!doctype html>
