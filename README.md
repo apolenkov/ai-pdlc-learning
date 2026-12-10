@@ -10,7 +10,7 @@ One fictional product runs through the whole course: a credit calculator.
 
 [Open the course: English · Русский · עברית](https://apolenkov.github.io/ai-pdlc-learning/) · [По-русски ↓](#по-русски)
 
-![From a customer request to checkable requirements in Git and OpenSpec](docs/media/demo.gif)
+![From a customer request to checkable requirements in Git and OpenSpec](https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/10a590283fa6-demo.gif)
 
 <sub>The demo shows the Russian pages. The course is also in English and Hebrew.</sub>
 

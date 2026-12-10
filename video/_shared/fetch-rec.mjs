@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Скачивает записи экрана ролика по адресу из манифеста по rec-manifest.json в film/assets/rec (sha256 сверяется, готовые файлы пропускаются).
 //   node video/_shared/fetch-rec.mjs block-0
-// Файлы из списка "missing" не опубликованы: это производные (*.v3.*), их строят скрипты derive-*.sh и retime-*.py из исходников.
+// Файлы из списка "missing" не опубликованы: это производные (*.v3.*), их строят скрипты derive-*.sh и retime-*.ts из исходников.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";

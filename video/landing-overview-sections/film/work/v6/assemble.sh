@@ -11,7 +11,7 @@ for f in "$PUB" "$FILM/renders/scene-05.mp4" "$FILM/renders/scene-06.mp4"; do [ 
 [ "$(shasum -a 256 "$PUB" | cut -d' ' -f1)" = 8045d033de61641ee77b54b77aa073f9c9db75d2385ecd4ee52dade27283cb43 ] || { echo "не v5b: $PUB" >&2; exit 1; }
 KEY=58.333333        # last keyframe before scene 5 (64.1 s) in the v5b file
 S5=64.1              # scene 5 start
-A=$(echo "$S5 + 6.80" | bc); B=$(echo "$S5 + 11.70" | bc)   # 70.90 .. 75.80, the same cut as edit-sources.py
+A=$(echo "$S5 + 6.80" | bc); B=$(echo "$S5 + 11.70" | bc)   # 70.90 .. 75.80, the same cut as edit-sources.ts
 mkdir -p "$OUT"
 X264="-c:v libx264 -preset slow -crf 30 -profile:v high -level 3.1 -pix_fmt yuv420p -r 30"
 

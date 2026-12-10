@@ -16,6 +16,13 @@ export default defineConfig([
     files: [
       'scripts/**/*.{ts,js,mjs,cjs}',
       'video/_shared/tools/voice-only*.ts',
+      'video/_shared/tools/duck*.ts',
+      'video/_shared/pilot-en/*.ts',
+      'video/block-0/film/assets/rec/*.ts',
+      'video/block-0a/film/assets/rec/*.ts',
+      'video/block-map/pilot-en/*.ts',
+      'video/block-r1/pilot-en/*.ts',
+      'video/landing-overview-sections/film/work/v6/*.ts',
       'standards/sdlc-analysis-standard/checks/**/*.{ts,js,mjs,cjs}',
       'docs/pages/sdlc-development/**/*.ts',
       '*.config.ts',

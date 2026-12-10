@@ -6,7 +6,7 @@
 // см. video/_shared/music/credits.txt). Картинка копируется (`-c:v copy`), звук — AAC 192k.
 // Дак — цепь v3.3 (video/_shared/tools/sfx-mix.ts): сайдчейн-голос сперва выравнивается acompressor, поэтому глубина
 // дака не плавает вместе с громкостью слова; глубина не зависит от уровня музыки, только от голоса.
-// Замер дака по словам и квитанция: duck.py → video/_shared/tools/sfx-gate.ts --music --duck. С --stems скрипт кладёт
+// Замер дака по словам и квитанция: duck.ts → video/_shared/tools/sfx-gate.ts --music --duck. С --stems скрипт кладёт
 // четыре стема (voice, sfx, music, music-ducked) для замера.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';

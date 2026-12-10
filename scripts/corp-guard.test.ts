@@ -5,8 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
-// corp-guard.py on throwaway repositories with a synthetic stop list: no real address is used here.
-const GUARD = join(process.cwd(), 'scripts', 'corp-guard.py');
+// corp-guard.ts on throwaway repositories with a synthetic stop list: no real address is used here.
+const GUARD = join(process.cwd(), 'scripts', 'corp-guard.ts');
 const HOST = 'secret.example.invalid';
 const ZERO = '0'.repeat(40);
 // A git identity of its own: a runner or a fresh machine may have none, and then git refuses to
@@ -76,7 +76,7 @@ const makeRepo = async (t: test.TestContext): Promise<Repo> => {
     return git('rev-parse', 'HEAD');
   };
   const guard = (args: string[], input = ''): Run => {
-    const result = spawnSync('python3', [GUARD, ...args], {
+    const result = spawnSync(process.execPath, ['--experimental-strip-types', GUARD, ...args], {
       cwd: work,
       env,
       input,
@@ -133,7 +133,7 @@ await test('without a stop list the message names the opt-out; CORP_GUARD_STOPLI
     ['commit-msg', join(repo.root, 'msg')],
     ['pre-push', 'origin', 'x'],
   ]) {
-    const result = spawnSync('python3', [GUARD, ...args], {
+    const result = spawnSync(process.execPath, ['--experimental-strip-types', GUARD, ...args], {
       cwd: repo.work,
       // A home without the default stop list: the contributor's machine.
       env: { ...withoutGit(), ...IDENTITY, CORP_GUARD_STOPLIST: 'none', HOME: repo.root },
@@ -156,7 +156,7 @@ await test('a stop list at the default path wins over CORP_GUARD_STOPLIST=none l
   await rename(join(repo.root, 'stoplist.tsv'), join(config, 'stoplist.tsv'));
   await repo.write('notes.md', `see https://${HOST}/x\n`);
   repo.git('add', '-A');
-  const result = spawnSync('python3', [GUARD, 'pre-commit'], {
+  const result = spawnSync(process.execPath, ['--experimental-strip-types', GUARD, 'pre-commit'], {
     cwd: repo.work,
     env: {
       ...withoutGit(),

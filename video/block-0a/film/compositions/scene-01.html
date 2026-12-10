@@ -6,7 +6,7 @@
       [data-composition-id="scene-01"] .sc-md { font-family: var(--k-font-mono); font-size: 72px; font-weight: 700; line-height: 1; color: var(--k-accent); }
       [data-composition-id="scene-01"] .sc-hl { position: absolute; background: var(--k-accent-tint); border-left: 5px solid var(--k-accent); opacity: 0; pointer-events: none; }
     </style>
-    <!-- записи: производные scene-01-*.v3.retimed.mp4 (assets/rec/retime-scene-01.py печатает data-start и длительность; kit сверяет числа с video.start/duration) -->
+    <!-- записи: производные scene-01-*.v3.retimed.mp4 (assets/rec/retime-scene-01.ts печатает data-start и длительность; kit сверяет числа с video.start/duration) -->
     <video id="rec-create" class="clip" src="assets/rec/scene-01-create.v3.retimed.mp4" muted playsinline data-start="4.79" data-duration="8"></video>
     <video id="rec-preview" class="clip" src="assets/rec/scene-01-preview.v3.retimed.mp4" muted playsinline data-start="11.42" data-duration="9.9"></video>
     <script>
@@ -51,7 +51,7 @@
 
         /* ---- план 2: запись «создать файл», затем подсказки # и - справа ---- */
         const s2 = S.stage();
-        const T_NEW = t("файл") + 0.66;                // клик New File (якорь retime-scene-01.py: 1,66 -> 6,45)
+        const T_NEW = t("файл") + 0.66;                // клик New File (якорь retime-scene-01.ts: 1,66 -> 6,45)
         const V0 = 4.79;                                // data-start записи create
         const hv = withHover([{ t: 1.66, x: 307, y: 95, label: "New File" }]);
         const scrB = Kit.screen(S, { parent: s2, natural: NAT, h: 566, alt: "VS Code: создание файла intent.md",
@@ -63,7 +63,7 @@
         noPulse(scrB, hv);
         scrB.layer.setAttribute("data-layout-allow-overflow", "");
         scrB.show(T_B);
-        if (Math.abs(T_NEW - (V0 + 1.66)) > 0.05) throw new Error("клик New File не совпал с якорем retime-scene-01.py");
+        if (Math.abs(T_NEW - (V0 + 1.66)) > 0.05) throw new Error("клик New File не совпал с якорем retime-scene-01.ts");
         // подсветка строк на записи: заголовок (строка 1) и пункты (строки 7-8)
         hl(scrB, { x: 512, y: 79, w: 460, h: 29 }, t("начинается"), t("пункты") + 0.1);
         hl(scrB, { x: 512, y: 252, w: 480, h: 58 }, t("пункты"), T_B_OUT);

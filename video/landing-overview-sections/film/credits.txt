@@ -3,7 +3,7 @@
 Ролик: `landing-overview-sections-1080p.mp4` (1:51,5; звук — голос Allan, 54 эффекта по движениям,
 музыкальная подложка под голосом). Голос и эффекты — `video/_shared/tools/sfx-mix.ts`, план событий —
 `sfx.json` этого каталога (swipe 11, pop 40, click 1, subdrop 2). Финальное сведение: loudnorm
-I −16 LUFS, TP −4,5 dBTP, дак подложки по голосу (sidechain; квитанция — `duck.py`, отчёт — `<mp4>.sfx.json`).
+I −16 LUFS, TP −4,5 dBTP, дак подложки по голосу (sidechain; квитанция — `duck.ts`, отчёт — `<mp4>.sfx.json`).
 
 --- Музыка (подложка под весь ролик) ---
 Подложка — `~/work/handoffs/customdev-unify/577/bed-577.wav` (вне Git; собрана для ролика 577, −35 LUFS),
