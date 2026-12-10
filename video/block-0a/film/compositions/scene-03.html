@@ -8,7 +8,7 @@
       [data-composition-id="scene-03"] .sc-done { display: flex; align-items: center; gap: 18px; font-size: 38px; font-weight: 700; letter-spacing: -0.01em; color: var(--k-ok); }
       [data-composition-id="scene-03"] .sc-done i { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--k-ok); }
     </style>
-    <!-- записи: производные scene-03-*.v3.retimed.mp4 (assets/rec/retime-scene-03.py печатает data-start и длительность; kit сверяет числа с video.start/duration).
+    <!-- записи: производные scene-03-*.v3.retimed.mp4 (assets/rec/retime-scenes-v3.ts печатает data-start и длительность; kit сверяет числа с video.start/duration).
          data-duration больше длины файла: после конца записи держится последний кадр, пока окно на экране. -->
     <video id="rec-init" class="clip" src="assets/rec/scene-03-init.v3.retimed.mp4" muted playsinline data-start="0.85" data-duration="10.0"></video>
     <video id="rec-commit" class="clip" src="assets/rec/scene-03-commit.v3.retimed.mp4" muted playsinline data-start="9.11" data-duration="11.97"></video>
@@ -30,7 +30,7 @@
         const s2 = S.stage(); gsap.set(s2, { autoAlpha: 1 });
         const T2 = t("Запись") - 0.4;                    // окно записи Commit входит поверх окна Initialize (то же место)
 
-        /* кадр 1: Source Control и Initialize Repository (под заставкой окно уже стоит; клики — вывод retime-scene-03.py) */
+        /* кадр 1: Source Control и Initialize Repository (под заставкой окно уже стоит; клики — вывод retime-scenes-v3.ts scene-03-init) */
         const hvA = withHover([{ t: 1.15, x: 37, y: 205, label: "Source Control" }, { t: 2.8, x: 370, y: 228, label: "Initialize Repository" }]);
         const scrA = Kit.screen(S, { parent: s2, natural: NAT, h: 581, alt: "VS Code: Source Control, кнопка Initialize Repository",
           video: { el: "#rec-init", start: 0.85, duration: 10.0, poster: "assets/rec/scene-03-init.v3.retimed.first.png", clicks: hvA.out },

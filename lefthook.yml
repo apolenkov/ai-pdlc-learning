@@ -2,7 +2,7 @@ pre-commit:
   jobs:
     # Real corporate addresses, mail and names never enter Git; stop list outside the repository (README).
     - name: corp-guard
-      run: python3 scripts/corp-guard.py pre-commit
+      run: node --experimental-strip-types scripts/corp-guard.ts pre-commit
     - name: lint
       run: npm run --silent lint
     - name: format
@@ -13,7 +13,7 @@ pre-commit:
 commit-msg:
   jobs:
     - name: corp-guard
-      run: python3 scripts/corp-guard.py commit-msg {1}
+      run: node --experimental-strip-types scripts/corp-guard.ts commit-msg {1}
     - name: commitlint
       run: npx commitlint --edit {1}
 pre-push:

@@ -1,12 +1,17 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
 import { mkdir, mkdtemp, rename, rm, symlink, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
-// corp-guard.py on throwaway repositories with a synthetic stop list: no real address is used here.
-const GUARD = join(process.cwd(), 'scripts', 'corp-guard.py');
+// corp-guard.ts on throwaway repositories with a synthetic stop list: no real address is used here.
+const GUARD = join(process.cwd(), 'scripts', 'corp-guard.ts');
+const PRE_PUSH_HOOK = await readFile(
+  join(process.cwd(), '.lefthook', 'pre-push', 'local-checks.sh'),
+  'utf8',
+);
 const HOST = 'secret.example.invalid';
 const ZERO = '0'.repeat(40);
 // A git identity of its own: a runner or a fresh machine may have none, and then git refuses to
@@ -76,7 +81,7 @@ const makeRepo = async (t: test.TestContext): Promise<Repo> => {
     return git('rev-parse', 'HEAD');
   };
   const guard = (args: string[], input = ''): Run => {
-    const result = spawnSync('python3', [GUARD, ...args], {
+    const result = spawnSync(process.execPath, ['--experimental-strip-types', GUARD, ...args], {
       cwd: work,
       env,
       input,
@@ -98,6 +103,30 @@ const utf16 = (text: string, order: 'le' | 'be', bom: boolean): Buffer => {
   if (!bom) return body;
   return Buffer.concat([Buffer.from(order === 'le' ? [0xff, 0xfe] : [0xfe, 0xff]), body]);
 };
+
+await test('pre-push checks directory names against anchored rules', async (t) => {
+  const repo = await makeRepo(t);
+  await writeFile(join(repo.root, 'stoplist.tsv'), 'folder\tacme$\n');
+  await repo.write('acme/readme.md', 'neutral text\n');
+  const head = repo.commit('add documentation');
+  const result = repo.push('o', 'u', [ref(head)]);
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /folder: path /u);
+});
+
+await test('pre-push invokes the TypeScript corporate guard', () => {
+  assert.match(PRE_PUSH_HOOK, /node --experimental-strip-types scripts\/corp-guard\.ts pre-push/u);
+  assert.doesNotMatch(PRE_PUSH_HOOK, /corp-guard\.py/u);
+});
+
+await test('pre-commit checks the synthetic author email but strips only timestamp fields', async (t) => {
+  const repo = await makeRepo(t);
+  await writeFile(join(repo.root, 'stoplist.tsv'), 'email\tt@example\\.com\n');
+  const result = repo.guard(['pre-commit']);
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /author ident/u);
+  assert.doesNotMatch(result.stderr, /t@example\.com/u);
+});
 
 const blocked = (run: Run, label: string): void => {
   assert.equal(run.status, 1, run.stderr);
@@ -133,7 +162,7 @@ await test('without a stop list the message names the opt-out; CORP_GUARD_STOPLI
     ['commit-msg', join(repo.root, 'msg')],
     ['pre-push', 'origin', 'x'],
   ]) {
-    const result = spawnSync('python3', [GUARD, ...args], {
+    const result = spawnSync(process.execPath, ['--experimental-strip-types', GUARD, ...args], {
       cwd: repo.work,
       // A home without the default stop list: the contributor's machine.
       env: { ...withoutGit(), ...IDENTITY, CORP_GUARD_STOPLIST: 'none', HOME: repo.root },
@@ -156,7 +185,7 @@ await test('a stop list at the default path wins over CORP_GUARD_STOPLIST=none l
   await rename(join(repo.root, 'stoplist.tsv'), join(config, 'stoplist.tsv'));
   await repo.write('notes.md', `see https://${HOST}/x\n`);
   repo.git('add', '-A');
-  const result = spawnSync('python3', [GUARD, 'pre-commit'], {
+  const result = spawnSync(process.execPath, ['--experimental-strip-types', GUARD, 'pre-commit'], {
     cwd: repo.work,
     env: {
       ...withoutGit(),

@@ -6,10 +6,10 @@
 1. `kit/README.md` — компоненты (`Kit.screen`, `Kit.aside`, `Kit.goals`, `Kit.gitGraph`, `Kit.kinetic`, `Kit.path`, `Kit.keycard`, `Kit.editor`, `Kit.subtitles`), шаблон сцены, `S.t("фраза")`, ловушки.
 2. `../../../skills/course-video/{motion-rules,brand-spec,scene-brief,critique-loop}.md` — правила движения, бренд, самокритика.
 3. Свой бриф `briefs/scene-NN.md` и текст блока в `../storyboard.md` (говорящий вариант; на экране термины пишутся по-русски в речи → по-английски в кадре: Git, GitLab, Markdown, Commit, Push, Fork, Clone, Merge, main — как на страницах; субтитры подменяют сами по `terms.json`).
-4. Образец сцены с записью: `git show 66f84526~1:video/block-0a/film/compositions/scene-03.html` (старый стиль пилота, но приёмы `Kit.screen`, withHover/noPulse, retime — рабочие). Старые `retime-scene-NN.py` лежат в `assets/rec/`.
+4. Образец сцены с записью: `git show 66f84526~1:video/block-0a/film/compositions/scene-03.html` (старый стиль пилота, но приёмы `Kit.screen`, withHover/noPulse, retime — рабочие). Настройки записей запускаются из `assets/rec/retime-scenes-v3.ts` по имени сцены.
 
 ## Что делаешь
-Для каждой своей сцены: `compositions/scene-NN.html` (шаблон `<template id="scene-NN-template">`, `data-duration` = `duration` из `scenes.json`), при записях экрана — `assets/rec/retime-scene-NN.py` (по образцу старых; якоря «время записи → время сцены» из `S.t`/alignment; ускорять запись нельзя, только держать кадр или явно вырезать неподвижный участок; результат — `*.retimed.mp4` + `*.first.png`).
+Для каждой своей сцены: `compositions/scene-NN.html` (шаблон `<template id="scene-NN-template">`, `data-duration` = `duration` из `scenes.json`), при записях экрана — `node --experimental-strip-types assets/rec/retime-scenes-v3.ts scene-NN-name` (якоря «время записи → время сцены» из `S.t`/alignment; ускорять запись нельзя, только держать кадр или явно вырезать неподвижный участок; результат — `*.retimed.mp4` + `*.first.png`).
 Исходные записи 1920×1080 лежат в `assets/rec/*.mp4` (git-ignored), клики — `*.clicks.json`. Смотреть содержимое записи: `ffmpeg -i x.mp4 -vf "fps=2,scale=640:-1,tile=4x3" -frames:v 1 /tmp-замена-в-scratchpad/x.jpg` и Read на jpg. Временные файлы — только в scratchpad сессии, не в `/tmp`.
 
 ## Строго

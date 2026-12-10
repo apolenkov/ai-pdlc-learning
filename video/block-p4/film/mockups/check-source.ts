@@ -24,24 +24,33 @@ for (const name of ['03', '05']) {
     html + timeline,
     /<audio|S\.t\(|S\.end\(|Math\.random|Date\.now|fetch\(|setTimeout/,
   );
-  for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g))
-    assert.ok(!match[1].includes('..') && !/^https?:/.test(match[1]), match[1]);
+  for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    const assetPath = match[1];
+    assert.ok(assetPath !== undefined, 'asset reference must contain a path');
+    assert.ok(!assetPath.includes('..') && !/^https?:/.test(assetPath), assetPath);
+  }
   for (const state of manifest[`scene-${name}`].states)
     assert.ok(state.stationaryHold >= state.words / 3 + 1 - 1e-6, state.id);
 }
-for (const [id, ui, command] of [
+const commandChecks: Array<[id: string, ui: string, command: string]> = [
   ['branch', 'Create Branch', 'switch -c'],
   ['stage', 'Stage Changes', ' add '],
   ['commit', 'Commit', ' commit '],
   ['push', 'Publish Branch/Push', ' push '],
-]) {
-  const state = scene03.find((item) => item.id === id)!;
+];
+for (const [id, ui, command] of commandChecks) {
+  const state = scene03.find((item) => item.id === id);
+  assert.ok(state, `scene 03 is missing ${id}`);
   assert.ok(state.html.indexOf(`В GitLab: ${ui}`) < state.html.indexOf('В терминале:'));
-  const cmd = text(state.html.match(/<pre class="command">(.*?)<\/pre>/)![1]);
+  const commandHtml = state.html.match(/<pre class="command">(.*?)<\/pre>/)?.[1];
+  assert.ok(commandHtml, `scene ${id} is missing the command block`);
+  const cmd = text(commandHtml);
   assert.ok(cmd.includes(command));
   assert.ok(guide.includes(cmd), cmd);
 }
-const register = scene03.find((s) => s.id === 'register')!.html;
+const registerState = scene03.find((s) => s.id === 'register');
+assert.ok(registerState, 'scene 03 is missing register');
+const register = registerState.html;
 assert.ok(register.includes('В терминале:'));
 assert.ok(!register.includes('В GitLab:'));
 assert.equal(

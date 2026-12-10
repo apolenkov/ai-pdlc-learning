@@ -25,14 +25,21 @@ const icons = [
   'activity',
 ];
 const icon = (name: string) =>
-  readFileSync(`${root}/assets/icons/${name}.svg`, 'utf8').replace(/<!--.*?-->/gs, '').trim();
+  readFileSync(`${root}/assets/icons/${name}.svg`, 'utf8')
+    .replace(/<!--.*?-->/gs, '')
+    .trim();
+const stageIcon = (index: number) => {
+  const name = icons[index];
+  assert(name, `Нет значка для этапа ${index}`);
+  return icon(name);
+};
 const rail = (n: number) =>
   `<div class="rail">${stages
     .slice(1)
     .map((_, i) => `<div class="mp-track" style="left:${240 + i * 240}px;width:240px"></div>`)
     .join(
       '',
-    )}${stages.map((s, i) => `<div class="stop" style="left:${128 + i * 240}px"><div class="mp-node">${icon(icons[i])}</div><div class="mp-lab">${s}</div>${n >= 3 && i > 0 && i < 6 ? '<span class="agent">✦</span>' : ''}</div>`).join('')}</div>`;
+    )}${stages.map((s, i) => `<div class="stop" style="left:${128 + i * 240}px"><div class="mp-node">${stageIcon(i)}</div><div class="mp-lab">${s}</div>${n >= 3 && i > 0 && i < 6 ? '<span class="agent">✦</span>' : ''}</div>`).join('')}</div>`;
 const contents: Record<number, string> = {
   1: '<div class="statement">От замысла продукта — к результату и обратной связи</div>',
   2:
@@ -67,8 +74,9 @@ for (const scene of scenes) {
   if (scene.overlay) {
     body = `<div class="chapter-card"><div class="chapter-number">Часть ${id.slice(1)}</div><div class="chapter-name">${scene.of === 4 ? 'Анализ · OpenSpec · MR' : scene.chapter}</div></div><script>(() => {const tl=gsap.timeline({paused:true});const card=document.querySelector('[data-composition-id="scene-${id}"] .chapter-card');tl.fromTo(card,{autoAlpha:1},{autoAlpha:0,duration:.3},1.7);window.__timelines['scene-${id}']=tl;})();</script>`;
   } else {
-    assert(contents[scene.n], 'Нет композиции для сцены');
-    body = `<div class="p7"><h1>${scene.n === 4 ? 'Анализ · OpenSpec · MR' : scene.title}</h1>${rail(scene.n)}${contents[scene.n].replace('<br class="unused">', ' ')}</div><script>Landing('${id}', ${scene.duration});</script>`;
+    const content = contents[scene.n];
+    assert(content, 'Нет композиции для сцены');
+    body = `<div class="p7"><h1>${scene.n === 4 ? 'Анализ · OpenSpec · MR' : scene.title}</h1>${rail(scene.n)}${content.replace('<br class="unused">', ' ')}</div><script>Landing('${id}', ${scene.duration});</script>`;
   }
   writeFileSync(
     `${root}/compositions/scene-${id}.html`,

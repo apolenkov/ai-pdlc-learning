@@ -5,7 +5,7 @@
       [data-composition-id="scene-05"] .sc-ok svg { flex: none; width: 52px; height: 52px; padding: 8px; border-radius: 50%; border: 3px solid var(--k-ok); background: var(--k-ok-tint); }
       [data-composition-id="scene-05"] .sc-list { margin-top: 14px; }
     </style>
-    <!-- запись: производная scene-05-ignore.retimed.mp4 (assets/rec/retime-scene-05.py: ход 1x, без вырезов, хвост записи не используется).
+    <!-- запись: производная scene-05-ignore.retimed.mp4 (assets/rec/retime-scenes-v3.ts scene-05-ignore: ход 1x, без вырезов, хвост записи не используется).
          data-start — число из скрипта; после конца файла держится последний кадр до конца сцены. -->
     <video id="rec-ignore" class="clip" src="assets/rec/scene-05-ignore.retimed.mp4" muted playsinline data-start="1.70" data-duration="12.1"></video>
     <script>
@@ -24,7 +24,7 @@
 
         Kit.header(S, { duration: DUR });
 
-        /* запись: время кликов — производная запись (вывод retime-scene-05.py) */
+        /* запись: время кликов — производная запись (вывод retime-scenes-v3.ts scene-05-ignore) */
         const V0 = 1.70;
         const hv = withHover([
           { t: 0.8, x: 307, y: 95, label: "New File" },
