@@ -302,6 +302,7 @@ const installTerms = async (film: string, video: string): Promise<void> => {
     join(sourceFilm, 'terms.json'),
     join(sourceFilm, 'tools/terms.json'),
     join(sourceCourse, 'terms.json'),
+    join(import.meta.dirname, '../video/_shared/terms/landing-team-long.json'),
     join(import.meta.dirname, '../video/terms.json'),
   ];
   const targets = [
