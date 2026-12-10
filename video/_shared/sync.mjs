@@ -23,7 +23,7 @@ export const EXCEPT = {
 };
 export const films = () => readdirSync(video).filter((d) => (d.startsWith("block-") || d === "landing-pdlc") && existsSync(`${video}/${d}/film`)).sort();
 // Shared audio production tools run from the repository root, not from per-film copies.
-export const CROSS_FILM = /^tools\/(?:sfx-.*\.ts|bed-loop\.ts|mix-v35\.ts|voice-only(?:-plan|-p6)?\.ts|duck\.py)$/;
+export const CROSS_FILM = /^tools\/(?:sfx-.*\.ts|bed-loop\.ts|mix-v35\.ts|voice-only(?:-plan|-p6)?\.ts|duck(?:-[^.]+)?\.ts)$/;
 // Подкаталоги kit/ (сейчас kit/parts/ — исходники kit.js для сборки) не копируются: shared() берёт
 // только обычные файлы верхнего уровня, а копии kit.js собирает build-kit.mjs.
 export const shared = () => [...["tools", "kit"].flatMap((dir) => readdirSync(`${here}/${dir}`).filter((f) => !f.endsWith(".d.mts") && statSync(`${here}/${dir}/${f}`).isFile()).map((f) => `${dir}/${f}`)), "terms.json"].filter((rel) => !CROSS_FILM.test(rel));
