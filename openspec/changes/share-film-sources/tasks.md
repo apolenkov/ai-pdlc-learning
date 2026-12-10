@@ -15,3 +15,4 @@
 - [x] 3.1 Обновить `video/_shared/SHARED.md`, `KIT.md`, `docs/REPO-GUIDE.md`, `skills/course-video/SKILL.md`.
 - [x] 3.2 Обновить `THIRD_PARTY_NOTICES.md`: два файла GSAP в `_shared`.
 - [x] 3.3 Полные проверки модуля и сборка скетчей всех роликов; числа после — в `SHARED.md`.
+- [ ] 3.4 Слить PR после ревью координатора; после слияния архивировать change.
