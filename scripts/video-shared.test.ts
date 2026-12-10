@@ -10,7 +10,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative, sep } from 'node:path';
 import test from 'node:test';
 
 import {
@@ -215,16 +215,40 @@ await test('у роликов с финальным сведением оста�
   );
 });
 
+function copyFilmFixture(sourceFilm: string, destination: string) {
+  cpSync(sourceFilm, destination, {
+    recursive: true,
+    filter: (source) => {
+      const path = relative(sourceFilm, source);
+      return (
+        !path.split(sep).some((part) => ['renders', 'work', 'snapshots'].includes(part)) &&
+        !/\.(?:mp3|wav|m4a|aac|flac|mp4)$/u.test(path)
+      );
+    },
+  });
+}
+
+await test('копирование фикстуры из checkout внутри work сохраняет скрипт сборки', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'film-copy-'));
+  try {
+    const sourceFilm = join(dir, 'work', 'repo', 'video', 'pdlc-guide-long', 'film');
+    const film = join(dir, 'fixture');
+    mkdirSync(join(sourceFilm, 'tools'), { recursive: true });
+    writeFileSync(join(sourceFilm, 'tools/build.mjs'), 'export {};\n');
+    mkdirSync(join(sourceFilm, 'work'));
+    copyFilmFixture(sourceFilm, film);
+    assert.ok(existsSync(join(film, 'tools/build.mjs')));
+    assert.equal(existsSync(join(film, 'work')), false);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 await test('сборка pdlc-guide-long берёт словарь из _shared и не затирает его', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'pdlc-build-'));
   try {
     const film = join(dir, 'film');
-    cpSync(join(ROOT.video, 'pdlc-guide-long/film'), film, {
-      recursive: true,
-      filter: (source) =>
-        !/\/(renders|work|snapshots)(\/|$)/u.test(source) &&
-        !/\.(?:mp3|wav|m4a|aac|flac|mp4)$/u.test(source),
-    });
+    copyFilmFixture(join(ROOT.video, 'pdlc-guide-long/film'), film);
     await materializeShared('pdlc-guide-long', film);
     const terms = '[["тест","TEST-ONLY"]]\n';
     writeFileSync(join(film, 'terms.json'), terms);
