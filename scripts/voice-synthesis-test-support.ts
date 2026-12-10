@@ -15,6 +15,8 @@ import {
 import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 
+import { materializeShared } from './video-captions-generators.test/shared-films.ts';
+
 const ROOT = resolve(import.meta.dirname, '..');
 const TEMP_DIRS: string[] = [];
 
@@ -77,6 +79,8 @@ export const workspace = async (): Promise<Workspace> => {
     recursive: true,
     dereference: true,
   });
+  // Общие инструменты ролика (voice.mjs, terms.json и др.) лежат в video/_shared и не в Git.
+  await materializeShared('block-i1', join(video, 'block-i1/film'));
   await symlink(process.execPath, join(bin, 'node'));
   const ws: Workspace = { root, video, bin, marker: join(root, 'marker.txt') };
   await writeStub(ws, 'elevenlabs-key');

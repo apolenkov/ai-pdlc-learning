@@ -36,6 +36,50 @@ dist/
 !/video/*/film/assets/vo*/**/*.alignment.json
 /video/landing-*/film/assets/vo-v3/raw/
 
+# Shared film files live once in video/_shared; `npm run video:prepare` materializes copies.
+# Do not commit a per-film copy: video/_shared/dedupe.mjs fails when one returns.
+/video/*/film/terms.json
+/video/*/film/assets/fonts/
+/video/*/film/assets/gsap.min.js
+/video/*/film/assets/sketches/
+/video/[!_]*/film/hyperframes.json
+/video/[!_]*/film/AGENTS.md
+/video/[!_]*/film/CLAUDE.md
+/video/*/film/tools/bb-probe.js
+/video/*/film/tools/build-index.mjs
+/video/*/film/tools/build-map.mjs
+/video/*/film/tools/build-poster.mjs
+/video/*/film/tools/build-sketches.mjs
+/video/*/film/tools/duck-analysis.ts
+/video/*/film/tools/duck-audio.ts
+/video/*/film/tools/duck-chart.ts
+/video/*/film/tools/duck.ts
+/video/*/film/tools/json2js.mjs
+/video/*/film/tools/make-people.mjs
+/video/*/film/tools/make-vtt.mjs
+/video/*/film/tools/scene.mjs
+/video/*/film/tools/snap.mjs
+/video/*/film/tools/sync-dur.mjs
+/video/*/film/tools/synth-alignment.mjs
+/video/*/film/tools/test-build.mjs
+/video/*/film/tools/test-header.mjs
+/video/*/film/tools/test-kit.mjs
+/video/*/film/tools/test-sketch.mjs
+/video/*/film/tools/test-vo-gaps.mjs
+/video/*/film/tools/vo-gaps.mjs
+/video/*/film/tools/vo-normalize.mjs
+/video/*/film/tools/voice.mjs
+/video/*/film/tools/words.mjs
+/video/*/film/tools/wrap-scene.mjs
+/video/*/film/kit/README.md
+/video/*/film/kit/components.css
+/video/*/film/kit/long.css
+/video/*/film/kit/long.js
+/video/*/film/kit/people.js
+/video/*/film/kit/sketch.css
+/video/*/film/kit/sketch.js
+/video/*/film/kit/tokens.css
+
 coverage/
 
 # Local, unpublished render packages.
