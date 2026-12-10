@@ -6,7 +6,8 @@
 // kit.js собирает build-kit.mjs, а не хранит общий файл в каждом ролике.
 // Состав ролика задан манифестом film-files.json: у роликов разные наборы инструментов и kit.
 // Словари и набор скетчей заданы манифестами terms-films.json и sketch-sets.json.
-// Что подготовка разложила сама, она помнит в .cache/video-shared.json и только это удаляет.
+// Что подготовка разложила сама, она помнит в video/.prepared-files.json и только это удаляет.
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import {
   copyFileSync,
@@ -14,6 +15,8 @@ import {
   mkdirSync,
   readFileSync,
   readdirSync,
+  realpathSync,
+  renameSync,
   statSync,
   unlinkSync,
   writeFileSync,
@@ -154,15 +157,21 @@ export const missing = (root = ROOT) => copies(root).filter(({ target }) => !exi
 const repoRoot = (root = ROOT) => resolve(root.video, "..");
 
 /** Учёт файлов, которые разложила подготовка: удалять она вправе только их. */
-const ledgerPath = (root = ROOT) => resolve(repoRoot(root), ".cache", "video-shared.json");
+const ledgerPath = (root = ROOT) => resolve(root.video, ".prepared-files.json");
 
 const readLedger = (root = ROOT) => {
   // Нет или повреждён учёт — удалять нечего: чужие файлы важнее оставшейся копии.
   try {
-    const data = JSON.parse(readFileSync(ledgerPath(root), "utf8"));
-    return Array.isArray(data.files) ? data.files.filter((path) => typeof path === "string") : [];
+    const file = ledgerPath(root);
+    const legacy = resolve(repoRoot(root), ".cache", "video-shared.json");
+    const data = JSON.parse(readFileSync(existsSync(file) ? file : legacy, "utf8"));
+    const files = Array.isArray(data.files) ? data.files.filter((path) =>
+      typeof path === "string" && /^video\/[^/]+\/film\/.+/u.test(path) &&
+      !path.split("/").some((part) => ["", ".", ".."].includes(part))
+    ) : [];
+    return { files, legacySketches: data.legacySketches };
   } catch {
-    return [];
+    return { files: [] };
   }
 };
 
@@ -186,34 +195,65 @@ const trackedFiles = (root = ROOT) => {
   }
 };
 
-/** Записать учёт: подготовленные, существующие и не отслеживаемые Git копии. */
-const writeLedger = (root, all) => {
-  const repo = repoRoot(root);
-  const tracked = trackedFiles(root);
-  const files = all
-    .map(({ target }) => relative(repo, target).split(sep).join("/"))
-    .filter((path) => existsSync(resolve(repo, path)) && !tracked.has(path))
-    .sort();
-  const file = ledgerPath(root);
-  mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, `${JSON.stringify({ files }, null, 2)}\n`);
+// Имена приводит к фактическому регистру сама ФС. На чувствительном к регистру
+// томе соседние One.svg и one.svg остаются разными путями.
+const diskPath = (path) => existsSync(path) ? realpathSync.native(path) : path;
+const pathSet = (repo, paths) => new Set(paths.map((path) => diskPath(resolve(repo, path))));
+
+const repoPath = (repo, target) => relative(repo, target).split(sep).join("/");
+const digest = (path) => createHash("sha256").update(readFileSync(path)).digest("hex");
+
+// Без учёта совпадение с общим исходником позволяет исключить файл из сборки,
+// но не доказывает право его удалить. Исходник мог измениться со времени подготовки.
+const matchLegacySource = (root) => {
+  const cwd = repoRoot(root);
+  const git = (args) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
+  const hashes = new Set(topFiles("sketches", root)
+    .filter((file) => file.endsWith(".svg")).map((file) => digest(resolve(root.shared, "sketches", file))));
+  let historic;
+  return (target, hash) => {
+    if (hashes.has(hash)) return true;
+    historic ??= new Set(git(["log", "--all", "--raw", "--no-abbrev", "--no-renames", "--format=", "--",
+      ":(glob)video/_shared/sketches/*.svg"])
+      .split("\n").flatMap((line) => line.split(" ", 4).slice(2)));
+    return historic.has(git(["hash-object", "--", target]));
+  };
 };
+
+const legacySketches = (root, protectedPaths, prior) => {
+  const ignored = Object.create(null);
+  const matches = prior ? null : matchLegacySource(root);
+  for (const film of films(root)) {
+    const dir = resolve(root.video, film, "film/assets/sketches");
+    if (!existsSync(dir)) continue;
+    const names = prior ? Object.keys(prior[film] ?? {}) : readdirSync(dir);
+    for (const name of names) {
+      if (!name.endsWith(".svg") || name.includes("/")) continue;
+      const target = resolve(dir, name);
+      if (!existsSync(target) || protectedPaths.has(diskPath(target)) || !statSync(target).isFile()) continue;
+      const hash = digest(target);
+      if (prior ? prior[film][name] === hash : matches(target, hash)) (ignored[film] ??= {})[name] = hash;
+    }
+  }
+  return ignored;
+};
+
+const staleCopies = (root, files, protectedPaths) => {
+  const out = [];
+  for (const path of files) {
+    const [, film, rel] = /^video\/([^/]+)\/film\/(.+)$/u.exec(path);
+    const target = resolve(repoRoot(root), path);
+    if (existsSync(target) && !protectedPaths.has(diskPath(target))) out.push({ film, rel, target });
+  }
+  return out;
+};
+
+const protectedCopies = (all, tracked) => new Set([...tracked, ...all.map(({ target }) => diskPath(target))]);
 
 /** Копии, выпавшие из манифеста: их `prepare` удаляет, а `--check` называет расхождением. */
 export const stale = (root = ROOT) => {
-  const expected = new Set(copies(root).map(({ target }) => target));
-  const tracked = trackedFiles(root);
-  const repo = repoRoot(root);
-  const out = [];
-  for (const path of readLedger(root)) {
-    const match = /^video\/([^/]+)\/film\/(.+)$/u.exec(path);
-    if (!match) continue;
-    const [, film, rel] = match;
-    const target = resolve(repo, path);
-    if (expected.has(target) || !existsSync(target) || tracked.has(path)) continue;
-    out.push({ film, rel, target });
-  }
-  return out;
+  const tracked = pathSet(repoRoot(root), [...trackedFiles(root)]);
+  return staleCopies(root, readLedger(root).files, protectedCopies(copies(root), tracked));
 };
 
 /** Записать недостающие и устаревшие копии и убрать выпавшие из манифеста. */
@@ -221,12 +261,25 @@ export const prepare = (root = ROOT) => {
   const all = copies(root);
   const found = new Set(drift(root));
   // Сверка с Git до первой записи: вне клона команда отказывает, ничего не удаляя.
-  const gone = stale(root);
+  const repo = repoRoot(root);
+  const ledger = readLedger(root);
+  const previous = pathSet(repo, ledger.files);
+  const tracked = pathSet(repo, [...trackedFiles(root)]);
+  const protectedPaths = protectedCopies(all, tracked);
+  const gone = staleCopies(root, ledger.files, protectedPaths);
+  const ignored = legacySketches(root, new Set([...tracked, ...previous]), ledger.legacySketches);
+  const owned = new Set();
   let written = 0;
   for (const copy of all) {
-    if (existsSync(copy.target) && !found.has(`${copy.film}: ${copy.rel} отличается от video/_shared`)) continue;
+    const path = repoPath(repo, copy.target);
+    if (existsSync(copy.target) && !found.has(`${copy.film}: ${copy.rel} отличается от video/_shared`)) {
+      const actual = diskPath(copy.target);
+      if (previous.has(actual) && !tracked.has(actual)) owned.add(path);
+      continue;
+    }
     mkdirSync(dirname(copy.target), { recursive: true });
     copyFileSync(copy.source, copy.target);
+    if (!tracked.has(diskPath(copy.target))) owned.add(path);
     written++;
   }
   let removed = 0;
@@ -234,7 +287,11 @@ export const prepare = (root = ROOT) => {
     unlinkSync(target);
     removed++;
   }
-  writeLedger(root, all);
+  const state = { files: [...owned].sort(), legacySketches: ignored };
+  const file = ledgerPath(root);
+  const tmp = `${file}.${process.pid}.tmp`;
+  writeFileSync(tmp, `${JSON.stringify(state, null, 2)}\n`);
+  renameSync(tmp, file);
   return { written, removed, total: all.length, drift: drift(root) };
 };
 
