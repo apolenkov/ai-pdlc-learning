@@ -42,9 +42,9 @@ dist/
 /video/*/film/assets/fonts/
 /video/*/film/assets/gsap.min.js
 /video/*/film/assets/sketches/
-/video/*/film/hyperframes.json
-/video/block-*/film/AGENTS.md
-/video/block-*/film/CLAUDE.md
+/video/[!_]*/film/hyperframes.json
+/video/[!_]*/film/AGENTS.md
+/video/[!_]*/film/CLAUDE.md
 /video/*/film/tools/bb-probe.js
 /video/*/film/tools/build-index.mjs
 /video/*/film/tools/build-map.mjs

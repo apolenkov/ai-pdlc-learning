@@ -56,6 +56,8 @@ await test('подготовка общих файлов не требует к�
   const all = copies();
   assert.ok(all.length > 1000, `копий: ${all.length}`);
   assert.ok(all.every((copy) => copy.source.includes('/video/_shared/')));
+  assert.ok(all.some((copy) => copy.rel === 'hyperframes.json'));
+  assert.ok(all.some((copy) => copy.rel === 'CLAUDE.md'));
   // На чистом клоне все копии отсутствуют: `prepare` их создаёт, `--check` не падает.
   assert.ok(missing().length <= all.length);
 });
