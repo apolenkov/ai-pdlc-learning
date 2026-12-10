@@ -100,8 +100,10 @@ export function arrayFloatKinds(json: string, field: string): boolean[] {
   const fieldPattern = field.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
   const match = new RegExp(`"${fieldPattern}"\\s*:\\s*\\[([^\\]]*)\\]`, 'u').exec(json);
   assert(match, `alignment is missing ${field}`);
-  if (match[1].trim() === '') return [];
-  return match[1].split(',').map((value) => /[.eE]/u.test(value.trim()));
+  const values = match[1];
+  assert(values !== undefined, `alignment array capture is missing for ${field}`);
+  if (values.trim() === '') return [];
+  return values.split(',').map((value) => /[.eE]/u.test(value.trim()));
 }
 
 function pythonFloat(value: number): string {

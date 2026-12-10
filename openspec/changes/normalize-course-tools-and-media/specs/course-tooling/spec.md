@@ -2,13 +2,28 @@
 
 ### Requirement: Course tooling uses TypeScript
 
-Course repository tools SHALL use TypeScript. A migrated tool SHALL preserve the existing command-line inputs and generated artifacts used by its documented workflows.
+Course repository tools SHALL use TypeScript. A migrated tool SHALL preserve the existing command-line inputs and generated artifacts used by its documented workflows. The publication guard MAY invoke Python 3's standard `re` module for stop-list matching. The landing overview v6 source editor MAY use Python 3 with Pillow for its JPEG crop.
 
 #### Scenario: A documented tool is migrated
 
 - **WHEN** a Python tool has a documented or active consumer
 - **THEN** the repository SHALL provide a TypeScript implementation with compatible inputs and outputs
 - **AND** the consumer SHALL invoke the TypeScript implementation
+
+#### Scenario: The publication guard evaluates stop-list rules
+
+- **WHEN** the publication guard evaluates stop-list rules
+- **THEN** the guard SHALL preserve Python regular expression matching and redaction for file and directory paths in pushed trees
+
+#### Scenario: The landing overview v6 source editor crops a JPEG
+
+- **WHEN** the editor rebuilds a cropped source image
+- **THEN** the editor SHALL preserve the original JPEG quantization and subsampling
+
+#### Scenario: Video tools are typechecked
+
+- **WHEN** a contributor runs `npm run typecheck`
+- **THEN** the project's strict TypeScript checks SHALL include all `video/**/*.ts` source and test files
 
 ### Requirement: Unused tools are removed only after checking references
 

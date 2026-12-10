@@ -14,6 +14,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const REC = dirname(fileURLToPath(import.meta.url));
 const FPS = 30;
 type Click = { t: number; x: number; y: number; label?: string };
+type ThreeClicks = [Click, Click, Click];
 type SceneTimes = { first: number; typed: number; error: number; swap: number };
 
 function parseClicks(json: string): Click[] {
@@ -38,17 +39,27 @@ function parseClicks(json: string): Click[] {
   return value;
 }
 
-export function planScene(
-  times: SceneTimes,
-  clicks: Click[],
-): { segments: Segment[]; clicks: Click[]; duration: number; fieldAt: number } {
+function validateThreeClicks(clicks: Click[]): ThreeClicks {
+  const first = clicks[0];
+  const field = clicks[1];
+  const error = clicks[2];
   if (
     clicks.length !== 3 ||
+    !first ||
+    !field ||
+    !error ||
     !clicks.every((click) => 0 <= click.x && click.x <= 1920 && 0 <= click.y && click.y <= 1080)
   ) {
     throw new Error('Expected three clicks inside the 1920x1080 capture');
   }
-  const [firstClick, fieldClick, errorClick] = clicks;
+  return [first, field, error];
+}
+
+export function planScene(
+  times: SceneTimes,
+  clicks: Click[],
+): { segments: Segment[]; clicks: Click[]; duration: number; fieldAt: number } {
+  const [firstClick, fieldClick, errorClick] = validateThreeClicks(clicks);
   if (!(
     firstClick.t < 5.2 &&
     5.2 < fieldClick.t &&
@@ -63,7 +74,7 @@ export function planScene(
     throw new Error('Capture changed: recheck the explicit idle cuts');
   }
 
-  const typing: [number, number][] = [
+  const typing: [[number, number], [number, number], [number, number]] = [
     [fieldClick.t, 9.2],
     [9.6, 10.45],
     [10.85, 11.6],
@@ -83,14 +94,15 @@ export function planScene(
   add(firstClick.t - times.first, firstClick.t, times.first);
   add(firstClick.t, 5.2, fieldAt);
   for (const [start, end] of typing.slice(0, -1)) add(start, end, cursor + end - start);
-  const [lastStart, lastEnd] = typing.at(-1)!;
+  const [lastStart, lastEnd] = typing[2];
   add(lastStart, lastEnd, times.error);
   add(errorClick.t, 16, duration);
 
-  const mappedClicks = clicks.map((click, index) => ({
-    ...click,
-    t: Number([times.first, fieldAt, times.error][index].toFixed(6)),
-  }));
+  const mappedClicks = [
+    { ...firstClick, t: Number(times.first.toFixed(6)) },
+    { ...fieldClick, t: Number(fieldAt.toFixed(6)) },
+    { ...errorClick, t: Number(times.error.toFixed(6)) },
+  ];
   if (
     times.first < 1.3 ||
     fieldAt - times.first < 1.4 ||

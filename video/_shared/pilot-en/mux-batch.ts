@@ -45,7 +45,7 @@ interface JobContext {
   timelineSource: string;
   timeline: Timeline;
   editions: Array<['ru' | 'en', { file: string; sha256: string }]>;
-  local?: { file: string; sha256: string };
+  local: { file: string; sha256: string } | undefined;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -145,7 +145,11 @@ async function checksum(path: string): Promise<string> {
 }
 
 function milliseconds(groups: string[]): number {
-  const [hours, minutes, seconds, millis] = groups.map(Number);
+  if (groups.length !== 4) throw new Error('VTT timestamp must have four components');
+  const hours = Number(groups[0]);
+  const minutes = Number(groups[1]);
+  const seconds = Number(groups[2]);
+  const millis = Number(groups[3]);
   return ((hours * 60 + minutes) * 60 + seconds) * 1000 + millis;
 }
 

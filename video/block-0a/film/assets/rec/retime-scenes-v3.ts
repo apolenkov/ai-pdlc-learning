@@ -57,7 +57,10 @@ function phraseTime(file: string, phrase: string, occurrence = 1, offset = 0): n
         `phrase ${JSON.stringify(phrase)} occurrence ${occurrence} not found in ${file}`,
       );
   }
-  return Math.round((alignment.character_start_times_seconds[index] + offset) * 100) / 100;
+  const characterStartTime = alignment.character_start_times_seconds[index];
+  if (characterStartTime === undefined)
+    throw new Error(`timestamp missing for phrase ${JSON.stringify(phrase)} in ${file}`);
+  return Math.round((characterStartTime + offset) * 100) / 100;
 }
 
 const time = (scene: number, phrase: string, occurrence = 1, offset = 0) =>
@@ -413,13 +416,18 @@ function build(name: string, extractAuxiliaryPoster = true): void {
   const anchors = anchorsOf(spec);
   const segments = getPlan(name);
   const expectedDuration = timelineDuration(segments);
-  const dataStart = anchors[0][1] - derivedTime(segments, anchors[0][0]);
+  const firstAnchor = anchors[0];
+  if (!firstAnchor) throw new Error(`recording ${name} has no anchors`);
+  const dataStart = firstAnchor[1] - derivedTime(segments, firstAnchor[0]);
   for (let index = 0; index < anchors.length - 1; index += 1) {
-    const recordingSpan = anchors[index + 1][0] - anchors[index][0];
-    const sceneSpan = anchors[index + 1][1] - anchors[index][1];
+    const current = anchors[index];
+    const next = anchors[index + 1];
+    if (!current || !next) throw new Error(`recording ${name} has a missing anchor`);
+    const recordingSpan = next[0] - current[0];
+    const sceneSpan = next[1] - current[1];
     if (sceneSpan < recordingSpan - 0.05) {
       console.warn(
-        `CUT ${name}: recording ${anchors[index][0]}-${anchors[index + 1][0]} shortened to ${sceneSpan.toFixed(2)}s`,
+        `CUT ${name}: recording ${current[0]}-${next[0]} shortened to ${sceneSpan.toFixed(2)}s`,
       );
     }
   }
@@ -463,7 +471,9 @@ function build(name: string, extractAuxiliaryPoster = true): void {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const names = process.argv.slice(2);
   if (names.length === 0) {
-    extractSpecPosterFrame(SPECS['scene-10-pull']);
+    const scene10 = SPECS['scene-10-pull'];
+    if (!scene10) throw new Error('scene-10-pull poster config is missing');
+    extractSpecPosterFrame(scene10);
     for (const name of sceneNamesForArgs(names)) build(name, false);
   } else {
     for (const name of sceneNamesForArgs(names)) build(name);

@@ -312,7 +312,7 @@ function published(remote: string, url: string): string[] {
 }
 
 function pathsInTree(tree: string): string[] {
-  return git(['ls-tree', '-r', '-z', '--name-only', tree])
+  return git(['ls-tree', '-r', '-t', '-z', '--name-only', tree])
     .toString('binary')
     .split('\0')
     .filter(Boolean)

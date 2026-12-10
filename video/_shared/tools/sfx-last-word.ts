@@ -32,19 +32,25 @@ const lastWord = (a: Alignment): { word: string; t0: number; t1: number } | unde
   for (const [i, ch] of a.characters.entries()) {
     const start = a.character_start_times_seconds[i];
     const end = a.character_end_times_seconds[i];
-    if (!Number.isFinite(start) || !Number.isFinite(end)) return undefined;
+    if (
+      start === undefined ||
+      end === undefined ||
+      !Number.isFinite(start) ||
+      !Number.isFinite(end)
+    )
+      return undefined;
     if (!ch.trim()) {
       if (current) tokens.push(current);
       current = undefined;
     } else if (current) {
       current.word += ch;
-      current.t1 = end!;
+      current.t1 = end;
     } else {
-      current = { word: ch, t0: start!, t1: end! };
+      current = { word: ch, t0: start, t1: end };
     }
   }
   if (current) tokens.push(current);
-  return tokens.findLast((token) => /[\p{L}\p{N}]/u.test(token.word));
+  return tokens.reverse().find((token) => /[\p{L}\p{N}]/u.test(token.word));
 };
 
 export const checkLastWords = (film: string): LastWordResult[] => {

@@ -17,9 +17,15 @@ await test('preserves typing intervals while holding frames to phrase anchors', 
     ],
   );
   assert.ok(result.segments.slice(2, 4).every((segment) => segment.hold < 1e-9));
-  assert.equal(result.clicks[0].t, 1.5);
-  assert.equal(result.clicks[1].t, 5.7);
-  assert.equal(result.clicks[2].t, 14);
+  const firstClick = result.clicks[0];
+  const fieldClick = result.clicks[1];
+  const errorClick = result.clicks[2];
+  assert.ok(firstClick);
+  assert.ok(fieldClick);
+  assert.ok(errorClick);
+  assert.equal(firstClick.t, 1.5);
+  assert.equal(fieldClick.t, 5.7);
+  assert.equal(errorClick.t, 14);
 });
 
 await test('rejects captures whose click timing no longer matches the planned cuts', () => {

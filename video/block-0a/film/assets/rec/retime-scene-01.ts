@@ -43,7 +43,9 @@ function build(name: string, write: boolean): void {
   const anchors = spec[3];
   const segments = getPlan(name);
   const total = timelineDuration(segments);
-  const dataStart = anchors[0][1] - derivedTime(segments, anchors[0][0]);
+  const firstAnchor = anchors[0];
+  if (!firstAnchor) throw new Error(`recording ${name} has no anchors`);
+  const dataStart = firstAnchor[1] - derivedTime(segments, firstAnchor[0]);
   const video = join(REC, `${name}.v3.retimed.mp4`);
   const poster = join(REC, `${name}.v3.retimed.first.png`);
 

@@ -25,13 +25,15 @@ function parseOptions(args: string[]): DuckOptions {
   const values = new Map<string, string>();
   for (let index = 0; index < args.length; index += 1) {
     const key = args[index];
+    if (key === undefined) throw new Error('Unexpected missing option');
     if (!key.startsWith('--')) throw new Error(`Unexpected argument: ${key}`);
     if (!allowed.has(key)) throw new Error(`Unknown option: ${key}`);
-    if (index + 1 >= args.length || args[index + 1].startsWith('--')) {
+    const value = args[index + 1];
+    if (value === undefined || value.startsWith('--')) {
       throw new Error(`Missing value for ${key}`);
     }
     if (values.has(key)) throw new Error(`Repeated option: ${key}`);
-    values.set(key, args[index + 1]);
+    values.set(key, value);
     index += 1;
   }
 
@@ -47,6 +49,7 @@ function parseOptions(args: string[]): DuckOptions {
     return value;
   };
 
+  const png = values.get('--png');
   return {
     stems: required('--stems'),
     attack: number('--attack', 150),
@@ -55,7 +58,7 @@ function parseOptions(args: string[]): DuckOptions {
     mp4: required('--mp4'),
     film: required('--film'),
     out: required('--out'),
-    png: values.get('--png'),
+    ...(png === undefined ? {} : { png }),
   };
 }
 

@@ -104,6 +104,16 @@ const utf16 = (text: string, order: 'le' | 'be', bom: boolean): Buffer => {
   return Buffer.concat([Buffer.from(order === 'le' ? [0xff, 0xfe] : [0xfe, 0xff]), body]);
 };
 
+await test('pre-push checks directory names against anchored rules', async (t) => {
+  const repo = await makeRepo(t);
+  await writeFile(join(repo.root, 'stoplist.tsv'), 'folder\tacme$\n');
+  await repo.write('acme/readme.md', 'neutral text\n');
+  const head = repo.commit('add documentation');
+  const result = repo.push('o', 'u', [ref(head)]);
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /folder: path /u);
+});
+
 await test('pre-push invokes the TypeScript corporate guard', () => {
   assert.match(PRE_PUSH_HOOK, /node --experimental-strip-types scripts\/corp-guard\.ts pre-push/u);
   assert.doesNotMatch(PRE_PUSH_HOOK, /corp-guard\.py/u);

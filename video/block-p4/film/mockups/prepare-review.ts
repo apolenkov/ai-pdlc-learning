@@ -13,13 +13,14 @@ if (!relative(repo, out).startsWith('..'))
   throw new Error('OUT must be outside this source worktree; do not duplicate resources into Git');
 const sha = (file: string) => createHash('sha256').update(readFileSync(file)).digest('hex');
 const proof: { project: string; source: string; target: string; sha256: string }[] = [];
-for (const [folder, project] of [
+const projects: Array<[folder: string, project: string]> = [
   ['scene-03', 'scene03'],
   ['scene-05', 'scene05'],
   ['title-05', 'title05'],
-]) {
+];
+for (const [folder, project] of projects) {
   const dest = join(out, 'projects', project);
-  const files = [
+  const files: Array<[source: string, local: string]> = [
     [join(base, folder, 'index.html'), 'index.html'],
     [join(base, folder, 'package.json'), 'package.json'],
     [join(film, 'kit/tokens.css'), 'kit/tokens.css'],
@@ -29,7 +30,10 @@ for (const [folder, project] of [
       'inter-latin.woff2',
       'jetbrains-mono-cyrillic.woff2',
       'jetbrains-mono-latin.woff2',
-    ].map((font) => [join(film, 'assets/fonts', font), `assets/fonts/${font}`]),
+    ].map((font): [source: string, local: string] => [
+      join(film, 'assets/fonts', font),
+      `assets/fonts/${font}`,
+    ]),
   ];
   if (project === 'title05')
     files.push(

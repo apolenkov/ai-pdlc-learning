@@ -160,17 +160,22 @@ function build(name: string): void {
   const [source, recordingStart, recordingEnd, anchors] = spec;
   const segments = getPlan(name);
   const expectedDuration = timelineDuration(segments);
-  const dataStart = anchors[0][1] - derivedTime(segments, anchors[0][0]);
+  const firstAnchor = anchors[0];
+  if (!firstAnchor) throw new Error(`recording ${name} has no anchors`);
+  const dataStart = firstAnchor[1] - derivedTime(segments, firstAnchor[0]);
   const input = join(REC, source);
   const output = join(REC, `${name}.retimed.mp4`);
   const poster = join(REC, `${name}.retimed.first.png`);
 
   for (let index = 0; index < anchors.length - 1; index += 1) {
-    const recordingSpan = anchors[index + 1][0] - anchors[index][0];
-    const sceneSpan = anchors[index + 1][1] - anchors[index][1];
+    const current = anchors[index];
+    const next = anchors[index + 1];
+    if (!current || !next) throw new Error(`recording ${name} has a missing anchor`);
+    const recordingSpan = next[0] - current[0];
+    const sceneSpan = next[1] - current[1];
     if (sceneSpan < recordingSpan - 0.05) {
       console.warn(
-        `CUT ${name}: recording ${anchors[index][0]}-${anchors[index + 1][0]} (${recordingSpan.toFixed(2)}s) is shortened to ${sceneSpan.toFixed(2)}s`,
+        `CUT ${name}: recording ${current[0]}-${next[0]} (${recordingSpan.toFixed(2)}s) is shortened to ${sceneSpan.toFixed(2)}s`,
       );
     }
   }

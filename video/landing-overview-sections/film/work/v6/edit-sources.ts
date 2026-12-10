@@ -279,9 +279,12 @@ async function editAlignment(files: VoiceFiles): Promise<string> {
     time >= CUT_B ? Math.round((time - CUT - CROSSFADE) * 10000) / 10000 : time;
   const adjustedTimes = (values: number[], kinds: boolean[]) =>
     keep.map((index) => {
-      const shifted = values[index] >= CUT_B;
-      const value = shift(values[index]);
-      return shifted || kinds[index] ? new PythonFloat(value) : value;
+      const time = values[index];
+      const isFloat = kinds[index];
+      assert(time !== undefined && isFloat !== undefined, 'alignment timing index is missing');
+      const shifted = time >= CUT_B;
+      const value = shift(time);
+      return shifted || isFloat ? new PythonFloat(value) : value;
     });
   const editedAlignment = {
     characters: keep.map((index) => alignment.characters[index]),
@@ -360,7 +363,9 @@ async function updateSourceText(film: string): Promise<void> {
 async function main(): Promise<void> {
   if (process.argv.includes('--help') || process.argv.includes('-h')) usage();
   if (process.argv.length !== 3) throw new Error('Expected one v5b film directory argument');
-  const film = resolve(process.argv[2]);
+  const filmArg = process.argv[2];
+  if (!filmArg) throw new Error('Expected one v5b film directory argument');
+  const film = resolve(filmArg);
   await updatePage(film);
   await updateSceneFiles(film);
   const voiceFiles = await trimVoice(film);

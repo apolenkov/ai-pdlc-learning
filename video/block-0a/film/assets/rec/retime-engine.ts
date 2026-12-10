@@ -11,11 +11,14 @@ function validateTimelineInput(
   recordingStart: number,
   recordingEnd: number,
   anchors: Anchor[],
-): void {
-  if (anchors.length === 0) throw new Error('at least one anchor is required');
-  if (!(recordingStart <= anchors[0][0] && anchors.at(-1)![0] <= recordingEnd)) {
+): { first: Anchor; last: Anchor } {
+  const first = anchors[0];
+  const last = anchors[anchors.length - 1];
+  if (!first || !last) throw new Error('at least one anchor is required');
+  if (!(recordingStart <= first[0] && last[0] <= recordingEnd)) {
     throw new Error('anchors must fit inside the recording interval');
   }
+  return { first, last };
 }
 
 function holdForTimeDelta(sceneSpan: number, recordingSpan: number): number {
@@ -73,14 +76,15 @@ export function planTimeline(
   anchors: Anchor[],
   fitMode: FitMode,
 ): Segment[] {
-  validateTimelineInput(recordingStart, recordingEnd, anchors);
+  const { first, last } = validateTimelineInput(recordingStart, recordingEnd, anchors);
 
   const segments: Segment[] = [];
-  segments.push({ start: recordingStart, end: anchors[0][0], factor: 1, hold: 0 });
+  segments.push({ start: recordingStart, end: first[0], factor: 1, hold: 0 });
 
   for (let index = 0; index < anchors.length - 1; index += 1) {
     const current = anchors[index];
     const next = anchors[index + 1];
+    if (!current || !next) throw new Error('anchor pair is missing');
     const recordingSpan = next[0] - current[0];
     const sceneSpan = next[1] - current[1];
     if (recordingSpan <= 0 || sceneSpan <= 0) {
@@ -127,7 +131,7 @@ export function planTimeline(
     });
   }
 
-  segments.push({ start: anchors.at(-1)![0], end: recordingEnd, factor: 1, hold: 0 });
+  segments.push({ start: last[0], end: recordingEnd, factor: 1, hold: 0 });
   return segments.filter((segment) => segment.end - segment.start > 0.02);
 }
 
@@ -149,12 +153,20 @@ export function derivedTime(segments: Segment[], recordingTime: number): number 
   const { starts } = timelineStarts(segments);
   for (let index = segments.length - 1; index >= 0; index -= 1) {
     const segment = segments[index];
-    if (segment.start - 1e-6 <= recordingTime && recordingTime <= segment.end + 1e-6) {
-      return starts[index] + (recordingTime - segment.start) * segment.factor;
+    const start = starts[index];
+    if (
+      segment &&
+      start !== undefined &&
+      segment.start - 1e-6 <= recordingTime &&
+      recordingTime <= segment.end + 1e-6
+    ) {
+      return start + (recordingTime - segment.start) * segment.factor;
     }
   }
   for (let index = 0; index < segments.length; index += 1) {
-    if (recordingTime < segments[index].start) return starts[index];
+    const segment = segments[index];
+    const start = starts[index];
+    if (segment && start !== undefined && recordingTime < segment.start) return start;
   }
   return starts.at(-1) ?? 0;
 }

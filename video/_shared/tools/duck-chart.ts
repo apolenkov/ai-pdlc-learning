@@ -21,6 +21,8 @@ function levelPath(
   width: number,
   offsetDb = 0,
 ): string {
+  if (values.length !== starts.length)
+    throw new Error('Chart RMS and time arrays differ in length');
   const plotLeft = 82;
   const plotTop = 44;
   const plotWidth = 1434;
@@ -28,9 +30,11 @@ function levelPath(
   const x = (seconds: number) => plotLeft + (seconds / 8.2) * plotWidth;
   const y = (db: number) => plotTop + ((-18 - db) / 46) * plotHeight;
   const points = Array.from(values, (value, index) => {
+    const start = starts[index];
+    if (start === undefined) throw new Error(`Chart time ${index} is missing`);
     const db = 20 * Math.log10(Math.max(value, 1e-9)) + offsetDb;
     const command = index === 0 ? 'M' : 'L';
-    return `${command}${x(starts[index] / sampleRate).toFixed(2)},${y(db).toFixed(2)}`;
+    return `${command}${x(start / sampleRate).toFixed(2)},${y(db).toFixed(2)}`;
   });
   return `<path d="${points.join(' ')}" fill="none" stroke="${color}" stroke-width="${width}"/>`;
 }

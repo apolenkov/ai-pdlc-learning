@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-import { monoSamples, readWav, rmsWindows } from './duck-audio.ts';
+import { monoSamples, readWav, rmsRatio, rmsWindows } from './duck-audio.ts';
 import { writeDuckChart } from './duck-chart.ts';
 import type { ChartWord } from './duck-chart.ts';
 
@@ -80,6 +80,15 @@ interface FileRef {
   sha256: string;
 }
 
+function itemAt<T>(items: ArrayLike<T>, index: number, label: string): T {
+  if (!Number.isInteger(index) || index < 0 || index >= items.length) {
+    throw new Error(`${label} index ${index} is outside the available data`);
+  }
+  const item = items[index];
+  if (item === undefined) throw new Error(`${label} index ${index} has no value`);
+  return item;
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -135,9 +144,11 @@ function roundLikePython(value: number, digits: number): number {
 }
 
 function median(values: number[]): number {
+  if (values.length === 0) return Number.NaN;
   const ordered = [...values].sort((left, right) => left - right);
   const middle = Math.floor(ordered.length / 2);
-  return ordered.length % 2 === 1 ? ordered[middle] : (ordered[middle - 1] + ordered[middle]) / 2;
+  if (ordered.length % 2 === 1) return itemAt(ordered, middle, 'median');
+  return (itemAt(ordered, middle - 1, 'median') + itemAt(ordered, middle, 'median')) / 2;
 }
 
 function stats(key: 'db' | 'db_full' | 'db_steady', measured: WindowMeasurement[]) {
@@ -210,7 +221,11 @@ async function readMix(options: DuckOptions): Promise<MixData> {
     voiced: Array.from(voiceRms, (value) => value > voicePeak * 10 ** (-40 / 20)),
     audible: Array.from(musicRms, (value) => value > musicPeak * 10 ** (-40 / 20)),
     instantDb: musicRms.map(
-      (value, index) => 20 * Math.log10(Math.max(value, 1e-12) / Math.max(duckedRms[index], 1e-12)),
+      (value, index) =>
+        20 *
+        Math.log10(
+          Math.max(value, 1e-12) / Math.max(itemAt(duckedRms, index, 'ducked RMS'), 1e-12),
+        ),
     ),
     bytes: { voice: voiceBytes, sfx: sfxBytes, music: musicBytes, 'music-ducked': duckedBytes },
     mp4Bytes,
@@ -251,12 +266,12 @@ async function parseSceneWords(
       alignment.character_end_times_seconds.length,
     );
     for (let index = 0; index < length; index += 1) {
-      const character = alignment.characters[index];
+      const character = itemAt(alignment.characters, index, 'alignment character');
       if (character.trim() === '') appendToken();
       else
         token.push([
-          alignment.character_start_times_seconds[index],
-          alignment.character_end_times_seconds[index],
+          itemAt(alignment.character_start_times_seconds, index, 'alignment start time'),
+          itemAt(alignment.character_end_times_seconds, index, 'alignment end time'),
           character,
         ]);
     }
@@ -270,42 +285,28 @@ function selectedWindows(t0: number, t1: number, mix: MixData, win: number): num
   const [start, end] = sampleSpan(t0, t1, mix.sampleRate, mix.frames);
   const selected: number[] = [];
   for (let index = 0; index < mix.starts.length; index += 1) {
-    const inWindow = mix.starts[index] >= start && mix.starts[index] + win <= end;
-    if (inWindow && mix.voiced[index] && mix.audible[index]) selected.push(index);
+    const sample = itemAt(mix.starts, index, 'window start');
+    const voiced = itemAt(mix.voiced, index, 'voice window');
+    const audible = itemAt(mix.audible, index, 'music window');
+    const inWindow = sample >= start && sample + win <= end;
+    if (inWindow && voiced && audible) selected.push(index);
   }
   if (selected.length >= 2) return selected;
-  return mix.starts.flatMap((sample, index) =>
-    sample >= start && sample + win <= end && mix.audible[index] ? [index] : [],
-  );
-}
-
-function rmsRatio(
-  music: Float64Array,
-  ducked: Float64Array,
-  start: number,
-  end: number,
-): number | null {
-  if (end - start < 2) return null;
-  let musicSquares = 0;
-  let duckedSquares = 0;
-  for (let index = start; index < end; index += 1) {
-    musicSquares += music[index] ** 2;
-    duckedSquares += ducked[index] ** 2;
-  }
-  const musicLevel = Math.sqrt(musicSquares / (end - start));
-  const duckedLevel = Math.sqrt(duckedSquares / (end - start));
-  return 20 * Math.log10(musicLevel / Math.max(duckedLevel, 1e-12));
+  return mix.starts.flatMap((sample, index) => {
+    const audible = itemAt(mix.audible, index, 'music window');
+    return sample >= start && sample + win <= end && audible ? [index] : [];
+  });
 }
 
 function expandedWindow(words: Word[], index: number, options: DuckOptions): [number, number] {
-  const word = words[index];
+  const word = itemAt(words, index, 'word');
   let start = word.t0;
   let end = word.t1;
-  const previous = words[index - 1];
+  const previous = index > 0 ? itemAt(words, index - 1, 'previous word') : undefined;
   if (previous && isAlphanumeric(previous.text) && word.t0 - previous.t1 <= options.context) {
     start = previous.t0;
   }
-  const next = words[index + 1];
+  const next = index + 1 < words.length ? itemAt(words, index + 1, 'next word') : undefined;
   if (next && isAlphanumeric(next.text) && next.t0 - word.t1 <= options.context) {
     end = next.t1;
   }
@@ -318,7 +319,7 @@ function measureOne(
   options: DuckOptions,
   mix: MixData,
 ): { measured?: WindowMeasurement; skipped?: SkippedWord } {
-  const word = words[index];
+  const word = itemAt(words, index, 'word');
   const skippedWord = (reason: SkippedWord['reason']): { skipped: SkippedWord } => ({
     skipped: {
       word: word.text,
@@ -358,7 +359,10 @@ function measureOne(
       dur: roundLikePython(word.t1 - word.t0, 3),
       mode,
       window: [roundLikePython(window[0], 3), roundLikePython(window[1], 3)],
-      db: roundLikePython(median(selected.map((item) => mix.instantDb[item])), 2),
+      db: roundLikePython(
+        median(selected.map((item) => itemAt(mix.instantDb, item, 'instant duck level'))),
+        2,
+      ),
       db_full: full === null ? null : roundLikePython(full, 2),
       db_steady: steady === null ? null : roundLikePython(steady, 2),
       windows: selected.length,

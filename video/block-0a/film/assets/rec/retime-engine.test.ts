@@ -64,7 +64,9 @@ await test('slows a marked interval and trims excess from the middle otherwise',
     ],
     'slow-or-cut',
   );
-  assert.equal(slow[1].factor, 2.5);
+  const slowedSegment = slow[1];
+  assert.ok(slowedSegment);
+  assert.equal(slowedSegment.factor, 2.5);
   const cut = planTimeline(
     0,
     4,
@@ -74,10 +76,14 @@ await test('slows a marked interval and trims excess from the middle otherwise',
     ],
     'slow-or-cut',
   );
-  assert.equal(cut[1].start, 1);
-  assert.ok(Math.abs(cut[1].end - 1.825) < 1e-9);
-  assert.ok(Math.abs(cut[2].start - 2.325) < 1e-9);
-  assert.equal(cut[2].end, 3);
+  const firstCutPart = cut[1];
+  const secondCutPart = cut[2];
+  assert.ok(firstCutPart);
+  assert.ok(secondCutPart);
+  assert.equal(firstCutPart.start, 1);
+  assert.ok(Math.abs(firstCutPart.end - 1.825) < 1e-9);
+  assert.ok(Math.abs(secondCutPart.start - 2.325) < 1e-9);
+  assert.equal(secondCutPart.end, 3);
 });
 
 await test('keeps near-one-to-one intervals at 1x without a micro-hold', () => {
