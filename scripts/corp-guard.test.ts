@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
 import { mkdir, mkdtemp, rename, rm, symlink, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -7,6 +8,10 @@ import test from 'node:test';
 
 // corp-guard.ts on throwaway repositories with a synthetic stop list: no real address is used here.
 const GUARD = join(process.cwd(), 'scripts', 'corp-guard.ts');
+const PRE_PUSH_HOOK = await readFile(
+  join(process.cwd(), '.lefthook', 'pre-push', 'local-checks.sh'),
+  'utf8',
+);
 const HOST = 'secret.example.invalid';
 const ZERO = '0'.repeat(40);
 // A git identity of its own: a runner or a fresh machine may have none, and then git refuses to
@@ -98,6 +103,11 @@ const utf16 = (text: string, order: 'le' | 'be', bom: boolean): Buffer => {
   if (!bom) return body;
   return Buffer.concat([Buffer.from(order === 'le' ? [0xff, 0xfe] : [0xfe, 0xff]), body]);
 };
+
+await test('pre-push invokes the TypeScript corporate guard', () => {
+  assert.match(PRE_PUSH_HOOK, /node --experimental-strip-types scripts\/corp-guard\.ts pre-push/u);
+  assert.doesNotMatch(PRE_PUSH_HOOK, /corp-guard\.py/u);
+});
 
 const blocked = (run: Run, label: string): void => {
   assert.equal(run.status, 1, run.stderr);

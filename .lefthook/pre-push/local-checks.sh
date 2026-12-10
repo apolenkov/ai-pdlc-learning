@@ -9,7 +9,7 @@ hook_input=$(cat)
 # Git still runs pre-push for an up-to-date push and sends no ref lines: nothing goes out, nothing to check.
 # That the ref lines reach this job at all is proven by the empty-commit test in secret-scan-gate.test.ts.
 if [ -z "$hook_input" ]; then echo "pre-push: nothing to push, checks skipped" >&2; exit 0; fi
-printf '%s\n' "$hook_input" | python3 scripts/corp-guard.py pre-push "$1" "$2"
+printf '%s\n' "$hook_input" | node --experimental-strip-types scripts/corp-guard.ts pre-push "$1" "$2"
 gitleaks git --no-banner --redact
 gitleaks dir --no-banner --redact .
 npm run audit:high
