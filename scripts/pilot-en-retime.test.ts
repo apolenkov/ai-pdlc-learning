@@ -102,6 +102,56 @@ await test('aligns synthetic WAVE narration to matching VTT words and preserves 
   }
 });
 
+await test('interpolates the final aligned VTT endpoint without producing NaN', () => {
+  const root = fixtureDirectory('pilot-align-endpoint-');
+  try {
+    const media = join(root, 'media');
+    const output = join(root, 'film');
+    const synthesis = join(output, 'en-synthesis');
+    mkdirSync(media);
+    mkdirSync(synthesis, { recursive: true });
+
+    const captions =
+      'WEBVTT\n\n' +
+      '00:00:00.100 --> 00:00:00.550\nHello,\n\n' +
+      '00:00:00.550 --> 00:00:01.000\nworld!\n';
+    writeFileSync(
+      join(media, 'film.vtt'),
+      'WEBVTT\n\n00:00:00.900 --> 00:00:01.000\nHello, world!\n',
+    );
+    writeFileSync(join(media, 'film.ru-audio.en.vtt'), captions);
+    writeFileSync(join(media, 'film.ru-audio.he.vtt'), captions);
+    writeFileSync(
+      join(output, 'en-narration-plan.json'),
+      JSON.stringify({ '01': { start: 0, end: 1 } }),
+    );
+    writeFileSync(join(synthesis, 'scene-01.wav'), makeWave(samples(48_000)));
+    writeFileSync(
+      join(synthesis, 'asr-01.json'),
+      JSON.stringify({
+        transcription: [
+          {
+            tokens: [
+              { text: 'Hello,', offsets: { from: 100, to: 550 } },
+              { text: 'world!', offsets: { from: 550, to: 1_000 } },
+            ],
+          },
+        ],
+      }),
+    );
+
+    alignLocalNarration(media, output);
+
+    const alignedEnglish = readFileSync(join(synthesis, 'film.en-audio.en.vtt'), 'utf8');
+    const alignedRussian = readFileSync(join(synthesis, 'film.en-audio.ru.vtt'), 'utf8');
+    assert.match(alignedEnglish, /00:00:00\.617 --> 00:00:01\.067\nworld!/);
+    assert.match(alignedRussian, /00:00:00\.967 --> 00:00:01\.067\nHello, world!/);
+    assert.doesNotMatch(`${alignedEnglish}\n${alignedRussian}`, /NaN/u);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 await test('inserts PCM holds and shifts synthetic VTT cues at cut boundaries like the pilot', () => {
   const input = makeWave(samples(144));
   const held = insertPartHolds(input, 3, [1, 2], 1);

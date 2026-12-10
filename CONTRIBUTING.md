@@ -28,8 +28,9 @@ steps are in the [README](README.md#как-внести-правку).
 | For | What you need |
 |---|---|
 | Build and view the site | Node.js from `.nvmrc`, `npm ci`, then `npm run build:site` and `npm run preview` |
-| `npm test` | Google Chrome or Chromium: pages are checked in a headless browser (`puppeteer-core`, no browser is downloaded). Set `CHROME_PATH` for a browser in a non-standard place. Also `ffmpeg` and `ffprobe` for the audio tests, `gitleaks` and Python 3 for the hook tests. The page width tests at 320 and 390 px measure text in Inter, the first font of the site's stack (package `fonts-inter` on Linux); on macOS without Inter they measure SF Pro |
-| Commit (`lefthook` hooks) | Python 3 for `corp-guard` |
+| `npm test` | Google Chrome or Chromium: pages are checked in a headless browser (`puppeteer-core`, no browser is downloaded). Set `CHROME_PATH` for a browser in a non-standard place. Also `ffmpeg` and `ffprobe` for the audio tests, Python 3 for the hook tests, and `gitleaks` for the hook tests. The page width tests at 320 and 390 px measure text in Inter, the first font of the site's stack (package `fonts-inter` on Linux); on macOS without Inter they measure SF Pro |
+| Commit (`lefthook` hooks) | Node.js for the TypeScript `corp-guard` and Python 3 for its standard-library `re` adapter |
+| Rebuild the landing overview v6 source | Python 3 with Pillow (`PIL`) for the JPEG crop; Pillow preserves the source JPEG quantization tables and subsampling |
 | Push (pre-push hook) | [gitleaks](https://github.com/gitleaks/gitleaks). The hook repeats all checks, including three Stryker mutation runs, and takes about 15 minutes |
 
 The same source checks, mutation runs included, run in GitHub Actions on every pull request ([checks](.github/workflows/checks.yml)).

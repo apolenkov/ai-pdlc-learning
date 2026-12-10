@@ -5,6 +5,14 @@ import { execFileSync } from 'node:child_process';
 import { chmod, readFile, rename, stat, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
+import {
+  arrayFloatKinds,
+  PythonFloat,
+  pythonJson,
+  pythonPrettyJson,
+  sceneFloatPaths,
+} from './edit-sources-json.ts';
+
 const CUT_A = 6.8;
 const CUT_B = 11.7;
 const CUT = Math.round((CUT_B - CUT_A) * 1000) / 1000;
@@ -14,6 +22,21 @@ const Y1 = 3229;
 const DY = Y1 - Y0;
 const PAGE_WIDTH = 3328;
 const PAGE_HEIGHT = 8220;
+// Keep the original Pillow JPEG tables and subsampling so the crop stays byte-compatible.
+const CROP_PAGE = `from pathlib import Path
+import sys
+from PIL import Image, JpegImagePlugin
+path = Path(sys.argv[1])
+target = Path(sys.argv[2])
+image = Image.open(path)
+assert image.size == (${PAGE_WIDTH}, ${PAGE_HEIGHT}), image.size
+top = image.crop((0, 0, ${PAGE_WIDTH}, ${Y0 * 2}))
+bottom = image.crop((0, ${Y1 * 2}, ${PAGE_WIDTH}, ${PAGE_HEIGHT}))
+output = Image.new("RGB", (${PAGE_WIDTH}, ${PAGE_HEIGHT - DY * 2}))
+output.paste(top, (0, 0))
+output.paste(bottom, (0, ${Y0 * 2}))
+output.save(target, qtables=image.quantization, subsampling=JpegImagePlugin.get_sampling(image), optimize=True)
+`;
 
 interface Alignment {
   characters: string[];
@@ -60,6 +83,11 @@ function parseAlignment(json: string): Alignment {
   ) {
     throw new Error('alignment JSON must contain character text and timing arrays');
   }
+  assert(
+    value.character_start_times_seconds.length >= value.characters.length &&
+      value.character_end_times_seconds.length >= value.characters.length,
+    'alignment timing arrays are shorter than the character array',
+  );
   return {
     characters: value.characters,
     character_start_times_seconds: value.character_start_times_seconds,
@@ -77,41 +105,6 @@ function parseScenes(json: string): Scene[] {
     throw new Error('scenes.json must contain scene numbers and durations');
   }
   return value;
-}
-
-function pythonJson(value: unknown): string {
-  if (typeof value === 'number' && Number.isInteger(value)) return `${value}.0`;
-  if (value === null || typeof value !== 'object') return JSON.stringify(value) ?? 'null';
-  if (Array.isArray(value)) return `[${value.map(pythonJson).join(', ')}]`;
-  const entries = Object.entries(value).map(
-    ([key, item]) => `${JSON.stringify(key)}: ${pythonJson(item)}`,
-  );
-  return `{${entries.join(', ')}}`;
-}
-
-function pythonPrettyJson(value: unknown, depth = 0, key = ''): string {
-  const indentation = '  '.repeat(depth);
-  if (
-    typeof value === 'number' &&
-    Number.isInteger(value) &&
-    ['duration', 'audioDuration'].includes(key)
-  ) {
-    return `${value}.0`;
-  }
-  if (value === null || typeof value !== 'object') return JSON.stringify(value) ?? 'null';
-  if (Array.isArray(value)) {
-    if (value.length === 0) return '[]';
-    const children = value.map(
-      (item) => `${'  '.repeat(depth + 1)}${pythonPrettyJson(item, depth + 1, key)}`,
-    );
-    return `[\n${children.join(',\n')}\n${indentation}]`;
-  }
-  const entries = Object.entries(value).map(
-    ([childKey, item]) =>
-      `${'  '.repeat(depth + 1)}${JSON.stringify(childKey)}: ${pythonPrettyJson(item, depth + 1, childKey)}`,
-  );
-  if (entries.length === 0) return '{}';
-  return `{\n${entries.join(',\n')}\n${indentation}}`;
 }
 
 function run(command: string, args: string[], capture = false): string {
@@ -146,23 +139,7 @@ async function updatePage(film: string): Promise<void> {
   ).trim();
   assert(imageInfo === `${PAGE_WIDTH}x${PAGE_HEIGHT}`, `unexpected page dimensions: ${imageInfo}`);
   const imageTemp = resolve(film, 'assets/page/page.new.jpg');
-  run('ffmpeg', [
-    '-hide_banner',
-    '-loglevel',
-    'error',
-    '-y',
-    '-i',
-    imagePath,
-    '-filter_complex',
-    `[0:v]crop=${PAGE_WIDTH}:${Y0 * 2}:0:0[top];[0:v]crop=${PAGE_WIDTH}:${PAGE_HEIGHT - Y1 * 2}:0:${Y1 * 2}[bottom];[top][bottom]vstack=inputs=2[out]`,
-    '-map',
-    '[out]',
-    '-frames:v',
-    '1',
-    '-q:v',
-    '2',
-    imageTemp,
-  ]);
+  run('python3', ['-c', CROP_PAGE, imagePath, imageTemp]);
   await replaceFromTemp(imageTemp, imagePath);
 
   const cssPath = resolve(film, 'kit/pagewin.css');
@@ -277,7 +254,15 @@ async function trimVoice(film: string): Promise<VoiceFiles> {
 }
 
 async function editAlignment(files: VoiceFiles): Promise<string> {
-  const alignment = parseAlignment(files.originalAlignment.toString('utf8'));
+  const originalJson = files.originalAlignment.toString('utf8');
+  const alignment = parseAlignment(originalJson);
+  const startKinds = arrayFloatKinds(originalJson, 'character_start_times_seconds');
+  const endKinds = arrayFloatKinds(originalJson, 'character_end_times_seconds');
+  assert(
+    startKinds.length === alignment.character_start_times_seconds.length &&
+      endKinds.length === alignment.character_end_times_seconds.length,
+    'alignment number-kind metadata does not match parsed timing arrays',
+  );
   const originalText = alignment.characters.join('');
   const cutStart = originalText.indexOf('«Среда');
   const cutEnd = originalText.indexOf('Внизу');
@@ -292,14 +277,19 @@ async function editAlignment(files: VoiceFiles): Promise<string> {
     .filter((index) => index < cutStart || index >= cutEnd);
   const shift = (time: number) =>
     time >= CUT_B ? Math.round((time - CUT - CROSSFADE) * 10000) / 10000 : time;
+  const adjustedTimes = (values: number[], kinds: boolean[]) =>
+    keep.map((index) => {
+      const shifted = values[index] >= CUT_B;
+      const value = shift(values[index]);
+      return shifted || kinds[index] ? new PythonFloat(value) : value;
+    });
   const editedAlignment = {
     characters: keep.map((index) => alignment.characters[index]),
-    character_start_times_seconds: keep.map((index) =>
-      shift(alignment.character_start_times_seconds[index]),
+    character_start_times_seconds: adjustedTimes(
+      alignment.character_start_times_seconds,
+      startKinds,
     ),
-    character_end_times_seconds: keep.map((index) =>
-      shift(alignment.character_end_times_seconds[index]),
-    ),
+    character_end_times_seconds: adjustedTimes(alignment.character_end_times_seconds, endKinds),
   };
   const newText = editedAlignment.characters.join('');
   assert(
@@ -330,12 +320,17 @@ function voiceDuration(voicePath: string): number {
 
 async function updateSceneMetadata(film: string, duration: number): Promise<Scene> {
   const scenesPath = resolve(film, 'scenes.json');
-  const scenes = parseScenes(await readFile(scenesPath, 'utf8'));
+  const source = await readFile(scenesPath, 'utf8');
+  const scenes = parseScenes(source);
   const scene5Data = scenes.find((scene) => scene.n === 5);
   assert(scene5Data, 'scene 5 not found');
+  const scene5Index = scenes.indexOf(scene5Data);
   scene5Data.duration = Math.round((scene5Data.duration - CUT) * 100) / 100;
   scene5Data.audioDuration = Math.round(duration * 100) / 100;
-  await writeFile(scenesPath, `${pythonPrettyJson(scenes)}\n`);
+  await writeFile(
+    scenesPath,
+    `${pythonPrettyJson(scenes, sceneFloatPaths(source, scene5Index))}\n`,
+  );
   return scene5Data;
 }
 

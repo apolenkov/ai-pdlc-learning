@@ -9,6 +9,7 @@ const RATE = 48_000;
 const CUE = /^(\d+):(\d+):(\d+)\.(\d{3}) --> (\d+):(\d+):(\d+)\.(\d{3})/gmu;
 
 export interface Scene {
+  titleStart: number;
   start: number;
   frames: number;
   ru: [number, number];
@@ -62,6 +63,7 @@ function isFrameRange(value: unknown): value is [number, number] {
 function isScene(value: unknown): value is Scene {
   return (
     isRecord(value) &&
+    isNumber(value.titleStart) &&
     isNumber(value.start) &&
     isNumber(value.frames) &&
     isFrameRange(value.ru) &&
@@ -115,13 +117,25 @@ function isMissingFile(error: unknown): boolean {
   return isRecord(error) && error.code === 'ENOENT';
 }
 
-function ffmpeg(args: Array<string | number>, capture = false): Buffer {
+export function normalizeFfmpegOutput(
+  result: Buffer | string | null,
+  capture: boolean,
+): Buffer | undefined {
+  if (!capture) return undefined;
+  if (!Buffer.isBuffer(result)) throw new Error('ffmpeg did not return captured output');
+  return result;
+}
+
+function ffmpeg(args: Array<string | number>, capture: true): Buffer;
+function ffmpeg(args: Array<string | number>, capture?: false): void;
+function ffmpeg(args: Array<string | number>, capture = false): Buffer | void {
   const result = execFileSync('ffmpeg', ['-nostdin', '-v', 'error', ...args.map(String)], {
     encoding: capture ? 'buffer' : 'utf8',
     maxBuffer: 1024 * 1024 * 1024,
     stdio: capture ? ['ignore', 'pipe', 'pipe'] : ['ignore', 'inherit', 'inherit'],
   });
-  return Buffer.isBuffer(result) ? result : Buffer.from(result);
+  if (!capture) return;
+  return normalizeFfmpegOutput(result, capture);
 }
 
 async function checksum(path: string): Promise<string> {
@@ -187,10 +201,10 @@ export function remapChapters(
     if (!first || !last)
       throw new Error(`Chapter boundaries do not match a scene at ${start}..${end}`);
     const speechOffset = Math.round(chapter.speechStart * fps) - sourceStart;
-    chapter.start = first.start / fps;
-    chapter.titleStart = first.start / fps;
+    chapter.start = first.titleStart / fps;
+    chapter.titleStart = first.titleStart / fps;
     chapter.speechStart = (first.start + speechOffset) / fps;
-    chapter.end = (following?.start ?? last.start + last.frames) / fps;
+    chapter.end = (following?.titleStart ?? last.start + last.frames) / fps;
   }
 }
 

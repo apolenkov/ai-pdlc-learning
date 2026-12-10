@@ -4,8 +4,11 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { matchPythonRegexes, validatePythonRegexes, type PythonRegexRule } from './python-regex.ts';
 
 const ZERO = '0'.repeat(40);
+const GUARD_BATCH_SIZE = 32;
+const GUARD_BATCH_BYTES = 8 * 1024 * 1024;
 const CONFIG = join(homedir(), '.config', 'customdev-learning');
 type TextEncoding = 'utf-8' | 'utf-16le' | 'utf-16be';
 const RUNS: Array<[RegExp, TextEncoding]> = [
@@ -16,7 +19,7 @@ const RUNS: Array<[RegExp, TextEncoding]> = [
 const LITERAL_RUN = /(['"`])[^'"`\n]{0,80}\1(?:\s*[,+]\s*(['"`])[^'"`\n]{0,80}\2)+/gu;
 const LITERAL = /(['"`])([^'"`\n]{0,80})\1/gu;
 
-type Rule = { label: string; pattern: RegExp };
+type Rule = PythonRegexRule & { line: number };
 type GitOptions = { input?: Buffer; encoding?: BufferEncoding };
 
 function git(args: string[], options: GitOptions = {}): Buffer {
@@ -53,9 +56,14 @@ function loadRules(): Rule[] {
     const rawLabel = line.slice(0, separator);
     const label = rawLabel.startsWith('CS:') ? rawLabel.slice(3) : rawLabel;
     const flags = rawLabel.startsWith('CS:') ? 'gm' : 'gim';
-    rules.push({ label, pattern: new RegExp(line.slice(separator + 1), flags) });
+    rules.push({ label, pattern: line.slice(separator + 1), flags, line: index + 1 });
   });
   if (!rules.length) throw new Error(`corp-guard: stop list ${path} is empty`);
+  const invalidRule = validatePythonRegexes(rules);
+  if (invalidRule !== undefined) {
+    const line = rules[invalidRule]?.line ?? invalidRule + 1;
+    throw new Error(`corp-guard: ${path}:${line}: invalid Python regex; refusing to pass`);
+  }
   return rules;
 }
 
@@ -142,39 +150,67 @@ class Guard {
   readonly allow = loadAllow();
   readonly findings = new Set<string>();
 
-  hits(text: string): string[] {
-    return this.rules
-      .filter(({ pattern }) => {
-        pattern.lastIndex = 0;
-        return pattern.test(text);
-      })
-      .map(({ label }) => label);
-  }
-
-  redact(text: string): string {
-    let result = text;
-    for (const { pattern } of this.rules) {
-      pattern.lastIndex = 0;
-      result = result.replace(pattern, '[redacted]');
-    }
-    return result;
-  }
-
   check(text: string, where: string): void {
-    for (const label of this.hits(text)) this.findings.add(`${label}: ${this.redact(where)}`);
+    const [match, context] = matchPythonRegexes(this.rules, [text, where], [1]);
+    if (!match || !context) throw new Error('corp-guard: invalid Python regex adapter response');
+    for (const label of match.labels) this.findings.add(`${label}: ${context.redacted}`);
   }
 
   checkName(text: string, kind: string): void {
-    for (const label of this.hits(text))
-      this.findings.add(`${label}: ${kind} ${this.redact(text)}`);
+    this.checkNames([{ text, kind }]);
+  }
+
+  checkNames(entries: readonly { text: string; kind: string }[]): void {
+    if (entries.length === 0) return;
+    const matches = matchPythonRegexes(
+      this.rules,
+      entries.map(({ text }) => text),
+      entries.map((_, index) => index),
+    );
+    entries.forEach(({ kind }, index) => {
+      const match = matches[index];
+      if (!match) throw new Error('corp-guard: invalid Python regex adapter response');
+      for (const label of match.labels) this.findings.add(`${label}: ${kind} ${match.redacted}`);
+    });
   }
 
   checkBytes(bytes: Buffer, where: string): void {
-    for (const view of textViews(bytes)) this.check(view, where);
+    this.checkByteBatch([{ bytes, where }]);
+  }
+
+  checkByteBatch(entries: readonly { bytes: Buffer; where: string }[]): void {
+    const texts: string[] = [];
+    const redactIndexes: number[] = [];
+    const ranges: Array<{ start: number; end: number; context: number }> = [];
+    for (const { bytes, where } of entries) {
+      const views = textViews(bytes);
+      const start = texts.length;
+      texts.push(...views);
+      const context = texts.length;
+      texts.push(where);
+      redactIndexes.push(context);
+      ranges.push({ start, end: context, context });
+    }
+    if (texts.length === 0) return;
+    const matches = matchPythonRegexes(this.rules, texts, redactIndexes);
+    for (const { start, end, context } of ranges) {
+      const redactedContext = matches[context];
+      if (!redactedContext) throw new Error('corp-guard: invalid Python regex adapter response');
+      for (let index = start; index < end; index++) {
+        const match = matches[index];
+        if (!match) throw new Error('corp-guard: invalid Python regex adapter response');
+        for (const label of match.labels)
+          this.findings.add(`${label}: ${redactedContext.redacted}`);
+      }
+    }
   }
 
   checkBlob(sha: string, bytes: Buffer, where: string): void {
     if (!this.allow.has(sha)) this.checkBytes(bytes, where);
+  }
+
+  checkBlobBatch(entries: readonly { sha: string; bytes: Buffer; where: string }[]): void {
+    this.checkByteBatch(entries.filter(({ sha }) => !this.allow.has(sha)));
   }
 
   finish(mode: string): number {
@@ -191,7 +227,7 @@ function identities(guard: Guard): void {
   for (const variable of ['GIT_AUTHOR_IDENT', 'GIT_COMMITTER_IDENT']) {
     const value = decode(git(['var', variable]))
       .trim()
-      .replace(/\s+[^\s]+\s+\d+\s+[+-]\d{4}$/u, '');
+      .replace(/\s+\d+\s+[+-]\d{4}$/u, '');
     guard.check(value, variable.toLowerCase().replaceAll('_', ' '));
   }
 }
@@ -203,6 +239,9 @@ function preCommit(): number {
     .toString('binary')
     .split('\0');
   let index = 0;
+  const names: Array<{ text: string; kind: string }> = [];
+  let blobs: Array<{ sha: string; bytes: Buffer; where: string }> = [];
+  let blobBytes = 0;
   while (index < entries.length - 1) {
     const header = entries[index];
     if (!header) break;
@@ -213,9 +252,20 @@ function preCommit(): number {
     if (path === undefined) break;
     index += status[0] === 'R' || status[0] === 'C' ? 3 : 2;
     const filePath = Buffer.from(path, 'binary').toString('utf8');
-    guard.checkName(filePath, 'path');
-    if (mode !== '160000') guard.checkBlob(sha, git(['cat-file', 'blob', sha]), filePath);
+    names.push({ text: filePath, kind: 'path' });
+    if (mode !== '160000') {
+      const bytes = git(['cat-file', 'blob', sha]);
+      blobs.push({ sha, bytes, where: filePath });
+      blobBytes += bytes.length;
+    }
+    if (blobs.length >= GUARD_BATCH_SIZE || blobBytes >= GUARD_BATCH_BYTES) {
+      guard.checkBlobBatch(blobs);
+      blobs = [];
+      blobBytes = 0;
+    }
   }
+  guard.checkNames(names);
+  guard.checkBlobBatch(blobs);
   return guard.finish('pre-commit');
 }
 
@@ -270,11 +320,11 @@ function pathsInTree(tree: string): string[] {
 }
 
 function collectPushRange(
-  guard: Guard,
   range: string[],
   remoteRef: string,
   paths: Set<string>,
   blobs: Map<string, string>,
+  commitChecks: Array<{ bytes: Buffer; where: string }>,
 ): void {
   const commits = decode(git(['rev-list', ...range]))
     .trim()
@@ -282,7 +332,7 @@ function collectPushRange(
     .filter(Boolean);
   for (const sha of commits) {
     const commit = git(['cat-file', 'commit', sha]);
-    guard.checkBytes(commit, `commit ${sha.slice(0, 12)}`);
+    commitChecks.push({ bytes: commit, where: `commit ${sha.slice(0, 12)}` });
     const rootTree = /^tree ([0-9a-f]+)/mu.exec(commit.toString('utf8'))?.[1];
     if (rootTree) for (const path of pathsInTree(rootTree)) paths.add(path);
   }
@@ -296,17 +346,59 @@ function collectPushRange(
   }
 }
 
-function checkTag(guard: Guard, sha: string, ref: string): { type: string; target: string } {
+function checkTag(
+  sha: string,
+  ref: string,
+  tagChecks: Array<{ bytes: Buffer; where: string }>,
+): { type: string; target: string } {
   let current = sha;
   while (true) {
     const response = git(['cat-file', '-t', current]).toString('utf8').trim();
     if (response !== 'tag') return { type: response, target: current };
     const data = git(['cat-file', 'tag', current]);
-    guard.checkBytes(data, `tag object of ${ref}`);
+    tagChecks.push({ bytes: data, where: `tag object of ${ref}` });
     const firstLine = data.toString('utf8').split('\n', 1)[0] ?? '';
     const target = firstLine.split(' ')[1];
     if (!target) throw new Error(`corp-guard: malformed tag object for ${ref}`);
     current = target;
+  }
+}
+
+function checkPushedBlobs(guard: Guard, blobs: Map<string, string>): void {
+  if (blobs.size) {
+    const input = Buffer.from(`${[...blobs.keys()].join('\n')}\n`);
+    const proc = spawnSync('git', ['cat-file', '--batch'], { input, maxBuffer: 512 * 1024 * 1024 });
+    if (proc.error && 'code' in proc.error && proc.error.code === 'ENOBUFS') {
+      throw new Error('corp-guard: pushed blob batch exceeded the 512 MiB output limit');
+    }
+    if (proc.error)
+      throw new Error(`corp-guard: cannot start git cat-file --batch: ${proc.error.message}`);
+    if (proc.status !== 0) throw new Error(decode(proc.stderr ?? Buffer.alloc(0)));
+    let offset = 0;
+    let batch: Array<{ sha: string; bytes: Buffer; where: string }> = [];
+    let batchBytes = 0;
+    for (const [sha, ref] of blobs) {
+      const headerEnd = proc.stdout.indexOf(10, offset);
+      const header = proc.stdout.subarray(offset, headerEnd).toString('utf8').split(' ');
+      const size = Number(header[2]);
+      if (!Number.isFinite(size))
+        throw new Error(`corp-guard: cannot read object ${sha.slice(0, 12)}`);
+      const start = headerEnd + 1;
+      const bytes = proc.stdout.subarray(start, start + size);
+      batch.push({
+        sha,
+        bytes,
+        where: `blob ${sha.slice(0, 12)} (pushed to ${ref})`,
+      });
+      batchBytes += bytes.length;
+      offset = start + size + 1;
+      if (batch.length >= GUARD_BATCH_SIZE || batchBytes >= GUARD_BATCH_BYTES) {
+        guard.checkBlobBatch(batch);
+        batch = [];
+        batchBytes = 0;
+      }
+    }
+    guard.checkBlobBatch(batch);
   }
 }
 
@@ -315,6 +407,9 @@ function prePush(stdin: string, remote: string, url: string): number {
   const exclude = published(remote, url);
   const paths = new Set<string>();
   const blobs = new Map<string, string>();
+  const names: Array<{ text: string; kind: string }> = [];
+  const commitChecks: Array<{ bytes: Buffer; where: string }> = [];
+  const tagChecks: Array<{ bytes: Buffer; where: string }> = [];
   for (const line of stdin.split('\n')) {
     const parts = line.replace(/^[ \t\r]+|[ \t\r]+$/gu, '').split(/[ \t]+/u);
     if (parts.length !== 4) continue;
@@ -323,38 +418,20 @@ function prePush(stdin: string, remote: string, url: string): number {
     const remoteRef = parts[2];
     const remoteSha = parts[3];
     if (!localRef || !localSha || !remoteRef || !remoteSha) continue;
-    guard.checkName(localRef, 'local ref');
-    guard.checkName(remoteRef, 'remote ref');
+    names.push({ text: localRef, kind: 'local ref' }, { text: remoteRef, kind: 'remote ref' });
     if (localSha === ZERO) continue;
-    const tagged = checkTag(guard, localSha, remoteRef);
+    const tagged = checkTag(localSha, remoteRef, tagChecks);
     if (tagged.type === 'tree') for (const path of pathsInTree(tagged.target)) paths.add(path);
     const known =
       remoteSha !== ZERO &&
       spawnSync('git', ['cat-file', '-e', remoteSha], { stdio: 'ignore' }).status === 0;
     const range = known ? [localSha, `^${remoteSha}`] : [localSha, ...exclude];
-    collectPushRange(guard, range, remoteRef, paths, blobs);
+    collectPushRange(range, remoteRef, paths, blobs, commitChecks);
   }
-  for (const path of paths) guard.checkName(path, 'path');
-  if (blobs.size) {
-    const input = Buffer.from(`${[...blobs.keys()].join('\n')}\n`);
-    const proc = spawnSync('git', ['cat-file', '--batch'], { input, maxBuffer: 512 * 1024 * 1024 });
-    if (proc.status !== 0) throw new Error(decode(proc.stderr));
-    let offset = 0;
-    for (const [sha, ref] of blobs) {
-      const headerEnd = proc.stdout.indexOf(10, offset);
-      const header = proc.stdout.subarray(offset, headerEnd).toString('utf8').split(' ');
-      const size = Number(header[2]);
-      if (!Number.isFinite(size))
-        throw new Error(`corp-guard: cannot read object ${sha.slice(0, 12)}`);
-      const start = headerEnd + 1;
-      guard.checkBlob(
-        sha,
-        proc.stdout.subarray(start, start + size),
-        `blob ${sha.slice(0, 12)} (pushed to ${ref})`,
-      );
-      offset = start + size + 1;
-    }
-  }
+  names.push(...[...paths].map((path) => ({ text: path, kind: 'path' })));
+  guard.checkNames(names);
+  guard.checkByteBatch([...tagChecks, ...commitChecks]);
+  checkPushedBlobs(guard, blobs);
   return guard.finish('pre-push');
 }
 

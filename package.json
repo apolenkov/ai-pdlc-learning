@@ -21,7 +21,7 @@
     "site-nav:update": "node --experimental-strip-types scripts/update-site-navigation.ts",
     "preview": "node --experimental-strip-types scripts/preview-pages.ts",
     "test": "node --experimental-strip-types --test --test-concurrency=1 scripts/*.test.ts standards/sdlc-analysis-standard/checks/*.test.* video/_shared/pilot-en/*.test.ts video/block-0/film/assets/rec/*.test.ts video/block-0a/film/assets/rec/*.test.ts",
-    "test:coverage": "c8 node --experimental-strip-types --test --test-concurrency=1 scripts/*.test.ts standards/sdlc-analysis-standard/checks/*.test.*",
+    "test:coverage": "c8 node --experimental-strip-types --test --test-concurrency=1 scripts/*.test.ts standards/sdlc-analysis-standard/checks/*.test.* video/_shared/pilot-en/*.test.ts video/block-0/film/assets/rec/*.test.ts video/block-0a/film/assets/rec/*.test.ts",
     "typecheck": "node node_modules/typescript-7/bin/tsc -p tsconfig.pages.json && node node_modules/typescript-7/bin/tsc -p tsconfig.browser.json",
     "prepare": "lefthook install",
     "video:fetch": "node --experimental-strip-types scripts/fetch-guide-video.ts",

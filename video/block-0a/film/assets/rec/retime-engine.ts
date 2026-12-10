@@ -5,6 +5,7 @@ export type Anchor = [number, number, ('slow' | Cut)?];
 export type Segment = { start: number; end: number; factor: number; hold: number };
 export type FitMode = 'hold' | 'slow-or-cut';
 export type Click = { t: number; x: number; y: number; label?: string };
+export type FilterPrecision = { time: number; factor: number; hold: number };
 
 function validateTimelineInput(
   recordingStart: number,
@@ -15,6 +16,28 @@ function validateTimelineInput(
   if (!(recordingStart <= anchors[0][0] && anchors.at(-1)![0] <= recordingEnd)) {
     throw new Error('anchors must fit inside the recording interval');
   }
+}
+
+function holdForTimeDelta(sceneSpan: number, recordingSpan: number): number {
+  const difference = sceneSpan - recordingSpan;
+  return Math.abs(difference) < 0.05 ? 0 : Math.max(0, difference);
+}
+
+function intervalFactor(
+  fitMode: FitMode,
+  mode: 'hold' | 'slow',
+  sceneSpan: number,
+  recordingSpan: number,
+): number {
+  if (
+    Math.abs(sceneSpan - recordingSpan) < 0.05 ||
+    fitMode !== 'slow-or-cut' ||
+    mode !== 'slow' ||
+    sceneSpan <= recordingSpan
+  ) {
+    return 1;
+  }
+  return sceneSpan / recordingSpan;
 }
 
 export function parseClicks(serialized: string): Click[] {
@@ -80,7 +103,7 @@ export function planTimeline(
         start: cut.end,
         end: next[0],
         factor: 1,
-        hold: Math.max(0, sceneSpan - effectiveRecordingSpan),
+        hold: holdForTimeDelta(sceneSpan, effectiveRecordingSpan),
       });
       continue;
     }
@@ -95,15 +118,12 @@ export function planTimeline(
       continue;
     }
 
-    const factor =
-      fitMode === 'slow-or-cut' && mode === 'slow' && sceneSpan > recordingSpan
-        ? sceneSpan / recordingSpan
-        : 1;
+    const factor = intervalFactor(fitMode, mode, sceneSpan, recordingSpan);
     segments.push({
       start: current[0],
       end: next[0],
       factor,
-      hold: factor === 1 ? Math.max(0, sceneSpan - recordingSpan) : 0,
+      hold: factor === 1 ? holdForTimeDelta(sceneSpan, recordingSpan) : 0,
     });
   }
 
@@ -138,14 +158,17 @@ export function derivedTime(segments: Segment[], recordingTime: number): number 
   }
   return starts.at(-1) ?? 0;
 }
-export function buildFilterGraph(segments: Segment[]): string {
+export function buildFilterGraph(
+  segments: Segment[],
+  precision: FilterPrecision = { time: 3, factor: 4, hold: 3 },
+): string {
   if (segments.length === 0) throw new Error('at least one segment is required');
   const filters = segments.map((segment, index) => {
     let filter =
-      `[0:v]fps=30,trim=start=${segment.start.toFixed(3)}:end=${segment.end.toFixed(3)},` +
-      `setpts=(PTS-STARTPTS)*${segment.factor.toFixed(4)}`;
+      `[0:v]fps=30,trim=start=${segment.start.toFixed(precision.time)}:end=${segment.end.toFixed(precision.time)},` +
+      `setpts=(PTS-STARTPTS)*${segment.factor.toFixed(precision.factor)}`;
     if (segment.hold > 0)
-      filter += `,tpad=stop_mode=clone:stop_duration=${segment.hold.toFixed(3)}`;
+      filter += `,tpad=stop_mode=clone:stop_duration=${segment.hold.toFixed(precision.hold)}`;
     return `${filter}[v${index}]`;
   });
   const inputs = segments.map((_, index) => `[v${index}]`).join('');
@@ -212,6 +235,15 @@ export function extractPoster(video: string, poster: string): void {
   execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', video, '-frames:v', '1', poster], {
     stdio: 'inherit',
   });
+}
+
+export function extractPosterAtTime(video: string, time: number, poster: string): void {
+  if (!Number.isFinite(time) || time < 0) throw new Error('poster time must be nonnegative');
+  execFileSync(
+    'ffmpeg',
+    ['-loglevel', 'error', '-y', '-ss', time.toFixed(6), '-i', video, '-frames:v', '1', poster],
+    { stdio: 'inherit' },
+  );
 }
 
 export function probeDuration(video: string): number {

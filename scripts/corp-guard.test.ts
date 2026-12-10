@@ -109,6 +109,15 @@ await test('pre-push invokes the TypeScript corporate guard', () => {
   assert.doesNotMatch(PRE_PUSH_HOOK, /corp-guard\.py/u);
 });
 
+await test('pre-commit checks the synthetic author email but strips only timestamp fields', async (t) => {
+  const repo = await makeRepo(t);
+  await writeFile(join(repo.root, 'stoplist.tsv'), 'email\tt@example\\.com\n');
+  const result = repo.guard(['pre-commit']);
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /author ident/u);
+  assert.doesNotMatch(result.stderr, /t@example\.com/u);
+});
+
 const blocked = (run: Run, label: string): void => {
   assert.equal(run.status, 1, run.stderr);
   assert.match(run.stderr, new RegExp(`^  ${label}: `, 'mu'));

@@ -234,8 +234,8 @@ scr.camera(at, { cx, cy, scale }, dur, ease);                  // ещё одн�
 4. Записи 1920×1080 при ширине окна 1180 мелкие: показывайте крупно камерой (`scale` 1,7–2,2) на то место, о котором речь.
 Синхронизация проверена на сцене 1 (запись «создать файл»: клик New File, вставка, сохранение совпали с фразами диктора).
 
-**Пример подгонки записи к речи (block-0a).** Этот пример относится к сценам block-0a. В [`retime-scenes-05-14.ts`](../../../block-0a/film/assets/rec/retime-scenes-05-14.ts) заданы якоря и имена записей. [Инструкция block-0a](../../../block-0a/film/kit/README.md) описывает настройку и запуск. Запустите его из корня репозитория: `node --experimental-strip-types video/block-0a/film/assets/rec/retime-scenes-05-14.ts <имя>`.
-3. В разметке сцены `<video id class="clip" src="…retimed.mp4" muted playsinline data-start="…" data-duration="…">` (`data-duration` не меньше длины файла, до конца плана с записью).
+**Пример подгонки записи к речи (block-0a).** Этот пример относится к сценам block-0a. Якоря и имена записей заданы в `video/block-0a/film/assets/rec/retime-scenes-05-14.ts`; инструкция настройки и запуска находится в `video/block-0a/film/kit/README.md`. Запустите скрипт из корня репозитория: `node --experimental-strip-types video/block-0a/film/assets/rec/retime-scenes-05-14.ts <имя>`.
+1. В разметке сцены `<video id class="clip" src="…retimed.mp4" muted playsinline data-start="…" data-duration="…">` (`data-duration` не меньше длины файла, до конца плана с записью).
    В скрипте: `video: { el, start, duration, poster, clicks }` с теми же числами; `clicks[].t` — время производной записи (kit сам прибавляет `start`). Подпись (`label`) ставьте только у ключевых кликов, иначе они накладываются.
 Вторая запись в той же сцене (сцены 6, 8, 9, 12) — второй `<video>` и второй `Kit.screen` в своём плане.
 

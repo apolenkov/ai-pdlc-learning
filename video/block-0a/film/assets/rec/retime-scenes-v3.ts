@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import {
   derivedTime,
   extractPoster,
+  extractPosterAtTime,
   isMissingFileError,
   parseClicks,
   planTimeline,
@@ -26,6 +27,7 @@ type Spec = {
   suffix: string;
   tail?: number;
   clicks?: Click[];
+  posterFrame?: { source: string; time: number; output: string };
 };
 type Alignment = { characters: string[]; character_start_times_seconds: number[] };
 
@@ -264,6 +266,11 @@ const SPECS: Record<string, Spec> = {
     recordingEnd: 13.4,
     mode: 'hold',
     suffix: '',
+    posterFrame: {
+      source: 'scene-13-merge.mp4',
+      time: 11,
+      output: 'scene-10-merged.png',
+    },
     anchors: [
       [5.2, time(10, 'компьютер', 1, 0.17)],
       [7.05, time(10, 'компьютер', 1, 1.67), { start: 6.7, end: 7.05 }],
@@ -369,6 +376,10 @@ export function sceneNames(): string[] {
   return Object.keys(SPECS);
 }
 
+export function sceneNamesForArgs(names: string[]): string[] {
+  return names.length === 0 ? sceneNames() : names;
+}
+
 function anchorsOf(spec: Spec): Anchor[] {
   return typeof spec.anchors === 'function' ? spec.anchors() : spec.anchors;
 }
@@ -381,7 +392,22 @@ export function getPlan(name: string) {
   return segments;
 }
 
-function build(name: string): void {
+export function getPosterFrame(name: string): Spec['posterFrame'] {
+  const spec = SPECS[name];
+  if (!spec) throw new Error(`unknown recording name: ${name}`);
+  return spec.posterFrame;
+}
+
+function extractSpecPosterFrame(spec: Spec): void {
+  if (!spec.posterFrame) return;
+  extractPosterAtTime(
+    join(REC, spec.posterFrame.source),
+    spec.posterFrame.time,
+    join(REC, spec.posterFrame.output),
+  );
+}
+
+function build(name: string, extractAuxiliaryPoster = true): void {
   const spec = SPECS[name];
   if (!spec) throw new Error(`unknown recording name: ${name}`);
   const anchors = anchorsOf(spec);
@@ -402,6 +428,7 @@ function build(name: string): void {
   const output = join(REC, `${outputName}${spec.suffix}.retimed.mp4`);
   renderVideo(join(REC, spec.source), output, segments);
   extractPoster(output, join(REC, `${outputName}${spec.suffix}.retimed.first.png`));
+  if (extractAuxiliaryPoster) extractSpecPosterFrame(spec);
   const actualDuration = probeDuration(output);
   if (Math.abs(actualDuration - expectedDuration) > 1 / 30)
     throw new Error(`encoded duration ${actualDuration} differs from plan ${expectedDuration}`);
@@ -435,6 +462,10 @@ function build(name: string): void {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const names = process.argv.slice(2);
-  if (names.length === 0) throw new Error(`choose a scene name: ${sceneNames().join(', ')}`);
-  for (const name of names) build(name);
+  if (names.length === 0) {
+    extractSpecPosterFrame(SPECS['scene-10-pull']);
+    for (const name of sceneNamesForArgs(names)) build(name, false);
+  } else {
+    for (const name of sceneNamesForArgs(names)) build(name);
+  }
 }

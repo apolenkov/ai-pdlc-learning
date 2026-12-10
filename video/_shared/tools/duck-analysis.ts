@@ -453,16 +453,18 @@ function printSummary(
     receipt.below3_own_interval.map((item) => [item.word, item.db_full]),
   );
   console.log(
-    `  дак по словам: ${receipt.min.toFixed(2)} … ${receipt.median.toFixed(2)} … ${receipt.max.toFixed(2)} дБ`,
+    `  дак по словам: ${formatDb(receipt.min)} … ${formatDb(receipt.median)} … ${formatDb(receipt.max)} дБ`,
   );
   console.log(
-    `  справка (без маски голоса): full ${receipt.reference.full.min.toFixed(2)}…${receipt.reference.full.max.toFixed(2)}, steady ${receipt.reference.steady.min.toFixed(2)}…${receipt.reference.steady.max.toFixed(2)}`,
+    `  справка (без маски голоса): full ${formatDb(receipt.reference.full.min)}…${formatDb(receipt.reference.full.max)}, steady ${formatDb(receipt.reference.steady.min)}…${formatDb(receipt.reference.steady.max)}`,
   );
-  console.log('  тише всех:', low.map((item) => `${item.word}=${item.db.toFixed(2)}`).join(', '));
-  console.log(
-    '  глубже всех:',
-    high.map((item) => `${item.word}=${item.db.toFixed(2)}`).join(', '),
-  );
+  console.log('  тише всех:', low.map((item) => `${item.word}=${formatDb(item.db)}`).join(', '));
+  console.log('  глубже всех:', high.map((item) => `${item.word}=${formatDb(item.db)}`).join(', '));
+}
+
+function formatDb(value: number): string {
+  const formatted = value.toFixed(2);
+  return value >= 0 && !Object.is(value, -0) ? `+${formatted}` : formatted;
 }
 
 export async function runDuck(options: DuckOptions): Promise<void> {
@@ -475,13 +477,18 @@ export async function runDuck(options: DuckOptions): Promise<void> {
   await writeFile(options.out, `${JSON.stringify(receipt, null, 1)}\n`);
   printSummary(parsedWords.words, result, receipt);
   if (options.png) {
-    writeDuckChart(options.png, {
-      sampleRate: mix.sampleRate,
-      starts: mix.starts,
-      musicRms: mix.musicRms,
-      duckedRms: mix.duckedRms,
-      words: result.measured,
-    });
-    console.log('  график:', options.png);
+    // Match Python: plotting is optional and any backend or output-path error leaves the receipt intact.
+    try {
+      writeDuckChart(options.png, {
+        sampleRate: mix.sampleRate,
+        starts: mix.starts,
+        musicRms: mix.musicRms,
+        duckedRms: mix.duckedRms,
+        words: result.measured,
+      });
+      console.log('  график:', options.png);
+    } catch (error) {
+      console.error('  график не построен:', error instanceof Error ? error.message : error);
+    }
   }
 }

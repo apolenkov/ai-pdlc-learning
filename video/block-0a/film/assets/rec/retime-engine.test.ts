@@ -8,7 +8,12 @@ import {
   derivedTime,
 } from './retime-engine.ts';
 import { getPlan, sceneNames } from './retime-scenes-05-14.ts';
-import { getPlan as getV3Plan, sceneNames as v3SceneNames } from './retime-scenes-v3.ts';
+import {
+  getPlan as getV3Plan,
+  getPosterFrame,
+  sceneNamesForArgs,
+  sceneNames as v3SceneNames,
+} from './retime-scenes-v3.ts';
 import { getPlan as getScene01Plan } from './retime-scene-01.ts';
 
 await test('holds the last source frame to fit the next scene anchor', () => {
@@ -75,6 +80,30 @@ await test('slows a marked interval and trims excess from the middle otherwise',
   assert.equal(cut[2].end, 3);
 });
 
+await test('keeps near-one-to-one intervals at 1x without a micro-hold', () => {
+  const slightlyLong = planTimeline(
+    0,
+    12,
+    [
+      [1, 2],
+      [11, 12.04, 'slow'],
+    ],
+    'slow-or-cut',
+  );
+  assert.deepEqual(slightlyLong[1], { start: 1, end: 11, factor: 1, hold: 0 });
+
+  const slightlyShort = planTimeline(
+    0,
+    12,
+    [
+      [1, 2],
+      [11, 11.96],
+    ],
+    'slow-or-cut',
+  );
+  assert.deepEqual(slightlyShort[1], { start: 1, end: 11, factor: 1, hold: 0 });
+});
+
 await test('rejects an unmarked interval that would require speeding up', () => {
   assert.throws(
     () =>
@@ -92,12 +121,18 @@ await test('rejects an unmarked interval that would require speeding up', () => 
 });
 
 await test('builds one ffmpeg stream chain per planned segment', () => {
-  const filter = buildFilterGraph([
-    { start: 0, end: 1, factor: 1, hold: 0 },
-    { start: 1, end: 2, factor: 1, hold: 0.5 },
-  ]);
-  assert.match(filter, /trim=start=0\.000:end=1\.000/);
+  const segments = [
+    { start: 0.0001234, end: 1.2345678, factor: 1, hold: 0 },
+    { start: 1.2345678, end: 2, factor: 1.000001, hold: 0.5001234 },
+  ];
+  const filter = buildFilterGraph(segments);
+  const preciseFilter = buildFilterGraph(segments, { time: 6, factor: 6, hold: 6 });
+  assert.match(filter, /trim=start=0\.000:end=1\.235/);
+  assert.match(filter, /setpts=\(PTS-STARTPTS\)\*1\.0000/);
   assert.match(filter, /tpad=stop_mode=clone:stop_duration=0\.500/);
+  assert.match(preciseFilter, /trim=start=0\.000123:end=1\.234568/);
+  assert.match(preciseFilter, /setpts=\(PTS-STARTPTS\)\*1\.000001/);
+  assert.match(preciseFilter, /tpad=stop_mode=clone:stop_duration=0\.500123/);
   assert.match(filter, /concat=n=2:v=1:a=0\[v\]/);
 });
 
@@ -148,4 +183,17 @@ await test('plans each named scene recording without opening video media', () =>
     );
     assert.ok(timelineDuration(plan) > 0, name);
   }
+});
+
+await test('preserves the scene 10 merged-state poster source and timestamp', () => {
+  assert.deepEqual(getPosterFrame('scene-10-pull'), {
+    source: 'scene-13-merge.mp4',
+    time: 11,
+    output: 'scene-10-merged.png',
+  });
+});
+
+await test('keeps no-argument CLI defaulting to all configured scene specs', () => {
+  assert.deepEqual(sceneNamesForArgs([]), v3SceneNames());
+  assert.deepEqual(sceneNamesForArgs(['scene-10-pull']), ['scene-10-pull']);
 });

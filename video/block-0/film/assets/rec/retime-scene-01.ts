@@ -148,7 +148,7 @@ function main(): void {
 
   const output = join(REC, 'scene-01-calc.retimed.mp4');
   const filters =
-    buildFilterGraph(plan.segments).replace(/\[v\]$/, '[joined]') +
+    buildFilterGraph(plan.segments, { time: 6, factor: 6, hold: 6 }).replace(/\[v\]$/, '[joined]') +
     `;[joined]fps=${FPS},tpad=stop_mode=clone:stop_duration=1,trim=duration=${plan.duration.toFixed(6)}[v]`;
   runFfmpeg([
     '-i',

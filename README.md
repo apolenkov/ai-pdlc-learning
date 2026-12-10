@@ -33,7 +33,7 @@ Needs Node.js from `.nvmrc` (26.12) and npm.
 npm ci
 npm run build:site    # writes dist/site
 npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning/
-npm test              # needs Chrome or Chromium, ffmpeg, gitleaks, Python 3: see CONTRIBUTING.md
+npm test              # needs Chrome or Chromium, ffmpeg, Python 3 and gitleaks: see CONTRIBUTING.md
 ```
 
 ## How it is built

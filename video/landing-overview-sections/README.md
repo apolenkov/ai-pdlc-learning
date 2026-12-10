@@ -16,7 +16,7 @@
 
 ## Как собрать
 
-v6 — без музыки и мастера: `node --experimental-strip-types film/work/v6/edit-sources.ts <film>` по исходникам v5b, затем шаги ниже для сцен 5–6 и `sh film/work/v6/assemble.sh <v5b mp4>` (гейты: 2619 кадров, 87,3 с, −16 ± 0,5 LUFS, TP ≤ −4,5 dBTP). Разделы ниже про переозвучку, мастер и микс описывают v4–v5b.
+v6 — без музыки и мастера: `node --experimental-strip-types film/work/v6/edit-sources.ts <film>` по исходникам v5b (для точного JPEG crop нужны Python 3 и Pillow/PIL), затем шаги ниже для сцен 5–6 и `sh film/work/v6/assemble.sh <v5b mp4>` (гейты: 2619 кадров, 87,3 с, −16 ± 0,5 LUFS, TP ≤ −4,5 dBTP). Разделы ниже про переозвучку, мастер и микс описывают v4–v5b.
 
 ```sh
 cd video/landing-overview-sections/film
