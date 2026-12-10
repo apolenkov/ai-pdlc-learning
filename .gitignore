@@ -38,6 +38,7 @@ dist/
 
 # Shared film files live once in video/_shared; `npm run video:prepare` materializes copies.
 # Do not commit a per-film copy: video/_shared/dedupe.mjs fails when one returns.
+/video/.prepared-files.json
 /video/*/film/terms.json
 /video/*/film/assets/fonts/
 /video/*/film/assets/gsap.min.js
