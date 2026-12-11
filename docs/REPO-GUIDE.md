@@ -33,6 +33,26 @@
 - Ролик с полем `"delivery": "hls"` в `course-film.json` сборка отдаёт как одну картинку и две звуковые дорожки,
   нарезанные из той же пары MP4 без перекодирования (`scripts/course-film-hls.ts`, нужен `ffmpeg`).
 
+## Источник курса и закрытая сборка
+
+Тексты курса правят только здесь: гайды в `docs/pages/sdlc-development/guides/content/`,
+`metarepository.md` с `metarepository/`, `guide-stages.ts`, общий тип `scripts/learner-guide-types.ts`
+и шаблоны `standards/sdlc-analysis-standard/templates/`. Закрытая сборка
+`ai-pdlc-learning-build` (после переноса — `ucr-workspace/course-build`) держит зеркало этих
+путей, а не вторую ручную копию.
+
+```sh
+# в закрытой сборке: обновить зеркало и записать манифест
+npm run course:sync
+# проверить, что зеркало совпадает с манифестом и источник не ушёл вперёд
+npm run course:check
+```
+
+`course-source.json` в сборке хранит коммит источника, число файлов и SHA-256 дерева зеркала.
+`npm test` и workflow `pages` сборки падают, если зеркало правили вручную или источник ушёл
+вперёд. Сайт публикуется только из этого репозитория; причина и границы решения —
+[ADR 2026-12-11](decisions/2026-12-11-single-course-source.md).
+
 ## Рабочие копии и навыки OpenSpec
 
 - Храните рабочие копии в `.worktrees/<ветка>` внутри репозитория. Этот каталог указан в `.gitignore`. Не создавайте рабочие копии в `/tmp`.
