@@ -38,19 +38,19 @@
 Тексты курса правят только здесь: гайды в `docs/pages/sdlc-development/guides/content/`,
 `metarepository.md` с `metarepository/`, `guide-stages.ts`, общий тип `scripts/learner-guide-types.ts`
 и шаблоны `standards/sdlc-analysis-standard/templates/`. Закрытая сборка
-`ai-pdlc-learning-build` (после переноса — `ucr-workspace/course-build`) держит зеркало этих
+`ai-pdlc-learning-build` (после переноса: `ucr-workspace/course-build`) держит зеркало этих
 путей, а не вторую ручную копию.
 
 ```sh
 # в закрытой сборке: обновить зеркало и записать манифест
 npm run course:sync
-# проверить, что зеркало совпадает с манифестом и источник не ушёл вперёд
+# проверить, что зеркало совпадает с манифестом и источник не ушел вперед
 npm run course:check
 ```
 
 `course-source.json` в сборке хранит коммит источника, число файлов и SHA-256 дерева зеркала.
-`npm test` и workflow `pages` сборки падают, если зеркало правили вручную или источник ушёл
-вперёд. Сайт публикуется только из этого репозитория; причина и границы решения —
+`npm test` и workflow `pages` сборки падают, если зеркало правили вручную или источник ушел
+вперед. Сайт публикуется только из этого репозитория; причина и границы решения:
 [ADR 2026-12-11](decisions/2026-12-11-single-course-source.md).
 
 ## Рабочие копии и навыки OpenSpec
