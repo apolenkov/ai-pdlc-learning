@@ -159,7 +159,7 @@ const main = async (): Promise<void> => {
   console.log(
     manifest.url === undefined
       ? 'not published: the author keeps these sources, do not upload them'
-      : `gh release upload media-v1 ${path} -R apolenkov/ai-pdlc-learning`,
+      : `gh release upload media-v1 ${path} -R apolenkov/ai-pdlc-learning-site`,
   );
 };
 

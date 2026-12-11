@@ -27,4 +27,4 @@
 - Проверяйте каждую правку сайта на 1440, 1024 и 390 px. Смотрите кадр целиком, включая мобильное меню и полосу маршрута. Видимый дефект (обрезка, наложение, нечитаемый контраст) блокирует приёмку, в том числе на 390 px.
 - Соблюдайте [правила оформления курса и стандарта](docs/COURSE-RULES.md). Подавайте интерфейс и терминал парами. Пишите термины латиницей, без кодов шагов и слова «отметки». Название команды — «Команда развития процессов AI PDLC». Эти правила на всех страницах проверяет `npm test`.
 
-Исходники курса — [на GitHub](https://github.com/apolenkov/ai-pdlc-learning). Workflow `.github/workflows/pages.yml` собирает сайт и публикует его [на GitHub Pages](https://apolenkov.github.io/ai-pdlc-learning/).
+Исходники курса — [на GitHub](https://github.com/apolenkov/ai-pdlc-learning-site). Workflow `.github/workflows/pages.yml` собирает сайт и публикует его [на GitHub Pages](https://apolenkov.github.io/ai-pdlc-learning-site/).

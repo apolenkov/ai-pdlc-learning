@@ -21,20 +21,23 @@ await writeFile(join(site, 'en/big.bin'), Buffer.alloc(8 * 1024 * 1024));
 
 await test('the preview serves the site under the GitHub Pages base path and from the root', () => {
   const base = PUBLIC_BASE_PATH;
-  assert.equal(resolveRequest(site, '/ai-pdlc-learning/en/', base), join(site, 'en/index.html'));
-  assert.equal(resolveRequest(site, '/en/', base), join(site, 'en/index.html'));
-  assert.equal(resolveRequest(site, '/ai-pdlc-learning', base), join(site, 'index.html'));
-  assert.equal(resolveRequest(site, '/ai-pdlc-learning/', base), join(site, 'index.html'));
   assert.equal(
-    resolveRequest(site, '/ai-pdlc-learning-x/', base),
-    join(site, 'ai-pdlc-learning-x/index.html'),
+    resolveRequest(site, '/ai-pdlc-learning-site/en/', base),
+    join(site, 'en/index.html'),
   );
-  assert.equal(resolveRequest(site, '/ai-pdlc-learning/../../etc/passwd', base), undefined);
+  assert.equal(resolveRequest(site, '/en/', base), join(site, 'en/index.html'));
+  assert.equal(resolveRequest(site, '/ai-pdlc-learning-site', base), join(site, 'index.html'));
+  assert.equal(resolveRequest(site, '/ai-pdlc-learning-site/', base), join(site, 'index.html'));
+  assert.equal(
+    resolveRequest(site, '/ai-pdlc-learning-site-x/', base),
+    join(site, 'ai-pdlc-learning-site-x/index.html'),
+  );
+  assert.equal(resolveRequest(site, '/ai-pdlc-learning-site/../../etc/passwd', base), undefined);
   assert.equal(resolveRequest(site, '/%2e%2e/secret', base), undefined);
   // Without a base path the prefix is an ordinary folder: tests build the site into it.
   assert.equal(
-    resolveRequest(site, '/ai-pdlc-learning/en/'),
-    join(site, 'ai-pdlc-learning/en/index.html'),
+    resolveRequest(site, '/ai-pdlc-learning-site/en/'),
+    join(site, 'ai-pdlc-learning-site/en/index.html'),
   );
 });
 
@@ -63,19 +66,19 @@ await test('the preview answers with types, lengths and byte ranges a video play
   assert.ok(address && typeof address !== 'string');
   const origin = `http://127.0.0.1:${address.port}`;
 
-  const page = await fetch(`${origin}/ai-pdlc-learning/en/`);
+  const page = await fetch(`${origin}/ai-pdlc-learning-site/en/`);
   assert.equal(page.status, 200);
   assert.equal(page.headers.get('content-type'), 'text/html; charset=utf-8');
   assert.match(await page.text(), /<title>en<\/title>/u);
 
-  const whole = await fetch(`${origin}/ai-pdlc-learning/en/film.mp4`);
+  const whole = await fetch(`${origin}/ai-pdlc-learning-site/en/film.mp4`);
   assert.equal(whole.status, 200);
   assert.equal(whole.headers.get('content-type'), 'video/mp4');
   assert.equal(whole.headers.get('accept-ranges'), 'bytes');
   assert.equal(whole.headers.get('content-length'), '10');
   assert.equal(await whole.text(), '0123456789');
 
-  const part = await fetch(`${origin}/ai-pdlc-learning/en/film.mp4`, {
+  const part = await fetch(`${origin}/ai-pdlc-learning-site/en/film.mp4`, {
     headers: { range: 'bytes=2-4' },
   });
   assert.equal(part.status, 206);
@@ -105,7 +108,7 @@ await test('the preview answers with types, lengths and byte ranges a video play
   assert.equal(captions.headers.get('content-type'), 'text/vtt; charset=utf-8');
   await captions.arrayBuffer();
 
-  const missing = await fetch(`${origin}/ai-pdlc-learning/en/none.html`);
+  const missing = await fetch(`${origin}/ai-pdlc-learning-site/en/none.html`);
   assert.equal(missing.status, 404);
   await missing.arrayBuffer();
 });

@@ -39,7 +39,7 @@ export const VIDEO_LOCALES: VideoLocale[] = SUPPORTED_LOCALES.flatMap((locale) =
   'videoLocale' in locale && locale.videoLocale ? [locale.videoLocale] : [],
 );
 
-export const PUBLIC_BASE_PATH = '/ai-pdlc-learning/';
+export const PUBLIC_BASE_PATH = '/ai-pdlc-learning-site/';
 export const SITE_ORIGIN = 'https://apolenkov.github.io';
 export const SOURCE_LOCALE = 'ru' satisfies SiteLocale;
 export const PRIMARY_LOCALE = 'en' satisfies SiteLocale;

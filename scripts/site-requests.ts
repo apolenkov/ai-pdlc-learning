@@ -3,9 +3,10 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 
+/* The release keeps its pre-rename repository path: GitHub redirects it, and the films are fetched before the rename. */
 export const MEDIA_RELEASE =
   'https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/';
-const PUBLIC_SITE_ROOT = 'https://apolenkov.github.io/ai-pdlc-learning/';
+const PUBLIC_SITE_ROOT = 'https://apolenkov.github.io/ai-pdlc-learning-site/';
 
 const SCHEME_SLASHES = /^(?:[a-z][a-z\d+.-]*:)?\/\//iu;
 /* Not a file the browser fetches from a place: inline data, in-page anchors, a value that starts with a run-time

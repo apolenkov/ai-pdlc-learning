@@ -24,7 +24,7 @@ export const steps: LearnerStep[] = [
     links: [
       [
         'Шаблон запроса Default.md в стандарте анализа',
-        'https://github.com/apolenkov/ai-pdlc-learning/blob/main/standards/sdlc-analysis-standard/templates/gitlab/merge_request_templates/Default.md',
+        'https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/standards/sdlc-analysis-standard/templates/gitlab/merge_request_templates/Default.md',
       ],
     ],
     example: {

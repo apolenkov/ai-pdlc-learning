@@ -33,7 +33,7 @@ const CONTENT_TYPES: Readonly<Record<string, string>> = {
   '.xml': 'application/xml; charset=utf-8',
 };
 
-/** Drop `basePath` (for example `/ai-pdlc-learning/`) from the front of a request path, if present. */
+/** Drop `basePath` (for example `/ai-pdlc-learning-site/`) from the front of a request path, if present. */
 const withoutBase = (pathname: string, basePath: string): string => {
   const base = basePath.replace(/\/$/u, '');
   if (!base) return pathname;
@@ -144,7 +144,7 @@ export const startPreview = (siteDir: string, port: number, basePath = '') =>
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const siteDir = resolve(ROOT, process.env.PAGES_OUTPUT_DIR || 'dist/site');
   const port = Number(process.env.PORT || DEFAULT_PORT);
-  // The built pages link to /ai-pdlc-learning/…, as on GitHub Pages.
+  // The built pages link to /ai-pdlc-learning-site/…, as on GitHub Pages.
   startPreview(siteDir, port, PUBLIC_BASE_PATH);
   process.stdout.write(
     `Preview of ${siteDir}: http://127.0.0.1:${port}${PUBLIC_BASE_PATH} (run npm run build:site first)\n`,

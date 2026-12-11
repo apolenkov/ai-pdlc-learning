@@ -252,11 +252,11 @@ await Promise.all([
       [
         '#intent',
         '#analysis',
-        '/ai-pdlc-learning/en/architecture-maturity-map.html',
-        '/ai-pdlc-learning/en/implementation-maturity-map.html',
-        '/ai-pdlc-learning/en/testing-maturity-map.html',
-        '/ai-pdlc-learning/en/release-maturity-map.html',
-        '/ai-pdlc-learning/en/observation-maturity-map.html',
+        '/ai-pdlc-learning-site/en/architecture-maturity-map.html',
+        '/ai-pdlc-learning-site/en/implementation-maturity-map.html',
+        '/ai-pdlc-learning-site/en/testing-maturity-map.html',
+        '/ai-pdlc-learning-site/en/release-maturity-map.html',
+        '/ai-pdlc-learning-site/en/observation-maturity-map.html',
         undefined,
       ],
     );
@@ -273,18 +273,18 @@ await Promise.all([
         (match) => match[1],
       ),
       [
-        '/ai-pdlc-learning/en/intent-maturity-map.html',
-        '/ai-pdlc-learning/en/guides/intent.html',
-        '/ai-pdlc-learning/en/guides/index.html#maturity-levels',
-        '/ai-pdlc-learning/en/guides/index.html',
-        '/ai-pdlc-learning/en/guides/p2-git.html',
-        '/ai-pdlc-learning/en/roles.html',
-        '/ai-pdlc-learning/en/glossary.html',
-        '/ai-pdlc-learning/en/corporate-resources.html',
+        '/ai-pdlc-learning-site/en/intent-maturity-map.html',
+        '/ai-pdlc-learning-site/en/guides/intent.html',
+        '/ai-pdlc-learning-site/en/guides/index.html#maturity-levels',
+        '/ai-pdlc-learning-site/en/guides/index.html',
+        '/ai-pdlc-learning-site/en/guides/p2-git.html',
+        '/ai-pdlc-learning-site/en/roles.html',
+        '/ai-pdlc-learning-site/en/glossary.html',
+        '/ai-pdlc-learning-site/en/corporate-resources.html',
       ],
     );
     // Resolve against a project subdirectory, just like GitHub Pages. Reject external and parent URLs.
-    const site = new URL('https://apolenkov.github.io/ai-pdlc-learning/');
+    const site = new URL('https://apolenkov.github.io/ai-pdlc-learning-site/');
     for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/gu)) {
       const value = match[1]!;
       const url = new URL(value, site);
@@ -327,17 +327,17 @@ await Promise.all([
       const html = await readFile(page, 'utf8');
       const pageUrl = new URL(
         relative(outputDir, page).split('\\').join('/'),
-        'https://apolenkov.github.io/ai-pdlc-learning/',
+        'https://apolenkov.github.io/ai-pdlc-learning-site/',
       );
       for (const [, , , value] of html.matchAll(/\b(href|src)=(["'])([^"']*)\2/gu)) {
         if (!value || /^(?:#|\?)/u.test(value)) continue;
         const url = new URL(value, pageUrl);
         if (url.origin !== pageUrl.origin) continue;
-        if (!url.pathname.startsWith('/ai-pdlc-learning/')) {
+        if (!url.pathname.startsWith('/ai-pdlc-learning-site/')) {
           broken.push(`${relative(outputDir, page)} -> ${value}`);
           continue;
         }
-        const path = url.pathname.slice('/ai-pdlc-learning/'.length);
+        const path = url.pathname.slice('/ai-pdlc-learning-site/'.length);
         const file = path && /\.[^/]+$/u.test(path) ? path : join(path, 'index.html');
         const target = join(outputDir, file);
         if (

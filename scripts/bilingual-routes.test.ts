@@ -87,9 +87,9 @@ await test('pilot pages have locale routes, accessible switches and matching doc
     assert.match(russian, /rel="alternate" hreflang="ru"/u);
     assert.match(english, /<link rel="stylesheet" href="[^"]*language-switch\.css"/u);
     const pageUrl = (locale: string): URL =>
-      new URL(`https://apolenkov.github.io/ai-pdlc-learning/${locale}/${path}`);
+      new URL(`https://apolenkov.github.io/ai-pdlc-learning-site/${locale}/${path}`);
     const expectedPath = (locale: string): string =>
-      `/ai-pdlc-learning/${locale}/${path === 'index.html' ? '' : path}`.replace(/\/$/u, '');
+      `/ai-pdlc-learning-site/${locale}/${path === 'index.html' ? '' : path}`.replace(/\/$/u, '');
     const pagesToCheck: readonly (readonly [string, string])[] = [
       [english, 'en'],
       [russian, 'ru'],
@@ -133,13 +133,13 @@ await test('root route serves English and old pilot paths redirect to Russian wi
   assert.match(homepage, /<html[^>]*lang="en"[^>]*dir="ltr"/u);
   assert.match(
     homepage,
-    /rel="canonical" href="https:\/\/apolenkov\.github\.io\/ai-pdlc-learning\/"/u,
+    /rel="canonical" href="https:\/\/apolenkov\.github\.io\/ai-pdlc-learning-site\/"/u,
   );
   assert.match(homepage, /hreflang="x-default"/u);
   assert.match(homepage, /<h1>PDLC Map<\/h1>/u);
-  assert.match(homepage, /href="\/ai-pdlc-learning\/"/u);
-  assert.match(homepage, /href="\/ai-pdlc-learning\/en\/guides\/index\.html#catalog"/u);
-  assert.match(homepage, /src="\/ai-pdlc-learning\/en\/hero\.png"/u);
+  assert.match(homepage, /href="\/ai-pdlc-learning-site\/"/u);
+  assert.match(homepage, /href="\/ai-pdlc-learning-site\/en\/guides\/index\.html#catalog"/u);
+  assert.match(homepage, /src="\/ai-pdlc-learning-site\/en\/hero\.png"/u);
   assert.match(homepage, /data-src="\.\.\/lazy\.png" data-href="\.\/opaque"/u);
   assert.match(homepage, /const href = "\.\/script-target";/u);
   for (const locale of ['en', 'ru'] as const) {
@@ -149,17 +149,17 @@ await test('root route serves English and old pilot paths redirect to Russian wi
     ).exec(homepage)?.[1];
     if (!switchHref) throw new Error(`Missing ${locale} fallback link on the root page`);
     assert.equal(
-      new URL(switchHref, 'https://apolenkov.github.io/ai-pdlc-learning/').pathname,
-      `/ai-pdlc-learning/${locale}/`,
+      new URL(switchHref, 'https://apolenkov.github.io/ai-pdlc-learning-site/').pathname,
+      `/ai-pdlc-learning-site/${locale}/`,
     );
   }
   assert.ok(oldCatalog);
   const legacyTarget = /http-equiv="refresh" content="0;url=([^"]+)"/u.exec(oldCatalog)?.[1];
   assert.ok(legacyTarget);
   assert.equal(
-    new URL(legacyTarget, 'https://apolenkov.github.io/ai-pdlc-learning/guides/index.html')
+    new URL(legacyTarget, 'https://apolenkov.github.io/ai-pdlc-learning-site/guides/index.html')
       .pathname,
-    '/ai-pdlc-learning/ru/guides/index.html',
+    '/ai-pdlc-learning-site/ru/guides/index.html',
   );
   assert.match(
     oldCatalog,
@@ -185,9 +185,9 @@ await test('untranslated English routes use the Russian fallback', async () => {
   assert.equal(
     new URL(
       fallbackTarget,
-      'https://apolenkov.github.io/ai-pdlc-learning/en/guides/not-translated.html',
+      'https://apolenkov.github.io/ai-pdlc-learning-site/en/guides/not-translated.html',
     ).pathname,
-    '/ai-pdlc-learning/ru/guides/not-translated.html',
+    '/ai-pdlc-learning-site/ru/guides/not-translated.html',
   );
 });
 
@@ -211,12 +211,12 @@ await test('relative directory redirects resolve to the correct locale home', as
       .map(({ path, content }) => [path, content]),
   );
   const expected = [
-    ['guides/dot.html', '/ai-pdlc-learning/ru/guides/'],
-    ['en/guides/dot.html', '/ai-pdlc-learning/en/guides/'],
-    ['ru/guides/dot.html', '/ai-pdlc-learning/ru/guides/'],
-    ['guides/parent.html', '/ai-pdlc-learning/ru/'],
-    ['en/guides/parent.html', '/ai-pdlc-learning/en/'],
-    ['ru/guides/parent.html', '/ai-pdlc-learning/ru/'],
+    ['guides/dot.html', '/ai-pdlc-learning-site/ru/guides/'],
+    ['en/guides/dot.html', '/ai-pdlc-learning-site/en/guides/'],
+    ['ru/guides/dot.html', '/ai-pdlc-learning-site/ru/guides/'],
+    ['guides/parent.html', '/ai-pdlc-learning-site/ru/'],
+    ['en/guides/parent.html', '/ai-pdlc-learning-site/en/'],
+    ['ru/guides/parent.html', '/ai-pdlc-learning-site/ru/'],
   ] as const;
   for (const [path, expectedPath] of expected) {
     const html = content.get(path);
@@ -224,7 +224,7 @@ await test('relative directory redirects resolve to the correct locale home', as
     const target = /http-equiv="refresh" content="0;url=([^"]+)"/u.exec(html)?.[1];
     assert.ok(target, `${path} has a redirect target`);
     assert.equal(
-      new URL(target, `https://apolenkov.github.io/ai-pdlc-learning/${path}`).pathname,
+      new URL(target, `https://apolenkov.github.io/ai-pdlc-learning-site/${path}`).pathname,
       expectedPath,
       path,
     );
@@ -271,7 +271,7 @@ await test('the normal site build publishes English at the root and paired pilot
     assert.match(page, /<html[^>]*lang="en"[^>]*dir="ltr"/u);
   for (const page of [russianHome, russianCatalog, russianLesson, russianExample])
     assert.match(page, /<html[^>]*lang="ru"[^>]*dir="ltr"/u);
-  assert.match(rootPage, /href="\/ai-pdlc-learning\/en\/guides\/index\.html/u);
+  assert.match(rootPage, /href="\/ai-pdlc-learning-site\/en\/guides\/index\.html/u);
   assert.match(rootPage, /<h1>One path from intent to a working product<\/h1>/u);
   assert.match(englishHome, /<h1>One path from intent to a working product<\/h1>/u);
   assert.match(russianHome, /<h1>Один маршрут от намерения до работающего результата<\/h1>/u);
@@ -282,14 +282,14 @@ await test('the normal site build publishes English at the root and paired pilot
     html.match(/<(?:pre|code)\b[^>]*>[\s\S]*?<\/(?:pre|code)>/gu) ?? [];
   assert.deepEqual(codeBlocks(englishLesson), codeBlocks(russianLesson));
   for (const [oldPath, targetPath] of [
-    ['guides/index.html', '/ai-pdlc-learning/ru/guides/index.html'],
-    ['guides/p1-zachem.html', '/ai-pdlc-learning/ru/guides/p1-zachem.html'],
+    ['guides/index.html', '/ai-pdlc-learning-site/ru/guides/index.html'],
+    ['guides/p1-zachem.html', '/ai-pdlc-learning-site/ru/guides/p1-zachem.html'],
   ] as const) {
     const redirect = await read(oldPath);
     const target = /http-equiv="refresh" content="0;url=([^"]+)"/u.exec(redirect)?.[1];
     if (!target) throw new Error(`Missing redirect target for ${oldPath}`);
     assert.equal(
-      new URL(target, `https://apolenkov.github.io/ai-pdlc-learning/${oldPath}`).pathname,
+      new URL(target, `https://apolenkov.github.io/ai-pdlc-learning-site/${oldPath}`).pathname,
       targetPath,
     );
   }

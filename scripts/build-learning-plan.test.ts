@@ -90,9 +90,11 @@ await test('preparation guide four ships from Markdown with adjacent steps and t
   const legacyTarget = /http-equiv="refresh" content="0;url=([^"]+)"/u.exec(legacyAlias)?.[1];
   assert.ok(legacyTarget, 'the legacy root address redirects');
   assert.equal(
-    new URL(legacyTarget, 'https://apolenkov.github.io/ai-pdlc-learning/guides/metarepository.html')
-      .pathname,
-    '/ai-pdlc-learning/ru/guides/p4-metarepository.html',
+    new URL(
+      legacyTarget,
+      'https://apolenkov.github.io/ai-pdlc-learning-site/guides/metarepository.html',
+    ).pathname,
+    '/ai-pdlc-learning-site/ru/guides/p4-metarepository.html',
   );
   const russianAlias = page('ru/guides/metarepository.html');
   const russianTarget = /http-equiv="refresh" content="0;url=([^"]+)"/u.exec(russianAlias)?.[1];
@@ -100,8 +102,8 @@ await test('preparation guide four ships from Markdown with adjacent steps and t
   assert.equal(
     new URL(
       russianTarget,
-      'https://apolenkov.github.io/ai-pdlc-learning/ru/guides/metarepository.html',
+      'https://apolenkov.github.io/ai-pdlc-learning-site/ru/guides/metarepository.html',
     ).pathname,
-    '/ai-pdlc-learning/ru/guides/p4-metarepository.html',
+    '/ai-pdlc-learning-site/ru/guides/p4-metarepository.html',
   );
 });

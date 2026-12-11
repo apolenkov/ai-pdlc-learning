@@ -1,4 +1,4 @@
-# The course site on GitHub Pages (https://apolenkov.github.io/ai-pdlc-learning/).
+# The course site on GitHub Pages (https://apolenkov.github.io/ai-pdlc-learning-site/).
 # Source checks run in checks.yml and in the local pre-push hook (lefthook.yml); this workflow builds
 # the site with the lesson videos and publishes it. Pull requests build and check the same site
 # without publishing.
@@ -57,7 +57,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # Bash compares refs case-sensitively. GitHub Actions expressions ignore case.
-          if [[ "$GITHUB_REF" != refs/heads/main || "$GITHUB_REPOSITORY" != apolenkov/ai-pdlc-learning ]]; then
+          if [[ "$GITHUB_REF" != refs/heads/main || "$GITHUB_REPOSITORY" != apolenkov/ai-pdlc-learning-site ]]; then
             exit 0
           fi
           case "$GITHUB_EVENT_NAME" in
