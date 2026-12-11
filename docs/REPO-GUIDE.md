@@ -33,24 +33,20 @@
 - Ролик с полем `"delivery": "hls"` в `course-film.json` сборка отдаёт как одну картинку и две звуковые дорожки,
   нарезанные из той же пары MP4 без перекодирования (`scripts/course-film-hls.ts`, нужен `ffmpeg`).
 
-## Источник курса и закрытая сборка
+## Источник текстов курса
 
-Тексты курса правят только здесь: гайды в `docs/pages/sdlc-development/guides/content/`,
-`metarepository.md` с `metarepository/`, `guide-stages.ts`, общий тип `scripts/learner-guide-types.ts`
-и шаблоны `standards/sdlc-analysis-standard/templates/`. Закрытая сборка
-`ai-pdlc-learning-build` (после переноса: `ucr-workspace/course-build`) держит зеркало этих
-путей, а не вторую ручную копию.
+Тексты курса правят только здесь:
 
-```sh
-# в закрытой сборке: обновить зеркало и записать манифест
-npm run course:sync
-# проверить, что зеркало совпадает с манифестом и источник не ушел вперед
-npm run course:check
-```
+- `docs/pages/sdlc-development/guides/content/`;
+- `docs/pages/sdlc-development/guides/metarepository.md` и
+  `docs/pages/sdlc-development/guides/metarepository/`;
+- `docs/pages/sdlc-development/guides/guide-stages.ts`;
+- `scripts/learner-guide-types.ts`;
+- `standards/sdlc-analysis-standard/templates/`.
 
-`course-source.json` в сборке хранит коммит источника, число файлов и SHA-256 дерева зеркала.
-`npm test` и workflow `pages` сборки падают, если зеркало правили вручную или источник ушел
-вперед. Сайт публикуется только из этого репозитория; причина и границы решения:
+Копии этих путей в закрытой сборке не правят вручную: их обновляют из этого репозитория.
+Копию сверяют с этим репозиторием на одном коммите. Сайт публикуется только из этого
+репозитория. Причина и границы решения:
 [ADR 2026-12-11](decisions/2026-12-11-single-course-source.md).
 
 ## Рабочие копии и навыки OpenSpec
