@@ -1,5 +1,7 @@
+import { SITE_URL } from './bilingual-locales.ts';
+
 /** Link-preview (Open Graph) tags of the public landing, taken from the page itself: its title and lede. */
-export const SITE_URL = 'https://apolenkov.github.io/ai-pdlc-learning-site/';
+export { SITE_URL };
 export const OG_IMAGE = 'og-cover.png';
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 627;

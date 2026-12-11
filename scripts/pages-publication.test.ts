@@ -17,6 +17,7 @@ assert.ok(publicationGate);
 const gateScript = publicationGate.get('run');
 assert.ok(typeof gateScript === 'string');
 const course = 'apolenkov/ai-pdlc-learning-site';
+const preRenameCourse = 'apolenkov/ai-pdlc-learning';
 
 await test('configure, upload and deploy consume the same publication decision', () => {
   const pushBranches = workflow.getIn(['on', 'push', 'branches']);
@@ -25,6 +26,18 @@ await test('configure, upload and deploy consume the same publication decision',
   assert.ok(workflow.hasIn(['on', 'workflow_dispatch']));
   assert.equal(publicationGate.get('shell'), 'bash');
   assert.equal(publicationGate.getIn(['env', 'GH_TOKEN']), '${{ github.token }}');
+  const buildStep = buildSteps.find((step) => step.get('run') === 'npm run build:site');
+  assert.ok(buildStep);
+  assert.equal(buildStep.getIn(['env', 'PAGES_SITE_NAME']), '${{ github.event.repository.name }}');
+  const publishedCheck = buildSteps.find((step) => {
+    const run = step.get('run');
+    return typeof run === 'string' && run.includes('check-published-site.ts');
+  });
+  assert.ok(publishedCheck);
+  assert.equal(
+    publishedCheck.getIn(['env', 'PAGES_SITE_NAME']),
+    '${{ github.event.repository.name }}',
+  );
 
   const jobs = workflow.get('jobs');
   assert.ok(isMap(jobs));
@@ -68,6 +81,20 @@ gh() {
 const cases = [
   { name: 'push on main', event: 'push', allowed: true },
   { name: 'manual run on main', event: 'workflow_dispatch', allowed: true },
+  {
+    name: 'push on main before the rename',
+    event: 'push',
+    repository: preRenameCourse,
+    metadata: `${preRenameCourse} public`,
+    allowed: true,
+  },
+  {
+    name: 'manual run before the rename',
+    event: 'workflow_dispatch',
+    repository: preRenameCourse,
+    metadata: `${preRenameCourse} public`,
+    allowed: true,
+  },
   { name: 'push on another branch', event: 'push', ref: 'refs/heads/next' },
   { name: 'manual run on another branch', event: 'workflow_dispatch', ref: 'refs/heads/next' },
   { name: 'manual run on Main', event: 'workflow_dispatch', ref: 'refs/heads/Main' },

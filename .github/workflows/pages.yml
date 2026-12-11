@@ -41,6 +41,7 @@ jobs:
       - run: npm run build:site
         env:
           PAGES_WITH_VIDEO: '1'
+          PAGES_SITE_NAME: ${{ github.event.repository.name }}
       # Every film of the course (GUIDE_VIDEOS) is in the site with the size and sha256 of its manifest.
       - run: node --experimental-strip-types scripts/check-pages-videos.ts dist/site
       # The uploaded artifact, players and subtitles included: no outside request or build marker. The internal-name
@@ -48,6 +49,7 @@ jobs:
       - run: node --experimental-strip-types scripts/check-published-site.ts dist/site
         env:
           CORP_GUARD_STOPLIST: none
+          PAGES_SITE_NAME: ${{ github.event.repository.name }}
       # The publication checks also run here: a change made in the web editor skips the local pre-push hook.
       - run: node --experimental-strip-types --test scripts/build-learning-pages.test.ts scripts/site-requests.test.ts scripts/pages-publication.test.ts
       - name: Check Pages publication eligibility
@@ -57,9 +59,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # Bash compares refs case-sensitively. GitHub Actions expressions ignore case.
-          if [[ "$GITHUB_REF" != refs/heads/main || "$GITHUB_REPOSITORY" != apolenkov/ai-pdlc-learning-site ]]; then
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
             exit 0
           fi
+          # The same repository changes its name during the migration. Either name is the course, and
+          # PAGES_SITE_NAME above takes the base path from the name that the event actually carries.
+          case "$GITHUB_REPOSITORY" in
+            apolenkov/ai-pdlc-learning|apolenkov/ai-pdlc-learning-site) ;;
+            *) exit 0 ;;
+          esac
           case "$GITHUB_EVENT_NAME" in
             push|workflow_dispatch) ;;
             *) exit 0 ;;
