@@ -100,8 +100,8 @@ await test('links, local files, lesson samples and the media release are not out
   const allowed: [string, string][] = [
     ['a.html', `<a href="${OUT}">ссылка</a>`],
     ['a.html', `<link rel="canonical" href="${OUT}">`],
-    ['a.html', `<img src="/ai-pdlc-learning/en/favicon.svg">`],
-    ['a.html', `<img src="https://apolenkov.github.io/ai-pdlc-learning/en/favicon.svg">`],
+    ['a.html', `<img src="/ai-pdlc-learning-site/en/favicon.svg">`],
+    ['a.html', `<img src="https://apolenkov.github.io/ai-pdlc-learning-site/en/favicon.svg">`],
     [
       'guides/a.html',
       `<img src="assets/a.png" srcset="assets/a-600.webp 600w, ../favicon.svg 1200w">`,
@@ -299,8 +299,8 @@ await test('the old request-check command fails instead of passing without looki
 await test('only the course and its sample repositories of the owner may be named', () => {
   const owner = FORBIDDEN_TEXT[1];
   for (const allowed of [
-    'https://apolenkov.github.io/ai-pdlc-learning/guides/',
-    'https://github.com/apolenkov/ai-pdlc-learning/releases/tag/media-v1',
+    'https://apolenkov.github.io/ai-pdlc-learning-site/guides/',
+    'https://github.com/apolenkov/ai-pdlc-learning-site/releases/tag/media-v1',
     'git clone https://github.com/apolenkov/ai-pdlc-learning-stage-1.git',
     'репозиторий github.com/apolenkov/git-markdown-intent.',
   ])

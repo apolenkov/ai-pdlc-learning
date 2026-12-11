@@ -72,7 +72,8 @@ export const FORBIDDEN_TEXT = [
   /__COURSE_ROOT__/u,
   // Public addresses of the course and its example repositories are allowed; any other owner route is not,
   // including a name that continues after dots (`ai-pdlc-learning.archive`, `..archive`). A clone address may end in `.git`.
-  /apolenkov(?!\.github\.io\/ai-pdlc-learning\/|\/(?:ai-pdlc-learning|ai-pdlc-learning-stage-(?:1|2|3|4-code|4-requirements)|git-markdown-intent)(?:\.git)?(?![\w-]|\.+[\w-]))/u,
+  // The pre-rename repository name stays allowed for the media release and for historical notes in tracked sources.
+  /apolenkov(?!\.github\.io\/ai-pdlc-learning(?:-site)?\/|\/(?:ai-pdlc-learning(?:-site)?|ai-pdlc-learning-stage-(?:1|2|3|4-code|4-requirements)|git-markdown-intent)(?:\.git)?(?![\w-]|\.+[\w-]))/u,
   /enabling-team/u,
   /protected-maps/u,
   /encrypted-payload/u,

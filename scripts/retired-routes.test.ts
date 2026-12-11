@@ -29,10 +29,10 @@ await test('retired public addresses redirect to the correct locale home and kee
   );
   for (const { outputPath } of retiredPageRedirects) {
     const variants = [
-      { path: outputPath, locale: 'ru', target: '/ai-pdlc-learning/ru/' },
-      { path: `en/${outputPath}`, locale: 'en', target: '/ai-pdlc-learning/en/' },
-      { path: `ru/${outputPath}`, locale: 'ru', target: '/ai-pdlc-learning/ru/' },
-      { path: `he/${outputPath}`, locale: 'he', target: '/ai-pdlc-learning/he/' },
+      { path: outputPath, locale: 'ru', target: '/ai-pdlc-learning-site/ru/' },
+      { path: `en/${outputPath}`, locale: 'en', target: '/ai-pdlc-learning-site/en/' },
+      { path: `ru/${outputPath}`, locale: 'ru', target: '/ai-pdlc-learning-site/ru/' },
+      { path: `he/${outputPath}`, locale: 'he', target: '/ai-pdlc-learning-site/he/' },
     ] as const;
     for (const variant of variants) {
       const stub = await readFile(join(output, variant.path), 'utf8');
@@ -43,7 +43,7 @@ await test('retired public addresses redirect to the correct locale home and kee
         variant.path,
       );
 
-      const pageUrl = new URL(`https://apolenkov.github.io/ai-pdlc-learning/${variant.path}`);
+      const pageUrl = new URL(`https://apolenkov.github.io/ai-pdlc-learning-site/${variant.path}`);
       const refreshTarget = /<meta http-equiv="refresh" content="0;url=([^"]+)"/u.exec(stub)?.[1];
       if (!refreshTarget) throw new Error(`${variant.path}: missing meta refresh target`);
       assert.equal(new URL(refreshTarget, pageUrl).pathname, variant.target);

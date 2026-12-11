@@ -42,7 +42,7 @@ const assertMenuLinkHit = async (page: Page, locale: 'en' | 'ru'): Promise<void>
   );
   assert.match(
     page.url(),
-    new RegExp(`/ai-pdlc-learning/${linkLocale}/analytics-process-sdd\\.html$`, 'u'),
+    new RegExp(`/ai-pdlc-learning-site/${linkLocale}/analytics-process-sdd\\.html$`, 'u'),
   );
 };
 
@@ -99,7 +99,7 @@ await test('analytics deck mobile navigation', async (t) => {
   const previousNavigation = process.env.COURSE_NAV;
   try {
     process.env.COURSE_NAV = 'public';
-    await buildLearningSite(resolve(output, 'ai-pdlc-learning'));
+    await buildLearningSite(resolve(output, 'ai-pdlc-learning-site'));
     process.env.COURSE_NAV = 'customdev';
     await buildLearningSite(resolve(output, 'customdev'));
   } finally {
@@ -126,7 +126,7 @@ await test('analytics deck mobile navigation', async (t) => {
       'language menu targets are hit-testable and navigate EN ↔ RU at 375px',
       async () => {
         await page.setViewport({ width: 375, height: 812 });
-        await page.goto(`${origin}/ai-pdlc-learning/en/analytics-process-sdd.html`, {
+        await page.goto(`${origin}/ai-pdlc-learning-site/en/analytics-process-sdd.html`, {
           waitUntil: 'load',
         });
         await page.waitForFunction(() => document.documentElement.lang === 'en');
@@ -139,7 +139,7 @@ await test('analytics deck mobile navigation', async (t) => {
       for (const width of [390, 414, 430, 439])
         for (const locale of ['en', 'ru']) {
           await page.setViewport({ width, height: 844 });
-          await page.goto(`${origin}/ai-pdlc-learning/${locale}/analytics-process-sdd.html`, {
+          await page.goto(`${origin}/ai-pdlc-learning-site/${locale}/analytics-process-sdd.html`, {
             waitUntil: 'load',
           });
           assert.deepEqual(
@@ -155,7 +155,7 @@ await test('analytics deck mobile navigation', async (t) => {
         await t.test(
           `Previous is clickable with More closed in ${variant} at ${width}px`,
           async () => {
-            const route = variant === 'customdev' ? variant : `ai-pdlc-learning/${variant}`;
+            const route = variant === 'customdev' ? variant : `ai-pdlc-learning-site/${variant}`;
             await page.setViewport({ width, height: 844 });
             await page.goto(`${origin}/${route}/analytics-process-sdd.html`, { waitUntil: 'load' });
             assert.equal(Boolean(await page.$('.language-switch')), variant !== 'customdev');

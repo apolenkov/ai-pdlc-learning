@@ -16,4 +16,4 @@ personal data from anything you attach.
 
 The answer and the discussion of the fix stay in the same private report. The fix lands in `main`.
 
-[report]: https://github.com/apolenkov/ai-pdlc-learning/security/advisories/new
+[report]: https://github.com/apolenkov/ai-pdlc-learning-site/security/advisories/new

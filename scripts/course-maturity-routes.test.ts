@@ -187,7 +187,7 @@ await test('the PDLC map opens each maturity map and keeps the existing course r
 
   for (const path of maturityPages) {
     assert.ok(
-      landing.content.includes(`/ai-pdlc-learning/en/${path}`),
+      landing.content.includes(`/ai-pdlc-learning-site/en/${path}`),
       `root English landing links to ${path}`,
     );
     assert.ok(
@@ -200,9 +200,12 @@ await test('the PDLC map opens each maturity map and keeps the existing course r
     );
   }
 
-  assert.match(landing.content, /\/ai-pdlc-learning\/en\/guides\/index\.html#maturity-levels/u);
-  assert.match(landing.content, /\/ai-pdlc-learning\/en\/guides\/index\.html/u);
-  assert.match(landing.content, /\/ai-pdlc-learning\/en\/guides\/d1-delivery\.html/u);
+  assert.match(
+    landing.content,
+    /\/ai-pdlc-learning-site\/en\/guides\/index\.html#maturity-levels/u,
+  );
+  assert.match(landing.content, /\/ai-pdlc-learning-site\/en\/guides\/index\.html/u);
+  assert.match(landing.content, /\/ai-pdlc-learning-site\/en\/guides\/d1-delivery\.html/u);
   assert.match(guideHome, /id="maturity-levels"/u);
 });
 

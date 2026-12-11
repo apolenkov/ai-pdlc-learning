@@ -258,7 +258,7 @@ await test('step 5 separates the learner route from collapsed organizer instruct
     ) ?? '';
   assert.doesNotMatch(
     fallbackAction,
-    /git clone|\bcd ai-pdlc-learning/u,
+    /git clone|\bcd ai-pdlc-learning-site/u,
     'the fallback must reuse the current requirements checkout without another clone or cd',
   );
   assert.match(actions, /если[^.]{0,160}ветка[^.]{0,100}другую версию[^.]{0,100}останов/iu);

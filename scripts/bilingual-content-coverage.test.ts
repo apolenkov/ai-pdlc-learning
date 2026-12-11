@@ -72,7 +72,7 @@ const sourcePublicPages = [
   ).map((path) => `guides/${path}`),
 ];
 const publicOrigin = 'https://apolenkov.github.io';
-const projectBase = '/ai-pdlc-learning/';
+const projectBase = '/ai-pdlc-learning-site/';
 const pageHref = (locale: 'en' | 'ru', route: string): string =>
   route === 'index.html' && locale === 'en'
     ? `${publicOrigin}${projectBase}`

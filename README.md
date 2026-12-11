@@ -1,16 +1,16 @@
-# ai-pdlc-learning
+# ai-pdlc-learning-site
 
-[![License: MIT](https://img.shields.io/github/license/apolenkov/ai-pdlc-learning)](LICENSE)
-[![checks](https://github.com/apolenkov/ai-pdlc-learning/actions/workflows/checks.yml/badge.svg)](https://github.com/apolenkov/ai-pdlc-learning/actions/workflows/checks.yml)
-[![pages](https://github.com/apolenkov/ai-pdlc-learning/actions/workflows/pages.yml/badge.svg)](https://github.com/apolenkov/ai-pdlc-learning/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/github/license/apolenkov/ai-pdlc-learning-site)](LICENSE)
+[![checks](https://github.com/apolenkov/ai-pdlc-learning-site/actions/workflows/checks.yml/badge.svg)](https://github.com/apolenkov/ai-pdlc-learning-site/actions/workflows/checks.yml)
+[![pages](https://github.com/apolenkov/ai-pdlc-learning-site/actions/workflows/pages.yml/badge.svg)](https://github.com/apolenkov/ai-pdlc-learning-site/actions/workflows/pages.yml)
 
 An open course on requirements analysis with AI agents. An analyst learns to turn a business request into
 checkable requirements kept in Git, with Markdown, GitLab, spec-driven development (SDD) and OpenSpec.
 One fictional product runs through the whole course: a credit calculator.
 
-[Open the course: English · Русский · עברית](https://apolenkov.github.io/ai-pdlc-learning/) · [По-русски ↓](#по-русски)
+[Open the course: English · Русский · עברית](https://apolenkov.github.io/ai-pdlc-learning-site/) · [По-русски ↓](#по-русски)
 
-![From a customer request to checkable requirements in Git and OpenSpec](https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/10a590283fa6-demo.gif)
+![From a customer request to checkable requirements in Git and OpenSpec](https://github.com/apolenkov/ai-pdlc-learning-site/releases/download/media-v1/10a590283fa6-demo.gif)
 
 <sub>The demo shows the Russian pages. The course is also in English and Hebrew.</sub>
 
@@ -32,7 +32,7 @@ Needs Node.js from `.nvmrc` (26.12) and npm.
 ```sh
 npm ci
 npm run build:site    # writes dist/site
-npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning/
+npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning-site/
 npm test              # needs Chrome or Chromium, ffmpeg, Python 3 and gitleaks: see CONTRIBUTING.md
 ```
 
@@ -84,7 +84,7 @@ More: [how it was made](docs/how-it-was-made.en.md).
 - Some files mention `customdev`, the name of a private team repository where the course lived before it was published. The build has a second navigation mode for it (`COURSE_NAV=customdev`), and the reading-progress keys in localStorage keep that prefix so learners keep their progress.
 - `AGENTS.md` and `skills/`: instructions and skills for the AI coding agents that the course shows at work.
 - `standards/sdlc-analysis-standard/`: the analyst workspace standard and its checks.
-- `video/`: sources of the course films, frozen with the published films; their briefs and notes are the agents' working files and may name task numbers and local paths. The mp4 files and voice-over are in the [media-v1 release](https://github.com/apolenkov/ai-pdlc-learning/releases/tag/media-v1).
+- `video/`: sources of the course films, frozen with the published films; their briefs and notes are the agents' working files and may name task numbers and local paths. The mp4 files and voice-over are in the [media-v1 release](https://github.com/apolenkov/ai-pdlc-learning-site/releases/tag/media-v1).
 
 MIT [license](LICENSE). Third-party code keeps its own license: GSAP is named with its license text in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); the fonts and icons in `video/` have their license files beside them; see [docs/BOUNDARIES.md](docs/BOUNDARIES.md).
 How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -94,7 +94,7 @@ How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
 Курс «Учебный маршрут анализа»: путь аналитика от запроса бизнеса к проверяемым требованиям в Git.
 Markdown, Git, GitLab, SDD и OpenSpec на одном учебном примере — кредитном калькуляторе.
 
-[Открыть курс](https://apolenkov.github.io/ai-pdlc-learning/) · [Исходники на GitHub](https://github.com/apolenkov/ai-pdlc-learning)
+[Открыть курс](https://apolenkov.github.io/ai-pdlc-learning-site/) · [Исходники на GitHub](https://github.com/apolenkov/ai-pdlc-learning-site)
 
 ### Что здесь
 
@@ -130,14 +130,14 @@ dist/                            результат сборки (в Git не п
 ```sh
 npm ci
 npm run build:site    # собирает сайт в dist/site
-npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning/
+npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning-site/
 npm test              # тесты сборки, гайдов, калькулятора и стандарта (что нужно, см. CONTRIBUTING.md)
 npm run typecheck
 ```
 
 ### Видео
 
-Готовые ролики лежат в [релизе media-v1](https://github.com/apolenkov/ai-pdlc-learning/releases/tag/media-v1).
+Готовые ролики лежат в [релизе media-v1](https://github.com/apolenkov/ai-pdlc-learning-site/releases/tag/media-v1).
 Имя файла в релизе начинается с первых 12 символов SHA-256. Полная контрольная сумма и размер указаны в `video-manifest.json`.
 
 ```sh
@@ -154,7 +154,7 @@ npm run build:site
 Это lint, форматирование, типы, границы модулей, OpenSpec, тесты с покрытием, gitleaks, npm audit и три мутационных прогона Stryker.
 На pull request commitlint проверяет его коммиты и заголовок. Стоп-лист `corp-guard` и отпечатки имён закрытые: их проверяют только локальные хуки.
 [Workflow Pages](.github/workflows/pages.yml) скачивает ролики, собирает сайт и сверяет готовые файлы с манифестами.
-Для pull request он проверяет сборку. Из `main` публикует её на [GitHub Pages](https://apolenkov.github.io/ai-pdlc-learning/).
+Для pull request он проверяет сборку. Из `main` публикует её на [GitHub Pages](https://apolenkov.github.io/ai-pdlc-learning-site/).
 В настройках репозитория для Pages выберите источник GitHub Actions.
 
 ### Как посмотреть свою правку
@@ -163,7 +163,7 @@ npm run build:site
 git switch <ветка вашей правки>
 npm ci
 npm run build:site
-npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning/
+npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning-site/
 ```
 
 Остановить — `Ctrl+C`. Если правки не видно, обновите страницу без кэша (`Cmd+Shift+R` / `Ctrl+Shift+R`).

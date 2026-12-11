@@ -39,7 +39,20 @@ export const VIDEO_LOCALES: VideoLocale[] = SUPPORTED_LOCALES.flatMap((locale) =
   'videoLocale' in locale && locale.videoLocale ? [locale.videoLocale] : [],
 );
 
-export const PUBLIC_BASE_PATH = '/ai-pdlc-learning/';
 export const SITE_ORIGIN = 'https://apolenkov.github.io';
+
+/** The repository name used by a local build; CI passes the name of the repository it builds. */
+export const DEFAULT_SITE_NAME = 'ai-pdlc-learning-site';
+
+/** GitHub Pages serves a project site under the repository name; reject anything that is not a name. */
+export const basePathFor = (siteName: string): string => {
+  const name = siteName.trim().replace(/^\/+|\/+$/gu, '');
+  if (!/^[a-z0-9][a-z0-9-]*$/u.test(name))
+    throw new Error(`PAGES_SITE_NAME must be a repository name, not ${JSON.stringify(siteName)}`);
+  return `/${name}/`;
+};
+
+export const PUBLIC_BASE_PATH = basePathFor(process.env.PAGES_SITE_NAME ?? DEFAULT_SITE_NAME);
+export const SITE_URL = `${SITE_ORIGIN}${PUBLIC_BASE_PATH}`;
 export const SOURCE_LOCALE = 'ru' satisfies SiteLocale;
 export const PRIMARY_LOCALE = 'en' satisfies SiteLocale;

@@ -6,7 +6,7 @@ if (!endpoint?.startsWith('ws://127.0.0.1:') || !out) throw new Error('Use the l
 await mkdir(out, { recursive: true });
 const browser = await puppeteer.connect({ browserWSEndpoint: endpoint });
 const page = await browser.newPage();
-const BASE = 'https://apolenkov.github.io/ai-pdlc-learning/en/guides/';
+const BASE = 'https://apolenkov.github.io/ai-pdlc-learning-site/en/guides/';
 const style = '*,*::before,*::after{animation:none!important;transition:none!important}';
 const geometry = {};
 async function open(relative) {

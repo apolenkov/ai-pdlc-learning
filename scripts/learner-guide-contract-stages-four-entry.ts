@@ -133,7 +133,7 @@ const assertStageFourFallback = (fourthEntry: LearnerStep, fourthEntryActions: s
   );
   assert.doesNotMatch(
     fallbackText,
-    /\bcd ai-pdlc-learning/u,
+    /\bcd ai-pdlc-learning-site/u,
     'step 5 fallback must not re-enter the requirements directory',
   );
   assert.doesNotMatch(

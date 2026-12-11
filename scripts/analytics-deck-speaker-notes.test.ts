@@ -16,7 +16,8 @@ const serve = (
 ) => {
   const rootedRequest = new Proxy(request, {
     get: (target, property, receiver): unknown => {
-      if (property === 'url') return target.url?.replace(/^\/ai-pdlc-learning(?=\/|$)/u, '') || '/';
+      if (property === 'url')
+        return target.url?.replace(/^\/ai-pdlc-learning-site(?=\/|$)/u, '') || '/';
       return Reflect.get(target, property, receiver);
     },
   });
@@ -45,7 +46,7 @@ await test('speaker notes stay English while navigating all seven deck slides', 
   try {
     const page = await browser.newPage();
     await page.goto(
-      `http://127.0.0.1:${address.port}/ai-pdlc-learning/en/analytics-process-sdd.html`,
+      `http://127.0.0.1:${address.port}/ai-pdlc-learning-site/en/analytics-process-sdd.html`,
       { waitUntil: 'load' },
     );
     await page.click('#speaker-toggle');

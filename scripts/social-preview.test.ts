@@ -39,7 +39,7 @@ await test('the built landing carries the tags and ships a 1200x627 cover under 
   assert.match(index.content, /<html\b[^>]*lang="en"[^>]*dir="ltr"/u);
   assert.match(
     index.content,
-    /og:image" content="https:\/\/apolenkov\.github\.io\/ai-pdlc-learning\/og-cover-en\.png"/u,
+    /og:image" content="https:\/\/apolenkov\.github\.io\/ai-pdlc-learning-site\/og-cover-en\.png"/u,
   );
   assert.match(index.content, /og:image:width" content="1200"/u);
   const cover = plan.find((entry) => entry.path === 'og-cover-en.png');

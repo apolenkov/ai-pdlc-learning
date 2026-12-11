@@ -21,7 +21,8 @@ const serve = (
 ) => {
   const rootedRequest = new Proxy(request, {
     get: (target, property, receiver): unknown => {
-      if (property === 'url') return target.url?.replace(/^\/ai-pdlc-learning(?=\/|$)/u, '') || '/';
+      if (property === 'url')
+        return target.url?.replace(/^\/ai-pdlc-learning-site(?=\/|$)/u, '') || '/';
       return Reflect.get(target, property, receiver);
     },
   });
@@ -29,7 +30,7 @@ const serve = (
 };
 
 const pageUrl = (port: number, file: string): string =>
-  `http://127.0.0.1:${port}/ai-pdlc-learning/${file}`;
+  `http://127.0.0.1:${port}/ai-pdlc-learning-site/${file}`;
 
 const navigationProblems = (): string[] => {
   const errors: string[] = [];

@@ -1,15 +1,15 @@
 {
-  "name": "ai-pdlc-learning",
+  "name": "ai-pdlc-learning-site",
   "version": "0.1.0",
   "private": true,
   "description": "Course on analysis with AI agents: Git, Markdown, SDD and OpenSpec. Source of the course site.",
   "license": "MIT",
-  "homepage": "https://apolenkov.github.io/ai-pdlc-learning/",
+  "homepage": "https://apolenkov.github.io/ai-pdlc-learning-site/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/apolenkov/ai-pdlc-learning.git"
+    "url": "git+https://github.com/apolenkov/ai-pdlc-learning-site.git"
   },
-  "bugs": "https://github.com/apolenkov/ai-pdlc-learning/issues",
+  "bugs": "https://github.com/apolenkov/ai-pdlc-learning-site/issues",
   "type": "module",
   "packageManager": "npm@12.2.0",
   "engines": {
