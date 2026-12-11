@@ -33,6 +33,22 @@
 - Ролик с полем `"delivery": "hls"` в `course-film.json` сборка отдаёт как одну картинку и две звуковые дорожки,
   нарезанные из той же пары MP4 без перекодирования (`scripts/course-film-hls.ts`, нужен `ffmpeg`).
 
+## Источник текстов курса
+
+Тексты курса правят только здесь:
+
+- `docs/pages/sdlc-development/guides/content/`;
+- `docs/pages/sdlc-development/guides/metarepository.md` и
+  `docs/pages/sdlc-development/guides/metarepository/`;
+- `docs/pages/sdlc-development/guides/guide-stages.ts`;
+- `scripts/learner-guide-types.ts`;
+- `standards/sdlc-analysis-standard/templates/`.
+
+Копии этих путей в закрытой сборке не правят вручную: их обновляют из этого репозитория.
+Копию сверяют с этим репозиторием на одном коммите. Сайт публикуется только из этого
+репозитория. Причина и границы решения:
+[ADR 2026-12-11](decisions/2026-12-11-single-course-source.md).
+
 ## Рабочие копии и навыки OpenSpec
 
 - Храните рабочие копии в `.worktrees/<ветка>` внутри репозитория. Этот каталог указан в `.gitignore`. Не создавайте рабочие копии в `/tmp`.
