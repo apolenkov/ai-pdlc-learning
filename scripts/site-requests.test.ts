@@ -337,6 +337,7 @@ await test('the renamed sample is allowed only at its exact public GitHub route'
     'title.html': `<a href="${url}" title="Репозиторий ${url}">example</a>`,
     'aria-label.html': `<a href="${url}" ARIA-LABEL="Репозиторий&nbsp;${url}">example</a>`,
     'alt.html': `<img src="local.png" alt="Репозиторий github.com/${route}">`,
+    'example.md': `[пример](${url}) <${url}> **${url}** “${url}” URL:${url}`,
     'clone.txt': `git clone ${url}.git`,
     'legacy.html': `${link('https://github.com/apolenkov/git-markdown-intent')} ${link('github.com/apolenkov/git-markdown-intent')}`,
   }))
@@ -355,6 +356,10 @@ await test('the renamed sample is allowed only at its exact public GitHub route'
     'dot.html': link(`${url}.archive`),
     'encoded-suffix.html': link(`${url}%2Dsample`),
     'entity-suffix.html': link(`${url}&#45;sample`),
+    'dots.html': link(`${url}/&period;&period;/other`),
+    'numeric.html': link(`${url}/&#46;&#x2e;/other`),
+    'dots.md': `[пример](${url}/..)`,
+    'foreign.md': `[пример](https://mirror.example.invalid/${route})`,
     'different-repo.html': link(`${url}/../another-repository`),
     'mixed.html': `${link(url)} ${link(`${url}.archive`)}`,
   };

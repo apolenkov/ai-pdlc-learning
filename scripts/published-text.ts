@@ -84,8 +84,8 @@ const MARKDOWN_ALIAS = 'ai-pdlc-learning-git-markdown-intent';
 const GITHUB_OWNER = 'https://github.com/apolenkov/';
 // Keep markup separate from prose before interpreting HTML character references.
 const TAG_OR_TEXT = new RegExp(`${TAG.source}|[^<]+`, TAG.flags);
-const PROSE_TOKEN = /[^\s"'\x60<>«»]+/gu;
-const PROSE_SEPARATOR = /[\s"'\x60<>«»]/u;
+const PROSE_TOKEN = /[^\s"'\x60<>«»“”]+/gu;
+const PROSE_SEPARATOR = /[\s"'\x60<>«»“”]/u;
 const HTML_PROSE_REFERENCE =
   /&(?:#(\d+);?|#[xX]([\da-fA-F]+);?|(?:nbsp|NonBreakingSpace|ensp|emsp|emsp13|emsp14|numsp|puncsp|thinsp|ThinSpace|hairsp|VeryThinSpace|MediumSpace|Tab|NewLine|quot|QUOT|apos|lt|LT|gt|GT|grave|DiacriticalGrave|laquo|raquo);)/gu;
 const TEXT_ATTRIBUTE = /^(?:title|alt|placeholder|aria-label|aria-description|aria-placeholder)$/iu;
@@ -93,7 +93,9 @@ const MARKUP_FILE = /\.(?:html?|svg)$/iu;
 
 /** Hide the owner only at the approved alias, leaving any other owner references for the text rule. */
 const maskAlias = (value: string, prose: boolean): string => {
-  const token = prose ? value.replace(/^[([{]+|[)\]},.;:!?]+$/gu, '') : value.trim();
+  const token = prose
+    ? value.replace(/^(?:URL:|[([{*]+)|[*)\]},;:!?…—]+$|(?<![./])\.$/gu, '')
+    : value.trim();
   // A scheme-less mention is valid in prose. In an attribute that spelling resolves to the local site.
   const absolute = prose && token.startsWith('github.com/') ? `https://${token}` : token;
   if (!absolute.startsWith(`${GITHUB_OWNER}${MARKDOWN_ALIAS}`)) return value;
@@ -105,6 +107,7 @@ const maskAlias = (value: string, prose: boolean): string => {
     const name = decodeURIComponent(rawRepo);
     if (
       parsed.hostname === 'github.com' &&
+      !parsed.pathname.includes('&') &&
       owner === 'apolenkov' &&
       resolvedRepo === rawRepo &&
       (name === MARKDOWN_ALIAS || name === `${MARKDOWN_ALIAS}.git`)
@@ -127,23 +130,27 @@ const maskProse = (text: string, markup: boolean): string => {
           : reference;
       })
     : text;
-  return prose.replace(PROSE_TOKEN, (token) => maskAlias(token, true));
+  // Separate Markdown labels from destinations before validating each URL.
+  return prose.replaceAll('](', ' ').replace(PROSE_TOKEN, (token) => maskAlias(token, true));
 };
 
 const maskPublicAlias = (text: string, markup: boolean): string =>
-  text.replace(TAG_OR_TEXT, (part: string, tag?: string): string =>
-    tag === undefined
-      ? maskProse(part, markup)
-      : part.replace(
-          ATTRIBUTE,
-          (attribute: string, key: string, double?: string, single?: string, bare?: string) => {
-            const value = double ?? single ?? bare ?? '';
-            const masked =
-              markup && TEXT_ATTRIBUTE.test(key) ? maskProse(value, true) : maskAlias(value, false);
-            return attribute.replace(value, masked);
-          },
-        ),
-  );
+  !markup
+    ? maskProse(text, false)
+    : text.replace(TAG_OR_TEXT, (part: string, tag?: string): string =>
+        tag === undefined
+          ? maskProse(part, true)
+          : part.replace(
+              ATTRIBUTE,
+              (attribute: string, key: string, double?: string, single?: string, bare?: string) => {
+                const value = double ?? single ?? bare ?? '';
+                const masked = TEXT_ATTRIBUTE.test(key)
+                  ? maskProse(value, true)
+                  : maskAlias(value, false);
+                return attribute.replace(value, () => masked);
+              },
+            ),
+      );
 
 /* Media and binary documents: their bytes are not text (films and pictures are checked by OCR before release). */
 const BINARY = /\.(?:png|webp|jpe?g|gif|ico|docx|pdf|mp4|webm|mp3|m4a|wav|woff2?|ttf|zip|tar)$/iu;
