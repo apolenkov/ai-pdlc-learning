@@ -23,7 +23,7 @@ Decisions are recorded in [docs/decisions/](decisions/). Three changed the direc
   learning material is open and team material stays in a private repository. This repository follows from it.
   Its public history starts on 2026-11-23 with one commit of 5,193 files (`996bc80`); the earlier history
   lives in private repositories and is not public.
-- [2026-10-15](decisions/2026-10-15-blocking-quality-gates.md): checks run automatically and a failure
+- [2026-10-15](decisions/blocking-quality-gates.md): checks run automatically and a failure
   fails the CI run. On 20 and 27 October 2026, in GitLab before this repository was public, they moved from CI to
   a local pre-push hook. On 2026-12-06 they came back to CI as GitHub Actions workflows, because the hook does not run for a web-editor edit,
   a fork or `git push --no-verify`.
