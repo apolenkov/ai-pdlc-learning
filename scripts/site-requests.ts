@@ -53,8 +53,8 @@ const leaves = (raw: string, base?: string): boolean => {
 };
 
 /* A tag with its attributes; quoted values may hold «>». */
-const TAG = /<([a-z][\w:-]*)\b((?:[^>"']|"[^"]*"|'[^']*')*)>/giu;
-const ATTRIBUTE = /([\w:.-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gu;
+export const TAG = /<([a-z][\w:-]*)\b((?:[^>"']|"[^"]*"|'[^']*')*)>/giu;
+export const ATTRIBUTE = /([\w:.-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gu;
 const FETCH_ATTRIBUTE: Record<string, readonly string[]> = {
   link: ['href', 'imagesrcset'],
   object: ['data'],
@@ -82,7 +82,7 @@ const cssRequests = (text: string): string[] =>
 
 /* The browser decodes character references in an attribute before it uses the value. */
 const NAMED: Record<string, string> = { quot: '"', apos: "'", amp: '&', lt: '<', gt: '>' };
-const decodeEntities = (value: string): string =>
+export const decodeEntities = (value: string): string =>
   value.replace(
     /&(?:#(\d+)|#x([\da-f]+)|(quot|apos|amp|lt|gt));?/giu,
     (_, dec?: string, hex?: string, name?: string): string =>
