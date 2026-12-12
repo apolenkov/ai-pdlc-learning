@@ -15,7 +15,7 @@ DevOps, остальное убрать и переносить на `pre-push`.
 
 ## Impact
 
-Меняются `.gitlab-ci.yml`, README, `docs/decisions/2026-10-15-blocking-quality-gates.md`,
+Меняются `.gitlab-ci.yml`, README, `docs/decisions/blocking-quality-gates.md`,
 `docs/BOUNDARIES.md` и спецификация `source-quality`. Скрипты сборки и проверок, тесты
 `check-site-package` и `pages-videos` не меняются: они читают только job `pages`.
 Публикация Pages, её включение (`PAGES_ENABLED`) и подключение DevOps остаются за владельцем.
