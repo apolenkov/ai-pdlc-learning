@@ -303,6 +303,7 @@ await test('only the course and its sample repositories of the owner may be name
     'https://github.com/apolenkov/ai-pdlc-learning-site/releases/tag/media-v1',
     'git clone https://github.com/apolenkov/ai-pdlc-learning-stage-1.git',
     'репозиторий github.com/apolenkov/git-markdown-intent.',
+    'git clone https://github.com/apolenkov/git-markdown-intent.git',
   ])
     assert.doesNotMatch(allowed, owner, allowed);
   for (const forbidden of [
@@ -313,4 +314,55 @@ await test('only the course and its sample repositories of the owner may be name
     'https://apolenkov.github.io/customdev-learning/',
   ])
     assert.match(forbidden, owner, forbidden);
+});
+
+await test('the renamed sample is allowed only at its exact public GitHub route', async (t) => {
+  const site = await mkdtemp(join(tmpdir(), 'site-public-alias-'));
+  const home = await mkdtemp(join(tmpdir(), 'site-public-alias-home-'));
+  t.after(() => rm(site, { recursive: true, force: true }));
+  t.after(() => rm(home, { recursive: true, force: true }));
+  const fingerprints = join(home, 'internal-names.sha256');
+  await writeFile(fingerprints, `${fingerprintOf(INVENTED_WORD)}\n`);
+
+  const route = 'apolenkov/ai-pdlc-learning-git-markdown-intent';
+  const url = `https://github.com/${route}`;
+  const link = (href: string): string => `<a href="${href}">example</a>`;
+  for (const [name, text] of Object.entries({
+    'links.html': `${link(url)} ${link(`${url}/tree/main`)} <a href=${url}.git>clone</a>`,
+    'mention.html': `<p>Репозиторий github.com/${route}.</p>`,
+    'literal-space.html': `<p>Репозиторий\u00a0${url}</p>`,
+    'named-space.html': `<p>Репозиторий&nbsp;${url}</p>`,
+    'decimal-space.html': `<p>Репозиторий&#160;${url}</p>`,
+    'hex-space.html': `<p>Репозиторий&#xa0;${url}</p>`,
+    'title.html': `<a href="${url}" title="Репозиторий ${url}">example</a>`,
+    'aria-label.html': `<a href="${url}" ARIA-LABEL="Репозиторий&nbsp;${url}">example</a>`,
+    'alt.html': `<img src="local.png" alt="Репозиторий github.com/${route}">`,
+    'clone.txt': `git clone ${url}.git`,
+    'legacy.html': `${link('https://github.com/apolenkov/git-markdown-intent')} ${link('github.com/apolenkov/git-markdown-intent')}`,
+  }))
+    await writeFile(join(site, name), text);
+  const clean = runSiteCheck(site, home, fingerprints);
+  assert.equal(clean.status, 0, clean.stderr);
+
+  const rejected = {
+    'relative.html': `<a href="github.com/${route}" title="Репозиторий ${url}">example</a>`,
+    'relative-unquoted.html': `<a href=github.com/${route}>example</a>`,
+    'foreign.html': link(`https://mirror.example.invalid/${route}`),
+    'subdomain.html': link(`https://mirror.github.com/${route}`),
+    'international.html': link(`https://пример.invalid/${route}`),
+    'pages.html': link('https://apolenkov.github.io/ai-pdlc-learning-git-markdown-intent/'),
+    'prefix.html': link(`${url}-backup`),
+    'dot.html': link(`${url}.archive`),
+    'encoded-suffix.html': link(`${url}%2Dsample`),
+    'entity-suffix.html': link(`${url}&#45;sample`),
+    'different-repo.html': link(`${url}/../another-repository`),
+    'mixed.html': `${link(url)} ${link(`${url}.archive`)}`,
+  };
+  for (const [name, text] of Object.entries(rejected)) await writeFile(join(site, name), text);
+  const failed = runSiteCheck(site, home, fingerprints);
+  assert.equal(failed.status, 1);
+  const flagged = [...failed.stderr.matchAll(/^published text: (.+?): /gmu)].map(
+    ([, file]) => file,
+  );
+  assert.deepEqual(flagged, Object.keys(rejected).sort(), failed.stderr);
 });

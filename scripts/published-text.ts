@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 
-import { walk } from './site-requests.ts';
+import { ATTRIBUTE, decodeEntities, TAG, walk } from './site-requests.ts';
 
 /* The public edition names no internal Jira project, GitLab group, request system, LLM provider or model.
    The names themselves are not published: the check compares sha256 of every word (whole, by hyphen parts,
@@ -67,17 +67,83 @@ export const hasInternalName = (
   return false;
 };
 
+// Keep the existing public routes and their text boundaries, including the pre-rename example name.
+const OWNER_ROUTE =
+  /apolenkov(?!\.github\.io\/ai-pdlc-learning(?:-site)?\/|\/(?:ai-pdlc-learning(?:-site)?|ai-pdlc-learning-stage-(?:1|2|3|4-code|4-requirements)|git-markdown-intent)(?:\.git)?(?![\w-]|\.+[\w-]))/u;
+
 /* Real internal hosts are not named here: corp-guard checks them from the stop list outside Git. */
 export const FORBIDDEN_TEXT = [
   /__COURSE_ROOT__/u,
-  // Public addresses of the course and its example repositories are allowed; any other owner route is not,
-  // including a name that continues after dots (`ai-pdlc-learning.archive`, `..archive`). A clone address may end in `.git`.
-  // The pre-rename repository name stays allowed for the media release and for historical notes in tracked sources.
-  /apolenkov(?!\.github\.io\/ai-pdlc-learning(?:-site)?\/|\/(?:ai-pdlc-learning(?:-site)?|ai-pdlc-learning-stage-(?:1|2|3|4-code|4-requirements)|git-markdown-intent)(?:\.git)?(?![\w-]|\.+[\w-]))/u,
+  OWNER_ROUTE,
   /enabling-team/u,
   /protected-maps/u,
   /encrypted-payload/u,
 ] as const;
+
+const MARKDOWN_ALIAS = 'ai-pdlc-learning-git-markdown-intent';
+const GITHUB_OWNER = 'https://github.com/apolenkov/';
+// Keep markup separate from prose before interpreting HTML character references.
+const TAG_OR_TEXT = new RegExp(`${TAG.source}|[^<]+`, TAG.flags);
+const PROSE_TOKEN = /[^\s"'\x60<>«»]+/gu;
+const PROSE_SEPARATOR = /[\s"'\x60<>«»]/u;
+const HTML_PROSE_REFERENCE =
+  /&(?:#(\d+);?|#[xX]([\da-fA-F]+);?|(?:nbsp|NonBreakingSpace|ensp|emsp|emsp13|emsp14|numsp|puncsp|thinsp|ThinSpace|hairsp|VeryThinSpace|MediumSpace|Tab|NewLine|quot|QUOT|apos|lt|LT|gt|GT|grave|DiacriticalGrave|laquo|raquo);)/gu;
+const TEXT_ATTRIBUTE = /^(?:title|alt|placeholder|aria-label|aria-description|aria-placeholder)$/iu;
+const MARKUP_FILE = /\.(?:html?|svg)$/iu;
+
+/** Hide the owner only at the approved alias, leaving any other owner references for the text rule. */
+const maskAlias = (value: string, prose: boolean): string => {
+  const token = prose ? value.replace(/^[([{]+|[)\]},.;:!?]+$/gu, '') : value.trim();
+  // A scheme-less mention is valid in prose. In an attribute that spelling resolves to the local site.
+  const absolute = prose && token.startsWith('github.com/') ? `https://${token}` : token;
+  if (!absolute.startsWith(`${GITHUB_OWNER}${MARKDOWN_ALIAS}`)) return value;
+  try {
+    const address = decodeEntities(absolute);
+    const parsed = new URL(address);
+    const [rawRepo = ''] = address.slice(GITHUB_OWNER.length).split(/[/?#]/u);
+    const [, owner, resolvedRepo] = parsed.pathname.split('/');
+    const name = decodeURIComponent(rawRepo);
+    if (
+      parsed.hostname === 'github.com' &&
+      owner === 'apolenkov' &&
+      resolvedRepo === rawRepo &&
+      (name === MARKDOWN_ALIAS || name === `${MARKDOWN_ALIAS}.git`)
+    )
+      return value.replace(`/apolenkov/${MARKDOWN_ALIAS}`, `/${MARKDOWN_ALIAS}`);
+  } catch {
+    // A malformed URL or path segment gets no exception from the owner rule.
+  }
+  return value;
+};
+
+const maskProse = (text: string, markup: boolean): string => {
+  // Normalize only token boundaries. URL contents still go through maskAlias as written.
+  const prose = markup
+    ? text.replace(HTML_PROSE_REFERENCE, (reference: string, dec?: string, hex?: string) => {
+        if (dec === undefined && hex === undefined) return ' ';
+        const codePoint = Number.parseInt(dec ?? hex!, dec === undefined ? 16 : 10);
+        return codePoint <= 0x10ffff && PROSE_SEPARATOR.test(String.fromCodePoint(codePoint))
+          ? ' '
+          : reference;
+      })
+    : text;
+  return prose.replace(PROSE_TOKEN, (token) => maskAlias(token, true));
+};
+
+const maskPublicAlias = (text: string, markup: boolean): string =>
+  text.replace(TAG_OR_TEXT, (part: string, tag?: string): string =>
+    tag === undefined
+      ? maskProse(part, markup)
+      : part.replace(
+          ATTRIBUTE,
+          (attribute: string, key: string, double?: string, single?: string, bare?: string) => {
+            const value = double ?? single ?? bare ?? '';
+            const masked =
+              markup && TEXT_ATTRIBUTE.test(key) ? maskProse(value, true) : maskAlias(value, false);
+            return attribute.replace(value, masked);
+          },
+        ),
+  );
 
 /* Media and binary documents: their bytes are not text (films and pictures are checked by OCR before release). */
 const BINARY = /\.(?:png|webp|jpe?g|gif|ico|docx|pdf|mp4|webm|mp3|m4a|wav|woff2?|ttf|zip|tar)$/iu;
@@ -115,8 +181,13 @@ export const publishedTextProblems = async (
     if (BINARY.test(file)) continue;
     const text = await readFile(file, 'utf8');
     const name = relative(siteDir, file);
-    for (const pattern of FORBIDDEN_TEXT)
-      if (pattern.test(text)) problems.push(`${name}: ${pattern}`);
+    for (const pattern of FORBIDDEN_TEXT) {
+      const checked =
+        pattern === OWNER_ROUTE && text.includes(MARKDOWN_ALIAS)
+          ? maskPublicAlias(text, MARKUP_FILE.test(name))
+          : text;
+      if (pattern.test(checked)) problems.push(`${name}: ${pattern}`);
+    }
     if (hasInternalName(text, fingerprints)) problems.push(`${name}: internal name`);
   }
   return problems;
